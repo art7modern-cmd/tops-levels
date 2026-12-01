@@ -1,1 +1,14 @@
-{"version":1,"updated":"2026-12-01","levels":[]}
+{
+ "version": 1,
+ "updated": "2026-12-01",
+ "levels": [
+  {
+   "id": "ice",
+   "path": "levels/l7_ice",
+   "v": "2",
+   "imgs": [
+    "ice"
+   ]
+  }
+ ]
+}

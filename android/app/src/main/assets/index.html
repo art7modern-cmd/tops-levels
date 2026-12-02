@@ -731,12 +731,12 @@ function tlPeek(pose,text,ms){if(Date.now()-tlLast<7000)return false;tlLast=Date
  const im=tlPick(TV[pose]||TV.idea),side=window.tlSideX||tlPick(["r","l","b"]),want=side==="r"?"L":"R",f=TVF[im];clearTimeout(tlHt);
  pk.className="s-"+side+(f&&f!==want?" flip":"");pk.querySelector("img").src=IMGP+"tv_"+im+".webp";pk.querySelector(".tlpb").innerHTML=text;
  void pk.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>pk.classList.add("on")));
- tlHt=setTimeout(tlHide,ms||2600);return true}
+ tlHt=setTimeout(tlHide,Math.max(ms||0,1800+text.replace(/<[^>]*>/g,"").length*95));return true}
 function tlHide(){const pk=$("tlpk");if(pk)pk.classList.remove("on")}
 let hRot=0;setInterval(()=>{const e=$("hello");if(!e||window.curScr!=="home"||cur==null||!players[cur]||$("modal").classList.contains("on"))return;const p=players[cur],nm=`<span style="color:var(--blue)">${esc(p.name)}</span>`,h=new Date().getHours(),lg=($("lgM")||{}).textContent||"";
  const L=[`${h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير"} يا ${nm}!<br>ماذا تريد أن تلعب اليوم؟`,"جرّب «ألغاز عيلتنا»… جدّو ناطرك 🕵️","كل يوم في هدية جديدة 🎁 لا تنساها!","شو رأيك بتمرين العقل؟ 🧠 اعرف عمر عقلك","العب كل يوم لتطلع بالدوري 🏆","عندك ألعاب سريعة جديدة 🎮 الكاسات والكبريت!",`يلا يا ${nm}… بدي شوفك بالمركز الأول 😎`];
  if(/يسبقك/.test(lg))L.push(lg.replace(/[💨😏]/g,"").trim()+" 😏");
- hRot=(hRot+1)%L.length;e.style.opacity=0;setTimeout(()=>{e.innerHTML=L[hRot];e.style.opacity=1},250)},9000);
+ hRot=(hRot+1)%L.length;e.style.opacity=0;setTimeout(()=>{e.innerHTML=L[hRot];e.style.opacity=1},250)},15000);
 function drawHome(){hRot=0;if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";
@@ -1148,9 +1148,9 @@ const RIMG={};const SRC=n=>RIMG[n]||`${n}.webp`;
 const IM=(n,fit="contain")=>`<img src="${SRC(n)}" style="width:100%;height:100%;object-fit:${fit};pointer-events:none" alt="">`;
 function onTap(d,fn){d.addEventListener("click",e=>{e.stopPropagation();if(d._moved){d._moved=0;return}fn(d)})}
 function drag(d,need,done,to){d.classList.add("drag");let sx,sy,on=0,dx=0,dy=0;
- d.addEventListener("pointerdown",e=>{if(d._fixed)return;on=1;sx=e.clientX;sy=e.clientY;d.setPointerCapture(e.pointerId);d.classList.remove("snap");d.style.zIndex=20});
+ d.addEventListener("pointerdown",e=>{if(d._fixed)return;on=1;sx=e.clientX;sy=e.clientY;d.setPointerCapture(e.pointerId);d.classList.remove("snap");if(d._z==null)d._z=d.style.zIndex;d.style.zIndex=20});
  d.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;d.style.transform=`translate(${dx}px,${dy}px)`});
- d.addEventListener("pointerup",()=>{if(!on)return;on=0;d.style.zIndex="";const dist=Math.hypot(dx,dy);if(dist>6)d._moved=1;
+ d.addEventListener("pointerup",()=>{if(!on)return;on=0;d.style.zIndex=d._z||"";const dist=Math.hypot(dx,dy);if(dist>6)d._moved=1;
   if(dist>=d.offsetWidth*need){d._fixed=1;if(to){const r=d.getBoundingClientRect(),sc=$("scene").getBoundingClientRect();d.style.transform="";d.style.left=(r.left-sc.left)/sc.width*100+"%";d.style.top=(r.top-sc.top)/sc.height*100+"%";void d.offsetWidth;d.style.transition="left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1)";d.style.left=to[0]+"%";d.style.top=to[1]+"%"}done(d)}
   else{d.classList.add("snap");d.style.transform=""}dx=dy=0})}
 function say(t,who){$("sayp").innerHTML=t;$("sayi").src=`av_${who||C.c.who}.webp`;$("sayp").classList.remove("pop");void $("sayp").offsetWidth;$("sayp").classList.add("pop")}
@@ -1587,9 +1587,9 @@ function maybeMsg(){const p=players[cur],d=slotN();if(p.msgSlot===d)return;p.msg
 function setScene(bg,top,bot){C.bg=bg;$("scene").innerHTML="";const r=$("croot");r.querySelectorAll(".dark,.ov,.spot").forEach(x=>x.remove());r.style.background=`linear-gradient(${top} 50%,${bot} 50%)`;caseLayout()}
 function pct(d){const r=d.getBoundingClientRect(),sc=$("scene").getBoundingClientRect();return[(r.left+r.width/2-sc.left)/sc.width*100,(r.top+r.height/2-sc.top)/sc.height*100]}
 function dropTo(d,zone,ok,bad){d.classList.add("drag");let sx,sy,on=0,dx=0,dy=0;
- d.addEventListener("pointerdown",e=>{if(d._fixed)return;on=1;sx=e.clientX;sy=e.clientY;d.setPointerCapture(e.pointerId);d.classList.remove("snap");d.style.zIndex=20});
+ d.addEventListener("pointerdown",e=>{if(d._fixed)return;on=1;sx=e.clientX;sy=e.clientY;d.setPointerCapture(e.pointerId);d.classList.remove("snap");if(d._z==null)d._z=d.style.zIndex;d.style.zIndex=20});
  d.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;d.style.transform=`translate(${dx}px,${dy}px)`});
- d.addEventListener("pointerup",()=>{if(!on)return;on=0;d.style.zIndex="";const dist=Math.hypot(dx,dy);if(dist>6)d._moved=1;dx=dy=0;
+ d.addEventListener("pointerup",()=>{if(!on)return;on=0;d.style.zIndex=d._z||"";const dist=Math.hypot(dx,dy);if(dist>6)d._moved=1;dx=dy=0;
   const [px,py]=pct(d);const t=dist>20&&zone(px,py);
   if(t){d._fixed=1;d.style.transform="";d.style.transition="left .4s,top .4s";d.style.left=t[0]+"%";d.style.top=t[1]+"%";ok(d)}else{d.classList.add("snap");d.style.transform="";if(dist>20&&bad)bad()}})}
 function swapImg(d,n){const im=d.querySelector("img");if(im)im.src=SRC(n)}
@@ -1663,7 +1663,7 @@ BUILD.cake=()=>{const s=C.s;s.got=[];s.a=6+Math.floor(Math.random()*4);s.b=3+Mat
  onTap(note,()=>{tap();ovl(`<h4>📝 ورقة على البراد</h4><div class="paperbox"><img class="pp" src="sticky.webp"><p style="inset:22% 12% 14% 12%">رمز البراد:<br>عمر سامي + عمر لولو 🔐</p></div>`)});
  const fridge=O("",71,36,26,35);fridge.style.zIndex=3;onTap(fridge,()=>{if(s.open){openF();return}keypad()});
  const flour=O(IM("k_flour"),20,13,9,6.5);onTap(flour,d=>{if(!s.chair){shake(d);say("الطحين على الرف العالي… لا أصل إليه! 😩","teta");return}d.remove();give("flour","k_flour","كيس طحين")});
- const chair=O(IM("k_chair"),60,68,11,11);chair.style.zIndex=6;
+ const chair=O(IM("k_chair"),79,74,11,11);chair.style.zIndex=7;
  dropTo(chair,(x,y)=>x<50?[17,40]:null,()=>{s.chair=1;beep(300,.1);say("وضعتَ الكرسي تحت الرف… الآن اكبس على الطحين! 👆","teta")},()=>say("اسحب الكرسي تحت الرف العالي.","teta"));
  onTap(chair,()=>{if(!s.chair)say("كرسي خشبي… ربما نصعد عليه؟ اسحبه.","teta")});
  const bowl=O(IM("k_bowl"),2,46,13,7);bowl.style.zIndex=4;

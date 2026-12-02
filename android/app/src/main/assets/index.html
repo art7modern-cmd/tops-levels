@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ألغاز توبس — الشكل الجديد (تجربة)</title>
 <style>
-@font-face{font-family:Omnes;src:url(Omnes-semi-bold.ttf);font-weight:600 900}
-@font-face{font-family:Omnes;src:url(Omnes-medium.ttf);font-weight:400 500}
+@font-face{font-family:Tops;src:url(BalooBhaijaan2-SemiBold.ttf);font-weight:600}@font-face{font-family:Tops;src:url(BalooBhaijaan2-Bold.ttf);font-weight:700}@font-face{font-family:Tops;src:url(BalooBhaijaan2-ExtraBold.ttf);font-weight:800 900}
+@font-face{font-family:Tops;src:url(BalooBhaijaan2-Medium.ttf);font-weight:400 500}
 :root{--navy:#162048;--yel:#ffd23c;--red:#e8463a;--blue:#2f7de1;--sky:#5cc8ff;--green:#2fbf6a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);overflow:hidden;user-select:none;background:#0c1230}
+html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);overflow:hidden;user-select:none;background:#0c1230}
 #app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;
  background:radial-gradient(circle at 50% 18%,#8fe0ff 0,#4fb6f5 38%,#2f7de1 100%)}
 #app:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 2px,transparent 2.5px);background-size:26px 26px}
@@ -1332,10 +1332,10 @@ const kImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerro
 function kWrap(c,t,w){const out=[];t.split("\n").forEach(par=>{let line="";par.split(" ").forEach(wd=>{const tr=line?line+" "+wd:wd;if(c.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out}
 function kRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d",strip=h=>h.replace(/<[^>]+>/g,"");
- await kLoadImgs();try{await Promise.all(["900 40px Omnes","600 40px Omnes","500 40px Omnes"].map(f=>document.fonts.load(f)))}catch(e){}
+ await kLoadImgs();try{await Promise.all(["900 40px Tops","700 40px Tops","600 40px Tops","500 40px Tops"].map(f=>document.fonts.load(f)))}catch(e){}
  const [dish,mom,logo]=await Promise.all([kImg(KIMG[r.id]||r._img||""),kImg(KIMG._mom),kImg(KIMG._logo)]);
  const cv=document.createElement("canvas");cv.width=W;cv.height=7000;const c=cv.getContext("2d");c.direction="rtl";c.textBaseline="alphabetic";
- const F=(wt,sz)=>c.font=`${wt} ${sz}px Omnes, sans-serif`,R=W-60;
+ const F=(wt,sz)=>c.font=`${wt} ${sz}px Tops, sans-serif`,R=W-60;
  // خلفية
  c.fillStyle="#fff7ec";c.fillRect(0,0,W,7000);
  const g=c.createLinearGradient(0,0,0,640);g.addColorStop(0,"#ffd39a");g.addColorStop(1,"#f6a15a");c.fillStyle=g;c.fillRect(0,0,W,640);

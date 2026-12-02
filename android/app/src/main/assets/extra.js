@@ -34,11 +34,13 @@ function agP(){const p=players[cur];p.arc=p.arc||{};p.brain=p.brain||{};return p
 
 /* ---------- قائمة الألعاب ---------- */
 const GAMES={
- balloon:{n:"فقّع البالونات",e:"🎈",d:"عملات وجواهر… وانتبه للبيض! 🥚",c:"#ff8fbf,#f0568f",t:40},
+ balloon:{n:"فقّع البالونات",e:"🎈",d:"كل بالون فيه مفاجأة… عملة؟ جوهرة؟ ولا بيضة؟! 🥚",c:"#ff8fbf,#f0568f",t:40},
  memory:{n:"ذاكرة العيلة",e:"🃏",d:"اقلب الكروت ولاقي الأزواج",c:"#9b6dff,#6a3fd8",t:60},
  odd:{n:"أوجد المختلف",e:"🔍",d:"إيموجي واحد مختلف… لاقيه بسرعة!",c:"#4fb0ff,#1f8fef",t:40},
  match:{n:"وصّل الصح",e:"🔗",d:"كل شي مع شريكه",c:"#6fd16a,#3aa83a",t:60},
- math:{n:"صيد الجواب",e:"➕",d:"حساب سريع… فقّع الجواب الصح",c:"#ffb347,#f26b1d",t:45}};
+ math:{n:"صيد الجواب",e:"➕",d:"حساب سريع… فقّع الجواب الصح",c:"#ffb347,#f26b1d",t:45},
+ cups:{n:"لعبة الكاسات",e:"🥤",d:"العملة تحت أي كاسة؟ ركّز!",c:"#ff6a6a,#d8263a",t:120},
+ sticks:{n:"عيدان الكبريت",e:"🔥",d:"حرّك عودًا واحدًا لتصير المعادلة صح",c:"#8d6e63,#5d4037",t:120}};
 function drawArcade(){const p=agP();
  $("agrid").innerHTML=Object.entries(GAMES).map(([k,g])=>`<div class="agc" style="background:linear-gradient(135deg,${g.c})" onclick="agStart('${k}')"><span class="agi">${g.e}</span><b>${g.n}</b><small>${g.d}</small><i>🏆 ${AR(p.arc[k]||0)}</i></div>`).join("");
  const today=p.brain[dayN()];$("brSub").textContent=today?`عمر عقلك اليوم: ${AR(today)} سنة 😎 العب مرة ثانية للتحسين`:"٤ ألعاب قصيرة… واعرف عمر عقلك! (+٣٠ 🪙)";
@@ -78,11 +80,11 @@ GPLAY.balloon=function(A){const p=players[cur];let dbl=0;
  const TYPES=[["🪙",62,1,"#ffd23c"],["💎",8,5,"#7fd8ff"],["⭐",7,0,"#ffe066"],["🥚",17,-5,"#ffffff"],["🍬",6,3,"#ff9fd0"]];
  const spawn=()=>{if(AG.stop)return;let r=xrnd(100),t=TYPES[0];for(const x of TYPES){if(r<x[1]){t=x;break}r-=x[1]}
   const b=document.createElement("div"),sz=58+xrnd(18),col=xpick(["#ff5a6e","#ffb02e","#4fb0ff","#6fd16a","#b26dff","#ff7ac0"]);
-  b.className="bal";b.style.cssText=`width:${sz}px;height:${sz*1.2}px;--c:${col}`;b.innerHTML=`<span>${t[0]}</span>`;
+  b.className="bal";b.style.cssText=`width:${sz}px;height:${sz*1.2}px;--c:${col}`;b.innerHTML="";
   const o={el:b,x:10+xrnd(Math.max(10,W()-sz-20)),y:H()+20,v:(70+xrnd(60)+Math.min(80,(AG.t-AG.left)*2.2)),w:xrnd(628)/100,t};
   b.style.transform=`translate(${o.x}px,${o.y}px)`;
   b.addEventListener("pointerdown",ev=>{ev.preventDefault();if(o.dead)return;o.dead=1;pop(o)});A.appendChild(b);list.push(o)};
- const pop=o=>{const b=o.el,[em,,val]=o.t,cx=o.x+b.offsetWidth/2,cy=o.y;b.classList.add("pp");setTimeout(()=>b.remove(),220);
+ const pop=o=>{const b=o.el,[em,,val]=o.t,cx=o.x+b.offsetWidth/2,cy=o.y;b.innerHTML=`<span>${em}</span>`;b.classList.add("pp");setTimeout(()=>b.remove(),260);agFx(cx-14,cy-30,em,"em");
   if(em==="⭐"){dbl=Date.now()+5000;A.querySelector(".bx2").classList.add("on");setTimeout(()=>A.querySelector(".bx2")&&A.querySelector(".bx2").classList.remove("on"),5000);beep(990,.12,"sine");agFx(cx,cy,"×٢","gold");return}
   if(em==="🥚"){boo();agAdd(val);agFx(cx,cy,AR(val),"bad");egg(cx,cy);return}
   const v=val*(Date.now()<dbl?2:1);agAdd(v);beep(500+v*60,.07);agFx(cx,cy,"+"+AR(v),"good")};
@@ -176,14 +178,15 @@ const MKEY="tops_money";
 const MCATS=[["food","🛒","أكل ومشتريات","#4caf50"],["bills","💡","فواتير","#ffb300"],["trans","🚗","مواصلات","#2f8cf0"],["school","🏫","مدارس","#9b6dff"],["health","💊","صحة","#e8263a"],["home","🏠","بيت","#795548"],["fun","🎉","طلعات","#ff7ac0"],["other","🎁","غيرو","#90a4ae"]];
 const MCUR=["ل.س","$","€","₺","ر.س","د.إ","د.أ","ج.م","د.م","د.ع","د.ك","ر.ق"];
 let M=null,mMon=0,mOpen=false;
-function mLoad(){try{M=JSON.parse(localStorage.getItem(MKEY))}catch(e){}M=M||{cur:"ل.س",budget:0,pin:null,items:[]};return M}
+function mLoad(){try{M=JSON.parse(localStorage.getItem(MKEY))}catch(e){}M=M||{cur:"ل.س",budget:0,pin:null,items:[],dig:"en"};if(!M.dig)M.dig="en";return M}
 function mSave(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
-function mFmt(n){const s=Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"٬");return AR(s)}
+const mAR=x=>M&&M.dig==="ar"?AR(x):String(x);
+function mFmt(n){const s=Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,M&&M.dig==="ar"?"٬":",");return mAR(s)}
 function mMoney(n){return`<bdi>${mFmt(n)} ${M.cur}</bdi>`}
 const mKey=(d)=>{const x=new Date(d);return x.getFullYear()*12+x.getMonth()};
 const mNowKey=()=>mKey(Date.now());
 const MONTHS=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
-const mName=k=>MONTHS[k%12]+" "+AR(Math.floor(k/12));
+const mName=k=>MONTHS[k%12]+" "+mAR(Math.floor(k/12));
 function mHash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1000003;return"h"+h}
 function moneyOpen(){tap();mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصروف البيت 🔒",v=>{if(mHash(v)===M.pin){mOpen=true;closeM();mMon=mNowKey();go("money")}else return"الرمز غلط"},true);return}mMon=mNowKey();go("money");
  if(!M.asked){M.asked=1;mSave();setTimeout(()=>modal(`<div style="font-size:50px">🔒</div><h2>نقفل مصروف البيت؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">التطبيق بيلعب فيه الأولاد، فمنيح تحط رمز من ٤ أرقام مشان ما حدا يشوف أو يغيّر المصروف غيرك.</p><button class="btn green" style="width:100%" onclick="mSetPin()">🔒 حط رمز</button><button class="btn white" style="width:100%;margin-top:8px" onclick="tap();closeM()">لاحقًا</button>`),300)}}
@@ -204,8 +207,8 @@ function mDraw(){mLoad();const it=M.items.filter(x=>mKey(x.t)===mMon),tot=it.red
  <div class="card msum"><small>صرفنا هالشهر</small><div class="mtot">${mMoney(tot)}</div>
  ${M.budget?`<div class="mbar ${pct>=100?"over":pct>=80?"warn":""}"><i style="width:${pct}%"></i></div><small>${pct>=100?"⚠️ تجاوزنا الميزانية بـ"+mMoney(tot-M.budget):"بقي من الميزانية "+mMoney(M.budget-tot)} • الميزانية ${mMoney(M.budget)}</small>`:`<button class="mlink" onclick="mBudget()">🎯 حط ميزانية للشهر</button>`}
  ${prev?`<small class="mcmp">${tot>prev?"🔺 أكتر":"🔻 أقل"} من الشهر الماضي بـ${mMoney(Math.abs(tot-prev))}</small>`:""}</div>
- ${tot?`<div class="card mchart"><svg viewBox="0 0 140 140">${donut}<text x="70" y="76" text-anchor="middle" font-size="20" font-weight="800" fill="#162048">${AR(it.length)}</text></svg><div class="mleg">${by.map(([c,v])=>`<div><i style="background:${c[3]}"></i><span>${c[1]} ${c[2]}</span><b>${mMoney(v)}</b><small>${AR(Math.round(v/tot*100))}٪</small></div>`).join("")}</div></div>`:`<div class="card mempty"><div style="font-size:50px">📒</div><b>ما في مصاريف هالشهر</b><p>اكبس «＋ مصروف» تحت لتسجّل أول مصروف.</p></div>`}
- ${Object.entries(days).map(([d,xs])=>`<div class="mday">${new Date(d).toLocaleDateString("ar-SY",{weekday:"long",day:"numeric",month:"long"})}</div>`+xs.map(x=>{const c=MCATS.find(k=>k[0]===x.c)||MCATS[7];return`<div class="mit" onclick="mDel(${x.t})"><span class="mic" style="background:${c[3]}22">${c[1]}</span><div><b>${x.n?esc(x.n):c[2]}</b><small>${c[2]}</small></div><b class="mam">${mMoney(x.a)}</b></div>`}).join("")).join("")}`}
+ ${tot?`<div class="card mchart"><svg viewBox="0 0 140 140">${donut}<text x="70" y="76" text-anchor="middle" font-size="20" font-weight="800" fill="#162048">${mAR(it.length)}</text></svg><div class="mleg">${by.map(([c,v])=>`<div><i style="background:${c[3]}"></i><span>${c[1]} ${c[2]}</span><b>${mMoney(v)}</b><small>${mAR(Math.round(v/tot*100))}%</small></div>`).join("")}</div></div>`:`<div class="card mempty"><div style="font-size:50px">📒</div><b>ما في مصاريف هالشهر</b><p>اكبس «＋ مصروف» تحت لتسجّل أول مصروف.</p></div>`}
+ ${Object.entries(days).map(([d,xs])=>`<div class="mday">${new Date(d).toLocaleDateString(M.dig==="ar"?"ar-SY":"ar-SY-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})}</div>`+xs.map(x=>{const c=MCATS.find(k=>k[0]===x.c)||MCATS[7];return`<div class="mit" onclick="mDel(${x.t})"><span class="mic" style="background:${c[3]}22">${c[1]}</span><div><b>${x.n?esc(x.n):c[2]}</b><small>${c[2]}</small></div><b class="mam">${mMoney(x.a)}</b></div>`}).join("")).join("")}`}
 function mAdd(pre){tap();pre=pre||{};let cat=pre.c||"food";
  modal(`<h2>＋ مصروف جديد</h2><div class="mamt"><input id="mA" type="number" inputmode="decimal" placeholder="المبلغ" value="${pre.a||""}"><span>${M.cur}</span></div>
  <div class="mcats">${MCATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat?"on":""}" onclick="mCat(this)"><span>${c[1]}</span>${c[2]}</button>`).join("")}</div>
@@ -219,8 +222,65 @@ function mSaveIt(){const a=parseFloat(($("mA").value||"").replace(/[٠-٩]/g,d=>
 function mDel(t){tap();const x=M.items.find(i=>i.t===t);if(!x)return;modal(`<h2>نمسح هالمصروف؟</h2><p style="font-weight:700;margin:6px 0 12px">${x.n?esc(x.n)+" • ":""}${mMoney(x.a)}</p><div style="display:flex;gap:8px"><button class="btn white" style="flex:1" onclick="tap();closeM()">لا</button><button class="btn pink" style="flex:1" onclick="M.items=M.items.filter(i=>i.t!==${t});mSave();closeM();mDraw();toast('انمسح')">امسح</button></div>`)}
 function mBudget(){tap();modal(`<h2>🎯 ميزانية الشهر</h2><div class="mamt"><input id="mB" type="number" inputmode="decimal" placeholder="المبلغ" value="${M.budget||""}"><span>${M.cur}</span></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">إلغاء</button><button class="btn green" style="flex:1" onclick="M.budget=parseFloat($('mB').value)||0;mSave();closeM();mDraw();tap()">حفظ</button></div>`)}
 function mSettings(){tap();modal(`<h2>⚙️ إعدادات المصروف</h2><p style="font-weight:700;margin:4px 0">العملة</p><div class="mcurs">${MCUR.map(c=>`<button class="${c===M.cur?"on":""}" onclick="M.cur='${c}';mSave();closeM();mDraw();tap()">${c}</button>`).join("")}</div>
+ <p style="font-weight:700;margin:4px 0">شكل الأرقام</p><div class="mcurs" style="grid-template-columns:1fr 1fr"><button class="${M.dig!=="ar"?"on":""}" onclick="M.dig='en';mSave();closeM();mDraw();tap()">123</button><button class="${M.dig==="ar"?"on":""}" onclick="M.dig='ar';mSave();closeM();mDraw();tap()">١٢٣</button></div>
  <div class="row" style="cursor:pointer" onclick="closeM();mBudget()">ميزانية الشهر<span>🎯</span></div>
  <div class="row" style="cursor:pointer" onclick="${M.pin?"M.pin=null;mSave();closeM();toast('انشال القفل')":"closeM();mSetPin()"}">${M.pin?"شيل القفل":"حط رمز قفل"}<span>🔒</span></div>
  <button class="btn white" style="margin-top:10px" onclick="tap();closeM()">إغلاق</button>`)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){mOpen=false;if(window.curScr==="money"&&M&&M.pin){closeM();go("home")}}});
 function mAddFrom(pre){mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصروف البيت 🔒",v=>{if(mHash(v)===M.pin){mOpen=true;closeM();setTimeout(()=>mAdd(pre),120)}else return"الرمز غلط"},true);return}mAdd(pre)}
+
+/* ===== ٦) لعبة الكاسات ===== */
+GPLAY.cups=function(A){let round=0,lives=3,busy=true;
+ const play=()=>{const n=round<4?3:round<9?4:5,swaps=4+Math.min(14,round*2),speed=Math.max(170,520-round*35);
+  const W=A.clientWidth,cw=Math.min(90,(W-40)/n-10),gap=(W-n*cw)/(n+1),pos=i=>gap+i*(cw+gap),ball=xrnd(n);
+  A.innerHTML=`<div class="cups-h">${"❤️".repeat(lives)}${"🤍".repeat(3-lives)} • جولة ${AR(round+1)}</div><div class="cuptbl"></div>
+   <div class="cupmsg">ركّز على العملة 👀</div>`;
+  const tbl=A.querySelector(".cuptbl"),cups=[];let order=[...Array(n).keys()];
+  for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cup";c.style.width=cw+"px";c.style.height=cw*1.15+"px";c.style.left=pos(i)+"px";c.style.transitionDuration=speed+"ms";c.innerHTML=`<i></i>`;tbl.appendChild(c);cups.push(c)}
+  const coin=document.createElement("div");coin.className="cupcoin";coin.textContent="🪙";coin.style.left=(pos(ball)+cw/2-18)+"px";tbl.appendChild(coin);
+  cups[ball].classList.add("up");busy=true;
+  const T=(f,ms)=>AG.timers.push(setTimeout(f,ms));
+  T(()=>{cups[ball].classList.remove("up");T(()=>{coin.style.opacity=0},320);A.querySelector(".cupmsg").textContent="🔀 لاحق الكاسة!";
+   let k=0;const sw=()=>{if(AG.stop)return;if(k>=swaps){A.querySelector(".cupmsg").textContent="وين العملة؟ 🤔";busy=false;return}
+    let a=xrnd(n),b=xrnd(n);while(b===a)b=xrnd(n);[order[a],order[b]]=[order[b],order[a]];
+    cups.forEach((c,ci)=>{const slot=order.indexOf(ci);c.style.left=pos(slot)+"px";c.style.zIndex=(ci===order[a]||ci===order[b])?3:1});beep(300+k*15,.04);k++;T(sw,speed+40)};sw()},1100);
+  cups.forEach((c,ci)=>c.addEventListener("pointerdown",()=>{if(busy||AG.stop)return;busy=true;const slot=order.indexOf(ci);
+   coin.style.transition="none";coin.style.left=(pos(order.indexOf(ball))+cw/2-18)+"px";coin.style.opacity=1;
+   c.classList.add("up");if(ci===ball){yay();agAdd(3+round);A.querySelector(".cupmsg").textContent="شاطر! 🎉";round++;T(()=>{if(!AG.stop)play()},1100)}
+   else{boo();lives--;T(()=>cups[ball].classList.add("up"),350);A.querySelector(".cupmsg").textContent="أوووه! كانت هون 👆";
+    T(()=>{if(AG.stop)return;if(lives<=0){AG.end=Date.now()}else play()},1500)}}))};
+ play()};
+
+/* ===== ٧) عيدان الكبريت ===== */
+const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7:"abc",8:"abcdefg",9:"abcdfg"};
+const SEGK="abcdefg";
+function stParse(cells){const sym=c=>{if(c.t==="d"){if(!c.s.length)return"";const k=[...c.s].sort().join("");const d=Object.keys(SEG).find(x=>SEG[x]===k);return d==null?null:d}
+  if(c.t==="o"){const h=c.s.includes("h"),v=c.s.includes("v");return h&&v?"+":h&&!v?"-":null}return"="};
+ const v=cells.map(sym);if(v.includes(null))return null;const str=v.join("");const m=str.match(/^(\d+)([+-])(\d+)=(\d+)$/);if(!m)return null;
+ const a=+m[1],b=+m[3],c=+m[4];return{ok:(m[2]==="+"?a+b:a-b)===c,str}}
+function stMoves(cells){const out=[];cells.forEach((c,i)=>{if(c.t==="e")return;c.s.forEach(seg=>{cells.forEach((d,j)=>{if(d.t==="e")return;(d.t==="d"?SEGK.split(""):["h","v"]).forEach(ts=>{if(d.s.includes(ts))return;if(i===j&&ts===seg)return;
+  const cp=cells.map(x=>({t:x.t,s:x.s.slice()}));cp[i].s=cp[i].s.filter(z=>z!==seg);cp[j].s.push(ts);out.push(cp)})})})});return out}
+function stMake(){for(let tries=0;tries<200;tries++){const op=xrnd(2)?"+":"-";let a=xrnd(10),b=xrnd(10);if(op==="-"&&b>a)[a,b]=[b,a];const c=op==="+"?a+b:a-b;if(c>9&&xrnd(2))continue;
+  const cells=[{t:"d",s:SEG[a].split("")},{t:"o",s:op==="+"?["h","v"]:["h"]},{t:"d",s:SEG[b].split("")},{t:"e",s:[]},...String(c).split("").map(d=>({t:"d",s:SEG[d].split("")}))];
+  const bad=xshuf(stMoves(cells)).find(x=>{const r=stParse(x);return r&&!r.ok});if(bad)return bad}
+ return null}
+GPLAY.sticks=function(A){let solved=0;
+ const play=()=>{let cells=stMake(),hold=null,moved=false;const start=cells.map(x=>({t:x.t,s:x.s.slice()}));
+  const CW={d:62,o:52,e:46},H=110,PAD=10,width=cells.reduce((s,c)=>s+CW[c.t],0)+PAD*2;
+  const segR=(t,k,x)=>{const L=40,T=8;if(t==="d")return{a:[x+11,4,L,T,0],b:[x+51,10,L,T,1],c:[x+51,56,L,T,1],d:[x+11,98,L,T,0],e:[x+5,56,L,T,1],f:[x+5,10,L,T,1],g:[x+11,51,L,T,0]}[k];
+   if(t==="o")return{h:[x+6,51,L,T,0],v:[x+22,35,L,T,1]}[k]};
+  const stick=(r,cls,key)=>{const [x,y,L,T,vert]=r;const w=vert?T:L,h=vert?L:T,hx=vert?x+T/2:x+L-3,hy=vert?y+3:y+T/2;
+   return`<g class="${cls}" data-k="${key}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>${cls.includes("slot")?"":`<circle cx="${hx}" cy="${hy}" r="5.5"/>`}<rect class="hit" x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" fill="transparent"/></g>`};
+  const draw=()=>{let x=PAD,svg="";cells.forEach((c,i)=>{if(c.t==="e"){svg+=`<rect x="${x+8}" y="40" width="30" height="7" rx="3" class="eqs"/><rect x="${x+8}" y="60" width="30" height="7" rx="3" class="eqs"/>`}
+   else{const keys=c.t==="d"?SEGK.split(""):["h","v"];keys.forEach(k=>{const r=segR(c.t,k,x);if(c.s.includes(k))svg+=stick(r,"stk"+(hold&&hold.i===i&&hold.k===k?" held":""),i+":"+k);else if(hold)svg+=stick(r,"slot",i+":"+k)})}x+=CW[c.t]});
+   A.innerHTML=`<div class="mlvl">حرّك عودًا واحدًا 🔥 لتصير المعادلة صحيحة</div><div class="stbox"><svg viewBox="0 0 ${width} ${H+8}">${svg}</svg></div>
+    <div class="sthint">${hold?"هلق اكبس على مكان فاضي لتحط العود 👇":moved?"":"اكبس على عود لترفعه"}</div><div class="agbtns" style="width:84%"><button class="btn white" onclick="stReset()">↩️ رجّع</button><button class="btn white" onclick="stSkip()">⏭️ غيرها (-١٠ث)</button></div>`;
+   A.querySelectorAll("g.stk,g.slot").forEach(g=>g.addEventListener("pointerdown",()=>{if(AG.stop)return;const [i,k]=g.dataset.k.split(":"),ii=+i;
+    if(g.classList.contains("stk")){if(moved)return;tap();hold=hold&&hold.i===ii&&hold.k===k?null:{i:ii,k};draw();return}
+    if(!hold)return;cells[hold.i].s=cells[hold.i].s.filter(z=>z!==hold.k);cells[ii].s.push(k);hold=null;moved=true;draw();
+    const r=stParse(cells);if(r&&r.ok){yay();solved++;agAdd(5);A.querySelector(".stbox").classList.add("win");AG.timers.push(setTimeout(()=>{if(!AG.stop)play()},1200))}
+    else{boo();A.querySelector(".sthint").textContent="لسا مو صح… اكبس «رجّع» وجرّب غير عود";A.querySelector(".stbox").classList.add("no")}}))};
+  window.stReset=()=>{tap();cells=start.map(x=>({t:x.t,s:x.s.slice()}));hold=null;moved=false;draw()};
+  window.stSkip=()=>{tap();AG.end-=10000;play()};
+  draw()};
+ play()};

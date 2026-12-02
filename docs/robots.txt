@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://art7modern-cmd.github.io/tops-levels/sitemap.xml

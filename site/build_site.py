@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""يبني موقع «ألغاز توبس» في مجلد docs/ (يُنشر عبر GitHub Pages).
+- docs/index.html            الصفحة الرئيسية
+- docs/recipes/index.html    كل الوصفات
+- docs/recipes/<id>.html     صفحة لكل وصفة (مع بيانات Recipe لمحرّك البحث)
+- docs/privacy.html          سياسة الخصوصية
+- docs/play/                 التطبيق نفسه يعمل من المتصفح (يُنسخ من android/app/src/main/assets)
+يُشغَّل تلقائيًا من GitHub Actions عند تغيّر recipes.json أو التطبيق.
+"""
+import html, json, os, re, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+ASSETS = os.path.join(ROOT, "android/app/src/main/assets")
+SITE = "https://art7modern-cmd.github.io/tops-levels/"
+STORE = "https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops"
+YT = "https://www.youtube.com/@Topstobe"
+IG = "https://www.instagram.com/topstobe"
+AR_D = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+UNITS = {"م.ك": "ملعقة كبيرة", "م.ص": "ملعقة صغيرة"}
+PL = {"حبة": "حبّات", "فص": "فصوص", "رغيف": "أرغفة", "عود": "أعواد", "ورقة": "ورقات", "حزمة": "حزم", "علبة": "علب", "كوب": "أكواب", "ملعقة كبيرة": "ملاعق كبيرة", "ملعقة صغيرة": "ملاعق صغيرة"}
+FR = [(0, ""), (.25, "¼"), (1 / 3, "⅓"), (.5, "½"), (2 / 3, "⅔"), (.75, "¾"), (1, "")]
+
+def ar(x): return str(x).translate(AR_D)
+def e(x): return html.escape(str(x), quote=True)
+
+def frac(x):
+    w = int(x + 1e-9); f = x - w
+    b = min(FR, key=lambda c: abs(c[0] - f))
+    W = w + 1 if b[0] == 1 else w
+    return ((ar(W) if W else "") + b[1]) or "¼"
+
+def qty(q, u):
+    if not q: return ""
+    if u == "كغ" and q < 1: q, u = q * 1000, "غ"
+    if u == "غ": return f"{ar(int(round(q)))} غ"
+    U = UNITS.get(u, u)
+    return f"{frac(q)} {PL[U] if 3 <= q <= 10 and q == int(q) and U in PL else U}"
+
+def ttime(m):
+    h, r = divmod(int(m), 60)
+    H = ["", "ساعة", "ساعتان"][h] if h < 3 else f"{ar(h)} ساعات"
+    if not h: return f"{ar(m)} دقيقة"
+    if not r: return H
+    return H + (" ونصف" if r == 30 else " وربع" if r == 15 else f" و{ar(r)} دقيقة")
+
+HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img}"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
+<link rel="icon" href="{root}img/icon.png"><link rel="apple-touch-icon" href="{root}img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}site.css">{extra}</head><body>
+<header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a><nav><a href="{root}play/">🎮 العب</a><a href="{root}recipes/">🍲 مطبخ ماما</a><a href="{STORE}" class="pl">▶ حمّل التطبيق</a></nav></header>
+"""
+FOOT = """<footer><div class="soc"><a href="{YT}">▶️ يوتيوب</a><a href="{IG}">📷 إنستغرام</a><a href="{STORE}">⭐ Google Play</a></div>
+<p>ألغاز توبس © ٢٠٢٦ • <a href="{root}privacy.html">سياسة الخصوصية</a> • <a href="mailto:Tops.Dev.Apps@gmail.com">راسلنا</a></p></footer></body></html>"""
+
+def page(path, title, desc, body, root, img=None, extra=""):
+    url = SITE + path.replace("index.html", "")
+    out = HEAD.format(title=e(title), desc=e(desc), url=url, img=img or SITE + "img/og.jpg", root=root, extra=extra, STORE=STORE) + body + FOOT.format(root=root, YT=YT, IG=IG, STORE=STORE)
+    full = os.path.join(DOCS, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(out)
+
+def load():
+    b = json.load(open(os.path.join(ROOT, "site/recipes_builtin.json"), encoding="utf-8"))
+    cats, recs = b["cats"], b["recipes"]
+    ids = {r["id"] for r in recs}
+    try:
+        on = json.load(open(os.path.join(ROOT, "recipes.json"), encoding="utf-8")).get("recipes", [])
+    except Exception:
+        on = []
+    for r in on:
+        if r.get("id") and r.get("n") and r["id"] not in ids:
+            r["online"] = True; recs.append(r); ids.add(r["id"])
+    return cats, recs
+
+def dish_img(r):
+    """ينسخ صورة الطبق إلى docs/img ويعيد اسمها أو None."""
+    src = os.path.join(ASSETS, f"dish_{r['id']}.webp")
+    if r.get("img"): src = os.path.join(ROOT, r["img"])
+    if not os.path.exists(src): return None
+    os.makedirs(os.path.join(DOCS, "img/dish"), exist_ok=True)
+    shutil.copy(src, os.path.join(DOCS, f"img/dish/{r['id']}.webp"))
+    return f"img/dish/{r['id']}.webp"
+
+def recipe_page(r, cats, img):
+    steps = "".join(f"<li><p>{e(s[0])}</p>{f'<span class=tm>⏱ {ttime(s[1])}</span>' if len(s) > 1 and s[1] else ''}</li>" for s in r["st"])
+    ings = "".join(f"<li>{f'<b>{qty(g[0], g[1])}</b> ' if g[0] else ''}{e(g[2])}{'' if g[0] else ' <em>(حسب الرغبة)</em>'}</li>" for g in r["ing"])
+    cat = cats.get(r["c"], ["", ""])
+    title = f"طريقة عمل {r['n']} | مطبخ ماما – ألغاز توبس"
+    desc = f"وصفة {r['n']} ({r['o']}) بالمقادير الدقيقة لـ{ar(r['s'])} أشخاص وخطوات سهلة، في {ttime(r['t'])}. {r['tip']}"[:300]
+    ld = {"@context": "https://schema.org", "@type": "Recipe", "name": r["n"], "recipeCuisine": r["o"], "recipeCategory": cat[0],
+          "recipeYield": f"{r['s']} أشخاص", "totalTime": f"PT{int(r['t'])}M", "description": desc,
+          "recipeIngredient": [((re.sub('<[^>]+>', '', qty(g[0], g[1])) + " ") if g[0] else "") + g[2] for g in r["ing"]],
+          "recipeInstructions": [{"@type": "HowToStep", "text": s[0]} for s in r["st"]],
+          "author": {"@type": "Organization", "name": "ألغاز توبس"}}
+    if img: ld["image"] = SITE + img
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    body = f"""<main class="rec"><a class="back" href="./">→ كل الوصفات</a>
+<div class="rhero">{f'<img src="../{img}" alt="{e(r["n"])}">' if img else f'<span class=emo>{r.get("e","🍽️")}</span>'}</div>
+<h1>{e(r['n'])}</h1><div class="tags"><span>📍 {e(r['o'])}</span><span>⏱ {ttime(r['t'])}</span><span>👥 {ar(r['s'])} أشخاص</span><span>📊 {e(r['l'])}</span><span>{cat[1]} {cat[0]}</span></div>
+<section class="card"><h2>🧺 المقادير</h2><ul class="ing">{ings}</ul></section>
+<section class="card"><h2>👩‍🍳 طريقة التحضير</h2><ol class="steps">{steps}</ol></section>
+<section class="card tip"><img src="../img/mom_head.webp" alt=""><div><h3>نصيحة ماما 💡</h3><p>{e(r['tip'])}</p></div></section>
+<section class="cta"><h2>📱 كل وصفات «مطبخ ماما» بالتطبيق</h2><p>غيّري عدد الأشخاص والمقادير بتتعدّل لحالها، ومؤقّت لكل خطوة، وقائمة مشتريات بترسليها على واتساب، وطبخة جديدة كل أسبوع.</p><a class="btn" href="{STORE}">▶ حمّلي تطبيق ألغاز توبس مجانًا</a></section></main>"""
+    page(f"recipes/{r['id']}.html", title, desc, body, "../", SITE + img if img else None, extra)
+
+def main():
+    os.makedirs(DOCS, exist_ok=True)
+    # الصور والخط والأيقونات
+    os.makedirs(os.path.join(DOCS, "img"), exist_ok=True)
+    for f in ["logo.webp", "family_selfie.webp", "mom_head.webp", "mom_wave.webp", "kitchen_bg.webp"]:
+        if os.path.exists(os.path.join(ASSETS, f)): shutil.copy(os.path.join(ASSETS, f), os.path.join(DOCS, "img", f))
+    shutil.copy(os.path.join(ROOT, "site/site.css"), os.path.join(DOCS, "site.css"))
+    for f in ["icon.png", "og.jpg"]:
+        if os.path.exists(os.path.join(ROOT, "site", f)): shutil.copy(os.path.join(ROOT, "site", f), os.path.join(DOCS, "img", f))
+    # التطبيق من المتصفح
+    play = os.path.join(DOCS, "play")
+    if os.path.isdir(ASSETS):
+        shutil.rmtree(play, ignore_errors=True); shutil.copytree(ASSETS, play)
+        shutil.copy(os.path.join(ROOT, "site/manifest.webmanifest"), os.path.join(play, "manifest.webmanifest"))
+        shutil.copy(os.path.join(ROOT, "site/icon.png"), os.path.join(play, "icon.png"))
+        ix = open(os.path.join(play, "index.html"), encoding="utf-8").read()
+        if "manifest.webmanifest" not in ix:
+            ix = ix.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ألغاز توبس"><meta name="theme-color" content="#2F8CF0">', 1)
+        open(os.path.join(play, "index.html"), "w", encoding="utf-8").write(ix)
+    cats, recs = load()
+    cards = []
+    for r in recs:
+        img = dish_img(r)
+        recipe_page(r, cats, img)
+        cards.append((r, img))
+    def card(r, img, pre):
+        pic = f'<img src="{pre}{img}" alt="" loading="lazy">' if img else f'<span class=emo>{r.get("e","🍽️")}</span>'
+        new = '<i class="new">جديد ✨</i>' if r.get("online") else ""
+        return f'<a class="rc" href="{pre}recipes/{r["id"]}.html">{new}{pic}<b>{e(r["n"])}</b><small>{e(r["o"])} • {ttime(r["t"])}</small></a>'
+    # كل الوصفات
+    secs = ""
+    for k, (cn, ce) in cats.items():
+        items = "".join(card(r, img, "../").replace('href="../recipes/', 'href="') for r, img in cards if r["c"] == k)
+        if items: secs += f'<h2 class="sec">{ce} {cn}</h2><div class="grid">{items}</div>'
+    page("recipes/index.html", "مطبخ ماما: وصفات عربية مجرّبة بمقادير دقيقة | ألغاز توبس",
+         "وصفات من سوريا وفلسطين ولبنان والمغرب والخليج ومصر: مقلوبة، كبسة، ملوخية، كبة، فتوش، حريرة، حلويات… بمقادير دقيقة وخطوات سهلة.",
+         f'<main><section class="khero"><img src="../img/mom_wave.webp" alt=""><div><h1>🍲 مطبخ ماما</h1><p>وصفات بيتية مجرّبة من كل البيوت العربية، بمقادير دقيقة وخطوات سهلة.</p></div></section>{secs}</main>', "../")
+    # الرئيسية
+    latest = "".join(card(r, img, "") for r, img in (cards[::-1][:8]))
+    body = f"""<main><section class="hero"><div class="ht"><h1>ألغاز وتحدّيات<br><span>لكل العيلة</span></h1>
+<p>ألعاب ذكاء، «ألغاز عيلتنا» التفاعلية، و«مطبخ ماما» بوصفاته اللذيذة… كلها بتطبيق واحد مجاني.</p>
+<div class="hb"><a class="btn" href="{STORE}">▶ حمّل من Google Play</a><a class="btn blue" href="play/">🎮 العب الآن من المتصفح</a></div>
+<small>📱 عندك آيفون؟ اكبس «العب الآن»، ومن Safari اختار «إضافة إلى الشاشة الرئيسية».</small></div>
+<img class="fam" src="img/family_selfie.webp" alt="عائلة ألغاز توبس"></section>
+<section class="feat"><div class="f"><b>🕵️</b><h3>ألغاز عيلتنا</h3><p>جدو ضيّع نظارته، المصعد علق… حرّك الأغراض وحلّ اللغز! ألغاز جديدة كل أسبوع.</p></div>
+<div class="f"><b>🌍</b><h3>خمّن البلد</h3><p>أعلام وعواصم وخرائط من كل العالم.</p></div>
+<div class="f"><b>🧠</b><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… من السهل للخبير.</p></div>
+<div class="f"><b>😜</b><h3>خمّن الإيموجي</h3><p>أكلات ومهن وأمثال بالإيموجي.</p></div>
+<div class="f"><b>🍲</b><h3>مطبخ ماما</h3><p>وصفات بمقادير دقيقة، مؤقّت لكل خطوة، وقائمة مشتريات.</p></div>
+<div class="f"><b>🎁</b><h3>هدية كل يوم</h3><p>عملات وصور شخصيات وإطارات، ودوري أسبوعي.</p></div></section>
+<h2 class="sec">🍲 من مطبخ ماما</h2><div class="grid">{latest}</div><p class="more"><a class="btn white" href="recipes/">كل الوصفات ◀</a></p>
+<section class="cta yt"><h2>🎬 شاهد ألغاز توبس على يوتيوب</h2><p>فيديوهات وألغاز جديدة كل أسبوع: مين الكذّاب؟ ألغاز الذكاء، وتحدّيات للعيلة.</p><a class="btn red" href="{YT}">▶ اشترك بالقناة</a></section></main>"""
+    page("index.html", "ألغاز توبس: ألغاز وتحدّيات ووصفات لكل العيلة",
+         "تطبيق ألغاز توبس المجاني: ألغاز عيلتنا التفاعلية، خمّن البلد، سؤال وجواب، خمّن الإيموجي، ومطبخ ماما بوصفات عربية مجرّبة.", body, "")
+    # الخصوصية
+    pv = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
+    m = re.search(r"<main>(.*)</main>", pv, re.S)
+    page("privacy.html", "سياسة الخصوصية | ألغاز توبس", "سياسة الخصوصية لتطبيق ألغاز توبس", f'<main class="pv">{m.group(1) if m else ""}</main>', "")
+    # خريطة الموقع
+    urls = [SITE, SITE + "recipes/", SITE + "play/", SITE + "privacy.html"] + [SITE + f"recipes/{r['id']}.html" for r, _ in cards]
+    open(os.path.join(DOCS, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
+    open(os.path.join(DOCS, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    open(os.path.join(DOCS, ".nojekyll"), "w").write("")
+    print("site built:", len(cards), "recipes")
+
+if __name__ == "__main__":
+    main()

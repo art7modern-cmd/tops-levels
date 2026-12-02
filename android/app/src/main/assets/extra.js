@@ -233,7 +233,7 @@ function mAddFrom(pre){mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصرو�
 GPLAY.cups=function(A){let round=0,lives=3,busy=true;
  const play=()=>{const n=round<4?3:round<9?4:5,swaps=4+Math.min(14,round*2),speed=Math.max(170,520-round*35);
   A.style.background=`#7ab6e8 url(${IMGP}cups_bg.webp) center bottom/cover no-repeat`;
-  const W=A.clientWidth,H=A.clientHeight,sc=Math.max(W/768,H/1376),off=H-1376*sc,cw=Math.min(96,(W-40)/n-10),ch=cw*1.3,cs=cw*.55,gap=(W-n*cw)/(n+1),pos=i=>gap+i*(cw+gap),ball=xrnd(n),
+  const W=A.clientWidth,H=A.clientHeight,sc=Math.max(W/768,H/1376),off=H-1376*sc,cw=Math.min(96,(W-40)/n-10),ch=cw*1.18,cs=cw*.55,gap=(W-n*cw)/(n+1),pos=i=>gap+i*(cw+gap),ball=xrnd(n),
    cupTop=Math.max(90,off+1000*sc-ch),msgTop=Math.min(H-60,off+1120*sc);
   A.innerHTML=`<div class="cups-h">${"❤️".repeat(lives)}${"🤍".repeat(3-lives)} • جولة ${AR(round+1)}</div><div class="cuptbl"></div>
    <div class="cupmsg" style="top:${msgTop}px">ركّز على العملة 👀</div>`;

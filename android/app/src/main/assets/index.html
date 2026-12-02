@@ -427,6 +427,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .conf{position:absolute;width:10px;height:16px;top:-20px;z-index:30;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div id="app">
@@ -482,7 +483,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="chip"><img src="i_coin.webp" alt=""><span id="hco">0</span></div>
       <div class="gear" onclick="tap();settings()">⚙️</div>
     </div>
-    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button></div>
+    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button></div>
     <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
     <div class="card lg" onclick="tap();go('league')">
       <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>
@@ -494,6 +495,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
+      <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
@@ -599,6 +601,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
   <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="card mcard" id="mc"></div></div>
   <div id="toast"></div>
 </div>
+<script>window.IMGP="";</script>
 <script src="kitchen.js"></script>
 <script>
 const AV=["sami","lulu","ziad","tops","uncle","abu","jiddo","teta","mom","dad","neighbor","delivery"];
@@ -1279,8 +1282,8 @@ window.adDone=function(ok){if(!adWait)return;adWait=false;clearTimeout(adT);clos
  if(+ok===1){p.adN=(p.adN||0)+1;if(adCb){const f=adCb;adCb=null;persist();f();return}p.coins+=AD_COINS;persist();yay();confetti();toast(`+${AR(AD_COINS)} 🪙 شكرًا لك!`);refreshCoins()}else toast("لم يكتمل الإعلان، فلم تُضَف العملات")};
 function refreshCoins(){const p=players[cur];if($("hco"))$("hco").textContent=AR(p.coins);if(window.curScr==="closet")drawCloset()}
 window.goBack=function(){if($("modal").classList.contains("on")){if(!adWait)closeM();return}
- const s=window.curScr;if(s==="play"){quitQuiz();return}if(s==="case"){tap();go("g4");return}
- const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen"}[s]||"exit";
+ const s=window.curScr;if(s==="play"){quitQuiz();return}if(s==="ag"){agQuit();return}if(s==="case"){tap();go("g4");return}
+ const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen"}[s]||"exit";
  if(up==="exit")aiSend("exit");else{tap();go(up)}};
 /* ===== مطبخ ماما ===== */
 const DISH_IMG=new Set(RECIPES.map(r=>r.id));          // ids that have img/dish_<id>.webp
@@ -1487,6 +1490,7 @@ function kShopOpen(){tap();const L=kShopR(),p=players[cur];
  <div class="shl">${cats.map(c=>`<div class="shg">${SH_CAT[c]}</div>`+items.map(x=>x.cat!==c?"":`<label class="${p.shopOk[x.name]?"ok":""}" onclick="kShopTick('${x.name.replace(/'/g,"")}',event)"><i></i><span>${x.name}${x.v!=null?` <b><bdi>${shFmt(x)}</bdi></b>`:""}</span></label>`).join("")).join("")}
  <p class="shnote">الكميات تقريبية ومجموعة من كل الطبخات. البهارات والزيت بدون كمية، لأنها غالبًا موجودة بالبيت.</p></div>
  <div class="ract shact" style="margin-top:12px"><button class="btn green" onclick="kShopShare()">📤 أرسليها</button><button class="btn white" onclick="kShopClear()">🗑️ مسح القائمة</button></div>
+ <button class="btn white" style="margin-top:8px;font-size:16px;padding:6px 14px" onclick="closeM();mAddFrom({c:'food',n:'مشتريات السوق'})">💰 سجّلي المبلغ بمصروف البيت</button>
  <button class="btn white" style="margin-top:8px;font-size:16px;padding:5px 18px" onclick="tap();closeM()">إغلاق</button>`)}
 function kShopTick(n,e){e&&e.preventDefault();const ok=players[cur].shopOk;ok[n]?delete ok[n]:ok[n]=1;persist();tap();const y=document.querySelector(".shl").scrollTop;kShopOpen();document.querySelector(".shl").scrollTop=y;kShopBadge()}
 function kShopDel(id){const p=players[cur];p.shopR=kShopR().filter(x=>x.id!==id);persist();kShopBadge();if(p.shopR.length)kShopOpen();else closeM()}
@@ -1699,5 +1703,6 @@ loadLevels();loadRecipes();
 $("home").addEventListener("scroll",function(){this.querySelector(".top").classList.toggle("stuck",this.scrollTop>6)});
 document.querySelectorAll(".screen").forEach(sc=>{const h=sc.querySelector(":scope > .ghead");if(h)sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})});
 </script>
+<script src="extra.js"></script>
 </body>
 </html>

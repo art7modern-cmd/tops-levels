@@ -1,0 +1,226 @@
+/* ======================================================================
+   ألعاب سريعة 🎮 + تمرين العقل 🧠 + مصروف البيت 💰
+   ملف مستقل يُحمَّل بعد السكربت الرئيسي.
+   ====================================================================== */
+(function(){
+const S=document.createElement("div");
+S.innerHTML=`
+<section id="arcade" class="screen">
+  <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:30px;flex:1">🎮 ألعاب سريعة</div></div>
+  <div class="brainc card" onclick="brainStart()"><div class="bi">🧠</div><div style="flex:1"><b>تمرين العقل اليومي</b><small id="brSub">٤ ألعاب قصيرة… واعرف عمر عقلك!</small></div><span class="bgo">ابدأ ◀</span></div>
+  <div class="brh card" id="brHist"></div>
+  <div class="agrid" id="agrid"></div>
+</section>
+<section id="ag" class="screen agscr">
+  <div class="ghead"><div class="xbtn" onclick="agQuit()">✕</div><div class="big stroke" id="agT" style="font-size:24px;flex:1"></div><div class="agsc"><small>النقاط</small><b id="agS">٠</b></div></div>
+  <div class="agtb"><i id="agTB"></i></div>
+  <div class="agA" id="agA"></div>
+</section>
+<section id="money" class="screen mscr">
+  <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:28px;flex:1">💰 مصروف البيت</div><button class="kheart" onclick="mSettings()">⚙️</button></div>
+  <div id="mBody" class="mbody"></div>
+  <button class="madd" onclick="mAdd()">＋ مصروف</button>
+</section>`;
+document.addEventListener("DOMContentLoaded",()=>{},{once:true});
+const host=document.querySelector(".screen").parentNode;[...S.children].forEach(c=>host.appendChild(c));
+const _go=window.go;window.go=function(id){_go(id);if(id==="arcade")drawArcade();if(id==="money"){if(!mMon)mMon=mNowKey();mDraw()}};
+document.querySelectorAll("#arcade,#ag,#money").forEach(sc=>{const h=sc.querySelector(":scope > .ghead");if(h)sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})});
+})();
+
+/* ---------- أدوات ---------- */
+const xrnd=n=>Math.floor(Math.random()*n),xpick=a=>a[xrnd(a.length)],xshuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=xrnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const boo=()=>{beep(220,.18,"square")};
+function agP(){const p=players[cur];p.arc=p.arc||{};p.brain=p.brain||{};return p}
+
+/* ---------- قائمة الألعاب ---------- */
+const GAMES={
+ balloon:{n:"فقّع البالونات",e:"🎈",d:"عملات وجواهر… وانتبه للبيض! 🥚",c:"#ff8fbf,#f0568f",t:40},
+ memory:{n:"ذاكرة العيلة",e:"🃏",d:"اقلب الكروت ولاقي الأزواج",c:"#9b6dff,#6a3fd8",t:60},
+ odd:{n:"أوجد المختلف",e:"🔍",d:"إيموجي واحد مختلف… لاقيه بسرعة!",c:"#4fb0ff,#1f8fef",t:40},
+ match:{n:"وصّل الصح",e:"🔗",d:"كل شي مع شريكه",c:"#6fd16a,#3aa83a",t:60},
+ math:{n:"صيد الجواب",e:"➕",d:"حساب سريع… فقّع الجواب الصح",c:"#ffb347,#f26b1d",t:45}};
+function drawArcade(){const p=agP();
+ $("agrid").innerHTML=Object.entries(GAMES).map(([k,g])=>`<div class="agc" style="background:linear-gradient(135deg,${g.c})" onclick="agStart('${k}')"><span class="agi">${g.e}</span><b>${g.n}</b><small>${g.d}</small><i>🏆 ${AR(p.arc[k]||0)}</i></div>`).join("");
+ const today=p.brain[dayN()];$("brSub").textContent=today?`عمر عقلك اليوم: ${AR(today)} سنة 😎 العب مرة ثانية للتحسين`:"٤ ألعاب قصيرة… واعرف عمر عقلك! (+٣٠ 🪙)";
+ const days=[...Array(7)].map((_,i)=>dayN()-6+i),vals=days.map(d=>p.brain[d]||0);
+ $("brHist").style.display=vals.some(v=>v)?"":"none";
+ $("brHist").innerHTML=`<b>📈 عمر عقلك آخر ٧ أيام</b><div class="brb">${days.map((d,i)=>`<div><i style="height:${vals[i]?Math.max(12,100-(vals[i]-18)*1.6):0}%">${vals[i]?AR(vals[i]):""}</i><small>${i===6?"اليوم":["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"][new Date(Date.now()-(6-i)*864e5).getDay()]}</small></div>`).join("")}</div><small class="brn">كل ما قلّ الرقم، كان عقلك أنشط 💪</small>`}
+
+/* ---------- محرّك اللعب ---------- */
+let AG=null;
+function agStart(k,opt){tap();opt=opt||{};const g=GAMES[k];AG={k,sc:0,t:opt.t||g.t,left:opt.t||g.t,brain:opt.brain,end:0,timers:[],raf:0,stop:false};
+ go("ag");$("agT").textContent=g.e+" "+g.n;$("agS").textContent="٠";$("agA").innerHTML="";$("agA").className="agA ag-"+k;
+ const startPlay=()=>{AG.end=Date.now()+AG.t*1000;agTick();GPLAY[k]($("agA"))};
+ agCount(startPlay)}
+function agCount(fn){const a=$("agA");let n=3;a.innerHTML=`<div class="agcd">٣</div>`;const iv=setInterval(()=>{n--;if(!AG||AG.stop){clearInterval(iv);return}
+ if(n>0){a.querySelector(".agcd").textContent=AR(n);tap()}else{clearInterval(iv);a.innerHTML="";yay();fn()}},650);tap()}
+function agTick(){if(!AG||AG.stop)return;const left=Math.max(0,AG.end-Date.now());AG.left=left/1000;$("agTB").style.width=(left/(AG.t*1000)*100)+"%";$("agTB").classList.toggle("low",left<8000);
+ if(left<=0){agEnd();return}AG.raf=requestAnimationFrame(agTick)}
+function agAdd(n){if(!AG||AG.stop)return;AG.sc=Math.max(0,Math.round(AG.sc+n));$("agS").textContent=AR(AG.sc);const s=$("agS");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}
+function agFx(x,y,txt,cl){const a=$("agA"),f=document.createElement("div");f.className="agfx "+(cl||"");f.textContent=txt;f.style.left=x+"px";f.style.top=y+"px";a.appendChild(f);setTimeout(()=>f.remove(),800)}
+function agClear(){if(!AG)return;AG.stop=true;cancelAnimationFrame(AG.raf);cancelAnimationFrame(AG.raf2);AG.timers.forEach(t=>{clearInterval(t);clearTimeout(t)})}
+function agQuit(){tap();if(!AG){go("arcade");return}
+ if(AG.brain){modal(`<h2>نوقف التمرين؟</h2><p style="font-weight:600;color:#6a7395">رح يضيع تقدّم تمرين اليوم.</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">كمّل</button><button class="btn pink" style="flex:1" onclick="closeM();agClear();BR=null;AG=null;go('arcade')">وقّف</button></div>`);return}
+ agClear();AG=null;go("arcade")}
+function agEnd(){const g=AG;agClear();if(g.brain){brainNext(g.sc);return}
+ const p=agP(),best=p.arc[g.k]||0,nb=g.sc>best;if(nb)p.arc[g.k]=g.sc;const coins=Math.min(25,Math.floor(g.sc/4));p.coins+=coins;persist();refreshCoins();
+ if(nb&&g.sc>0){yay();confetti()}else tap();
+ modal(`<div style="font-size:54px">${g.sc>=best&&g.sc>0?"🏆":"⏰"}</div><h2>${nb&&g.sc>0?"رقم قياسي جديد!":"انتهى الوقت!"}</h2>
+ <div class="agres"><div><small>نقاطك</small><b>${AR(g.sc)}</b></div><div><small>أفضل نتيجة</small><b>${AR(Math.max(best,g.sc))}</b></div><div><small>ربحت</small><b>+${AR(coins)} 🪙</b></div></div>
+ <div class="agbtns"><button class="btn white" onclick="closeM();AG=null;go('arcade')">رجوع</button><button class="btn green" onclick="closeM();agStart('${g.k}')">🔄 مرة ثانية</button></div>`);
+ if(g.sc>0)setTimeout(()=>{try{addPts(Math.min(15,Math.ceil(g.sc/5)))}catch(e){}},400);AG=null}
+
+const GPLAY={};
+/* ===== ١) البالونات ===== */
+GPLAY.balloon=function(A){const p=players[cur];let dbl=0;
+ A.innerHTML=`<div class="bme"><div class="bmeav">${pav(p.av,p.fr)}<span class="splat"></span></div></div><div class="bx2">⭐ نقاط مضاعفة!</div>`;
+ const W=()=>A.clientWidth,H=()=>A.clientHeight,list=[];
+ const TYPES=[["🪙",62,1,"#ffd23c"],["💎",8,5,"#7fd8ff"],["⭐",7,0,"#ffe066"],["🥚",17,-5,"#ffffff"],["🍬",6,3,"#ff9fd0"]];
+ const spawn=()=>{if(AG.stop)return;let r=xrnd(100),t=TYPES[0];for(const x of TYPES){if(r<x[1]){t=x;break}r-=x[1]}
+  const b=document.createElement("div"),sz=58+xrnd(18),col=xpick(["#ff5a6e","#ffb02e","#4fb0ff","#6fd16a","#b26dff","#ff7ac0"]);
+  b.className="bal";b.style.cssText=`width:${sz}px;height:${sz*1.2}px;--c:${col}`;b.innerHTML=`<span>${t[0]}</span>`;
+  const o={el:b,x:10+xrnd(Math.max(10,W()-sz-20)),y:H()+20,v:(70+xrnd(60)+Math.min(80,(AG.t-AG.left)*2.2)),w:xrnd(628)/100,t};
+  b.style.transform=`translate(${o.x}px,${o.y}px)`;
+  b.addEventListener("pointerdown",ev=>{ev.preventDefault();if(o.dead)return;o.dead=1;pop(o)});A.appendChild(b);list.push(o)};
+ const pop=o=>{const b=o.el,[em,,val]=o.t,cx=o.x+b.offsetWidth/2,cy=o.y;b.classList.add("pp");setTimeout(()=>b.remove(),220);
+  if(em==="⭐"){dbl=Date.now()+5000;A.querySelector(".bx2").classList.add("on");setTimeout(()=>A.querySelector(".bx2")&&A.querySelector(".bx2").classList.remove("on"),5000);beep(990,.12,"sine");agFx(cx,cy,"×٢","gold");return}
+  if(em==="🥚"){boo();agAdd(val);agFx(cx,cy,AR(val),"bad");egg(cx,cy);return}
+  const v=val*(Date.now()<dbl?2:1);agAdd(v);beep(500+v*60,.07);agFx(cx,cy,"+"+AR(v),"good")};
+ const egg=(x,y)=>{const e=document.createElement("div");e.className="eggfly";e.textContent="🥚";e.style.left=x+"px";e.style.top=y+"px";A.appendChild(e);
+  const av=A.querySelector(".bmeav"),r=av.getBoundingClientRect(),ra=A.getBoundingClientRect();
+  requestAnimationFrame(()=>{e.style.left=(r.left-ra.left+r.width/2-18)+"px";e.style.top=(r.top-ra.top+r.height/3)+"px";e.style.transform="rotate(540deg) scale(1.3)"});
+  setTimeout(()=>{e.remove();av.classList.remove("hit");void av.offsetWidth;av.classList.add("hit");beep(160,.25,"sawtooth")},450)};
+ let last=performance.now();const loop=now=>{if(AG.stop)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(let i=list.length-1;i>=0;i--){const o=list[i];o.y-=o.v*dt;o.w+=dt*2;const x=o.x+Math.sin(o.w)*10;o.el.style.transform=`translate(${x}px,${o.y}px)`;if(o.y<-120){o.el.remove();list.splice(i,1)}}
+  AG.raf2=requestAnimationFrame(loop)};AG.raf2=requestAnimationFrame(loop);
+ spawn();AG.timers.push(setInterval(()=>{spawn();if(AG.t-AG.left>15&&xrnd(2))spawn()},620));
+ };
+
+/* ===== ٢) ذاكرة العيلة ===== */
+const MEM_FACES=["tops","jiddo","teta","mom","dad","sami","lulu","uncle","ziad","neighbor","abu","delivery"];
+GPLAY.memory=function(A){let lvl=0;const sizes=[3,4,6,8];
+ const round=()=>{const n=sizes[Math.min(lvl,sizes.length-1)],faces=xshuf(MEM_FACES).slice(0,n),cards=xshuf([...faces,...faces]);let open=[],done=0,lock=false;
+  const cols=n<=3?3:n<=4?4:4;A.innerHTML=`<div class="mlvl">مرحلة ${AR(lvl+1)} • ${AR(n)} أزواج</div><div class="mgrid" style="grid-template-columns:repeat(${cols},1fr)">${cards.map((f,i)=>`<div class="mc" data-f="${f}" data-i="${i}"><div class="mi"><div class="mf mb">?</div><div class="mf mfr"><img src="${IMGP}p_${f}.webp" alt=""></div></div></div>`).join("")}</div>`;
+  A.querySelectorAll(".mc").forEach(c=>c.addEventListener("pointerdown",()=>{if(lock||AG.stop||c.classList.contains("op"))return;c.classList.add("op");tap();open.push(c);
+   if(open.length===2){lock=true;const [a,b]=open;if(a.dataset.f===b.dataset.f){setTimeout(()=>{a.classList.add("ok");b.classList.add("ok");beep(880,.1,"sine");agAdd(10);open=[];lock=false;done++;
+     if(done===n){yay();agAdd(15+lvl*5);lvl++;setTimeout(()=>{if(!AG.stop)round()},600)}},250)}
+    else setTimeout(()=>{a.classList.remove("op");b.classList.remove("op");open=[];lock=false},700)}}))};
+ round()};
+
+/* ===== ٣) أوجد المختلف ===== */
+const ODD=[["🍎","🍏"],["🐶","🐱"],["⚽","🏀"],["🌞","🌝"],["🚗","🚕"],["😀","😃"],["😁","😄"],["🙂","😊"],["😐","😑"],["😗","😙"],["🌕","🌖"],["⏰","⌚"],["🐻","🐨"],["💛","🧡"],["🔵","🟣"],["😺","😸"]];
+GPLAY.odd=function(A){let found=0;
+ const round=()=>{const n=Math.min(7,3+Math.floor(found/2)),pair=ODD[Math.min(ODD.length-1,xrnd(4)+Math.floor(found/2))],sw=xrnd(2),base=pair[sw],odd=pair[1-sw],k=xrnd(n*n);
+  A.innerHTML=`<div class="ogrid" style="grid-template-columns:repeat(${n},1fr);font-size:${Math.floor(230/n)}px">${[...Array(n*n)].map((_,i)=>`<span data-o="${i===k?1:0}">${i===k?odd:base}</span>`).join("")}</div>`;
+  A.querySelectorAll(".ogrid span").forEach(s=>s.addEventListener("pointerdown",e=>{if(AG.stop)return;const r=s.getBoundingClientRect(),ra=A.getBoundingClientRect();
+   if(s.dataset.o==="1"){found++;agAdd(1+Math.floor(found/4));beep(880,.08,"sine");s.classList.add("hit");setTimeout(()=>{if(!AG.stop)round()},220)}
+   else{boo();s.classList.add("no");AG.end-=2000;agFx(r.left-ra.left,r.top-ra.top,"-٢ ث","bad")}}))};
+ round()};
+
+/* ===== ٤) وصّل الصح ===== */
+const MATCH=[
+ ["الحيوانات وأكلها",[["🐒","🍌"],["🐰","🥕"],["🐼","🎋"],["🐭","🧀"],["🐶","🦴"],["🐝","🌸"],["🐱","🐟"],["🐄","🌾"]]],
+ ["المهن وأدواتها",[["👨‍🍳","🍳"],["👨‍🚒","🚒"],["👨‍⚕️","💉"],["👨‍🌾","🚜"],["👨‍🏫","📚"],["👮","🚓"],["👨‍✈️","✈️"],["👨‍🔧","🔧"]]],
+ ["الأعلام والبلاد",[["🇸🇦","السعودية"],["🇪🇬","مصر"],["🇲🇦","المغرب"],["🇯🇴","الأردن"],["🇱🇧","لبنان"],["🇹🇳","تونس"],["🇩🇿","الجزائر"],["🇦🇪","الإمارات"],["🇵🇸","فلسطين"],["🇮🇶","العراق"],["🇯🇵","اليابان"],["🇧🇷","البرازيل"],["🇮🇹","إيطاليا"],["🇹🇷","تركيا"]]],
+ ["الأشياء وأماكنها",[["🛏️","غرفة النوم"],["🍳","المطبخ"],["🚿","الحمّام"],["📺","الصالون"],["🚗","الكراج"],["🌳","الحديقة"],["📚","المكتبة"],["⚽","الملعب"]]]];
+GPLAY.match=function(A){let r0=0;
+ const round=()=>{const [tt,pairs]=MATCH[r0%MATCH.length],ps=xshuf(pairs).slice(0,5),L=ps.map((x,i)=>({v:x[0],i})),R=xshuf(ps.map((x,i)=>({v:x[1],i})));let sel=null,done=0;
+  A.innerHTML=`<div class="mlvl">${tt}</div><div class="mtc"><svg class="mtl"></svg><div class="mcol">${L.map(x=>`<button class="mt" data-s="L" data-i="${x.i}">${x.v}</button>`).join("")}</div><div class="mcol">${R.map(x=>`<button class="mt ${x.v.length>2?"txt":""}" data-s="R" data-i="${x.i}">${x.v}</button>`).join("")}</div></div>`;
+  const svg=A.querySelector(".mtl"),box=A.querySelector(".mtc");
+  const line=(a,b,cl)=>{const ra=box.getBoundingClientRect(),p=a.getBoundingClientRect(),q=b.getBoundingClientRect();
+   const x1=(p.left<q.left?p.right:p.left)-ra.left,x2=(p.left<q.left?q.left:q.right)-ra.left,y1=p.top+p.height/2-ra.top,y2=q.top+q.height/2-ra.top;
+   svg.insertAdjacentHTML("beforeend",`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cl}"/>`)};
+  A.querySelectorAll(".mt").forEach(b=>b.addEventListener("pointerdown",()=>{if(AG.stop||b.classList.contains("ok"))return;tap();
+   if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
+   if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");line(sel,b,"good");beep(880,.08,"sine");agAdd(2);done++;sel=null;
+    if(done===5){yay();agAdd(3);r0++;setTimeout(()=>{if(!AG.stop)round()},700)}}
+   else{boo();b.classList.add("no");sel.classList.add("no");const a=sel;setTimeout(()=>{a.classList.remove("no","sel");b.classList.remove("no")},450);sel=null;AG.end-=2000}}))};
+ round()};
+
+/* ===== ٥) صيد الجواب ===== */
+GPLAY.math=function(A){let n=0,streak=0;
+ const q=()=>{const lv=Math.floor(n/4);let a,b,op,r;
+  if(lv===0){a=1+xrnd(9);b=1+xrnd(9);op="+";r=a+b}
+  else if(lv===1){a=5+xrnd(15);b=1+xrnd(a-1);op=xrnd(2)?"+":"−";r=op==="+"?a+b:a-b}
+  else if(lv===2){a=2+xrnd(8);b=2+xrnd(8);op="×";r=a*b}
+  else{const t=xrnd(3);if(t===0){a=10+xrnd(40);b=10+xrnd(40);op="+";r=a+b}else if(t===1){b=2+xrnd(8);r=2+xrnd(9);a=b*r;op="÷"}else{a=3+xrnd(10);b=3+xrnd(10);op="×";r=a*b}}
+  const opts=new Set([r]);while(opts.size<4){const d=r+(xrnd(2)?1:-1)*(1+xrnd(Math.max(3,Math.round(r*.3))));if(d>=0)opts.add(d)}
+  A.innerHTML=`<div class="mq"><bdi dir="ltr">${AR(a)} ${op} ${AR(b)} = ؟</bdi></div><div class="mopts">${xshuf([...opts]).map((v,i)=>`<button class="mo" style="--d:${i*.15}s" data-v="${v}">${AR(v)}</button>`).join("")}</div><div class="mstreak">${streak>=3?"🔥 ".repeat(Math.min(5,streak-2)):""}</div>`;
+  A.querySelectorAll(".mo").forEach(btn=>btn.addEventListener("pointerdown",()=>{if(AG.stop)return;
+   if(+btn.dataset.v===r){n++;streak++;const g=1+(streak>=5?1:0)+Math.floor(lv/2);agAdd(g);beep(700+streak*40,.08,"sine");btn.classList.add("hit");setTimeout(()=>{if(!AG.stop)q()},180)}
+   else{streak=0;boo();btn.classList.add("no");AG.end-=1500}}))};
+ q()};
+
+/* ---------- تمرين العقل ---------- */
+let BR=null;
+const BR_SEQ=[["odd",25,8],["math",25,10],["memory",35,40],["match",30,12]];
+function brainStart(){tap();BR={i:-1,perf:[]};modal(`<div style="font-size:56px">🧠</div><h2>تمرين العقل اليومي</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 10px">٤ ألعاب قصيرة ورا بعض:<br>🔍 تركيز • ➕ حساب • 🃏 ذاكرة • 🔗 منطق<br>وبالآخر بنقلك قديش عمر عقلك اليوم!</p><button class="btn green" style="width:100%" onclick="closeM();brainNext()">يلّا نبدأ!</button>`)}
+function brainNext(sc){if(!BR)return;if(sc!=null){const cur0=BR_SEQ[BR.i];BR.perf.push(Math.min(1.4,sc/cur0[2]))}
+ BR.i++;if(BR.i>=BR_SEQ.length){brainDone();return}
+ const [k,t]=BR_SEQ[BR.i];modal(`<div class="brstep">${BR_SEQ.map((x,i)=>`<i class="${i<BR.i?"d":i===BR.i?"n":""}">${GAMES[x[0]].e}</i>`).join("")}</div><h2>${AR(BR.i+1)}/٤: ${GAMES[k].n}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">${GAMES[k].d} • ${AR(t)} ثانية</p><button class="btn green" style="width:100%" onclick="closeM();agStart('${k}',{t:${t},brain:1})">جاهز ◀</button>`)}
+function brainDone(){const p=agP(),avg=BR.perf.reduce((a,b)=>a+b,0)/BR.perf.length,age=Math.max(18,Math.min(75,Math.round(72-46*Math.min(avg,1.25)/1.25)));
+ const first=!p.brain[dayN()];const prev=p.brain[dayN()];p.brain[dayN()]=prev?Math.min(prev,age):age;if(first){p.coins+=30}persist();refreshCoins();yay();confetti();
+ const ks=Object.keys(p.brain).map(Number).sort((a,b)=>a-b);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete p.brain[k]);persist();
+ const msg=age<=25?"عقل خارق! 🚀":age<=35?"عقل نشيط جدًا 💪":age<=50?"منيح! كل يوم تمرين وبتشوف الفرق 🙂":"العقل متل العضلة… تمرّن كل يوم 😉";
+ modal(`<div style="font-size:50px">🧠</div><h2>عمر عقلك اليوم</h2><div class="bage">${AR(age)}<small>سنة</small></div><p style="font-weight:800;margin:4px 0">${msg}</p>
+ <div class="brperf">${BR_SEQ.map((x,i)=>`<div><span>${GAMES[x[0]].e}</span><i><b style="width:${Math.round(Math.min(1,BR.perf[i]/1.25)*100)}%"></b></i></div>`).join("")}</div>
+ ${first?`<p style="font-weight:800;color:#e8a000">+٣٠ 🪙 مكافأة تمرين اليوم</p>`:""}
+ <div class="agbtns"><button class="btn blue" onclick="brainShare(${age})">📤 تحدّاهم</button><button class="btn white" onclick="closeM();go('arcade')">تمام</button></div>`);
+ BR=null;AG=null}
+function brainShare(age){closeM();shareText(`🧠 عمر عقلي اليوم ${AR(age)} سنة بتمرين العقل في «ألغاز توبس»!\nقدّك تطلع أصغر مني؟ 😏`)}
+
+/* ======================================================================
+   💰 مصروف البيت — للعيلة كلها (مش لكل لاعب)، محفوظ عالموبايل فقط
+   ====================================================================== */
+const MKEY="tops_money";
+const MCATS=[["food","🛒","أكل ومشتريات","#4caf50"],["bills","💡","فواتير","#ffb300"],["trans","🚗","مواصلات","#2f8cf0"],["school","🏫","مدارس","#9b6dff"],["health","💊","صحة","#e8263a"],["home","🏠","بيت","#795548"],["fun","🎉","طلعات","#ff7ac0"],["other","🎁","غيرو","#90a4ae"]];
+const MCUR=["ل.س","$","€","₺","ر.س","د.إ","د.أ","ج.م","د.م","د.ع","د.ك","ر.ق"];
+let M=null,mMon=0,mOpen=false;
+function mLoad(){try{M=JSON.parse(localStorage.getItem(MKEY))}catch(e){}M=M||{cur:"ل.س",budget:0,pin:null,items:[]};return M}
+function mSave(){try{localStorage.setItem(MKEY,JSON.stringify(M))}catch(e){}}
+function mFmt(n){const s=Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"٬");return AR(s)}
+function mMoney(n){return`<bdi>${mFmt(n)} ${M.cur}</bdi>`}
+const mKey=(d)=>{const x=new Date(d);return x.getFullYear()*12+x.getMonth()};
+const mNowKey=()=>mKey(Date.now());
+const MONTHS=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+const mName=k=>MONTHS[k%12]+" "+AR(Math.floor(k/12));
+function mHash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1000003;return"h"+h}
+function moneyOpen(){tap();mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصروف البيت 🔒",v=>{if(mHash(v)===M.pin){mOpen=true;closeM();mMon=mNowKey();go("money")}else return"الرمز غلط"},true);return}mMon=mNowKey();go("money");
+ if(!M.asked){M.asked=1;mSave();setTimeout(()=>modal(`<div style="font-size:50px">🔒</div><h2>نقفل مصروف البيت؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">التطبيق بيلعب فيه الأولاد، فمنيح تحط رمز من ٤ أرقام مشان ما حدا يشوف أو يغيّر المصروف غيرك.</p><button class="btn green" style="width:100%" onclick="mSetPin()">🔒 حط رمز</button><button class="btn white" style="width:100%;margin-top:8px" onclick="tap();closeM()">لاحقًا</button>`),300)}}
+function mPin(title,cb,forgot){let v="";const draw=err=>modal(`<h2>${title}</h2><div class="pind">${[0,1,2,3].map(i=>`<i class="${i<v.length?"f":""}"></i>`).join("")}</div><p class="pine">${err||""}</p>
+ <div class="pinp">${[1,2,3,4,5,6,7,8,9,"⌫",0,"✓"].map(k=>`<button onclick="mPinKey('${k}')">${typeof k==="number"?AR(k):k}</button>`).join("")}</div>
+ ${forgot?`<button class="btn white" style="margin-top:8px;font-size:15px;padding:4px 14px" onclick="mForgot()">نسيت الرمز؟</button>`:`<button class="btn white" style="margin-top:8px;font-size:15px;padding:4px 14px" onclick="tap();closeM()">إلغاء</button>`}`);
+ window.mPinKey=k=>{tap();if(k==="⌫")v=v.slice(0,-1);else if(k==="✓"){if(v.length<4)return;const r=cb(v);if(r){v="";draw(r);boo()}return}else if(v.length<4)v+=k;
+  if(v.length===4&&k!=="✓"){const r=cb(v);if(r){v="";draw(r);boo();return}return}draw()};draw()}
+function mSetPin(){tap();let first=null;mPin("اختار رمز من ٤ أرقام",v=>{if(!first){first=v;setTimeout(()=>mPin("أعد كتابة الرمز",w=>{if(w!==first)return"الرمزين مو متل بعض";M.pin=mHash(w);mSave();mOpen=true;closeM();toast("صار مصروف البيت مقفول 🔒")}),50);return}})}
+function mForgot(){modal(`<h2>نسيت الرمز؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">لحماية مصاريف البيت، ما فينا نرجّع الرمز. فيك تمسح المصروف كلّه وتبلّش من جديد.</p><div style="display:flex;gap:8px"><button class="btn white" style="flex:1" onclick="tap();closeM()">رجوع</button><button class="btn pink" style="flex:1" onclick="mWipe()">امسح وبلّش</button></div>`)}
+function mWipe(){M={cur:M.cur,budget:0,pin:null,items:[],asked:1};mSave();mOpen=true;closeM();mMon=mNowKey();go("money");toast("بلّشنا من جديد")}
+function mDraw(){mLoad();const it=M.items.filter(x=>mKey(x.t)===mMon),tot=it.reduce((a,b)=>a+b.a,0),prev=M.items.filter(x=>mKey(x.t)===mMon-1).reduce((a,b)=>a+b.a,0);
+ const by=MCATS.map(c=>[c,it.filter(x=>x.c===c[0]).reduce((a,b)=>a+b.a,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ let ang=0;const R=54,C=2*Math.PI*R,donut=tot?by.map(([c,v])=>{const f=v/tot,s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c[3]}" stroke-width="24" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-ang*C}" transform="rotate(-90 70 70)"/>`;ang+=f;return s}).join(""):`<circle r="${R}" cx="70" cy="70" fill="none" stroke="#e5eaf3" stroke-width="24"/>`;
+ const pct=M.budget?Math.min(100,tot/M.budget*100):0;
+ const days={};it.slice().sort((a,b)=>b.t-a.t).forEach(x=>{const d=new Date(x.t).toDateString();(days[d]=days[d]||[]).push(x)});
+ $("mBody").innerHTML=`<div class="mnav"><button onclick="mMon--;mDraw();tap()">‹</button><b>${mName(mMon)}</b><button ${mMon>=mNowKey()?"disabled":""} onclick="mMon++;mDraw();tap()">›</button></div>
+ <div class="card msum"><small>صرفنا هالشهر</small><div class="mtot">${mMoney(tot)}</div>
+ ${M.budget?`<div class="mbar ${pct>=100?"over":pct>=80?"warn":""}"><i style="width:${pct}%"></i></div><small>${pct>=100?"⚠️ تجاوزنا الميزانية بـ"+mMoney(tot-M.budget):"بقي من الميزانية "+mMoney(M.budget-tot)} • الميزانية ${mMoney(M.budget)}</small>`:`<button class="mlink" onclick="mBudget()">🎯 حط ميزانية للشهر</button>`}
+ ${prev?`<small class="mcmp">${tot>prev?"🔺 أكتر":"🔻 أقل"} من الشهر الماضي بـ${mMoney(Math.abs(tot-prev))}</small>`:""}</div>
+ ${tot?`<div class="card mchart"><svg viewBox="0 0 140 140">${donut}<text x="70" y="76" text-anchor="middle" font-size="20" font-weight="800" fill="#162048">${AR(it.length)}</text></svg><div class="mleg">${by.map(([c,v])=>`<div><i style="background:${c[3]}"></i><span>${c[1]} ${c[2]}</span><b>${mMoney(v)}</b><small>${AR(Math.round(v/tot*100))}٪</small></div>`).join("")}</div></div>`:`<div class="card mempty"><div style="font-size:50px">📒</div><b>ما في مصاريف هالشهر</b><p>اكبس «＋ مصروف» تحت لتسجّل أول مصروف.</p></div>`}
+ ${Object.entries(days).map(([d,xs])=>`<div class="mday">${new Date(d).toLocaleDateString("ar-SY",{weekday:"long",day:"numeric",month:"long"})}</div>`+xs.map(x=>{const c=MCATS.find(k=>k[0]===x.c)||MCATS[7];return`<div class="mit" onclick="mDel(${x.t})"><span class="mic" style="background:${c[3]}22">${c[1]}</span><div><b>${x.n?esc(x.n):c[2]}</b><small>${c[2]}</small></div><b class="mam">${mMoney(x.a)}</b></div>`}).join("")).join("")}`}
+function mAdd(pre){tap();pre=pre||{};let cat=pre.c||"food";
+ modal(`<h2>＋ مصروف جديد</h2><div class="mamt"><input id="mA" type="number" inputmode="decimal" placeholder="المبلغ" value="${pre.a||""}"><span>${M.cur}</span></div>
+ <div class="mcats">${MCATS.map(c=>`<button data-c="${c[0]}" class="${c[0]===cat?"on":""}" onclick="mCat(this)"><span>${c[1]}</span>${c[2]}</button>`).join("")}</div>
+ <input id="mN" class="mnote" placeholder="ملاحظة (اختياري): مثلاً خضرة من السوق" maxlength="40" value="${pre.n?esc(pre.n):""}">
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">إلغاء</button><button class="btn green" style="flex:1" onclick="mSaveIt()">حفظ ✓</button></div>`);
+ window.mCat=b=>{tap();document.querySelectorAll(".mcats button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};setTimeout(()=>{const i=$("mA");i&&i.focus()},200)}
+function mSaveIt(){const a=parseFloat(($("mA").value||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));if(!(a>0)){boo();toast("اكتب المبلغ أولًا");return}
+ const c=(document.querySelector(".mcats button.on")||{}).dataset.c||"other",n=$("mN").value.trim();const now=Date.now(),t=(window.curScr==="money"&&mMon&&mMon!==mNowKey())?new Date(Math.floor(mMon/12),mMon%12,15,12).getTime():now;
+ M.items.push({a,c,n,t:t+M.items.length%1000});mSave();closeM();yay();toast("انضاف المصروف ✓");if(window.curScr==="money")mDraw();
+ if(M.budget){const tot=M.items.filter(x=>mKey(x.t)===mNowKey()).reduce((s,b)=>s+b.a,0);if(tot>=M.budget*.8&&tot-a<M.budget*.8)setTimeout(()=>toast("⚠️ صرفنا ٨٠٪ من ميزانية الشهر"),900)}}
+function mDel(t){tap();const x=M.items.find(i=>i.t===t);if(!x)return;modal(`<h2>نمسح هالمصروف؟</h2><p style="font-weight:700;margin:6px 0 12px">${x.n?esc(x.n)+" • ":""}${mMoney(x.a)}</p><div style="display:flex;gap:8px"><button class="btn white" style="flex:1" onclick="tap();closeM()">لا</button><button class="btn pink" style="flex:1" onclick="M.items=M.items.filter(i=>i.t!==${t});mSave();closeM();mDraw();toast('انمسح')">امسح</button></div>`)}
+function mBudget(){tap();modal(`<h2>🎯 ميزانية الشهر</h2><div class="mamt"><input id="mB" type="number" inputmode="decimal" placeholder="المبلغ" value="${M.budget||""}"><span>${M.cur}</span></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">إلغاء</button><button class="btn green" style="flex:1" onclick="M.budget=parseFloat($('mB').value)||0;mSave();closeM();mDraw();tap()">حفظ</button></div>`)}
+function mSettings(){tap();modal(`<h2>⚙️ إعدادات المصروف</h2><p style="font-weight:700;margin:4px 0">العملة</p><div class="mcurs">${MCUR.map(c=>`<button class="${c===M.cur?"on":""}" onclick="M.cur='${c}';mSave();closeM();mDraw();tap()">${c}</button>`).join("")}</div>
+ <div class="row" style="cursor:pointer" onclick="closeM();mBudget()">ميزانية الشهر<span>🎯</span></div>
+ <div class="row" style="cursor:pointer" onclick="${M.pin?"M.pin=null;mSave();closeM();toast('انشال القفل')":"closeM();mSetPin()"}">${M.pin?"شيل القفل":"حط رمز قفل"}<span>🔒</span></div>
+ <button class="btn white" style="margin-top:10px" onclick="tap();closeM()">إغلاق</button>`)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){mOpen=false;if(window.curScr==="money"&&M&&M.pin){closeM();go("home")}}});
+function mAddFrom(pre){mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصروف البيت 🔒",v=>{if(mHash(v)===M.pin){mOpen=true;closeM();setTimeout(()=>mAdd(pre),120)}else return"الرمز غلط"},true);return}mAdd(pre)}

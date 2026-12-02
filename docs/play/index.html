@@ -474,6 +474,16 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .hnav{position:relative!important;flex:none;width:100%}
 #home .chip{padding:3px 9px}
 @media (max-width:350px){#home .chip{font-size:15px;padding:2px 7px}#home .chip img{width:18px}#home .rset{width:40px;height:40px}}
+
+/* أيقونات جانبية على الرئيسية */
+.hwrap{display:flex;width:96%;align-items:flex-start;gap:4px}
+.hcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.hcol .greet,.hcol .momk{width:100%}
+.hicons{flex:none;display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.hicons .rb{width:64px}
+.hicons .rb span{font-size:11px;padding:0 5px}
+#home .rset{width:46px;height:46px;border:0;background:none;padding:0;flex:none;cursor:pointer}#home .rset img{width:100%;display:block;filter:drop-shadow(0 3px 0 #16204833)}
+@media (max-width:350px){.hicons .rb{width:54px}}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -524,51 +534,28 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
   </section>
 
   <!-- 4. home -->
-  <section id="home" class="screen hroom">
-    <div class="hbg" id="hbg"></div>
-    <div class="top htop">
+  <section id="home" class="screen">
+    <div class="top">
       <div class="me" onclick="tap();go('who')"><span id="hav" onclick="event.stopPropagation();tap();go('closet')"></span><span class="nm"><b id="hnm"></b><small id="hlv"></small></span></div>
       <div class="chip"><img src="i_star.webp" alt=""><span id="hst">0</span></div>
       <div class="chip"><img src="i_coin.webp" alt=""><span id="hco">0</span></div>
       <button class="rset" onclick="tap();settings()" aria-label="الإعدادات"><img src="btn_settings.webp" alt=""></button>
     </div>
-    <div class="hlg" onclick="tap();go('league')">
-      <span id="lgB" class="hlgb"></span>
-      <div class="hlgm"><div class="hlgt"><b id="lgN"></b><span class="rk" id="lgR"></span></div><div class="bar"><div id="lvB"></div></div><small id="lgM"></small></div>
-      <span id="lvT" hidden></span><small id="lvN" hidden></small>
+    <div class="hwrap"><div class="hcol"><div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div></div>
+    <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div></div><div class="hicons"><button class="rb" onclick="hGift()"><img src="btn_gift.webp" alt=""><i class="hdot" id="hgDot">!</i><span>الهدية</span></button><button class="rb" onclick="showMsg()"><img src="btn_mail.webp" alt=""><i class="hdot" id="hmDot">!</i><span>الرسائل</span></button><button class="rb" onclick="moneyOpen()"><img src="btn_money.webp" alt=""><span>المصروف</span></button></div></div>
+    <div class="card lg" onclick="tap();go('league')">
+      <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>
+      <div class="lg-msg" id="lgM"></div>
+      <div class="lvl"><span id="lvT"></span><div class="bar"><div id="lvB"></div></div><small id="lvN"></small></div>
     </div>
-    <div class="hstage">
-    <div class="hside hl">
-      <button class="rb" onclick="hGift()"><img src="btn_gift.webp" alt=""><i class="hdot" id="hgDot">!</i><span>الهدية</span></button>
-      <button class="rb" onclick="showMsg()"><img src="btn_mail.webp" alt=""><i class="hdot" id="hmDot">!</i><span>الرسائل</span></button>
-      <button class="rb" onclick="moneyOpen()"><img src="btn_money.webp" alt=""><span>المصروف</span></button>
-    </div>
-    <div class="hside hr">
-      <button class="rb" onclick="tap();go('kitchen')"><img src="btn_kitchen.webp" alt=""><span>مطبخ ماما</span></button>
-      <button class="rb" onclick="tap();go('arcade')"><img src="btn_games.webp" alt=""><span>ألعاب سريعة</span></button>
-      <button class="rb" onclick="brainStart()"><img src="btn_brain.webp" alt=""><i class="hdot" id="hbDot">!</i><span>تمرين العقل</span></button>
-    </div>
-    <div class="hmid"><div class="bubble" id="hello"></div><img class="htops" src="tops.webp" alt=""></div></div>
-    <div class="hbig">
-      <button class="hb or" onclick="tap();hSheet('hsG')"><span class="hbi">🌍🧠😜</span><b>المسابقات</b><small>بلدان، أسئلة، إيموجي</small></button>
-      <button class="hb gr" onclick="tap();go('g4')"><b>العب ▶</b><small>ألغاز عيلتنا</small><div class="bar"><div id="g4bar" style="width:0%"></div></div></button>
-    </div>
-    <nav class="hnav">
-      <button class="" onclick="tap();go('arcade')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/></svg><span>الألعاب</span></button>
-      <button class="" onclick="tap();go('kitchen')"><svg viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><rect x="2" y="8" width="20" height="2.6" rx="1.3"/><path d="M9 6.5c0-1.5 1-1.5 1-3M14 6.5c0-1.5 1-1.5 1-3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>المطبخ</span></button>
-      <button class="on" onclick="tap()"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
-      <button class="" onclick="tap();go('league')"><svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" stroke="#fff" stroke-width="1.8" fill="none"/><rect x="10.8" y="12.5" width="2.4" height="4"/><rect x="7.5" y="17" width="9" height="3.4" rx="1.2"/></svg><span>الدوري</span></button>
-      <button class="" onclick="tap();hSheet('hsM')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="2.8" rx="1.4"/><rect x="3" y="10.6" width="18" height="2.8" rx="1.4"/><rect x="3" y="16.2" width="18" height="2.8" rx="1.4"/></svg><span>المزيد</span></button>
-    </nav>
-    <div class="hshade" onclick="hSheet()"></div>
-    <div class="hsheet" id="hsG"><div class="hsh"><b>🧠 المسابقات</b><button onclick="tap();hSheet()">✕</button></div><div class="games">
-      <div class="game g4 hero" style="display:none" onclick="tap();go('g4')"><img class="grp" src="family_selfie.webp" alt=""><div style="flex:1"><h3>ألغاز عيلتنا</h3><p>فتّش واكتشف السر!</p><div class="bar"><div id="g4bar0" style="width:0%"></div></div></div><span class="tag">⭐ مميّزة</span><img class="playb" src="b_play.webp" alt=""><i class="shine"></i></div>
+    <div class="games">
+      <div class="game g4 hero" onclick="tap();go('g4')"><img class="grp" src="family_selfie.webp" alt=""><div style="flex:1"><h3>ألغاز عيلتنا</h3><p>فتّش واكتشف السر!</p><div class="bar"><div id="g4bar" style="width:0%"></div></div></div><span class="tag">⭐ مميّزة</span><img class="playb" src="b_play.webp" alt=""><i class="shine"></i></div>
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
-    </div></div>
-    <div class="hsheet" id="hsM"><div class="hsh"><b>✨ المزيد</b><button onclick="tap();hSheet()">✕</button></div><div class="more">
+      <div class="game gar" onclick="tap();go('arcade')"><div class="ic"><img src="btn_games.webp" alt="" style="width:100%"></div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
+    </div>
+    <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
         <div class="tv"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff"/><path d="M19 15v18l15-9z" fill="#e8463a"/></svg></div>
         <div style="flex:1"><b>شاهد ألغاز توبس 🎬</b><small>فيديوهات وألغاز جديدة كل أسبوع</small></div><span class="go">◀</span>
@@ -581,7 +568,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
         <button onclick="openUrl(STORE)"><span class="si rt"><svg viewBox="0 0 48 48"><path d="M24 8l4.9 10 11 1.6-8 7.8 1.9 11L24 33.3 14.2 38.4l1.9-11-8-7.8 11-1.6z" fill="#fff"/></svg></span>قيّمنا</button>
       </div>
       <div class="foot">ألغاز توبس © ٢٠٢٦ • <a onclick="tap();settings()">الإعدادات</a></div>
-    </div></div>
+    </div>
   </section>
 
 
@@ -731,9 +718,8 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 
 function hSheet(id){document.querySelectorAll("#home .hsheet,#home .hshade").forEach(e=>e.classList.remove("on"));if(id){$(id).classList.add("on");document.querySelector("#home .hshade").classList.add("on")}}
 function hGift(){const g=giftState();if(g){showGift(g)}else{tap();toast("أخذت هدية اليوم 🎁 ارجع بكرا!")}}
-function hUpd(){if(cur==null||!players[cur])return;hSheet();const p=players[cur],h=new Date().getHours(),night=h<6||h>=18;
- $("hgDot").classList.toggle("on",!!giftState());$("hmDot").classList.toggle("on",p.msgSlot!==slotN());$("hbDot").classList.toggle("on",!(p.brain&&p.brain[dayN()]));
- const bg=$("hbg");bg.style.backgroundImage=`url(${IMGP}${night?"home_night":"home_day"}.webp),url(${IMGP}home_day.webp),linear-gradient(#f6e3c6 0 62%,#c99a6b 62% 100%)`}
+function hUpd(){if(cur==null||!players[cur]||!$("hgDot"))return;const p=players[cur],h=new Date().getHours(),night=h<6||h>=18;
+ $("hgDot").classList.toggle("on",!!giftState());$("hmDot").classList.toggle("on",p.msgSlot!==slotN());0}
 function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";

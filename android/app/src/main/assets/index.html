@@ -142,7 +142,9 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .demo button{font-family:inherit;font-weight:900;font-size:14px;border:2px solid var(--navy);border-radius:14px;padding:5px 10px;background:#fff;cursor:pointer}
 .demo b{width:100%;text-align:center;color:#fff;font-size:12px;opacity:.85}
 /* game 1 */
-.ghead{width:94%;display:flex;align-items:center;gap:8px;margin-top:12px}
+.ghead{position:sticky;top:0;z-index:20;width:100%;flex:none;display:flex;align-items:center;gap:8px;padding:10px 3% 8px;margin-top:2px;transition:background .25s,box-shadow .25s}
+.ghead.stuck{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:linear-gradient(#2f86ec,#2f86ecf0);box-shadow:0 4px 12px #16204833;border-radius:0 0 22px 22px}
+.kscr .ghead.stuck{background:linear-gradient(#e8925e,#e8925ef0)}
 .xbtn{width:50px;height:50px;background:url(b_back.webp) center/contain no-repeat;font-size:0;cursor:pointer;flex:none}.xbtn.x{background-image:url(b_close.webp)}
 .stg{width:92%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;cursor:pointer;box-shadow:0 4px 0 var(--navy)}
 .stg:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
@@ -1576,6 +1578,7 @@ loadLevels();loadRecipes();
  const step=()=>{n++;const pc=Math.min(100,n/imgs.length*100);const b=document.getElementById("spbar");if(b)b.style.width=pc+"%";if(n>=imgs.length)setTimeout(()=>document.getElementById("splash").classList.add("ready"),Math.max(250,1100-(Date.now()-t0)))};
  imgs.forEach(k=>{const im=new Image();im.onload=im.onerror=step;im.src=SRC(k)});setTimeout(()=>document.getElementById("splash").classList.add("ready"),4000)})();
 $("home").addEventListener("scroll",function(){this.querySelector(".top").classList.toggle("stuck",this.scrollTop>6)});
+document.querySelectorAll(".screen").forEach(sc=>{const h=sc.querySelector(":scope > .ghead");if(h)sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})});
 </script>
 </body>
 </html>

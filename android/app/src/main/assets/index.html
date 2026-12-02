@@ -1260,7 +1260,7 @@ let kC="all",kR=null,kS=4,kT=null;
 const kP=()=>{const p=players[cur];p.kfav=p.kfav||[];p.kdone=p.kdone||{};return p};
 const kById=id=>RECIPES.find(r=>r.id===id);
 const kToday=()=>RECIPES[(dayN()*7+3)%RECIPES.length];
-function kPic(r,cls){return DISH_IMG.has(r.id)?`<img class="${cls}" src="dish_${r.id}.webp" alt="">`:`<span class="${cls} kemo">${r.e}</span>`}
+function kPic(r,cls){const src=r._img||(DISH_IMG.has(r.id)?`dish_${r.id}.webp`:"");return src?`<img class="${cls}" src="${src}" alt="">`:`<span class="${cls} kemo">${r.e||"🍽️"}</span>`}
 function kTime(m){const h=Math.floor(m/60),r=m%60,H=["","ساعة","ساعتان"][h]||AR(h)+" ساعات";if(!h)return AR(m)+" د";if(!r)return H;if(r===30)return H+" ونصف";if(r===15)return H+" وربع";return H+" و"+AR(r)+" د"}
 function kFrac(x){const w=Math.floor(x+1e-9),f=x-w,F=[[0,""],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];let b=F[0];for(const c of F)if(Math.abs(c[0]-f)<Math.abs(b[0]-f))b=c;const W=b[0]===1?w+1:w;return(W?AR(W):"")+b[1]||"¼"}
 const PL={"حبة":"حبّات","فص":"فصوص","رغيف":"أرغفة","عود":"أعواد","ورقة":"ورقات","حزمة":"حزم","علبة":"علب","كوب":"أكواب","ملعقة كبيرة":"ملاعق كبيرة","ملعقة صغيرة":"ملاعق صغيرة"};
@@ -1278,7 +1278,7 @@ function kCat(c){kC=c;$("kq").value="";kHome();if(c==="fav")$("kgrid").scrollInt
 function kDraw(){const p=kP(),q=$("kq").value.trim();let L=RECIPES;
  if(kC==="fav")L=L.filter(r=>p.kfav.includes(r.id));else if(kC!=="all")L=L.filter(r=>r.c===kC);
  if(q)L=RECIPES.filter(r=>(r.n+r.o+r.ing.map(i=>i[2]).join(" ")).includes(q));
- $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} · ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':""}</div>`).join("")
+ $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} · ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="kd">🆕</i>':""}</div>`).join("")
  :`<div class="kempty">${kC==="fav"?"لم تحفظي أي وصفة بعد. اكبسي 🤍 داخل أي وصفة لتجديها هنا.":"لم نجد وصفة بهذا الاسم 🤔"}</div>`}
 function kOpen(id,serv){tap();kR=kById(id);kS=serv||kR.s;kR._done={i:{},s:{}};go("recipe");kDrawR();$("recipe").scrollTop=0}
 function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav").textContent=p.kfav.includes(r.id)?"❤️":"🤍";
@@ -1302,7 +1302,7 @@ function kWrap(c,t,w){const out=[];t.split("\n").forEach(par=>{let line="";par.s
 function kRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d",strip=h=>h.replace(/<[^>]+>/g,"");
  await kLoadImgs();try{await Promise.all(["900 40px Omnes","600 40px Omnes","500 40px Omnes"].map(f=>document.fonts.load(f)))}catch(e){}
- const [dish,mom,logo]=await Promise.all([kImg(KIMG[r.id]),kImg(KIMG._mom),kImg(KIMG._logo)]);
+ const [dish,mom,logo]=await Promise.all([kImg(KIMG[r.id]||r._img||""),kImg(KIMG._mom),kImg(KIMG._logo)]);
  const cv=document.createElement("canvas");cv.width=W;cv.height=7000;const c=cv.getContext("2d");c.direction="rtl";c.textBaseline="alphabetic";
  const F=(wt,sz)=>c.font=`${wt} ${sz}px Omnes, sans-serif`,R=W-60;
  // خلفية
@@ -1488,6 +1488,18 @@ window.registerLevel=function(L){const meta={id:L.id,t:L.t,e:L.e,lv:L.lv,who:L.w
  BUILD[L.id]=L.build;HINT[L.id]=L.hint||(()=>"فتّش جيدًا… كل شيء ممكن أن يخبّئ سرًّا 👀");meta.bg=SRC(L.bg);
  const at=CASES.findIndex(c=>c.id===L.id);if(at>=0)CASES[at]=meta;else{const soon=CASES.findIndex(c=>!c.id);if(soon>=0)CASES.splice(soon,0,meta);else CASES.push(meta)}};
 function runLevel(rec){for(const n in rec.imgs)RIMG[n]=URL.createObjectURL(rec.imgs[n]);try{new Function(rec.js)()}catch(e){console.warn("level error",e)}}
+/* ===== وصفات أونلاين: recipes.json في tops-levels — تُحفظ للعمل بدون نت ===== */
+function addRecipe(r,blob){if(!r||!r.id)return;if(blob){try{r._img=URL.createObjectURL(blob)}catch(e){}}r.online=1;
+ const i=RECIPES.findIndex(x=>x.id===r.id);if(i>=0){if(!RECIPES[i].online)return;RECIPES[i]=r}else RECIPES.push(r)}
+async function loadRecipes(){
+ try{const idx=await dbGet("rindex");for(const id of (idx&&idx.ids)||[]){const c=await dbGet("R:"+id);if(c)addRecipe(c.r,c.img)}if(window.curScr==="kitchen")kHome()}catch(e){}
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+  const j=await (await fetch(LV_BASE+"recipes.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal})).json();const ids=[];
+  for(const r of j.recipes||[]){if(!r||!r.id||!r.n||!Array.isArray(r.ing)||!Array.isArray(r.st))continue;ids.push(r.id);
+   const old=await dbGet("R:"+r.id);if(old&&old.v===r.v)continue;let img=null;
+   if(r.img){try{const b=await (await fetch(LV_BASE+r.img+"?v="+r.v)).arrayBuffer();img=new Blob([b],{type:"image/webp"})}catch(e){}}
+   const rec=Object.assign({},r);delete rec.img;await dbPut("R:"+r.id,{v:r.v,r:rec,img});addRecipe(rec,img)}
+  await dbPut("rindex",{ids});if(window.curScr==="kitchen")kHome()}catch(e){}}
 async function loadLevels(){let idx=null;
  try{idx=await dbGet("index");(idx&&idx.levels||[]).forEach(async l=>{const r=await dbGet("L:"+l.id);if(r)runLevel(r)})}catch(e){}
  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
@@ -1559,7 +1571,7 @@ function quizEnd(){const p=players[cur],key=G.game+":"+G.s,st=ST(),n=G.ok>=9?3:G
  $("g1rd").innerHTML=`أجبت ${AR(G.ok)} من ${AR(G.Q.length)} صحيحة<br>أطول سلسلة: 🔥 ${AR(G.best)}<br><b style="color:var(--blue);font-size:24px">+${AR(G.sc)} نقطة</b>${coins?`<br>🪙 ${AR(coins)} عملة`:""}`;
  const hasNext=typeof G.s==="number"&&G.s<(G.game==="g1"?2:11);$("g1next").style.display=(n>0&&hasNext)?"":"none";
  if(n>=2)confetti();if(LV(p.pts).i>L0){const L=LV(p.pts);setTimeout(()=>{yay();confetti();modal(`<h2>مستوى جديد!</h2><div style="font-size:70px">${L.e}</div><p style="font-weight:900;font-size:24px;margin:6px 0 14px">وصلت إلى مستوى «${L.t}»!</p><button class="btn" onclick="tap();closeM()">رائع!</button>`)},500)}}
-loadLevels();
+loadLevels();loadRecipes();
 (function(){const imgs=["logo","family_selfie","b_back","b_settings","i_coin","i_star","ribbon","star_on","star_off","f1_bg","tops"];let n=0;const t0=Date.now();
  const step=()=>{n++;const pc=Math.min(100,n/imgs.length*100);const b=document.getElementById("spbar");if(b)b.style.width=pc+"%";if(n>=imgs.length)setTimeout(()=>document.getElementById("splash").classList.add("ready"),Math.max(250,1100-(Date.now()-t0)))};
  imgs.forEach(k=>{const im=new Image();im.onload=im.onerror=step;im.src=SRC(k)});setTimeout(()=>document.getElementById("splash").classList.add("ready"),4000)})();

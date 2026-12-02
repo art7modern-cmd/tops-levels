@@ -98,6 +98,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .game .bar{height:10px;background:#0003;border-radius:6px;margin-top:6px;overflow:hidden}.game .bar div{height:100%;background:var(--yel)}
 .game .tag{position:absolute;top:8px;left:10px;background:var(--yel);color:var(--navy);font-weight:900;font-size:13px;border:2px solid var(--navy);border-radius:12px;padding:1px 8px}
 .g1{background:linear-gradient(135deg,#ff7a59,#e8463a)}.g2{background:linear-gradient(135deg,#9b6dff,#6a3fd8)}
+.gk{background:linear-gradient(135deg,#ffab5e,#f26b1d)}.kic{overflow:hidden;padding:0;background:#fde7d3!important}.kic img{width:100%;height:100%;object-fit:cover}
 .game.g4{overflow:visible;margin-top:22px;padding-left:178px;min-height:104px}
 .g4 .grp{position:absolute;left:2px;bottom:0;width:184px;pointer-events:none;filter:drop-shadow(0 3px 0 #16204840);border-bottom-left-radius:26px}
 .g4 .tag{left:auto;right:12px;top:-12px}
@@ -491,6 +492,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
+      <div class="game gk" onclick="tap();go('kitchen')"><div class="ic kic"><img src="mom_head.webp" alt=""></div><div style="flex:1"><h3>مطبخ ماما</h3><p id="gkp">وصفات مجرّبة من كل البيوت العربية</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
@@ -654,13 +656,14 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";
-  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();if(!maybeGift())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
+  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();try{$("gkp").textContent="🍲 طبخة اليوم: "+kToday().n}catch(e){}if(!maybeGift()&&!maybeRate())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
 function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row">الأصوات<div class="sw ${opts.sound?"on":""}" onclick="opts.sound=!opts.sound;this.classList.toggle('on');persist();tap()"></div></div>
   <div class="row">الموسيقى<div class="sw ${opts.music?"on":""}" onclick="opts.music=!opts.music;this.classList.toggle('on');persist();tap();musicSet()"></div></div>
   <div class="row vrow">🔈<input type="range" min="0" max="100" step="5" value="${opts.mvol??25}" oninput="opts.mvol=+this.value;BGM.volume=opts.mvol/100;if(opts.music)musicStart()" onchange="persist()">🔊</div>
   ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div>`:""}
   <div class="row" style="cursor:pointer" onclick="closeM();go('who')">تغيير اللاعب<span>👥</span></div>
+  <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Tops.Dev.Apps@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز توبس'))">راسلنا<span>✉️</span></div>
   <div class="row" style="border:0;cursor:pointer" onclick="tap();privacy()">سياسة الخصوصية<span>🔒</span></div>
   <button class="btn" style="margin-top:14px" onclick="tap();closeM()">حسنًا</button>`)}
 function soon(n){tap();toast(`نعمل على تطوير «${n}»… قريبًا! 🛠️`)}
@@ -1079,7 +1082,7 @@ function caseHint(){tap();const p=players[cur];if(p.coins<HINT_COST){modal(`<img
  p.coins-=HINT_COST;persist();const h=HINT[C.c.id]();C.hints++;say("💡 "+h,"tops");drawInv()}
 const DAY_MS=24*36e5,FREE_N=3;
 function fmtT(sec){sec=Math.round(sec);return `<bdi dir="ltr">${AR(Math.floor(sec/60))}:${AR(+String(sec%60).padStart(2,"0")[0])}${AR(+String(sec%60).padStart(2,"0")[1])}</bdi>`}
-function caseWin(msg){const p=players[cur],el=(Date.now()-C.t0)/1e3,par=C.c.par||120,fast=el<=par,n=Math.max(1,3-C.hints-(fast?0:1)),pts=40+n*20,coins=n*10,key="g4:"+C.c.id,st=ST();syncWeek(p);const L0=LV(p.pts).i;
+function caseWin(msg){players[cur].wins=(players[cur].wins||0)+1;const p=players[cur],el=(Date.now()-C.t0)/1e3,par=C.c.par||120,fast=el<=par,n=Math.max(1,3-C.hints-(fast?0:1)),pts=40+n*20,coins=n*10,key="g4:"+C.c.id,st=ST();syncWeek(p);const L0=LV(p.pts).i;
  st[key]=Math.max(st[key]||0,n);p.stars+=n;p.coins+=coins;p.pts+=pts;p.wp+=pts;persist();yay();confetti();
  const nx=CASES[C.i+1]&&CASES[C.i+1].id;p.g4u=p.g4u||{};let wait=false;
  if(nx&&C.i+1>=FREE_N&&!(starsOf("g4:"+nx)>0)&&!p.g4u[nx]){p.g4u[nx]=Date.now()+DAY_MS;persist()}if(nx&&p.g4u[nx]>Date.now())wait=true;
@@ -1402,6 +1405,11 @@ function privacy(){const S=[["ما الذي نحفظه؟","أسماء اللاع
 ["الأطفال","التطبيق مناسب للعائلة، ولا نجمع عمدًا أي معلومات شخصية من الأطفال."],
 ["حذف البيانات","احذف أي لاعب من شاشة اختيار اللاعب، أو احذف كل شيء بإلغاء تثبيت التطبيق."]];
  modal(`<h2>🔒 سياسة الخصوصية</h2><div class="pvc">${S.map(x=>`<b>${x[0]}</b><p>${x[1]}</p>`).join("")}<small>آخر تحديث: ١ ديسمبر ٢٠٢٦ · Tops World</small></div><button class="btn" style="margin-top:12px" onclick="tap();closeM()">حسنًا</button>`)}
+/* ===== طلب تقييم ⭐ (مرة بعد ٣ ألغاز، ومرة ثانية بعد ١٠ إذا قال لاحقًا) ===== */
+function maybeRate(){if(cur==null)return false;const p=players[cur];if(opts.rated||(p.wins||0)<(opts.rateAt||3))return false;
+ setTimeout(()=>modal(`<div style="font-size:56px">😍</div><h2>عاجبك «ألغاز توبس»؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">قيّمنا بـ٥ نجوم ⭐ تقييمك بيساعدنا نزيد ألغاز ووصفات جديدة كل أسبوع!</p>
+ <button class="btn green" style="width:100%" onclick="opts.rated=1;persist();closeM();openUrl(STORE)">⭐ قيّمنا الآن</button><button class="btn white" style="width:100%;margin-top:8px" onclick="opts.rateAt=(players[cur].wins||0)+7;persist();tap();closeM()">لاحقًا</button>`),700);
+ opts.rateAt=(p.wins||0)+7;persist();return true}
 /* ===== هدية يومية 🎁 ===== */
 const GIFT=[10,15,20,25,30,40,60];
 function giftState(){const p=players[cur],d=dayN();if(p.gDay===d)return null;const st=p.gDay===d-1?((p.gSt||0)%7)+1:1;return{st,coins:GIFT[st-1]}}

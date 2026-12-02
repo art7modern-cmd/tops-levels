@@ -17,8 +17,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14.3' }
-      - name: Build test APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+      - name: Build test APK + Play bundle (unsigned)
+        run: gradle -p android assembleDebug bundleRelease --no-daemon --stacktrace
       - name: Build signed release (AAB + APK)
         if: ${{ env.HAS_KEY == 'yes' }}
         env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir out
           cp android/app/build/outputs/apk/debug/app-debug.apk out/tops-test.apk
-          if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab out/tops-play.aab; fi
+          cp android/app/build/outputs/bundle/release/app-release.aab out/tops-play-unsigned.aab
           ls -la out
       - name: Publish download links
         uses: softprops/action-gh-release@v2

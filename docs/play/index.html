@@ -511,10 +511,10 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="me" onclick="tap();go('who')"><span id="hav" onclick="event.stopPropagation();tap();go('closet')"></span><span class="nm"><b id="hnm"></b><small id="hlv"></small></span></div>
       <div class="chip"><img src="i_star.webp" alt=""><span id="hst">0</span></div>
       <div class="chip"><img src="i_coin.webp" alt=""><span id="hco">0</span></div>
-      <button class="rset" onclick="tap();settings()" aria-label="الإعدادات"><img src="btn_settings.webp" alt=""></button>
+      <div class="gear" onclick="tap();settings()">⚙️</div>
     </div>
-    <div class="hwrap"><div class="hcol"><div class="greet tlg"><div class="tlw" onclick="tlTap()"><img id="tlImg" src="tl_hi.webp" alt=""></div><div class="bubble" id="hello"></div></div>
-    <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div></div><div class="hicons"><button class="rb" onclick="hGift()"><img src="btn_gift.webp" alt=""><i class="hdot" id="hgDot">!</i><span>الهدية</span></button><button class="rb" onclick="showMsg()"><img src="btn_mail.webp" alt=""><i class="hdot" id="hmDot">!</i><span>الرسائل</span></button><button class="rb" onclick="moneyOpen()"><img src="btn_money.webp" alt=""><span>المصروف</span></button></div></div>
+    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button></div>
+    <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
     <div class="card lg" onclick="tap();go('league')">
       <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>
       <div class="lg-msg" id="lgM"></div>
@@ -525,7 +525,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game gar" onclick="tap();go('arcade')"><div class="ic"><img src="btn_games.webp" alt="" style="width:100%"></div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
+      <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
@@ -715,7 +715,7 @@ function tlHome(){if(!$("tlImg")||cur==null)return;const p=players[cur],d=dayN()
  else tlSet("hi",`${hi} يا ${tlNm()}!<br>ماذا تريد أن تلعب اليوم؟`);
  tlArm()}
 function tlTap(){tap();clearTimeout(tlT);const o=[["smug","أنا مراقبك… 😎👀"],["wow","هيه! لا تكبس عليّ 😮"],["yay","يلا نلعب! 🎉"],["point","أنت! إي إنت 👉 العب لغز!"],["think","عم فكّر بلغز صعب إلك 🤔"],["oops","هههه زغزغتني 🙈"]].filter(x=>x[0]!==tlPose);const [p,t]=tlPick(o);tlSet(p,t);tlArm()}
-document.addEventListener("pointerdown",e=>{if(window.curScr==="home"&&!e.target.closest(".tlw")){if(tlS>=2)tlSet("hi",tlPick(["رجعت! 😄 يلا نلعب","أهلين! صحيت 😄"]));tlArm()}
+document.addEventListener("pointerdown",e=>{if(window.curScr==="home"&&$("tlImg")&&!e.target.closest(".tlw")){if(tlS>=2)tlSet("hi",tlPick(["رجعت! 😄 يلا نلعب","أهلين! صحيت 😄"]));tlArm()}
  tlHide()},true);
 /* يطل من تحت بالمراحل */
 let tlLast=0,tlHt=null;

@@ -39,10 +39,10 @@ const GAMES={
  odd:{n:"أوجد المختلف",e:"🔍",d:"إيموجي واحد مختلف… لاقيه بسرعة!",c:"#4fb0ff,#1f8fef",t:40},
  match:{n:"وصّل الصح",e:"🔗",d:"كل شي مع شريكه",c:"#6fd16a,#3aa83a",t:60},
  math:{n:"صيد الجواب",e:"➕",d:"حساب سريع… فقّع الجواب الصح",c:"#ffb347,#f26b1d",t:45},
- cups:{n:"لعبة الكاسات",e:"🥤",d:"العملة تحت أي كاسة؟ ركّز!",c:"#ff6a6a,#d8263a",t:120},
- sticks:{n:"عيدان الكبريت",e:"🔥",d:"حرّك عودًا واحدًا لتصير المعادلة صح",c:"#8d6e63,#5d4037",t:120}};
+ cups:{n:"لعبة الكاسات",e:"🥤",i:"icon_cups.webp",d:"العملة تحت أي كاسة؟ ركّز!",c:"#ff6a6a,#d8263a",t:120},
+ sticks:{n:"عيدان الكبريت",e:"🔥",i:"icon_sticks.webp",d:"حرّك عودًا واحدًا لتصير المعادلة صح",c:"#8d6e63,#5d4037",t:120}};
 function drawArcade(){const p=agP();
- $("agrid").innerHTML=Object.entries(GAMES).map(([k,g])=>`<div class="agc" style="background:linear-gradient(135deg,${g.c})" onclick="agStart('${k}')"><span class="agi">${g.e}</span><b>${g.n}</b><small>${g.d}</small><i>🏆 ${AR(p.arc[k]||0)}</i></div>`).join("");
+ $("agrid").innerHTML=Object.entries(GAMES).map(([k,g])=>`<div class="agc" style="background:linear-gradient(135deg,${g.c})" onclick="agStart('${k}')"><span class="agi">${g.i?`<img src="${IMGP}${g.i}" alt="">`:g.e}</span><b>${g.n}</b><small>${g.d}</small><i>🏆 ${AR(p.arc[k]||0)}</i></div>`).join("");
  const today=p.brain[dayN()];$("brSub").textContent=today?`عمر عقلك اليوم: ${AR(today)} سنة 😎 العب مرة ثانية للتحسين`:"٤ ألعاب قصيرة… واعرف عمر عقلك! (+٣٠ 🪙)";
  const days=[...Array(7)].map((_,i)=>dayN()-6+i),vals=days.map(d=>p.brain[d]||0);
  $("brHist").style.display=vals.some(v=>v)?"":"none";
@@ -51,7 +51,7 @@ function drawArcade(){const p=agP();
 /* ---------- محرّك اللعب ---------- */
 let AG=null;
 function agStart(k,opt){tap();opt=opt||{};const g=GAMES[k];AG={k,sc:0,t:opt.t||g.t,left:opt.t||g.t,brain:opt.brain,end:0,timers:[],raf:0,stop:false};
- go("ag");$("agT").textContent=g.e+" "+g.n;$("agS").textContent="٠";$("agA").innerHTML="";$("agA").className="agA ag-"+k;
+ go("ag");$("agT").textContent=g.e+" "+g.n;$("agS").textContent="٠";$("agA").innerHTML="";$("agA").className="agA ag-"+k;$("agA").style.background="";
  const startPlay=()=>{AG.end=Date.now()+AG.t*1000;agTick();GPLAY[k]($("agA"))};
  agCount(startPlay)}
 function agCount(fn){const a=$("agA");let n=3;a.innerHTML=`<div class="agcd">٣</div>`;const iv=setInterval(()=>{n--;if(!AG||AG.stop){clearInterval(iv);return}
@@ -78,7 +78,7 @@ GPLAY.balloon=function(A){const p=players[cur];let dbl=0;
  A.innerHTML=`<div class="bme"><div class="bmeav">${pav(p.av,p.fr)}<span class="splat"></span></div></div><div class="bx2">⭐ نقاط مضاعفة!</div>`;
  const W=()=>A.clientWidth,H=()=>A.clientHeight,list=[];
  const TYPES=[["🪙",62,1,"#ffd23c"],["💎",8,5,"#7fd8ff"],["⭐",7,0,"#ffe066"],["🥚",17,-5,"#ffffff"],["🍬",6,3,"#ff9fd0"]];
- const spawn=()=>{if(AG.stop)return;let r=xrnd(100),t=TYPES[0];for(const x of TYPES){if(r<x[1]){t=x;break}r-=x[1]}
+ const spawn=()=>{if((!AG||AG.stop))return;let r=xrnd(100),t=TYPES[0];for(const x of TYPES){if(r<x[1]){t=x;break}r-=x[1]}
   const b=document.createElement("div"),sz=58+xrnd(18),col=xpick(["#ff5a6e","#ffb02e","#4fb0ff","#6fd16a","#b26dff","#ff7ac0"]);
   b.className="bal";b.style.cssText=`width:${sz}px;height:${sz*1.2}px;--c:${col}`;b.innerHTML="";
   const o={el:b,x:10+xrnd(Math.max(10,W()-sz-20)),y:H()+20,v:(70+xrnd(60)+Math.min(80,(AG.t-AG.left)*2.2)),w:xrnd(628)/100,t};
@@ -92,7 +92,7 @@ GPLAY.balloon=function(A){const p=players[cur];let dbl=0;
   const av=A.querySelector(".bmeav"),r=av.getBoundingClientRect(),ra=A.getBoundingClientRect();
   requestAnimationFrame(()=>{e.style.left=(r.left-ra.left+r.width/2-18)+"px";e.style.top=(r.top-ra.top+r.height/3)+"px";e.style.transform="rotate(540deg) scale(1.3)"});
   setTimeout(()=>{e.remove();av.classList.remove("hit");void av.offsetWidth;av.classList.add("hit");beep(160,.25,"sawtooth")},450)};
- let last=performance.now();const loop=now=>{if(AG.stop)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+ let last=performance.now();const loop=now=>{if((!AG||AG.stop))return;const dt=Math.min(.05,(now-last)/1000);last=now;
   for(let i=list.length-1;i>=0;i--){const o=list[i];o.y-=o.v*dt;o.w+=dt*2;const x=o.x+Math.sin(o.w)*10;o.el.style.transform=`translate(${x}px,${o.y}px)`;if(o.y<-120){o.el.remove();list.splice(i,1)}}
   AG.raf2=requestAnimationFrame(loop)};AG.raf2=requestAnimationFrame(loop);
  spawn();AG.timers.push(setInterval(()=>{spawn();if(AG.t-AG.left>15&&xrnd(2))spawn()},620));
@@ -103,9 +103,9 @@ const MEM_FACES=["tops","jiddo","teta","mom","dad","sami","lulu","uncle","ziad",
 GPLAY.memory=function(A){let lvl=0;const sizes=[3,4,6,8];
  const round=()=>{const n=sizes[Math.min(lvl,sizes.length-1)],faces=xshuf(MEM_FACES).slice(0,n),cards=xshuf([...faces,...faces]);let open=[],done=0,lock=false;
   const cols=n<=3?3:n<=4?4:4;A.innerHTML=`<div class="mlvl">مرحلة ${AR(lvl+1)} • ${AR(n)} أزواج</div><div class="mgrid" style="grid-template-columns:repeat(${cols},1fr)">${cards.map((f,i)=>`<div class="mc" data-f="${f}" data-i="${i}"><div class="mi"><div class="mf mb">?</div><div class="mf mfr"><img src="${IMGP}p_${f}.webp" alt=""></div></div></div>`).join("")}</div>`;
-  A.querySelectorAll(".mc").forEach(c=>c.addEventListener("pointerdown",()=>{if(lock||AG.stop||c.classList.contains("op"))return;c.classList.add("op");tap();open.push(c);
+  A.querySelectorAll(".mc").forEach(c=>c.addEventListener("pointerdown",()=>{if(lock||(!AG||AG.stop)||c.classList.contains("op"))return;c.classList.add("op");tap();open.push(c);
    if(open.length===2){lock=true;const [a,b]=open;if(a.dataset.f===b.dataset.f){setTimeout(()=>{a.classList.add("ok");b.classList.add("ok");beep(880,.1,"sine");agAdd(10);open=[];lock=false;done++;
-     if(done===n){yay();agAdd(15+lvl*5);lvl++;setTimeout(()=>{if(!AG.stop)round()},600)}},250)}
+     if(done===n){yay();agAdd(15+lvl*5);lvl++;setTimeout(()=>{if(!(!AG||AG.stop))round()},600)}},250)}
     else setTimeout(()=>{a.classList.remove("op");b.classList.remove("op");open=[];lock=false},700)}}))};
  round()};
 
@@ -114,8 +114,8 @@ const ODD=[["🍎","🍏"],["🐶","🐱"],["⚽","🏀"],["🌞","🌝"],["🚗
 GPLAY.odd=function(A){let found=0;
  const round=()=>{const n=Math.min(7,3+Math.floor(found/2)),pair=ODD[Math.min(ODD.length-1,xrnd(4)+Math.floor(found/2))],sw=xrnd(2),base=pair[sw],odd=pair[1-sw],k=xrnd(n*n);
   A.innerHTML=`<div class="ogrid" style="grid-template-columns:repeat(${n},1fr);font-size:${Math.floor(230/n)}px">${[...Array(n*n)].map((_,i)=>`<span data-o="${i===k?1:0}">${i===k?odd:base}</span>`).join("")}</div>`;
-  A.querySelectorAll(".ogrid span").forEach(s=>s.addEventListener("pointerdown",e=>{if(AG.stop)return;const r=s.getBoundingClientRect(),ra=A.getBoundingClientRect();
-   if(s.dataset.o==="1"){found++;agAdd(1+Math.floor(found/4));beep(880,.08,"sine");s.classList.add("hit");setTimeout(()=>{if(!AG.stop)round()},220)}
+  A.querySelectorAll(".ogrid span").forEach(s=>s.addEventListener("pointerdown",e=>{if((!AG||AG.stop))return;const r=s.getBoundingClientRect(),ra=A.getBoundingClientRect();
+   if(s.dataset.o==="1"){found++;agAdd(1+Math.floor(found/4));beep(880,.08,"sine");s.classList.add("hit");setTimeout(()=>{if(!(!AG||AG.stop))round()},220)}
    else{boo();s.classList.add("no");AG.end-=2000;agFx(r.left-ra.left,r.top-ra.top,"-٢ ث","bad")}}))};
  round()};
 
@@ -132,10 +132,10 @@ GPLAY.match=function(A){let r0=0;
   const line=(a,b,cl)=>{const ra=box.getBoundingClientRect(),p=a.getBoundingClientRect(),q=b.getBoundingClientRect();
    const x1=(p.left<q.left?p.right:p.left)-ra.left,x2=(p.left<q.left?q.left:q.right)-ra.left,y1=p.top+p.height/2-ra.top,y2=q.top+q.height/2-ra.top;
    svg.insertAdjacentHTML("beforeend",`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cl}"/>`)};
-  A.querySelectorAll(".mt").forEach(b=>b.addEventListener("pointerdown",()=>{if(AG.stop||b.classList.contains("ok"))return;tap();
+  A.querySelectorAll(".mt").forEach(b=>b.addEventListener("pointerdown",()=>{if((!AG||AG.stop)||b.classList.contains("ok"))return;tap();
    if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
    if(sel.dataset.i===b.dataset.i){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");line(sel,b,"good");beep(880,.08,"sine");agAdd(2);done++;sel=null;
-    if(done===5){yay();agAdd(3);r0++;setTimeout(()=>{if(!AG.stop)round()},700)}}
+    if(done===5){yay();agAdd(3);r0++;setTimeout(()=>{if(!(!AG||AG.stop))round()},700)}}
    else{boo();b.classList.add("no");sel.classList.add("no");const a=sel;setTimeout(()=>{a.classList.remove("no","sel");b.classList.remove("no")},450);sel=null;AG.end-=2000}}))};
  round()};
 
@@ -148,8 +148,8 @@ GPLAY.math=function(A){let n=0,streak=0;
   else{const t=xrnd(3);if(t===0){a=10+xrnd(40);b=10+xrnd(40);op="+";r=a+b}else if(t===1){b=2+xrnd(8);r=2+xrnd(9);a=b*r;op="÷"}else{a=3+xrnd(10);b=3+xrnd(10);op="×";r=a*b}}
   const opts=new Set([r]);while(opts.size<4){const d=r+(xrnd(2)?1:-1)*(1+xrnd(Math.max(3,Math.round(r*.3))));if(d>=0)opts.add(d)}
   A.innerHTML=`<div class="mq"><bdi dir="ltr">${AR(a)} ${op} ${AR(b)} = ؟</bdi></div><div class="mopts">${xshuf([...opts]).map((v,i)=>`<button class="mo" style="--d:${i*.15}s" data-v="${v}">${AR(v)}</button>`).join("")}</div><div class="mstreak">${streak>=3?"🔥 ".repeat(Math.min(5,streak-2)):""}</div>`;
-  A.querySelectorAll(".mo").forEach(btn=>btn.addEventListener("pointerdown",()=>{if(AG.stop)return;
-   if(+btn.dataset.v===r){n++;streak++;const g=1+(streak>=5?1:0)+Math.floor(lv/2);agAdd(g);beep(700+streak*40,.08,"sine");btn.classList.add("hit");setTimeout(()=>{if(!AG.stop)q()},180)}
+  A.querySelectorAll(".mo").forEach(btn=>btn.addEventListener("pointerdown",()=>{if((!AG||AG.stop))return;
+   if(+btn.dataset.v===r){n++;streak++;const g=1+(streak>=5?1:0)+Math.floor(lv/2);agAdd(g);beep(700+streak*40,.08,"sine");btn.classList.add("hit");setTimeout(()=>{if(!(!AG||AG.stop))q()},180)}
    else{streak=0;boo();btn.classList.add("no");AG.end-=1500}}))};
  q()};
 
@@ -232,23 +232,25 @@ function mAddFrom(pre){mLoad();if(M.pin&&!mOpen){mPin("أدخل رمز مصرو�
 /* ===== ٦) لعبة الكاسات ===== */
 GPLAY.cups=function(A){let round=0,lives=3,busy=true;
  const play=()=>{const n=round<4?3:round<9?4:5,swaps=4+Math.min(14,round*2),speed=Math.max(170,520-round*35);
-  const W=A.clientWidth,cw=Math.min(90,(W-40)/n-10),gap=(W-n*cw)/(n+1),pos=i=>gap+i*(cw+gap),ball=xrnd(n);
+  A.style.background=`#7ab6e8 url(${IMGP}cups_bg.webp) center bottom/cover no-repeat`;
+  const W=A.clientWidth,H=A.clientHeight,sc=Math.max(W/768,H/1376),off=H-1376*sc,cw=Math.min(96,(W-40)/n-10),ch=cw*1.3,cs=cw*.55,gap=(W-n*cw)/(n+1),pos=i=>gap+i*(cw+gap),ball=xrnd(n),
+   cupTop=Math.max(90,off+1000*sc-ch),msgTop=Math.min(H-60,off+1120*sc);
   A.innerHTML=`<div class="cups-h">${"❤️".repeat(lives)}${"🤍".repeat(3-lives)} • جولة ${AR(round+1)}</div><div class="cuptbl"></div>
-   <div class="cupmsg">ركّز على العملة 👀</div>`;
+   <div class="cupmsg" style="top:${msgTop}px">ركّز على العملة 👀</div>`;
   const tbl=A.querySelector(".cuptbl"),cups=[];let order=[...Array(n).keys()];
-  for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cup";c.style.width=cw+"px";c.style.height=cw*1.15+"px";c.style.left=pos(i)+"px";c.style.transitionDuration=speed+"ms";c.innerHTML=`<i></i>`;tbl.appendChild(c);cups.push(c)}
-  const coin=document.createElement("div");coin.className="cupcoin";coin.textContent="🪙";coin.style.left=(pos(ball)+cw/2-18)+"px";tbl.appendChild(coin);
+  for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cup";c.style.cssText=`width:${cw}px;height:${ch}px;left:${pos(i)}px;top:${cupTop}px;--up:-${ch*.72}px;transition-duration:${speed}ms;background-image:url(${IMGP}cup.webp)`;tbl.appendChild(c);cups.push(c)}
+  const coin=document.createElement("img");coin.className="cupcoin";coin.src=IMGP+"i_coin.webp";coin.style.cssText=`width:${cs}px;height:${cs}px;top:${cupTop+ch-cs-4}px;left:${pos(ball)+cw/2-cs/2}px`;tbl.appendChild(coin);
   cups[ball].classList.add("up");busy=true;
   const T=(f,ms)=>AG.timers.push(setTimeout(f,ms));
   T(()=>{cups[ball].classList.remove("up");T(()=>{coin.style.opacity=0},320);A.querySelector(".cupmsg").textContent="🔀 لاحق الكاسة!";
-   let k=0;const sw=()=>{if(AG.stop)return;if(k>=swaps){A.querySelector(".cupmsg").textContent="وين العملة؟ 🤔";busy=false;return}
+   let k=0;const sw=()=>{if((!AG||AG.stop))return;if(k>=swaps){A.querySelector(".cupmsg").textContent="وين العملة؟ 🤔";busy=false;return}
     let a=xrnd(n),b=xrnd(n);while(b===a)b=xrnd(n);[order[a],order[b]]=[order[b],order[a]];
     cups.forEach((c,ci)=>{const slot=order.indexOf(ci);c.style.left=pos(slot)+"px";c.style.zIndex=(ci===order[a]||ci===order[b])?3:1});beep(300+k*15,.04);k++;T(sw,speed+40)};sw()},1100);
-  cups.forEach((c,ci)=>c.addEventListener("pointerdown",()=>{if(busy||AG.stop)return;busy=true;const slot=order.indexOf(ci);
-   coin.style.transition="none";coin.style.left=(pos(order.indexOf(ball))+cw/2-18)+"px";coin.style.opacity=1;
-   c.classList.add("up");if(ci===ball){yay();agAdd(3+round);A.querySelector(".cupmsg").textContent="شاطر! 🎉";round++;T(()=>{if(!AG.stop)play()},1100)}
+  cups.forEach((c,ci)=>c.addEventListener("pointerdown",()=>{if(busy||(!AG||AG.stop))return;busy=true;const slot=order.indexOf(ci);
+   coin.style.transition="none";coin.style.left=(pos(order.indexOf(ball))+cw/2-cs/2)+"px";coin.style.opacity=1;
+   c.classList.add("up");if(ci===ball){yay();agAdd(3+round);A.querySelector(".cupmsg").textContent="شاطر! 🎉";round++;T(()=>{if(!(!AG||AG.stop))play()},1100)}
    else{boo();lives--;T(()=>cups[ball].classList.add("up"),350);A.querySelector(".cupmsg").textContent="أوووه! كانت هون 👆";
-    T(()=>{if(AG.stop)return;if(lives<=0){AG.end=Date.now()}else play()},1500)}}))};
+    T(()=>{if((!AG||AG.stop))return;if(lives<=0){AG.end=Date.now()}else play()},1500)}}))};
  play()};
 
 /* ===== ٧) عيدان الكبريت ===== */
@@ -269,17 +271,29 @@ GPLAY.sticks=function(A){let solved=0;
   const CW={d:62,o:52,e:46},H=110,PAD=10,width=cells.reduce((s,c)=>s+CW[c.t],0)+PAD*2;
   const segR=(t,k,x)=>{const L=40,T=8;if(t==="d")return{a:[x+11,4,L,T,0],b:[x+51,10,L,T,1],c:[x+51,56,L,T,1],d:[x+11,98,L,T,0],e:[x+5,56,L,T,1],f:[x+5,10,L,T,1],g:[x+11,51,L,T,0]}[k];
    if(t==="o")return{h:[x+6,51,L,T,0],v:[x+22,35,L,T,1]}[k]};
-  const stick=(r,cls,key)=>{const [x,y,L,T,vert]=r;const w=vert?T:L,h=vert?L:T,hx=vert?x+T/2:x+L-3,hy=vert?y+3:y+T/2;
-   return`<g class="${cls}" data-k="${key}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>${cls.includes("slot")?"":`<circle cx="${hx}" cy="${hy}" r="5.5"/>`}<rect class="hit" x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" fill="transparent"/></g>`};
-  const draw=()=>{let x=PAD,svg="";cells.forEach((c,i)=>{if(c.t==="e"){svg+=`<rect x="${x+8}" y="40" width="30" height="7" rx="3" class="eqs"/><rect x="${x+8}" y="60" width="30" height="7" rx="3" class="eqs"/>`}
+  const mimg=(cx,cy,len,vert)=>`<image href="${IMGP}match.webp" x="${cx-len/2}" y="${cy-5.5}" width="${len}" height="11" preserveAspectRatio="none"${vert?` transform="rotate(-90 ${cx} ${cy})"`:""}/>`;
+  const stick=(r,cls,key)=>{const [x,y,L,T,vert]=r;const w=vert?T:L,h=vert?L:T;
+   return`<g class="${cls}" data-k="${key}">${cls.includes("slot")?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`:mimg(x+w/2,y+h/2,L+4,vert)}<rect class="hit" x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" fill="transparent"/></g>`};
+  A.style.background=`#3e2723 url(${IMGP}sticks_bg.webp) center/cover no-repeat`;
+  const draw=()=>{let x=PAD,svg="";cells.forEach((c,i)=>{if(c.t==="e"){svg+=mimg(x+23,43,34,0)+mimg(x+23,63,34,0)}
    else{const keys=c.t==="d"?SEGK.split(""):["h","v"];keys.forEach(k=>{const r=segR(c.t,k,x);if(c.s.includes(k))svg+=stick(r,"stk"+(hold&&hold.i===i&&hold.k===k?" held":""),i+":"+k);else if(hold)svg+=stick(r,"slot",i+":"+k)})}x+=CW[c.t]});
    A.innerHTML=`<div class="mlvl">حرّك عودًا واحدًا 🔥 لتصير المعادلة صحيحة</div><div class="stbox"><svg viewBox="0 0 ${width} ${H+8}">${svg}</svg></div>
-    <div class="sthint">${hold?"هلق اكبس على مكان فاضي لتحط العود 👇":moved?"":"اكبس على عود لترفعه"}</div><div class="agbtns" style="width:84%"><button class="btn white" onclick="stReset()">↩️ رجّع</button><button class="btn white" onclick="stSkip()">⏭️ غيرها (-١٠ث)</button></div>`;
-   A.querySelectorAll("g.stk,g.slot").forEach(g=>g.addEventListener("pointerdown",()=>{if(AG.stop)return;const [i,k]=g.dataset.k.split(":"),ii=+i;
-    if(g.classList.contains("stk")){if(moved)return;tap();hold=hold&&hold.i===ii&&hold.k===k?null:{i:ii,k};draw();return}
-    if(!hold)return;cells[hold.i].s=cells[hold.i].s.filter(z=>z!==hold.k);cells[ii].s.push(k);hold=null;moved=true;draw();
-    const r=stParse(cells);if(r&&r.ok){yay();solved++;agAdd(5);A.querySelector(".stbox").classList.add("win");AG.timers.push(setTimeout(()=>{if(!AG.stop)play()},1200))}
-    else{boo();A.querySelector(".sthint").textContent="لسا مو صح… اكبس «رجّع» وجرّب غير عود";A.querySelector(".stbox").classList.add("no")}}))};
+    <div class="sthint">${hold?"اسحبه لمكان فاضي… أو اكبس على المكان 👇":moved?"":"اسحب عود وحطّه بمكان تاني ✋"}</div><div class="agbtns" style="width:84%"><button class="btn white" onclick="stReset()">↩️ رجّع</button><button class="btn white" onclick="stSkip()">⏭️ غيرها (-١٠ث)</button></div>`;
+   bindEv()};
+  const place=(ii,k)=>{cells[hold.i].s=cells[hold.i].s.filter(z=>z!==hold.k);cells[ii].s.push(k);hold=null;moved=true;draw();
+   const r=stParse(cells);if(r&&r.ok){yay();solved++;agAdd(5);A.querySelector(".stbox").classList.add("win");AG.timers.push(setTimeout(()=>{if(!(!AG||AG.stop))play()},1200))}
+   else{boo();A.querySelector(".sthint").textContent="لسا مو صح… اكبس «رجّع» وجرّب غير عود";A.querySelector(".stbox").classList.add("no")}};
+  const bindEv=()=>{A.querySelectorAll("g.stk").forEach(g=>g.addEventListener("pointerdown",e=>{if((!AG||AG.stop)||moved)return;e.preventDefault();
+    const [i,k]=g.dataset.k.split(":"),ii=+i,was=hold&&hold.i===ii&&hold.k===k;tap();hold={i:ii,k};draw();
+    const vert=segR(cells[ii].t,k,0)[4],gh=document.createElement("div");gh.className="stghost"+(vert?" v":"");gh.style.backgroundImage=`url(${IMGP}match.webp)`;document.body.appendChild(gh);
+    const x0=e.clientX,y0=e.clientY;let far=false,tgt=null;
+    const near=(x,y)=>{let best=null,bd=48;A.querySelectorAll("g.slot").forEach(sl=>{const r=sl.querySelector("rect").getBoundingClientRect(),d=Math.hypot(r.x+r.width/2-x,r.y+r.height/2-y);if(d<bd){bd=d;best=sl}});return best};
+    const mv=ev=>{if(!far&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>8){far=true;gh.style.display="block";const h=A.querySelector("g.held");h&&h.classList.add("drag")}
+     if(far){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px";const n=near(ev.clientX,ev.clientY);if(n!==tgt){tgt&&tgt.classList.remove("hot");tgt=n;tgt&&tgt.classList.add("hot")}}};
+    const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);gh.remove();if((!AG||AG.stop))return;
+     if(far){if(tgt){const [jj,kk]=tgt.dataset.k.split(":");place(+jj,kk)}else{hold=null;draw()}}else if(was){hold=null;draw()}};
+    document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}));
+   A.querySelectorAll("g.slot").forEach(g=>g.addEventListener("pointerdown",()=>{if(!hold||(!AG||AG.stop))return;const [jj,kk]=g.dataset.k.split(":");place(+jj,kk)}))};
   window.stReset=()=>{tap();cells=start.map(x=>({t:x.t,s:x.s.slice()}));hold=null;moved=false;draw()};
   window.stSkip=()=>{tap();AG.end-=10000;play()};
   draw()};

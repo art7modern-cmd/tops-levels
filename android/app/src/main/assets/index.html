@@ -364,7 +364,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .ring{padding:6px 10px;border-radius:22px}
 .ring label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1.5px dashed #eadbcc;font-weight:600;font-size:16px;line-height:1.5;cursor:pointer}.ring label:last-child{border:0}
 .ring label i{width:22px;height:22px;border-radius:7px;border:2px solid var(--navy);flex:none;margin-top:2px;background:#fff}
-.ring label.ok{opacity:.5}.ring label.ok i{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E") center/80% no-repeat}
+.ring label.ok{background:#f2fbf3}.ring label.ok i{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E") center/80% no-repeat}
 .ring b{font-weight:900;color:#c2410c}.ring em{font-style:normal;font-size:13px;color:#9a8574}
 .rsteps{display:flex;flex-direction:column;gap:8px}
 .rstep{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:20px}
@@ -400,6 +400,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 @keyframes gbob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}}@keyframes gpop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .gtap{font-weight:800;color:#6a7395;margin:4px 0 0}.gwin{font-size:30px;color:#e8a000;-webkit-text-stroke:1px var(--navy)}
 .kcart{position:relative;font-size:22px}.kcart i{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;border-radius:11px;background:#e8263a;color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:20px;border:2px solid #fff;padding:0 4px}
+.kshoph{font-size:13px;font-weight:700;color:#7a4a2a;text-align:center;margin:-2px 0 -4px}
 .kshopb{font-size:17px!important;padding:10px!important;border-radius:22px!important;border-width:2px!important;-webkit-text-stroke:2.5px var(--navy)}
 .shl{max-height:52vh;overflow:auto;text-align:right;background:#f6f8fc;border-radius:16px;padding:4px 10px}
 .shact .btn{font-size:16px!important;padding:10px 4px!important}.shl b{font-weight:900;color:#c2410c}
@@ -492,7 +493,6 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game gk" onclick="tap();go('kitchen')"><div class="ic kic"><img src="mom_head.webp" alt=""></div><div style="flex:1"><h3>مطبخ ماما</h3><p id="gkp">وصفات مجرّبة من كل البيوت العربية</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
@@ -506,7 +506,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
         <button onclick="shareApp()"><span class="si sh"><svg viewBox="0 0 48 48"><circle cx="34" cy="13" r="5" fill="#fff"/><circle cx="14" cy="24" r="5" fill="#fff"/><circle cx="34" cy="35" r="5" fill="#fff"/><path d="M18 22l12-7M18 26l12 7" stroke="#fff" stroke-width="2.8"/></svg></span>شارك</button>
         <button onclick="openUrl(STORE)"><span class="si rt"><svg viewBox="0 0 48 48"><path d="M24 8l4.9 10 11 1.6-8 7.8 1.9 11L24 33.3 14.2 38.4l1.9-11-8-7.8 11-1.6z" fill="#fff"/></svg></span>قيّمنا</button>
       </div>
-      <div class="foot">ألغاز توبس © ٢٠٢٦ · <a onclick="tap();settings()">الإعدادات</a></div>
+      <div class="foot">ألغاز توبس © ٢٠٢٦ • <a onclick="tap();settings()">الإعدادات</a></div>
     </div>
   </section>
 
@@ -656,7 +656,7 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";
-  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();try{$("gkp").textContent="🍲 طبخة اليوم: "+kToday().n}catch(e){}if(!maybeGift()&&!maybeRate())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
+  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();if(!maybeGift()&&!maybeRate())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
 function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row">الأصوات<div class="sw ${opts.sound?"on":""}" onclick="opts.sound=!opts.sound;this.classList.toggle('on');persist();tap()"></div></div>
   <div class="row">الموسيقى<div class="sw ${opts.music?"on":""}" onclick="opts.music=!opts.music;this.classList.toggle('on');persist();tap();musicSet()"></div></div>
@@ -1301,14 +1301,14 @@ function kQty(q,u,k){if(!q)return"";let v=q*k;
  else if(u==="م.ك"||u==="م.ص")v=v>=1?Math.round(v*2)/2:Math.max(.25,Math.round(v*4)/4);
  const U=UNITS[u]||u;return`<bdi>${kFrac(v)}</bdi> ${v>=3&&v<=10&&v===Math.floor(v)&&PL[U]?PL[U]:U}`}
 function kHome(){kShopBadge();const r=kToday();$("kbub").textContent=MOM_HI[dayN()%MOM_HI.length];
- $("ktoday").innerHTML=`<div class="kt-l">${kPic(r,"ktpic")}</div><div class="kt-r"><span class="ktag"><img src="ki_today.webp" alt="">طبخة اليوم</span><b>${r.n}</b><small>📍 ${r.o} · ⏱ ${kTime(r.t)} · 👥 ${AR(r.s)}</small><button class="btn green" onclick="kOpen('${r.id}')">افتحي الوصفة ◀</button></div>`;
+ $("ktoday").innerHTML=`<div class="kt-l">${kPic(r,"ktpic")}</div><div class="kt-r"><span class="ktag"><img src="ki_today.webp" alt="">طبخة اليوم</span><b>${r.n}</b><small>📍 ${r.o} • ⏱ ${kTime(r.t)} • 👥 ${AR(r.s)}</small><button class="btn green" onclick="kOpen('${r.id}')">افتحي الوصفة ◀</button></div>`;
  $("kcats").innerHTML=[["all","الكل",""],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[0],`<img src="ki_${k}.webp" alt="">`])].map(c=>`<button class="${kC===c[0]?"on":""}" onclick="tap();kCat('${c[0]}')">${c[2]}${c[1]}</button>`).join("");
  kDraw()}
 function kCat(c){kC=c;$("kq").value="";kHome();if(c==="fav")$("kgrid").scrollIntoView({behavior:"smooth",block:"start"})}
 function kDraw(){const p=kP(),q=$("kq").value.trim();let L=RECIPES;
  if(kC==="fav")L=L.filter(r=>p.kfav.includes(r.id));else if(kC!=="all")L=L.filter(r=>r.c===kC);
  if(q)L=RECIPES.filter(r=>(r.n+r.o+r.ing.map(i=>i[2]).join(" ")).includes(q));
- $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} · ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="knew">جديد ✨</i>':""}</div>`).join("")
+ $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} • ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="knew">جديد ✨</i>':""}</div>`).join("")
  :`<div class="kempty">${kC==="fav"?"لم تحفظي أي وصفة بعد. اكبسي 🤍 داخل أي وصفة لتجديها هنا.":"لم نجد وصفة بهذا الاسم 🤔"}</div>`}
 function kOpen(id,serv){tap();kR=kById(id);kS=serv||kR.s;kR._done={i:{},s:{}};go("recipe");kDrawR();$("recipe").scrollTop=0}
 function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav").textContent=p.kfav.includes(r.id)?"❤️":"🤍";
@@ -1316,7 +1316,7 @@ function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav
  <div class="rserv card"><b>👥 عدد الأشخاص</b><div class="rsv"><button onclick="kServ(1)">+</button><span><bdi>${AR(kS)}</bdi></span><button onclick="kServ(-1)">−</button></div></div>
  ${kS!==r.s?`<div class="rnote">ⓘ عدّلنا المقادير لـ${AR(kS)} أشخاص. الأرقام المكتوبة داخل الخطوات هي للكمية الأصلية (${AR(r.s)} أشخاص)، وقد يحتاج الطبخ وقتًا أطول قليلًا مع الكميات الكبيرة.</div>`:""}
  <h3 class="rh">🧺 المقادير</h3><div class="ring card">${r.ing.map((g,i)=>`<label class="${r._done.i[i]?"ok":""}" onclick="kChk('i',${i},event)"><i></i><span>${g[0]?`<b>${kQty(g[0],g[1],k)}</b> `:""}${g[2]}${g[0]?"":` <em>(حسب الرغبة)</em>`}</span></label>`).join("")}</div>
- <button class="btn kshopb" onclick="kShopAdd()">🛒 أضيفي المقادير للمشتريات</button>
+ <p class="kshoph">✔️ علّمي على اللي ناقصك، أو اتركيها كلها فاضية لنضيف الكل</p><button class="btn kshopb" onclick="kShopAdd()">🛒 ${kSel()?`أضيفي المحدّد (${AR(kSel().length)}) للمشتريات`:"أضيفي كل المقادير للمشتريات"}</button>
  <h3 class="rh">👩‍🍳 طريقة التحضير</h3><div class="rsteps">${r.st.map((x,i)=>`<div class="rstep card ${r._done.s[i]?"ok":""}"><span class="rn" onclick="kChk('s',${i},event)">${r._done.s[i]?"✓":AR(i+1)}</span><p onclick="kChk('s',${i},event)">${x[0]}</p>${x[1]?`<button class="rtm" onclick="kTimer(${i})">⏱ مؤقّت ${kTime(x[1])}</button>`:""}</div>`).join("")}</div>
  <div class="rtip card"><img src="mom_head.webp" alt=""><div><b>نصيحة ماما 💡</b><p>${r.tip}</p></div></div>
  <div class="ract"><button class="btn blue" onclick="kShareCard()">📤 شاركي الوصفة</button><button class="btn green" onclick="kDone()">${p.kdone[r.id]?"✅ طبختها":"طبختها! ✅"}</button></div>`}
@@ -1325,7 +1325,7 @@ function kChk(t,i,e){e&&e.preventDefault();tap();kR._done[t][i]=!kR._done[t][i];
 function kFav(){const p=kP(),i=p.kfav.indexOf(kR.id);tap();if(i<0){p.kfav.push(kR.id);toast("حفظناها في وصفاتكِ ❤️")}else p.kfav.splice(i,1);persist();$("rfav").textContent=i<0?"❤️":"🤍"}
 function kDone(){const p=kP();if(p.kdone[kR.id]){toast("صحتين وعافية! 😋");return}p.kdone[kR.id]=Date.now();p.coins+=10;persist();refreshCoins();yay();confetti();toast("صحتين وعافية! +١٠ 🪙");const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
 function kShare(){const r=kR,k=kS/r.s,strip=h=>h.replace(/<[^>]+>/g,"");
- shareText(`🍲 ${r.n} (${r.o})\n👥 لـ${AR(kS)} أشخاص · ⏱ ${kTime(r.t)}\n\n🧺 المقادير:\n${r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n")}\n\n👩‍🍳 الطريقة:\n${r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n")}\n\n💡 نصيحة ماما: ${r.tip}\n\nمن «مطبخ ماما»`)}
+ shareText(`🍲 ${r.n} (${r.o})\n👥 لـ${AR(kS)} أشخاص • ⏱ ${kTime(r.t)}\n\n🧺 المقادير:\n${r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n")}\n\n👩‍🍳 الطريقة:\n${r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n")}\n\n💡 نصيحة ماما: ${r.tip}\n\nمن «مطبخ ماما»`)}
 /* ===== بطاقة الوصفة كصورة ===== */
 function kLoadImgs(){return window.KIMG?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="kitchen_imgs.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const kImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
@@ -1380,7 +1380,7 @@ function kSendCard(){tap();const b64=kCardUrl.split(",")[1],msg=`🍲 ${kR.n} م
 /* المؤقّت */
 function kTimer(i){tap();const m=kR.st[i][1];clearInterval(kT&&kT.iv);kT={end:Date.now()+m*60000,i,n:kR.n};kT.iv=setInterval(kTick,500);kTick();toast("بدأ المؤقّت ⏱")}
 function kTick(){if(!kT)return;const left=Math.max(0,kT.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60,el=$("ktimer");
- el.innerHTML=`<img src="ki_timer.webp" alt=""><span><bdi dir="ltr">${AR(String(mm).padStart(2,"0"))}:${AR(String(ss).padStart(2,"0"))}</bdi><small>الخطوة ${AR(kT.i+1)} · اكبسي للإيقاف</small></span>`;el.classList.add("on");
+ el.innerHTML=`<img src="ki_timer.webp" alt=""><span><bdi dir="ltr">${AR(String(mm).padStart(2,"0"))}:${AR(String(ss).padStart(2,"0"))}</bdi><small>الخطوة ${AR(kT.i+1)} • اكبسي للإيقاف</small></span>`;el.classList.add("on");
  if(left<=0){clearInterval(kT.iv);kT=null;el.classList.remove("on");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
   let n=0;const ring=()=>{yay();if(++n<3)setTimeout(ring,900)};ring();
   modal(`<img class="kmom" src="mom_pot.webp" alt=""><h2>⏰ انتهى الوقت!</h2><p style="font-weight:700;font-size:18px;margin:8px 0 16px">انتهت مدّة الخطوة. تفقّدي الطبخة 👩‍🍳</p><button class="btn green" onclick="tap();closeM()">تمام</button>`)}}
@@ -1404,7 +1404,7 @@ function privacy(){const S=[["ما الذي نحفظه؟","أسماء اللاع
 ["الوصفات","وصفات «مطبخ ماما» للطبخ المنزلي فقط، وليست نصيحة طبية أو غذائية."],
 ["الأطفال","التطبيق مناسب للعائلة، ولا نجمع عمدًا أي معلومات شخصية من الأطفال."],
 ["حذف البيانات","احذف أي لاعب من شاشة اختيار اللاعب، أو احذف كل شيء بإلغاء تثبيت التطبيق."]];
- modal(`<h2>🔒 سياسة الخصوصية</h2><div class="pvc">${S.map(x=>`<b>${x[0]}</b><p>${x[1]}</p>`).join("")}<small>آخر تحديث: ١ ديسمبر ٢٠٢٦ · Tops World</small></div><button class="btn" style="margin-top:12px" onclick="tap();closeM()">حسنًا</button>`)}
+ modal(`<h2>🔒 سياسة الخصوصية</h2><div class="pvc">${S.map(x=>`<b>${x[0]}</b><p>${x[1]}</p>`).join("")}<small>آخر تحديث: ١ ديسمبر ٢٠٢٦ • Tops World</small></div><button class="btn" style="margin-top:12px" onclick="tap();closeM()">حسنًا</button>`)}
 /* ===== طلب تقييم ⭐ (مرة بعد ٣ ألغاز، ومرة ثانية بعد ١٠ إذا قال لاحقًا) ===== */
 function maybeRate(){if(cur==null)return false;const p=players[cur];if(opts.rated||(p.wins||0)<(opts.rateAt||3))return false;
  setTimeout(()=>modal(`<div style="font-size:56px">😍</div><h2>عاجبك «ألغاز توبس»؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">قيّمنا بـ٥ نجوم ⭐ تقييمك بيساعدنا نزيد ألغاز ووصفات جديدة كل أسبوع!</p>
@@ -1432,7 +1432,7 @@ function notifAskOnce(){if(!inApp()||opts.notifAsked)return;opts.notifAsked=1;pe
 
 /* ===== قائمة المشتريات الذكية 🛒: تحوّل مقادير الطبخ إلى ما يُشترى من السوق ===== */
 const SH_CAT={veg:"🥬 خضار وفواكه",meat:"🍗 لحوم ودجاج",dairy:"🥛 ألبان وبيض",bread:"🍞 خبز",pantry:"🌾 مؤونة",spice:"🧂 بهارات وتوابل"};
-// [تعبير, فئة, طريقة, رقم]  الطرق: p=بالاسم فقط · w=وزن (غ لكل كوب) · n=عدد · b=ربطة (كوب لكل ربطة) · l=سائل · lemon · can=علبة (كوب لكل علبة) · tom=بندورة (حبة لكل كوب) · x=لا يُشترى
+// [تعبير, فئة, طريقة, رقم]  الطرق: p=بالاسم فقط • w=وزن (غ لكل كوب) • n=عدد • b=ربطة (كوب لكل ربطة) • l=سائل • lemon • can=علبة (كوب لكل علبة) • tom=بندورة (حبة لكل كوب) • x=لا يُشترى
 const SH_RULES=[
  [/^ماء(?!\s*(ورد|زهر))/,"","x"],
  [/^(ملح|فلفل أسود|بهار|كمون|كركم|قرفة|هيل|زنجبيل|زعفران|كزبرة ناشفة|بابريكا|سمّاق|زعتر|مستكة|شطّة|غار|خميرة|بيكربونات|بيكنج|ليمون أسود)/,"spice","p"],
@@ -1448,8 +1448,8 @@ const SH_RULES=[
 const SH_DROP=/\s*\((?:[^()]*)\)|\s+(مفروم|مفرومة|مبشور|مبشورة|مهروس|مقطّع|مقطّعة|شرائح|رفيعة|مكعّبات|صغيرة|صغير|كبير|كبيرة|ناعمًا|ناعم جدًّا|ناعم|للتزيين|للقلي|للوجه|للعجينة|للحشوة|للتقديم|للصلصة|للقطر|للرش|للفرد|للزعتر|لدهن الصينية|مثقوب|محمّص|مذابة|طريّة|أرباعًا|ناضجة|مع ماء سلقه|منقوع ليلة كاملة|تقريبًا|مطحون)(?=\s|$)|\s*\+.*$/g;
 function shClean(t){let s=t.replace(/^رشة\s+/,""),o;do{o=s;s=s.replace(SH_DROP,"")}while(s!==o);s=s.replace(/^بصل(?! أخضر).*/,"بصل").replace(/^ثوم.*/,"ثوم").replace(/^بندورة.*/,"بندورة").replace(/^جزر.*/,"جزر").replace(/^باذنجان.*/,"باذنجان").replace(/^دجاج.*/,"دجاج").replace(/^عصير ليمون|^ليمون(?! أسود).*/,"ليمون");return s.trim()}
 const SPOON={"م.ك":1/16,"م.ص":1/48};
-function shItems(r,k){const out=[];
- r.ing.forEach(g=>{const q=g[0]*k,u=g[1];let parts=[g[2]];if(!g[0])parts=g[2].replace(/\s*\(اختياري\)/,"").split(/،\s*|\s+و(?=[^\s])/).map(x=>x.replace(/^و/,""));
+function shItems(r,k,sel){const out=[];
+ r.ing.forEach((g,gi)=>{if(sel&&!sel.includes(gi))return;const q=g[0]*k,u=g[1];let parts=[g[2]];if(!g[0])parts=g[2].replace(/\s*\(اختياري\)/,"").split(/،\s*|\s+و(?=[^\s])/).map(x=>x.replace(/^و/,""));
   parts.forEach(nm=>{nm=nm.trim();if(!nm)return;const rule=SH_RULES.find(x=>x[0].test(nm))||[null,(u==="غ"||u==="كغ"||["حبة","فص","عود","ورقة","حزمة"].includes(u))?"veg":"pantry",(u==="كوب"||u==="غ"||u==="كغ")?"w":(u==="م.ك"||u==="م.ص"||!q)?"p":"n",150];
    const [,cat,mode,f]=rule;if(mode==="x")return;let name=shClean(nm);
    if(name==="بصل أخضر"&&u==="عود"){out.push({name:"بصل أخضر",cat:"veg",unit:"ربطة",v:Math.ceil(q/6)});return}
@@ -1471,16 +1471,18 @@ function shFmt(it){if(it.v==null)return"";const v=it.v;
  const n=Math.ceil(v*2)/2,U=it.unit,pl={"حبة":"حبّات","رأس":"رؤوس","ربطة":"ربطات","علبة":"علب","رغيف":"أرغفة","عود":"أعواد","ورقة":"ورقات","فص":"فصوص"};
  return`${kFrac(n)} ${n>=3&&n<=10&&n===Math.floor(n)&&pl[U]?pl[U]:U}`}
 const kShopR=()=>{const p=players[cur];if(!Array.isArray(p.shopR)){p.shopR=[];p.shop=[]}p.shopOk=p.shopOk||{};return p.shopR};
-function shList(){const m=new Map();kShopR().forEach(x=>{const r=kById(x.id);if(!r)return;shItems(r,x.s/r.s).forEach(it=>{const key=it.name+"|"+(it.unit||"");const o=m.get(key);if(o){if(o.v!=null&&it.v!=null)o.v+=it.v}else m.set(key,Object.assign({},it))})});
+function shList(){const m=new Map();kShopR().forEach(x=>{const r=kById(x.id);if(!r)return;shItems(r,x.s/r.s,x.sel).forEach(it=>{const key=it.name+"|"+(it.unit||"");const o=m.get(key);if(o){if(o.v!=null&&it.v!=null)o.v+=it.v}else m.set(key,Object.assign({},it))})});
  return[...m.values()]}
-function kShopAdd(){const L=kShopR(),r=kR,i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i].s=kS;else L.push({id:r.id,s:kS});
- const p=players[cur];shItems(r,1).forEach(it=>delete p.shopOk[it.name]);persist();tap();yay();toast(i>=0?"حدّثنا الكميات في المشتريات 🛒":"أضفنا مقادير الطبخة للمشتريات 🛒");kShopBadge()}
+function kSel(){const d=kR._done.i;const sel=Object.keys(d).filter(k=>d[k]).map(Number);return sel.length?sel:null}
+function kShopAdd(){const L=kShopR(),r=kR,sel=kSel(),i=L.findIndex(x=>x.id===r.id),e={id:r.id,s:kS,sel};if(i>=0)L[i]=e;else L.push(e);
+ const p=players[cur];shItems(r,1,sel).forEach(it=>delete p.shopOk[it.name]);persist();tap();yay();
+ toast(sel?`أضفنا ${AR(sel.length)} من المقادير للمشتريات 🛒`:"أضفنا كل مقادير الطبخة للمشتريات 🛒");kShopBadge()}
 function kShopBadge(){const e=$("kshopn");if(!e||cur==null)return;const ok=players[cur].shopOk||{};const n=kShopR().length?shList().filter(x=>!ok[x.name]).length:0;e.textContent=n?AR(n):"";e.style.display=n?"":"none"}
 function kShopOpen(){tap();const L=kShopR(),p=players[cur];
  if(!L.length){modal(`<div style="font-size:54px">🛒</div><h2>قائمة المشتريات فاضية</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">افتحي أي وصفة واكبسي «أضيفي للمشتريات»، ونحن نحسب لكِ شو لازم تشتري.</p><button class="btn" onclick="tap();closeM()">حسنًا</button>`);return}
  const items=shList(),cats=Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c));
  modal(`<h2>🛒 قائمة المشتريات</h2>
- <div class="shr">${L.map(x=>{const r=kById(x.id);return r?`<span>${r.n} <small>(👥 ${AR(x.s)})</small><b onclick="kShopDel('${x.id}')">✕</b></span>`:""}).join("")}</div>
+ <div class="shr">${L.map(x=>{const r=kById(x.id);return r?`<span>${r.n} <small>(👥 ${AR(x.s)}${x.sel?` • ${AR(x.sel.length)} غرض`:""})</small><b onclick="kShopDel('${x.id}')">✕</b></span>`:""}).join("")}</div>
  <div class="shl">${cats.map(c=>`<div class="shg">${SH_CAT[c]}</div>`+items.map(x=>x.cat!==c?"":`<label class="${p.shopOk[x.name]?"ok":""}" onclick="kShopTick('${x.name.replace(/'/g,"")}',event)"><i></i><span>${x.name}${x.v!=null?` <b><bdi>${shFmt(x)}</bdi></b>`:""}</span></label>`).join("")).join("")}
  <p class="shnote">الكميات تقريبية ومجموعة من كل الطبخات. البهارات والزيت بدون كمية، لأنها غالبًا موجودة بالبيت.</p></div>
  <div class="ract shact" style="margin-top:12px"><button class="btn green" onclick="kShopShare()">📤 أرسليها</button><button class="btn white" onclick="kShopClear()">🗑️ مسح القائمة</button></div>

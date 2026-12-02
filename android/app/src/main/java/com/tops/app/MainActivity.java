@@ -1,0 +1,183 @@
+package com.tops.app;
+
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Base64;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.content.FileProvider;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
+import java.io.File;
+import java.io.FileOutputStream;
+
+/**
+ * غلاف بسيط لتطبيق «ألغاز توبس»: كل التطبيق صفحة HTML داخل assets.
+ * الجسر اسمه AppInventor ليبقى متوافقًا مع الصفحة نفسها التي كانت تعمل في Niotron.
+ * الرسائل من الصفحة: url:<رابط> · exit · share:<نص> · shareimg:<id>|<نص>|<base64> · ad:reward
+ */
+public class MainActivity extends ComponentActivity {
+    private WebView web;
+    private String lastMsg = "";
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#2F8CF0"));
+        setContentView(web);
+        hideBars();
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
+        s.setSupportZoom(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                if ("file".equals(u.getScheme())) return false;
+                openUrl(u.toString());
+                return true;
+            }
+        });
+        web.addJavascriptInterface(new Bridge(), "AppInventor");
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                js("window.goBack&&goBack()");
+            }
+        });
+
+        if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void hideBars() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.hide(WindowInsetsCompat.Type.systemBars());
+        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideBars();
+    }
+
+    private void js(String code) {
+        if (web != null) web.post(() -> web.evaluateJavascript(code, null));
+    }
+
+    private void openUrl(String u) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(u));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "لا يوجد تطبيق لفتح الرابط", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void shareText(String t) {
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("text/plain");
+        i.putExtra(Intent.EXTRA_TEXT, t);
+        startActivity(Intent.createChooser(i, "مشاركة"));
+    }
+
+    private void shareImage(String payload) {
+        try {
+            int a = payload.indexOf('|');
+            int b = payload.indexOf('|', a + 1);
+            String id = payload.substring(0, a).replaceAll("[^a-zA-Z0-9_]", "");
+            String msg = payload.substring(a + 1, b);
+            byte[] img = Base64.decode(payload.substring(b + 1), Base64.DEFAULT);
+            File dir = new File(getCacheDir(), "share");
+            dir.mkdirs();
+            File f = new File(dir, "tops_" + (id.isEmpty() ? "card" : id) + ".jpg");
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(img); }
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/jpeg");
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            i.putExtra(Intent.EXTRA_TEXT, msg);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(i, "مشاركة الوصفة"));
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذّرت مشاركة الصورة", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void handle(String m) {
+        if (m == null || m.isEmpty()) return;
+        if (m.startsWith("url:")) openUrl(m.substring(4));
+        else if (m.equals("exit")) finishAndRemoveTask();
+        else if (m.startsWith("shareimg:")) shareImage(m.substring(9));
+        else if (m.startsWith("share:")) shareText(m.substring(6));
+        else if (m.startsWith("ad:")) js("window.adDone&&adDone(0)"); // لا إعلانات في هذه النسخة
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public void setWebViewString(String m) {
+            lastMsg = m == null ? "" : m;
+            final String msg = lastMsg;
+            runOnUiThread(() -> handle(msg));
+        }
+
+        @JavascriptInterface
+        public String getWebViewString() { return lastMsg; }
+    }
+
+    @Override
+    protected void onPause() {
+        js("window.musicPause&&musicPause()");
+        if (web != null) web.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) { web.onResume(); js("window.musicResume&&musicResume()"); }
+        hideBars();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (web != null) web.saveState(out);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) { web.destroy(); web = null; }
+        super.onDestroy();
+    }
+}

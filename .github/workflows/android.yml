@@ -1,0 +1,45 @@
+name: Build Tops app
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.UPLOAD_KEYSTORE_B64 != '' && 'yes' || 'no' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Build test APK
+        run: gradle -p android assembleDebug --no-daemon --stacktrace
+      - name: Build signed release (AAB + APK)
+        if: ${{ env.HAS_KEY == 'yes' }}
+        env:
+          UPLOAD_STORE_PASS: ${{ secrets.UPLOAD_STORE_PASS }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASS: ${{ secrets.UPLOAD_KEY_PASS }}
+        run: |
+          echo "${{ secrets.UPLOAD_KEYSTORE_B64 }}" | base64 -d > $RUNNER_TEMP/upload.keystore
+          export UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.keystore
+          gradle -p android bundleRelease assembleRelease --no-daemon --stacktrace
+      - name: Collect files
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/tops-test.apk
+          if [ -f android/app/build/outputs/bundle/release/app-release.aab ]; then cp android/app/build/outputs/bundle/release/app-release.aab out/tops-play.aab; fi
+          ls -la out
+      - name: Publish download links
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: "تطبيق ألغاز توبس: آخر نسخة"
+          body: "tops-test.apk للتجربة على الموبايل · tops-play.aab للرفع على Google Play"
+          files: out/*
+          make_latest: true

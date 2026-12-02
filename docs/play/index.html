@@ -27,7 +27,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .btn::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:38%;border-radius:13px;background:linear-gradient(#ffffffa8,#ffffff10);pointer-events:none}
 .btn::after{content:"";position:absolute;left:14px;top:9px;width:12px;height:7px;border-radius:50%;background:#fff;opacity:.9;transform:rotate(-20deg);pointer-events:none}
 .btn:active{transform:translateY(2px) scale(.98)}
-.btn.green{background:linear-gradient(#6fd16a,#3aa83a)}.btn.blue{background:linear-gradient(#4fb0ff,#1f8fef)}.btn.white{background:linear-gradient(#fff,#eef2f8);color:var(--navy);-webkit-text-stroke:0}
+.btn.green{background:linear-gradient(#6fd16a,#3aa83a)}.btn.blue{background:linear-gradient(#4fb0ff,#1f8fef)}.btn.white{background:linear-gradient(#fff,#eef2f8);color:var(--navy);-webkit-text-stroke:0;text-shadow:none}
 .btn:disabled{opacity:.45}
 .card{background:#fff;border:2.5px solid var(--navy);border-radius:30px;box-shadow:0 4px 0 #0003}
 /* splash */
@@ -307,7 +307,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .soc .si svg{width:66%;position:relative}.soc button:active .si{transform:scale(.92)}
 .si.yt{background:linear-gradient(#ff6f6f,#e83a3a)}.si.ig{background:linear-gradient(#b770ff,#8a3be0)}.si.sh{background:linear-gradient(#4fb0ff,#1f8fef)}.si.rt{background:linear-gradient(#ffe066,#ffc928)}
 .foot{font-weight:600;font-size:13px;color:#fff;opacity:.9;margin:6px 0 4px}.foot a{text-decoration:underline;cursor:pointer}
-.shs{gap:14px}.shs .si{width:52px;height:52px}.shs button{color:var(--navy);-webkit-text-stroke:0;font-size:13px}
+.shs{gap:14px}.shs .si{width:52px;height:52px}.shs button{color:var(--navy);-webkit-text-stroke:0;text-shadow:none;font-size:13px}
 .si.wa{background:linear-gradient(#5fe07a,#25b347)}.si.tg{background:linear-gradient(#5cc6f5,#229ed9)}.si.fb{background:linear-gradient(#5b8df2,#2f62d8)}.si.cp{background:linear-gradient(#a8b3cc,#76829e)}
 /* مطبخ ماما */
 .momk{width:94%;display:flex;align-items:flex-end;gap:4px;margin:-2px 0 8px;cursor:pointer}
@@ -410,6 +410,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .shl label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1.5px dashed #e1e6f0;font-weight:600;font-size:15px;cursor:pointer}
 .shl label i{width:20px;height:20px;border-radius:6px;border:2px solid var(--navy);flex:none;background:#fff;margin-top:2px}
 .shl label.ok{opacity:.5;text-decoration:line-through}.shl label.ok i{background:var(--green)}
+.btn.white{text-shadow:none!important}
 /* modal & toast */
 .modal{position:absolute;inset:0;background:#0b1233cc;display:none;align-items:center;justify-content:center;z-index:20}
 .modal.on{display:flex}

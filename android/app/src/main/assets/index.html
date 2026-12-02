@@ -1363,7 +1363,7 @@ window.adDone=function(ok){if(!adWait)return;adWait=false;clearTimeout(adT);clos
 function refreshCoins(){const p=players[cur];if($("hco"))$("hco").textContent=AR(p.coins);if(window.curScr==="closet")drawCloset()}
 window.goBack=function(){if($("modal").classList.contains("on")){if(!adWait)closeM();return}
  const s=window.curScr;if(s==="home"&&document.querySelector("#home .hsheet.on")){tap();hSheet();return}if(s==="play"){quitQuiz();return}if(s==="ag"){agQuit();return}if(s==="case"){tap();go("g4");return}
- const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen"}[s]||"exit";
+ const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen",xmod:"home"}[s]||"exit";
  if(up==="exit")aiSend("exit");else{tap();go(up)}};
 /* ===== مطبخ ماما ===== */
 const DISH_IMG=new Set(RECIPES.map(r=>r.id));          // ids that have img/dish_<id>.webp
@@ -1787,6 +1787,6 @@ loadLevels();loadRecipes();
 $("home").addEventListener("scroll",function(){this.querySelector(".top").classList.toggle("stuck",this.scrollTop>6)});
 document.querySelectorAll(".screen").forEach(sc=>{const h=sc.querySelector(":scope > .ghead");if(h)sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})});
 </script>
-<script src="extra.js"></script>
+<script src="extra.js"></script><script src="remote.js"></script>
 </body>
 </html>

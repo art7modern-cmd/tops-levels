@@ -166,3 +166,22 @@
 .madd{white-space:nowrap}
 .ghead .big.stroke{white-space:nowrap}
 @media (max-width:350px){.ghead .big.stroke{font-size:20px!important}.madd{font-size:20px!important;padding:6px 22px}}
+/* ===== قريبًا ✨ ===== */
+.soonbox{width:94%;margin-top:14px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sc{position:relative;border:2.5px solid var(--navy);border-radius:22px;padding:12px 8px 10px;background:var(--g);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 var(--navy);cursor:pointer;overflow:hidden}
+.sc:active{transform:translateY(2px)}
+.sc.lk{filter:saturate(.6)}
+.sc.lk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff14 0 10px,transparent 10px 20px);pointer-events:none}
+.sc .se{font-size:40px;line-height:1.15;filter:drop-shadow(0 3px 0 #0002)}
+.sc b{font-size:17px;font-weight:900;text-shadow:0 2px 0 #0003}
+.sc small{font-size:11.5px;font-weight:700;line-height:1.35;margin-top:2px;opacity:.95}
+.sc .sl{margin-top:7px;background:#162048d9;color:#ffd23c;font-style:normal;font-weight:900;font-size:12px;border-radius:10px;padding:1px 10px}
+.sc .sn{position:absolute;top:6px;left:6px;background:#e8263a;color:#fff;font-style:normal;font-weight:900;font-size:11px;border-radius:8px;padding:0 6px;animation:snp 1.2s infinite}
+@keyframes snp{50%{transform:scale(1.12)}}
+/* ===== ثيم رمضان ===== */
+#thdeco{position:absolute;top:62px;left:0;right:0;height:0;z-index:30;pointer-events:none}
+#thdeco i{position:absolute;top:0;font-style:normal;font-size:26px;transform-origin:50% -34px;animation:thsw 3s ease-in-out infinite}
+#thdeco i::before{content:"";position:absolute;left:50%;top:-34px;height:34px;border-left:1.5px solid #ffd23c}
+@keyframes thsw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!important}

@@ -139,3 +139,30 @@
 .stbox .eqs{fill:#f5d7a1}.stbox g{cursor:pointer}
 .stbox.win{border-color:#6fd16a;box-shadow:0 0 0 4px #6fd16a,inset 0 0 20px #0008}.stbox.no{animation:avshake .4s}
 .sthint{color:#ffe7c2;font-weight:800;font-size:16px;margin:12px 0;min-height:24px;text-align:center}
+
+.stbox{touch-action:none;user-select:none;-webkit-user-select:none}
+.stbox g.drag{opacity:.25}.stbox g.slot.hot rect:first-child{fill:#ffd23c88;stroke:#ffd23c}
+.stghost{position:fixed;display:none;width:62px;height:11px;margin:-6px 0 0 -31px;background:#f5d7a1;border:1px solid #8d6e63;border-radius:4px;z-index:9999;pointer-events:none;box-shadow:0 8px 14px #0007;transform:scale(1.15)}
+.stghost::after{content:"";position:absolute;right:-5px;top:-3px;width:15px;height:15px;border-radius:50%;background:#e8263a}
+.stghost.v{width:11px;height:62px;margin:-31px 0 0 -6px}.stghost.v::after{right:auto;left:-3px;top:-5px}
+
+.agc .agi img{height:52px;width:auto;display:block;margin:0 auto 2px}
+/* الكاسات بالصور */
+.ag-cups{background:#7ab6e8}
+.cuptbl{position:absolute;inset:0;margin:0;height:auto}
+.cup{clip-path:none!important;border-radius:0!important;filter:drop-shadow(0 6px 4px #0005)}
+.cup::before,.cup i{display:none!important}
+.cup.up{transform:translateY(var(--up,-70px))}
+.cupcoin{position:absolute;z-index:1;filter:drop-shadow(0 3px 2px #0006)}
+.cups-h{position:relative;z-index:3}
+.cupmsg{position:absolute;left:0;right:0;text-align:center;margin:0;z-index:4}
+/* الكبريت بالصور */
+.stbox{background:#1a0f0acc!important;border-color:#ffffff40!important;backdrop-filter:blur(2px)}
+.stbox g.held image{filter:drop-shadow(0 0 5px #ffd23c)}
+.stghost{background:center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;width:70px!important;height:12px!important;margin:-6px 0 0 -35px!important;box-shadow:none!important;filter:drop-shadow(0 8px 6px #0007)}
+.stghost::after{display:none}
+.stghost.v{transform:rotate(-90deg) scale(1.15)}
+.cup{background-color:transparent!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important}
+.madd{white-space:nowrap}
+.ghead .big.stroke{white-space:nowrap}
+@media (max-width:350px){.ghead .big.stroke{font-size:20px!important}.madd{font-size:20px!important;padding:6px 22px}}

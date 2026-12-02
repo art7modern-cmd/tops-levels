@@ -65,7 +65,7 @@ function agQuit(){tap();if(!AG){go("arcade");return}
  if(AG.brain){modal(`<h2>نوقف التمرين؟</h2><p style="font-weight:600;color:#6a7395">رح يضيع تقدّم تمرين اليوم.</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">كمّل</button><button class="btn pink" style="flex:1" onclick="closeM();agClear();BR=null;AG=null;go('arcade')">وقّف</button></div>`);return}
  agClear();AG=null;go("arcade")}
 function agEnd(){const g=AG;agClear();if(g.brain){brainNext(g.sc);return}
- const p=agP(),best=p.arc[g.k]||0,nb=g.sc>best;if(nb)p.arc[g.k]=g.sc;const coins=Math.min(25,Math.floor(g.sc/4));p.coins+=coins;persist();refreshCoins();
+ const p=agP(),best=p.arc[g.k]||0,nb=g.sc>best;if(nb&&g.sc>0)window.TWIN=1;if(nb)p.arc[g.k]=g.sc;const coins=Math.min(25,Math.floor(g.sc/4));p.coins+=coins;persist();refreshCoins();
  if(nb&&g.sc>0){yay();confetti()}else tap();
  modal(`<div style="font-size:54px">${g.sc>=best&&g.sc>0?"🏆":"⏰"}</div><h2>${nb&&g.sc>0?"رقم قياسي جديد!":"انتهى الوقت!"}</h2>
  <div class="agres"><div><small>نقاطك</small><b>${AR(g.sc)}</b></div><div><small>أفضل نتيجة</small><b>${AR(Math.max(best,g.sc))}</b></div><div><small>ربحت</small><b>+${AR(coins)} 🪙</b></div></div>

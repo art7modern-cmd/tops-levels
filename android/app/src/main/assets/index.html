@@ -150,7 +150,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .stg:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
 .stg .sn{width:40px;height:40px;border-radius:50%;background:var(--yel);border:2px solid var(--navy);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
 .stg .si{font-size:30px}.stg b{display:block;font-weight:900;font-size:20px}.stg small{font-weight:700;font-size:14px;color:#6a7395}
-.stg .ss{font-size:16px;letter-spacing:-3px;white-space:nowrap}.stg.lock{filter:grayscale(.8);opacity:.75}
+.stg .ss{font-size:16px;letter-spacing:-3px;white-space:nowrap}.stg{position:relative}.stg.lock>*:not(.knew){filter:grayscale(.8);opacity:.75}
 #g1list{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:14px}
 .tbar{width:94%;height:16px;background:#ffffff66;border:2px solid var(--navy);border-radius:10px;overflow:hidden;margin-top:10px}
 #g1t{height:100%;background:var(--green);transition:width .1s linear}#g1t.hot{background:var(--red)}
@@ -384,6 +384,10 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .kopts button{font-family:inherit;font-weight:800;font-size:17px;background:#fff;border:2.5px solid var(--navy);border-radius:16px;padding:12px 6px;cursor:pointer;box-shadow:0 3px 0 #16204833}
 .kopts button:active{transform:translateY(2px)}
 .noads .adx{display:none!important}
+.knew{position:absolute;top:-8px;right:-6px;z-index:2;font-style:normal;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(#ff6a5a,#e8263a);border:2px solid #fff;border-radius:14px;padding:2px 10px 3px;box-shadow:0 3px 8px #e8263a66;transform:rotate(6deg);animation:knew 1.6s ease-in-out infinite}
+.knew.sm{position:relative;top:0;right:0;display:inline-block;font-size:12px;padding:0 8px 1px;margin-inline-start:4px;vertical-align:1px}
+@keyframes knew{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+.knew.sm{animation-name:knews}@keyframes knews{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 /* modal & toast */
 .modal{position:absolute;inset:0;background:#0b1233cc;display:none;align-items:center;justify-content:center;z-index:20}
 .modal.on{display:flex}
@@ -1016,7 +1020,7 @@ function leftTxt(t){const tm=Math.max(1,Math.ceil(Math.max(0,t-Date.now())/6e4))
 function g4State(i){const c=CASES[i],p=players[cur];if(!c.id)return"soon";if(i>0&&!(starsOf("g4:"+CASES[i-1].id)>0))return"prev";if(starsOf("g4:"+c.id)>0)return"open";const u=(p.g4u||{})[c.id];return u&&u>Date.now()?"time":"open"}
 function drawG4(){$("g4list").innerHTML=CASES.map((c,i)=>{const st=g4State(i),open=st==="open";
  const act=open?`startCase(${i})`:st==="time"?`unlockAsk('${c.id}')`:`tap();toast('${st==="prev"?"حلّ اللغز السابق أولًا 🔒":"قريبًا! 🛠️"}')`;
- return`<div class="stg card ${open?"":"lock"} ${st==="time"?"tlock":""}" onclick="${act}"><div class="sn">${AR(i+1)}</div><div class="si">${c.e}</div><div style="flex:1"><b>${c.t}</b><small>${st==="soon"?"قريبًا":st==="time"?`⏳ يُفتح بعد ${leftTxt(players[cur].g4u[c.id])}`:c.lv+(c.remote?" · 🆕":"")}</small></div><div class="ss">${open?starTxt(starsOf("g4:"+c.id)):"🔒"}</div></div>`}).join("")}
+ return`<div class="stg card ${open?"":"lock"} ${st==="time"?"tlock":""}" onclick="${act}"><div class="sn">${AR(i+1)}</div><div class="si">${c.e}</div><div style="flex:1"><b>${c.t}</b><small>${st==="soon"?"قريبًا":st==="time"?`⏳ يُفتح بعد ${leftTxt(players[cur].g4u[c.id])}`:c.lv}</small></div>${c.remote?'<i class="knew">جديد ✨</i>':""}<div class="ss">${open?starTxt(starsOf("g4:"+c.id)):"🔒"}</div></div>`}).join("")}
 function unlockAsk(id){tap();const p=players[cur],c=CASES.find(x=>x.id===id),cost=50;
  modal(`<div style="font-size:54px">${c.e}</div><h2>${c.t}</h2><p style="font-weight:700;margin:6px 0 12px">⏳ يُفتح بعد ${leftTxt(p.g4u[id])}<br><small style="color:#6a7395">لغز جديد كل يوم… أو افتحه الآن!</small></p>
  <button class="btn pink adx" style="width:100%;font-size:19px;margin-bottom:8px" onclick="closeM();unlockNow('${id}')">🎬 افتحه بإعلان</button>
@@ -1280,7 +1284,7 @@ function kCat(c){kC=c;$("kq").value="";kHome();if(c==="fav")$("kgrid").scrollInt
 function kDraw(){const p=kP(),q=$("kq").value.trim();let L=RECIPES;
  if(kC==="fav")L=L.filter(r=>p.kfav.includes(r.id));else if(kC!=="all")L=L.filter(r=>r.c===kC);
  if(q)L=RECIPES.filter(r=>(r.n+r.o+r.ing.map(i=>i[2]).join(" ")).includes(q));
- $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} · ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="kd">🆕</i>':""}</div>`).join("")
+ $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} · ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="knew">جديد ✨</i>':""}</div>`).join("")
  :`<div class="kempty">${kC==="fav"?"لم تحفظي أي وصفة بعد. اكبسي 🤍 داخل أي وصفة لتجديها هنا.":"لم نجد وصفة بهذا الاسم 🤔"}</div>`}
 function kOpen(id,serv){tap();kR=kById(id);kS=serv||kR.s;kR._done={i:{},s:{}};go("recipe");kDrawR();$("recipe").scrollTop=0}
 function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav").textContent=p.kfav.includes(r.id)?"❤️":"🤍";

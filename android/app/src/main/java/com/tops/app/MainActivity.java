@@ -3,6 +3,10 @@ package com.tops.app;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -141,6 +145,15 @@ public class MainActivity extends ComponentActivity {
         else if (m.startsWith("shareimg:")) shareImage(m.substring(9));
         else if (m.startsWith("share:")) shareText(m.substring(6));
         else if (m.startsWith("ad:")) js("window.adDone&&adDone(0)"); // لا إعلانات في هذه النسخة
+        else if (m.equals("notif:on")) notifOn();
+        else if (m.equals("notif:off")) { Notif.prefs(this).edit().putBoolean(Notif.KEY_ON, false).apply(); Notif.cancel(this); }
+    }
+
+    private void notifOn() {
+        Notif.prefs(this).edit().putBoolean(Notif.KEY_ON, true).apply();
+        Notif.schedule(this);
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            ActivityCompat.requestPermissions(this, new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 42);
     }
 
     private class Bridge {
@@ -166,6 +179,8 @@ public class MainActivity extends ComponentActivity {
     protected void onResume() {
         super.onResume();
         if (web != null) { web.onResume(); js("window.musicResume&&musicResume()"); }
+        Notif.prefs(this).edit().putInt(Notif.KEY_DAY, Notif.today()).apply();
+        if (Notif.prefs(this).getBoolean(Notif.KEY_ON, false)) Notif.schedule(this);
         hideBars();
     }
 

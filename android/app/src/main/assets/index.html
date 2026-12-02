@@ -388,6 +388,24 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 .knew.sm{position:relative;top:0;right:0;display:inline-block;font-size:12px;padding:0 8px 1px;margin-inline-start:4px;vertical-align:1px}
 @keyframes knew{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
 .knew.sm{animation-name:knews}@keyframes knews{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.gsub{font-weight:700;color:#6a7395;margin:4px 0 10px}
+.gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+.gd{background:#eef3fb;border:2px solid #d7e0f0;border-radius:12px;padding:4px 0;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.gd small{font-size:10px;font-weight:700;color:#6a7395}.gd b{font-size:15px;font-weight:900}
+.gd.done{background:#dff6e4;border-color:#7fd08e;opacity:.8}.gd.done b:after{content:" ✓"}
+.gd.now{background:linear-gradient(#ffe066,#ffc928);border-color:var(--navy);transform:scale(1.08)}
+.gchest{width:150px;display:block;margin:6px auto 0;cursor:pointer;animation:gbob 1.2s ease-in-out infinite}
+.gchest.open{animation:gpop .5s ease-out}
+@keyframes gbob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.05)}}@keyframes gpop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.gtap{font-weight:800;color:#6a7395;margin:4px 0 0}.gwin{font-size:30px;color:#e8a000;-webkit-text-stroke:1px var(--navy)}
+.kcart{position:relative;font-size:22px}.kcart i{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;border-radius:11px;background:#e8263a;color:#fff;font-style:normal;font-weight:900;font-size:13px;line-height:20px;border:2px solid #fff;padding:0 4px}
+.kshopb{font-size:17px!important;padding:10px!important;border-radius:22px!important;border-width:2px!important;-webkit-text-stroke:2.5px var(--navy)}
+.shl{max-height:52vh;overflow:auto;text-align:right;background:#f6f8fc;border-radius:16px;padding:4px 10px}
+.shact .btn{font-size:16px!important;padding:10px 4px!important}.shl b{font-weight:900;color:#c2410c}
+.shg{font-weight:900;font-size:16px;color:#c2410c;margin:8px 0 2px}
+.shl label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1.5px dashed #e1e6f0;font-weight:600;font-size:15px;cursor:pointer}
+.shl label i{width:20px;height:20px;border-radius:6px;border:2px solid var(--navy);flex:none;background:#fff;margin-top:2px}
+.shl label.ok{opacity:.5;text-decoration:line-through}.shl label.ok i{background:var(--green)}
 /* modal & toast */
 .modal{position:absolute;inset:0;background:#0b1233cc;display:none;align-items:center;justify-content:center;z-index:20}
 .modal.on{display:flex}
@@ -491,7 +509,7 @@ html,body{height:100%;font-family:Omnes,system-ui,sans-serif;color:var(--navy);o
 
   <!-- مطبخ ماما -->
   <section id="kitchen" class="screen kscr">
-    <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:30px;flex:1">🍲 مطبخ ماما</div></div>
+    <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:30px;flex:1">🍲 مطبخ ماما</div><button class="kheart kcart" onclick="kShopOpen()">🛒<i id="kshopn"></i></button></div>
     <div class="khero"><div class="kbub" id="kbub"></div><img src="mom_wave.webp" alt=""></div>
     <div class="ktoday card" id="ktoday"></div>
     <div class="krow"><button class="kbtn pick" onclick="kPick()"><img src="ki_pick.webp" alt="">ساعديني أختار</button><button class="kbtn fav" onclick="tap();kCat('fav')"><img src="ki_book.webp" alt="">وصفاتي ❤️</button></div>
@@ -634,11 +652,12 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";
-  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
+  $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();if(!maybeGift())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%"}
 function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row">الأصوات<div class="sw ${opts.sound?"on":""}" onclick="opts.sound=!opts.sound;this.classList.toggle('on');persist();tap()"></div></div>
   <div class="row">الموسيقى<div class="sw ${opts.music?"on":""}" onclick="opts.music=!opts.music;this.classList.toggle('on');persist();tap();musicSet()"></div></div>
   <div class="row vrow">🔈<input type="range" min="0" max="100" step="5" value="${opts.mvol??25}" oninput="opts.mvol=+this.value;BGM.volume=opts.mvol/100;if(opts.music)musicStart()" onchange="persist()">🔊</div>
+  ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div>`:""}
   <div class="row" style="cursor:pointer" onclick="closeM();go('who')">تغيير اللاعب<span>👥</span></div>
   <div class="row" style="border:0;cursor:pointer" onclick="tap();privacy()">سياسة الخصوصية<span>🔒</span></div>
   <button class="btn" style="margin-top:14px" onclick="tap();closeM()">حسنًا</button>`)}
@@ -1276,7 +1295,7 @@ function kQty(q,u,k){if(!q)return"";let v=q*k;
  if(["حبة","فص","رغيف","عود","ورقة","حزمة","علبة"].includes(u))v=Math.max(.5,Math.round(v*2)/2);
  else if(u==="م.ك"||u==="م.ص")v=v>=1?Math.round(v*2)/2:Math.max(.25,Math.round(v*4)/4);
  const U=UNITS[u]||u;return`<bdi>${kFrac(v)}</bdi> ${v>=3&&v<=10&&v===Math.floor(v)&&PL[U]?PL[U]:U}`}
-function kHome(){const r=kToday();$("kbub").textContent=MOM_HI[dayN()%MOM_HI.length];
+function kHome(){kShopBadge();const r=kToday();$("kbub").textContent=MOM_HI[dayN()%MOM_HI.length];
  $("ktoday").innerHTML=`<div class="kt-l">${kPic(r,"ktpic")}</div><div class="kt-r"><span class="ktag"><img src="ki_today.webp" alt="">طبخة اليوم</span><b>${r.n}</b><small>📍 ${r.o} · ⏱ ${kTime(r.t)} · 👥 ${AR(r.s)}</small><button class="btn green" onclick="kOpen('${r.id}')">افتحي الوصفة ◀</button></div>`;
  $("kcats").innerHTML=[["all","الكل",""],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[0],`<img src="ki_${k}.webp" alt="">`])].map(c=>`<button class="${kC===c[0]?"on":""}" onclick="tap();kCat('${c[0]}')">${c[2]}${c[1]}</button>`).join("");
  kDraw()}
@@ -1292,6 +1311,7 @@ function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav
  <div class="rserv card"><b>👥 عدد الأشخاص</b><div class="rsv"><button onclick="kServ(1)">+</button><span><bdi>${AR(kS)}</bdi></span><button onclick="kServ(-1)">−</button></div></div>
  ${kS!==r.s?`<div class="rnote">ⓘ عدّلنا المقادير لـ${AR(kS)} أشخاص. الأرقام المكتوبة داخل الخطوات هي للكمية الأصلية (${AR(r.s)} أشخاص)، وقد يحتاج الطبخ وقتًا أطول قليلًا مع الكميات الكبيرة.</div>`:""}
  <h3 class="rh">🧺 المقادير</h3><div class="ring card">${r.ing.map((g,i)=>`<label class="${r._done.i[i]?"ok":""}" onclick="kChk('i',${i},event)"><i></i><span>${g[0]?`<b>${kQty(g[0],g[1],k)}</b> `:""}${g[2]}${g[0]?"":` <em>(حسب الرغبة)</em>`}</span></label>`).join("")}</div>
+ <button class="btn kshopb" onclick="kShopAdd()">🛒 أضيفي المقادير للمشتريات</button>
  <h3 class="rh">👩‍🍳 طريقة التحضير</h3><div class="rsteps">${r.st.map((x,i)=>`<div class="rstep card ${r._done.s[i]?"ok":""}"><span class="rn" onclick="kChk('s',${i},event)">${r._done.s[i]?"✓":AR(i+1)}</span><p onclick="kChk('s',${i},event)">${x[0]}</p>${x[1]?`<button class="rtm" onclick="kTimer(${i})">⏱ مؤقّت ${kTime(x[1])}</button>`:""}</div>`).join("")}</div>
  <div class="rtip card"><img src="mom_head.webp" alt=""><div><b>نصيحة ماما 💡</b><p>${r.tip}</p></div></div>
  <div class="ract"><button class="btn blue" onclick="kShareCard()">📤 شاركي الوصفة</button><button class="btn green" onclick="kDone()">${p.kdone[r.id]?"✅ طبختها":"طبختها! ✅"}</button></div>`}
@@ -1380,6 +1400,43 @@ function privacy(){const S=[["ما الذي نحفظه؟","أسماء اللاع
 ["الأطفال","التطبيق مناسب للعائلة، ولا نجمع عمدًا أي معلومات شخصية من الأطفال."],
 ["حذف البيانات","احذف أي لاعب من شاشة اختيار اللاعب، أو احذف كل شيء بإلغاء تثبيت التطبيق."]];
  modal(`<h2>🔒 سياسة الخصوصية</h2><div class="pvc">${S.map(x=>`<b>${x[0]}</b><p>${x[1]}</p>`).join("")}<small>آخر تحديث: ١ ديسمبر ٢٠٢٦ · Tops World</small></div><button class="btn" style="margin-top:12px" onclick="tap();closeM()">حسنًا</button>`)}
+/* ===== هدية يومية 🎁 ===== */
+const GIFT=[10,15,20,25,30,40,60];
+function giftState(){const p=players[cur],d=dayN();if(p.gDay===d)return null;const st=p.gDay===d-1?((p.gSt||0)%7)+1:1;return{st,coins:GIFT[st-1]}}
+function maybeGift(){if(cur==null)return false;const g=giftState();if(!g)return false;setTimeout(()=>showGift(g),600);return true}
+function showGift(g){g=g||giftState();if(!g)return;
+ const days=GIFT.map((c,i)=>`<div class="gd ${i+1<g.st?"done":i+1===g.st?"now":""}"><small>${i===6?"🌟":"يوم "+AR(i+1)}</small><b>${AR(c)}</b></div>`).join("");
+ modal(`<h2>🎁 هديتك اليومية</h2><p class="gsub">${g.st>1?`${AR(g.st)} أيام ورا بعض! 🔥 لا تقطع السلسلة`:"افتح التطبيق كل يوم لتكبر هديتك!"}</p>
+ <div class="gdays">${days}</div><img id="gchest" class="gchest" src="chest.webp" alt="" onclick="claimGift()"><p class="gtap">اكبس على الصندوق 👆</p>`)}
+function claimGift(){const g=giftState();if(!g)return;const p=players[cur];p.gDay=dayN();p.gSt=g.st;p.coins+=g.coins;persist();refreshCoins();
+ const c=$("gchest");if(c){c.src="chest_open.webp";c.classList.add("open");c.onclick=null}
+ yay();confetti();document.querySelector(".gtap").innerHTML=`<b class="gwin">+${AR(g.coins)} 🪙</b>`;
+ setTimeout(()=>{closeM();if(inApp()&&!opts.notifAsked)notifAskOnce();else maybeMsg()},1600)}
+
+/* ===== الإشعارات 🔔 (داخل تطبيق أندرويد فقط) ===== */
+const inApp=()=>!!(window.AppInventor&&window.AppInventor.setWebViewString);
+function notifSet(on){opts.notif=on;persist();aiSend(on?"notif:on":"notif:off")}
+function notifAskOnce(){if(!inApp()||opts.notifAsked)return;opts.notifAsked=1;persist();
+ modal(`<div style="font-size:54px">🔔</div><h2>نذكّرك كل يوم؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">إشعار لطيف مرة باليوم: لغز جديد، طبخة اليوم، وهديتك اليومية 🎁</p>
+ <button class="btn green" style="width:100%" onclick="closeM();notifSet(true);tap()">نعم، ذكّرني 👍</button><button class="btn white" style="width:100%;margin-top:8px" onclick="closeM();notifSet(false);tap()">لاحقًا</button>`)}
+
+/* ===== قائمة المشتريات 🛒 ===== */
+const kShop=()=>{const p=players[cur];p.shop=p.shop||[];return p.shop};
+function kShopAdd(){const r=kR,k=kS/r.s,L=kShop(),strip=h=>h.replace(/<[^>]+>/g,"");let n=0;
+ r.ing.forEach(g=>{if(/^ماء/.test(g[2])&&!/ورد|زهر/.test(g[2]))return;const q=g[0]?strip(kQty(g[0],g[1],k)):"",t=g[2];if(!L.some(x=>x.r===r.n&&x.t===t)){L.push({q,t,r:r.n,ok:0});n++}});
+ persist();tap();yay();toast(n?`أضفنا ${AR(n)} أغراض للمشتريات 🛒`:"موجودة بالقائمة من قبل 👍");kShopBadge()}
+function kShopBadge(){const e=$("kshopn");if(!e||cur==null)return;const n=kShop().filter(x=>!x.ok).length;e.textContent=n?AR(n):"";e.style.display=n?"":"none"}
+function kShopOpen(){tap();const L=kShop();
+ if(!L.length){modal(`<div style="font-size:54px">🛒</div><h2>قائمة المشتريات فاضية</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">افتحي أي وصفة واكبسي «أضيفي للمشتريات» لتتجمّع المقادير هنا.</p><button class="btn" onclick="tap();closeM()">حسنًا</button>`);return}
+ const groups=[...new Set(L.map(x=>x.r))];
+ modal(`<h2>🛒 قائمة المشتريات</h2><div class="shl">${groups.map(g=>`<div class="shg">${g}</div>`+L.map((x,i)=>x.r!==g?"":`<label class="${x.ok?"ok":""}" onclick="kShopTick(${i},event)"><i></i><span>${x.q?`<b><bdi>${x.q}</bdi></b> `:""}${x.t}</span></label>`).join("")).join("")}</div>
+ <div class="ract shact" style="margin-top:12px"><button class="btn green" onclick="kShopShare()">📤 أرسليها</button><button class="btn white" onclick="kShopClear()">🧹 مسح المشترى</button></div>
+ <button class="btn white" style="margin-top:8px;font-size:16px;padding:5px 18px" onclick="tap();closeM()">إغلاق</button>`)}
+function kShopTick(i,e){e&&e.preventDefault();const L=kShop();L[i].ok=L[i].ok?0:1;persist();tap();const y=document.querySelector(".shl").scrollTop;kShopOpen();document.querySelector(".shl").scrollTop=y;kShopBadge()}
+function kShopClear(){const p=players[cur];const n=p.shop.length;p.shop=p.shop.filter(x=>!x.ok);persist();toast(n===p.shop.length?"علّمي على الأغراض اللي اشتريتيها أولًا ✔️":"مسحنا الأغراض المشتراة 🧹");kShopBadge();if(p.shop.length)kShopOpen();else closeM()}
+function kShopShare(){const L=kShop().filter(x=>!x.ok);if(!L.length){toast("اشتريتي كل شي! 👏");return}
+ const groups=[...new Set(L.map(x=>x.r))];closeM();
+ shareText("🛒 قائمة المشتريات\n\n"+groups.map(g=>"🍲 "+g+":\n"+L.filter(x=>x.r===g).map(x=>"▫️ "+(x.q?x.q+" ":"")+x.t).join("\n")).join("\n\n"))}
 const LINKS={yt:"https://www.youtube.com/@Topstobe",ig:"https://www.instagram.com/topstobe",privacy:"https://github.com/art7modern-cmd/tops-levels/blob/main/privacy.md"};
 function openUrl(u){tap();if(aiSend("url:"+u))return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function shareApp(){shareText("🧩 جرّب تطبيق «ألغاز توبس»: ألغاز وتحدّيات لكل العيلة!")}

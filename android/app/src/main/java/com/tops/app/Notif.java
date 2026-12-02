@@ -1,0 +1,75 @@
+package com.tops.app;
+
+import android.app.AlarmManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
+import java.util.Calendar;
+
+/** تذكير يومي لطيف الساعة ٦ مساءً، فقط إذا لم يُفتح التطبيق في ذلك اليوم. */
+public class Notif extends BroadcastReceiver {
+    static final String PREF = "tops", KEY_ON = "notif_on", KEY_DAY = "last_open_day", CH = "daily";
+    static final String[] MSG = {
+            "لغز جديد بانتظارك 🕵️ تقدر تحلّه؟",
+            "هديتك اليومية جاهزة 🎁 لا تقطع السلسلة!",
+            "ماما تسأل: شو طابخين اليوم؟ 🍲",
+            "تحدٍّ جديد لعقلك 🧠 العب الآن!",
+            "طبخة اليوم بانتظارك في مطبخ ماما 👩‍🍳"
+    };
+
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREF, Context.MODE_PRIVATE); }
+    static int today() { Calendar k = Calendar.getInstance(); return k.get(Calendar.YEAR) * 1000 + k.get(Calendar.DAY_OF_YEAR); }
+
+    static PendingIntent pi(Context c) {
+        Intent i = new Intent(c, Notif.class).setAction("com.tops.app.DAILY");
+        return PendingIntent.getBroadcast(c, 7, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    static void schedule(Context c) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Calendar t = Calendar.getInstance();
+        t.set(Calendar.HOUR_OF_DAY, 18); t.set(Calendar.MINUTE, 0); t.set(Calendar.SECOND, 0);
+        if (t.getTimeInMillis() <= System.currentTimeMillis()) t.add(Calendar.DAY_OF_YEAR, 1);
+        am.setInexactRepeating(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi(c));
+    }
+
+    static void cancel(Context c) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am != null) am.cancel(pi(c));
+    }
+
+    @Override
+    public void onReceive(Context c, Intent intent) {
+        String a = intent.getAction();
+        SharedPreferences p = prefs(c);
+        if (!p.getBoolean(KEY_ON, false)) return;
+        if (Intent.ACTION_BOOT_COMPLETED.equals(a) || "android.intent.action.MY_PACKAGE_REPLACED".equals(a)) { schedule(c); return; }
+        if (p.getInt(KEY_DAY, 0) == today()) return; // لعب اليوم، لا داعي للتذكير
+        if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return;
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            if (nm != null) nm.createNotificationChannel(new NotificationChannel(CH, "تذكير يومي", NotificationManager.IMPORTANCE_DEFAULT));
+        }
+        Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent op = PendingIntent.getActivity(c, 8, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String msg = MSG[(today() % 1000) % MSG.length];
+        NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
+                .setSmallIcon(R.drawable.ic_notif)
+                .setColor(0xFF2F8CF0)
+                .setContentTitle("ألغاز توبس")
+                .setContentText(msg)
+                .setContentIntent(op)
+                .setAutoCancel(true);
+        try { NotificationManagerCompat.from(c).notify(1, b.build()); } catch (SecurityException ignored) { }
+    }
+}

@@ -50,13 +50,13 @@ function drawArcade(){const p=agP();
 
 /* ---------- محرّك اللعب ---------- */
 let AG=null;
-function agStart(k,opt){tap();opt=opt||{};const g=GAMES[k];AG={k,sc:0,t:opt.t||g.t,left:opt.t||g.t,brain:opt.brain,end:0,timers:[],raf:0,stop:false};
+function agStart(k,opt){tap();opt=opt||{};const g=GAMES[k];if(opt.brain&&window.tlPeek){tlLast=0;setTimeout(()=>tlPeek("idea",`يلا! ${g.e} ${g.n}`,1900),150)}AG={k,sc:0,t:opt.t||g.t,left:opt.t||g.t,brain:opt.brain,end:0,timers:[],raf:0,stop:false};
  go("ag");$("agT").textContent=g.e+" "+g.n;$("agS").textContent="٠";$("agA").innerHTML="";$("agA").className="agA ag-"+k;$("agA").style.background="";
  const startPlay=()=>{AG.end=Date.now()+AG.t*1000;agTick();GPLAY[k]($("agA"))};
  agCount(startPlay)}
 function agCount(fn){const a=$("agA");let n=3;a.innerHTML=`<div class="agcd">٣</div>`;const iv=setInterval(()=>{n--;if(!AG||AG.stop){clearInterval(iv);return}
  if(n>0){a.querySelector(".agcd").textContent=AR(n);tap()}else{clearInterval(iv);a.innerHTML="";yay();fn()}},650);tap()}
-function agTick(){if(!AG||AG.stop)return;const left=Math.max(0,AG.end-Date.now());AG.left=left/1000;$("agTB").style.width=(left/(AG.t*1000)*100)+"%";$("agTB").classList.toggle("low",left<8000);
+function agTick(){if(!AG||AG.stop)return;const left=Math.max(0,AG.end-Date.now());if(!AG.pk10&&left<10000&&left>2000&&AG.t>=40&&window.tlPeek){AG.pk10=1;tlPeek("hurry",tlPick(["بسرعة! ⏰ آخر ١٠ ثواني","يلا يلا! ⏳"]),1800)}AG.left=left/1000;$("agTB").style.width=(left/(AG.t*1000)*100)+"%";$("agTB").classList.toggle("low",left<8000);
  if(left<=0){agEnd();return}AG.raf=requestAnimationFrame(agTick)}
 function agAdd(n){if(!AG||AG.stop)return;AG.sc=Math.max(0,Math.round(AG.sc+n));$("agS").textContent=AR(AG.sc);const s=$("agS");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}
 function agFx(x,y,txt,cl){const a=$("agA"),f=document.createElement("div");f.className="agfx "+(cl||"");f.textContent=txt;f.style.left=x+"px";f.style.top=y+"px";a.appendChild(f);setTimeout(()=>f.remove(),800)}
@@ -64,7 +64,7 @@ function agClear(){if(!AG)return;AG.stop=true;cancelAnimationFrame(AG.raf);cance
 function agQuit(){tap();if(!AG){go("arcade");return}
  if(AG.brain){modal(`<h2>نوقف التمرين؟</h2><p style="font-weight:600;color:#6a7395">رح يضيع تقدّم تمرين اليوم.</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn white" style="flex:1" onclick="tap();closeM()">كمّل</button><button class="btn pink" style="flex:1" onclick="closeM();agClear();BR=null;AG=null;go('arcade')">وقّف</button></div>`);return}
  agClear();AG=null;go("arcade")}
-function agEnd(){const g=AG;agClear();if(g.brain){brainNext(g.sc);return}
+function agEnd(){const g=AG;agClear();window.tlHide&&tlHide();if(g.brain){brainNext(g.sc);return}
  const p=agP(),best=p.arc[g.k]||0,nb=g.sc>best;if(nb&&g.sc>0)window.TWIN=1;if(nb)p.arc[g.k]=g.sc;const coins=Math.min(25,Math.floor(g.sc/4));p.coins+=coins;persist();refreshCoins();
  if(nb&&g.sc>0){yay();confetti()}else tap();
  modal(`<div style="font-size:54px">${g.sc>=best&&g.sc>0?"🏆":"⏰"}</div><h2>${nb&&g.sc>0?"رقم قياسي جديد!":"انتهى الوقت!"}</h2>
@@ -294,6 +294,7 @@ GPLAY.sticks=function(A){let solved=0;
      if(far){if(tgt){const [jj,kk]=tgt.dataset.k.split(":");place(+jj,kk)}else{hold=null;draw()}}else if(was){hold=null;draw()}};
     document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)}));
    A.querySelectorAll("g.slot").forEach(g=>g.addEventListener("pointerdown",()=>{if(!hold||(!AG||AG.stop))return;const [jj,kk]=g.dataset.k.split(":");place(+jj,kk)}))};
+  {const mine=cells;AG.timers.push(setTimeout(()=>{if(AG&&!AG.stop&&cells===mine&&!moved&&window.tlPeek)tlPeek("idea","جرّب غير عود… أو اكبس «غيرها» 💡",2400)},30000))}
   window.stReset=()=>{tap();cells=start.map(x=>({t:x.t,s:x.s.slice()}));hold=null;moved=false;draw()};
   window.stSkip=()=>{tap();AG.end-=10000;play()};
   draw()};

@@ -87,7 +87,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .gear:active,.xbtn:active,.back:active,.hintb:active{transform:scale(.9)}
 .greet{display:flex;align-items:flex-end;width:94%;margin-top:8px;gap:6px}
 .greet img{height:100px;flex:none}
-.bubble{position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:24px;padding:8px 14px;font-weight:900;font-size:18px;margin-bottom:36px;line-height:1.4}
+.bubble{transition:opacity .25s;position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:24px;padding:8px 14px;font-weight:900;font-size:18px;margin-bottom:36px;line-height:1.4}
 .bubble:after{content:"";position:absolute;right:-13px;bottom:14px;border:7px solid transparent;border-left-color:var(--navy)}
 .games{width:94%;display:flex;flex-direction:column;gap:13px;margin-top:10px}
 .game{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:28px;border:2.5px solid var(--navy);box-shadow:0 4px 0 var(--navy);cursor:pointer;color:#fff;position:relative;overflow:hidden}
@@ -459,6 +459,9 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 #tlpk.on{transform:none;opacity:1}
 #tlpk .tlpb{position:absolute;top:-6px;width:max-content;max-width:min(190px,calc(100vw - 120px));background:#fff;border:2.5px solid var(--navy);border-radius:16px;padding:6px 11px;font-weight:900;font-size:15px;line-height:1.35;color:var(--navy);box-shadow:0 3px 0 #16204833}
 #tlpk.s-r .tlpb{right:calc(100% - 14px)}#tlpk.s-l .tlpb,#tlpk.s-b .tlpb{left:calc(100% - 14px)}
+
+#home .greet .bubble{max-width:calc(100% - 118px)}
+#home .nm b{white-space:nowrap}@media (max-width:340px){#home .chip{font-size:15px;padding:2px 8px}}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -730,7 +733,11 @@ function tlPeek(pose,text,ms){if(Date.now()-tlLast<7000)return false;tlLast=Date
  void pk.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>pk.classList.add("on")));
  tlHt=setTimeout(tlHide,ms||2600);return true}
 function tlHide(){const pk=$("tlpk");if(pk)pk.classList.remove("on")}
-function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
+let hRot=0;setInterval(()=>{const e=$("hello");if(!e||window.curScr!=="home"||cur==null||!players[cur]||$("modal").classList.contains("on"))return;const p=players[cur],nm=`<span style="color:var(--blue)">${esc(p.name)}</span>`,h=new Date().getHours(),lg=($("lgM")||{}).textContent||"";
+ const L=[`${h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير"} يا ${nm}!<br>ماذا تريد أن تلعب اليوم؟`,"جرّب «ألغاز عيلتنا»… جدّو ناطرك 🕵️","كل يوم في هدية جديدة 🎁 لا تنساها!","شو رأيك بتمرين العقل؟ 🧠 اعرف عمر عقلك","العب كل يوم لتطلع بالدوري 🏆","عندك ألعاب سريعة جديدة 🎮 الكاسات والكبريت!",`يلا يا ${nm}… بدي شوفك بالمركز الأول 😎`];
+ if(/يسبقك/.test(lg))L.push(lg.replace(/[💨😏]/g,"").trim()+" 😏");
+ hRot=(hRot+1)%L.length;e.style.opacity=0;setTimeout(()=>{e.innerHTML=L[hRot];e.style.opacity=1},250)},9000);
+function drawHome(){hRot=0;if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
   const h=new Date().getHours(),msg=h<12?"صباح الخير":h<18?"أهلاً":"مساء الخير";
   $("hello").innerHTML=`${msg} يا <span style="color:var(--blue)">${esc(p.name)}</span>!<br>ماذا تريد أن تلعب اليوم؟`;drawCard();if(!maybeGift()&&!maybeRate())maybeMsg();$("g1bar").style.width=[0,1,2].reduce((a,i)=>a+starsOf("g1:"+i),0)/9*100+"%";$("g2bar").style.width=PATH.reduce((a,_,i)=>a+starsOf("g2:"+i),0)/36*100+"%";$("g3bar").style.width=G3ORD.reduce((a,k)=>a+starsOf("g3:"+k),0)/21*100+"%";$("g4bar").style.width=CASES.filter(c=>c.id).reduce((a,c)=>a+starsOf("g4:"+c.id),0)/6*100+"%";hUpd();tlHome()}
@@ -1130,7 +1137,7 @@ function unlockAsk(id){tap();const p=players[cur],c=CASES.find(x=>x.id===id),cos
 function openLevel(id){const p=players[cur];p.g4u=p.g4u||{};p.g4u[id]=0;persist();yay();confetti();toast("فُتح اللغز! 🔓");if(window.curScr==="g4")drawG4()}
 function unlockCoins(id,c){const p=players[cur];if(p.coins<c)return;p.coins-=c;closeM();openLevel(id)}
 function unlockNow(id){watchAd(()=>openLevel(id))}
-function startCase(i){tap();const c=CASES[i];C={i,c,hints:0,inv:[],sel:null,s:{},t0:Date.now()};{const cc=C;setTimeout(()=>{if(C===cc&&window.curScr==="case"&&!C.hints)tlPeek("case","فتّش بكل زاوية… والتلميح موجود 🔍",2800)},45000)}go("case");$("ctitle").textContent=c.e+" "+c.t;
+function startCase(i){tap();const c=CASES[i];C={i,c,hints:0,inv:[],sel:null,s:{},t0:Date.now()};setTimeout(()=>{if(window.curScr==="case"){tlLast=0;tlPeek("case",tlPick(["يلا نفتّش! 🔍","فتّش منيح… السر هون 🕵️","ركّز… كل شي ممكن يكون دليل 🔍"]),2400)}},700);{const cc=C;setTimeout(()=>{if(C===cc&&window.curScr==="case"&&!C.hints)tlPeek("case","فتّش بكل زاوية… والتلميح موجود 🔍",2800)},45000)}go("case");$("ctitle").textContent=c.e+" "+c.t;
  const r=$("croot");r.querySelectorAll(".dark,.ov,.spot").forEach(x=>x.remove());r.onpointerdown=null;r.style.background=`linear-gradient(${c.top} 50%,${c.bot} 50%)`;
  const sc=$("scene");sc.innerHTML="";drawInv();caseLayout();BUILD[c.id](sc)}
 function caseLayout(){const r=$("croot"),W=r.clientWidth,H=r.clientHeight,cb=document.querySelector(".cbot"),bh=cb?cb.offsetHeight:150,h=W*16/9,w=W,x=0;let y=(H-bh+12)-h*.95;
@@ -1767,7 +1774,7 @@ function hTime(){if(!pay(10))return;G.left+=10;G.T=Math.max(G.T,G.left);$("hTime
 function quizEnd(){const p=players[cur],key=G.game+":"+G.s,st=ST(),n=G.ok>=9?3:G.ok>=7?2:G.ok>=5?1:0,coins=n*10;tlHide();window.TWIN=n>=2;syncWeek(p);const L0=LV(p.pts).i;
  st[key]=Math.max(st[key]||0,n);p.stars+=n;p.coins+=coins;p.pts+=G.sc;p.wp+=G.sc;persist();
  $("pplay").style.display="none";$("pres").style.display="";$("play").scrollTop=0;
- $("g1ri").src=n>=2?"tops_wow.webp":"tops.webp";
+ $("g1ri").src=IMGP+"tv_"+(n>=3?"t55":n===2?"happy":n===1?"t02":"sad")+".webp";
  $("g1rs").innerHTML=[0,1,2].map(k=>`<img src="star_${k<n?"on":"off"}.webp" style="animation-delay:${.2+k*.25}s">`).join("");
  $("g1rt").textContent=n===3?"عبقري! 🤩":n===2?"ممتاز! 👏":n===1?"جيد! 👍":"حاول مرة أخرى 💪";
  $("g1rd").innerHTML=`أجبت ${AR(G.ok)} من ${AR(G.Q.length)} صحيحة<br>أطول سلسلة: 🔥 ${AR(G.best)}<br><b style="color:var(--blue);font-size:24px">+${AR(G.sc)} نقطة</b>${coins?`<br>🪙 ${AR(coins)} عملة`:""}`;

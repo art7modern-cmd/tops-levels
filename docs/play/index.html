@@ -165,8 +165,6 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 @keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
 .help{margin-top:14px;font-size:18px;padding:8px 18px;border-radius:18px}
 .fact{width:92%;margin-top:12px;padding:12px 14px;text-align:center;position:relative}
-.fact .tlfc{position:absolute;left:2px;bottom:0;width:84px;pointer-events:none}.fact.tl{padding-left:86px;min-height:96px}
-.fact.tl.b,.fact.tl.g{}
 .fact.g{background:#e6fbef}.fact.b{background:#fff0ee}
 .fact h4{font-weight:900;font-size:21px}.fact p{font-weight:700;font-size:17px;margin:6px 0 10px;line-height:1.5}
 .fact .btn{font-size:21px;padding:8px 30px}
@@ -450,12 +448,17 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .tlg .bubble::before,.tlg .bubble::after{display:none!important}
 .tlg .bubble.fadein{animation:tlfade .3s}@keyframes tlfade{from{opacity:.2}to{opacity:1}}
 @media (max-width:350px){.tlw{width:126px;margin-bottom:-10px}.tlg .bubble{font-size:15px}}
-/* توبس بيطل بالمراحل */
-#tlpk{position:fixed;left:6px;bottom:-9px;z-index:60;pointer-events:none;width:112px;transform:translateY(115%);transition:transform .35s cubic-bezier(.2,1.4,.5,1)}
-#tlpk.on{transform:none}
-#tlpk img{width:100%;display:block;filter:drop-shadow(0 -2px 6px #0003)}
-#tlpk .tlpb{position:absolute;left:100px;bottom:62px;width:max-content;max-width:min(200px,calc(100vw - 130px));background:#fff;border:2.5px solid var(--navy);border-radius:16px;padding:6px 11px;font-weight:900;font-size:15px;line-height:1.35;color:var(--navy);box-shadow:0 3px 0 #16204833}
-#tlpk .tlpb::after{content:"";position:absolute;left:-10px;bottom:12px;border:8px solid transparent;border-right-color:var(--navy);border-left:0}
+/* توبس بيفوت بالمراحل */
+#tlpk{position:fixed;z-index:60;bottom:0;pointer-events:none;opacity:0;transition:transform .6s cubic-bezier(.22,1.25,.36,1),opacity .35s}
+#tlpk img{height:min(200px,27vh);display:block;filter:drop-shadow(0 4px 6px #0004)}
+#tlpk.on img{animation:tlbob 1.4s ease-in-out .6s infinite}@keyframes tlbob{50%{translate:0 -4px}}
+#tlpk.flip img{transform:scaleX(-1)}
+#tlpk.s-r{right:-6px;transform:translateX(115%) rotate(8deg)}
+#tlpk.s-l{left:-6px;transform:translateX(-115%) rotate(-8deg)}
+#tlpk.s-b{left:14px;transform:translateY(110%)}
+#tlpk.on{transform:none;opacity:1}
+#tlpk .tlpb{position:absolute;top:-6px;width:max-content;max-width:min(190px,calc(100vw - 120px));background:#fff;border:2.5px solid var(--navy);border-radius:16px;padding:6px 11px;font-weight:900;font-size:15px;line-height:1.35;color:var(--navy);box-shadow:0 3px 0 #16204833}
+#tlpk.s-r .tlpb{right:calc(100% - 14px)}#tlpk.s-l .tlpb,#tlpk.s-b .tlpb{left:calc(100% - 14px)}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -616,7 +619,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="card qcard"><span class="qcat" id="g1cat"></span><span class="gtype" id="g1ty"></span><span id="g1f"></span><div id="g1q"></div></div>
       <div class="opts" id="g1o"></div>
       <div id="g1w" style="display:none"><div class="slots" id="g1slots"></div><div class="tiles" id="g1tiles"></div></div>
-      <div class="card fact" id="g1fact" style="display:none"><img class="tlfc" id="g1tl" alt=""><h4 id="g1fh"></h4><p id="g1ft"></p><button class="btn" onclick="g1Next()">التالي ◀</button></div>
+      <div class="card fact" id="g1fact" style="display:none"><h4 id="g1fh"></h4><p id="g1ft"></p><button class="btn" onclick="g1Next()">التالي ◀</button></div>
       <div class="helps"><button class="hb" id="hCut" onclick="hCut()"></button><button class="hb" id="hSkip" onclick="hSkip()">⏭️<small>تخطي</small><i>٢٥ 🪙</i></button><button class="hb" id="hTime" onclick="hTime()">⏱️<small>وقت</small><i>١٠ 🪙</i></button></div>
     </div>
     <div id="pres" class="card res" style="display:none">
@@ -695,7 +698,7 @@ function hUpd(){if(cur==null||!players[cur]||!$("hgDot"))return;const p=players[
 
 /* ===== توبس وحالاته ===== */
 const TL={hi:"tl_hi",think:"tl_think",wow:"tl_wow",sleepy:"tl_sleepy",yay:"tl_yay",point:"tl_point",smug:"tl_smug",oops:"tl_oops",idea:"tl_idea",hurry:"tl_hurry"};
-Object.values(TL).forEach(n=>{const i=new Image();i.src=IMGP+n+".webp"});
+["t55","t13","t02","t29","sad","happy","t12","t08","t28","t22"].forEach(n=>{const i=new Image();i.src=IMGP+"tv_"+n+".webp"});
 const tlPick=a=>a[Math.floor(Math.random()*a.length)];
 let tlT=null,tlS=0,tlPose="hi";
 function tlSet(pose,html){const im=$("tlImg"),b=$("hello");if(!im)return;tlPose=pose;im.src=IMGP+TL[pose]+".webp";const w=im.parentNode;w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop");
@@ -719,10 +722,13 @@ document.addEventListener("pointerdown",e=>{if(window.curScr==="home"&&$("tlImg"
  tlHide()},true);
 /* يطل من تحت بالمراحل */
 let tlLast=0,tlHt=null;
-function tlPeek(pose,text,ms,above){if(Date.now()-tlLast<7000)return false;let pk=$("tlpk");
+const TV={yay:["t55","t13"],oops:["t02"],timeout:["t29","sad"],idea:["happy","t12"],hurry:["t08"],think:["t28"],case:["t22"]},TVF={t08:"R",t12:"L",t13:"L",t22:"L",happy:"L"};
+function tlPeek(pose,text,ms){if(Date.now()-tlLast<7000)return false;tlLast=Date.now();let pk=$("tlpk");
  if(!pk){pk=document.createElement("div");pk.id="tlpk";pk.innerHTML=`<div class="tlpb"></div><img alt="">`;document.body.appendChild(pk)}
- let bt=-9;if(above&&above!=="bottom"){const r=above.getBoundingClientRect();bt=innerHeight-r.top-9}tlLast=Date.now();pk.style.bottom=bt+"px";pk.querySelector("img").src=IMGP+TL[pose]+".webp";pk.querySelector(".tlpb").innerHTML=text;requestAnimationFrame(()=>pk.classList.add("on"));
- clearTimeout(tlHt);tlHt=setTimeout(tlHide,ms||2400);return true}
+ const im=tlPick(TV[pose]||TV.idea),side=window.tlSideX||tlPick(["r","l","b"]),want=side==="r"?"L":"R",f=TVF[im];clearTimeout(tlHt);
+ pk.className="s-"+side+(f&&f!==want?" flip":"");pk.querySelector("img").src=IMGP+"tv_"+im+".webp";pk.querySelector(".tlpb").innerHTML=text;
+ void pk.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>pk.classList.add("on")));
+ tlHt=setTimeout(tlHide,ms||2600);return true}
 function tlHide(){const pk=$("tlpk");if(pk)pk.classList.remove("on")}
 function drawHome(){if(cur==null||!players[cur]){go(players.length?"who":"new");return}
   const p=players[cur];$("hav").innerHTML=pav(p.av,p.fr)+`<i class="paint">🎨</i>`;$("hnm").textContent=p.name;$("hnm").style.fontSize=p.name.length>9?"17px":"";$("hlv").textContent=LV(p.pts||0).e+" "+LV(p.pts||0).t;$("hst").textContent=AR(p.stars);$("hco").textContent=AR(p.coins);
@@ -1124,7 +1130,7 @@ function unlockAsk(id){tap();const p=players[cur],c=CASES.find(x=>x.id===id),cos
 function openLevel(id){const p=players[cur];p.g4u=p.g4u||{};p.g4u[id]=0;persist();yay();confetti();toast("فُتح اللغز! 🔓");if(window.curScr==="g4")drawG4()}
 function unlockCoins(id,c){const p=players[cur];if(p.coins<c)return;p.coins-=c;closeM();openLevel(id)}
 function unlockNow(id){watchAd(()=>openLevel(id))}
-function startCase(i){tap();const c=CASES[i];C={i,c,hints:0,inv:[],sel:null,s:{},t0:Date.now()};{const cc=C;setTimeout(()=>{if(C===cc&&window.curScr==="case"&&!C.hints)tlPeek("idea","فتّش بكل زاوية… والتلميح موجود 💡",2800)},45000)}go("case");$("ctitle").textContent=c.e+" "+c.t;
+function startCase(i){tap();const c=CASES[i];C={i,c,hints:0,inv:[],sel:null,s:{},t0:Date.now()};{const cc=C;setTimeout(()=>{if(C===cc&&window.curScr==="case"&&!C.hints)tlPeek("case","فتّش بكل زاوية… والتلميح موجود 🔍",2800)},45000)}go("case");$("ctitle").textContent=c.e+" "+c.t;
  const r=$("croot");r.querySelectorAll(".dark,.ov,.spot").forEach(x=>x.remove());r.onpointerdown=null;r.style.background=`linear-gradient(${c.top} 50%,${c.bot} 50%)`;
  const sc=$("scene");sc.innerHTML="";drawInv();caseLayout();BUILD[c.id](sc)}
 function caseLayout(){const r=$("croot"),W=r.clientWidth,H=r.clientHeight,cb=document.querySelector(".cbot"),bh=cb?cb.offsetHeight:150,h=W*16/9,w=W,x=0;let y=(H-bh+12)-h*.95;
@@ -1709,7 +1715,7 @@ function startStage(game,s){tap();const Q=game==="g1"?g1Make(s):game==="g2"?g2Ma
  G={game,s,Q:Q.slice(0,10),X:Q.slice(10),i:0,sc:0,ok:0,str:0,best:0,pk:{idea:0,hurry:0,wrong:0}};
  $("pres").style.display="none";$("pplay").style.display="flex";go("play");$("play").scrollTop=0;
  $("ptitle").textContent=game==="g1"?"🌍 "+STG[s][1]:game==="g3"?(s==="mix"?"🎲 خليط":`${E3[s][0]} ${E3[s][1]}`):typeof s==="number"?`🧠 المرحلة ${AR(s+1)}`:`${CATS[s][0]} ${CATS[s][1]}`;g1Q()}
-function tlRoom(q){const hb=$("hCut").parentNode,c=q.ty==="w"?$("g1w"):$("g1o");if(!hb||!c)return null;const hr=hb.getBoundingClientRect();if(innerHeight-hr.bottom>=100)return "bottom";return hr.top-c.getBoundingClientRect().bottom>=104?hb:null}
+function tlRoom(q){return "x"}
 function tlQuizTick(q){if(G.lock||!G.pk)return;
  if(!G.pkH&&G.pk.hurry<2&&G.T>=10&&G.left<3.5&&G.left>.8){G.pkH=1;const rm=tlRoom(q);if(rm&&tlPeek("hurry",tlPick(["بسرعة! ⏰","الوقت عم يخلص! 😬","يلا يلا! ⏳"]),1800,rm))G.pk.hurry++}
  else if(!G.pkI&&G.pk.idea<2&&q.ty!=="t"&&G.T-G.left>Math.max(8,G.T*.5)&&G.left>5){G.pkI=1;const rm=tlRoom(q);if(rm&&tlPeek("idea",q.ty==="w"?"محتار؟ 💡 جرّب «حرف» تحت":"محتار؟ 💡 «حذف» بيشيل جوابين",2600,rm))G.pk.idea++}}
@@ -1741,13 +1747,12 @@ function g1Done(good,b){if(G.lock)return;G.lock=1;clearInterval(G.tm);const q=G.
   $("g1slots").querySelectorAll(".slot").forEach(x=>x.classList.add(good?"ok":"rv"));$("g1tiles").querySelectorAll(".tile").forEach(x=>x.disabled=true)}
  else{$("g1o").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add("ok")});if(!good&&b)b.classList.add("no")}
  if(q.hide){$("g1f").textContent=q.big;$("g1f").className=""}
- let msg;if(good){G.str++;G.best=Math.max(G.best,G.str);G.ok++;const sp=Math.ceil(G.left/G.T*10),bonus=G.str>=3?5:0,w=q.ty==="w"?5:0,got=10+sp+bonus+w;G.sc+=got;
+ let msg;if(G.pk){if(good&&(G.str===2||G.str===5))tlPeek("yay",G.str===2?"٣ ورا بعض! 🔥":"ما حدا بيوقفك! 🚀");if(!good){G.pk.wrong++;if(G.pk.wrong===1||G.pk.wrong%3===0)tlPeek(G.left<=0&&!b?"timeout":"oops",G.left<=0&&!b?"خلص الوقت! 😮 الجاية أسرع":tlPick(["ولا يهمك! الجاية إلك 💪","أوبس! 🙈 بتصير","قريبة! جرّب كمان 😉"]))}}if(good){G.str++;G.best=Math.max(G.best,G.str);G.ok++;const sp=Math.ceil(G.left/G.T*10),bonus=G.str>=3?5:0,w=q.ty==="w"?5:0,got=10+sp+bonus+w;G.sc+=got;
   yay();msg=`✅ صحيح! +${AR(got)}${bonus?`&nbsp;&nbsp;🔥 ${AR(G.str)}`:""}`;if(q.ty==="t")msg+=`<br><small style="font-size:16px">${q.why}</small>`}
  else{G.str=0;beep(200,.3,"sawtooth",.08);const ans=q.ty==="t"?q.why:q.rev||`الجواب: ${q.a}`;msg=(b||q.ty==="w"&&G.left>0?"❌ ":"⏰ انتهى الوقت! ")+ans}
  $("g1sc").textContent=AR(G.sc);$("g1st").textContent=AR(G.str);
  $("g1fh").innerHTML=msg;$("g1ft").textContent=q.t?"💡 هل تعلم؟ "+q.t:"";$("g1ft").style.display=q.t?"":"none";
- {const tp=good?(G.str>=3?"yay":tlPick(["yay","smug","hi"])):(G.left<=0&&!b?"wow":"oops");$("g1tl").src=IMGP+TL[tp]+".webp";$("g1tl").style.display="";}
- $("g1fact").className="card fact tl "+(good?"g":"b");$("g1fact").style.display="";["hCut","hSkip","hTime"].forEach(id=>$(id).disabled=true);
+ $("g1fact").className="card fact "+(good?"g":"b");$("g1fact").style.display="";["hCut","hSkip","hTime"].forEach(id=>$(id).disabled=true);
  setTimeout(()=>$("g1fact").scrollIntoView({block:"nearest",behavior:"smooth"}),50)}
 function g1Next(){tap();G.i++;G.i<G.Q.length?g1Q():quizEnd()}
 function pay(c){const p=players[cur];if(G.lock)return false;if(p.coins<c){toast(ADS?"لا تكفي عملاتك 🪙 اربح المزيد من الإعلانات بعد الجولة 🎬":"لا تكفي عملاتك 🪙 اجمع المزيد باللعب 🎮");return false}p.coins-=c;persist();tap();return true}

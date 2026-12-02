@@ -114,3 +114,28 @@
 .pinp button{font-family:inherit;font-weight:900;font-size:26px;aspect-ratio:1.6;border-radius:16px;border:2.5px solid var(--navy);background:linear-gradient(#fff,#e9eef6);cursor:pointer}
 
 .agbtns{display:flex;gap:8px;margin-top:12px}.agbtns .btn{flex:1;font-size:18px!important;padding:10px 4px!important;margin:0!important;width:auto!important}
+
+.agfx.em{font-size:38px;text-shadow:none}
+/* زر المصروف */
+.madd{color:var(--navy)!important;background:linear-gradient(#ffe066,#ffc928)!important;text-shadow:none!important;font-size:24px!important}
+/* الكاسات */
+.ag-cups{background:linear-gradient(#bfe3ff 0 45%,#c98a52 45% 100%)}
+.cups-h{margin-top:12px;font-weight:900;font-size:18px;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:2px 14px}
+.cuptbl{position:relative;width:100%;height:240px;margin-top:70px}
+.cup{position:absolute;top:30px;transition-property:left,transform;transition-timing-function:ease-in-out;z-index:2;background:linear-gradient(90deg,#d8263a,#ff5a6e 40%,#c01f31);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:6px 6px 0 0;cursor:pointer}
+.cup::before{content:"";position:absolute;left:0;right:0;bottom:0;height:14%;background:#fff;opacity:.9}
+.cup i{position:absolute;left:18%;right:18%;top:28%;height:14%;background:#ffffff66;border-radius:8px}
+.cup{transform:translateY(0);transition:left .35s ease-in-out,transform .3s}.cup.up{transform:translateY(-70px)}
+.cupcoin{position:absolute;top:calc(30px + 70px);font-size:36px;z-index:1;transition:left .2s}
+.cupmsg{font-weight:900;font-size:22px;color:#fff;margin-top:20px;text-shadow:2px 2px 0 var(--navy),-2px 2px 0 var(--navy),2px -2px 0 var(--navy),-2px -2px 0 var(--navy)}
+/* عيدان الكبريت */
+.ag-sticks{background:linear-gradient(#5d4037,#3e2723)}
+.ag-sticks .mlvl{margin-top:16px}
+.stbox{width:94%;max-width:440px;background:#2b1d17;border:3px solid #a1887f;border-radius:20px;padding:14px 6px;margin-top:20px;box-shadow:inset 0 0 20px #0008}
+.stbox svg{width:100%;display:block;overflow:visible}
+.stbox g.stk rect:first-child{fill:#f5d7a1;stroke:#8d6e63;stroke-width:1}.stbox g.stk circle{fill:#e8263a}
+.stbox g.held rect:first-child{fill:#fff3b0;filter:drop-shadow(0 0 6px #ffd23c)}.stbox g.held{transform:translateY(-4px)}
+.stbox g.slot rect:first-child{fill:#ffffff14;stroke:#ffd23c99;stroke-width:1.5;stroke-dasharray:4 3}
+.stbox .eqs{fill:#f5d7a1}.stbox g{cursor:pointer}
+.stbox.win{border-color:#6fd16a;box-shadow:0 0 0 4px #6fd16a,inset 0 0 20px #0008}.stbox.no{animation:avshake .4s}
+.sthint{color:#ffe7c2;font-weight:800;font-size:16px;margin:12px 0;min-height:24px;text-align:center}

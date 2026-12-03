@@ -36,7 +36,7 @@
  ],
  "theme": null,
  "css": "",
- "patch": null,
- "patchV": 0,
+ "patch": "patch.js",
+ "patchV": 1,
  "msg": null
 }

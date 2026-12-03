@@ -465,7 +465,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 #home .nm b{white-space:nowrap}@media (max-width:340px){#home .chip{font-size:15px;padding:2px 8px}}
 .gmk{background:linear-gradient(135deg,#6b4a9e,#2a2350)}.gmk h3,.gmk p{color:#fff}
 #mak{background:#141830}
-#home .greet{min-height:142px}#home .greet>img{height:128px}#home .mailb{width:44px;height:44px;font-size:22px}#home .moneyb{top:49px}.makb{top:96px;animation:none;padding:0;width:50px!important;height:50px!important;left:-3px;background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;filter:drop-shadow(0 3px 2px #16204855)}.makb img{width:100%;height:100%;object-fit:contain;display:block}
+#home .greet{min-height:142px}#home .greet>img{height:128px}#home .mailb{width:44px;height:44px;font-size:22px}#home .moneyb{top:49px}.makb{top:98px;padding:3px!important;overflow:visible!important;animation:none}.makb img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:30% 70%;animation:keyt 4s ease-in-out infinite;filter:drop-shadow(0 2px 1px #0003)}@keyframes keyt{0%,70%,100%{transform:rotate(0) scale(1)}76%{transform:rotate(-28deg) scale(1.12)}82%{transform:rotate(14deg) scale(1.08)}88%{transform:rotate(-8deg) scale(1.04)}94%{transform:rotate(0) scale(1)}}.makb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap;background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:0 5px;line-height:1.35}#home .greet{min-height:160px!important}.makb img{width:100%;height:100%;object-fit:contain;display:block}
 #g1o .opt.ok{box-shadow:0 0 0 4px #fff,0 0 0 8px #2fbf4a!important}
 #g1o .opt[disabled]:not(.ok){opacity:.55}
 </style>
@@ -525,7 +525,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="chip"><img src="i_coin.webp" alt=""><span id="hco">0</span></div>
       <div class="gear" onclick="tap();settings()">⚙️</div>
     </div>
-    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button><button class="mailb makb" onclick="tap();openMak()" aria-label="مكتبتي"><img src="mak_icon.webp" alt=""></button></div>
+    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button><button class="mailb makb" onclick="tap();openMak()" aria-label="مكتبتي"><img src="f2_key.webp" alt=""><span>مكتبتي</span></button></div>
     <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
     <div class="card lg" onclick="tap();go('league')">
       <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>

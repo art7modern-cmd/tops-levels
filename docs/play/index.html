@@ -464,6 +464,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 #home .nm b{white-space:nowrap}@media (max-width:340px){#home .chip{font-size:15px;padding:2px 8px}}
 .gmk{background:linear-gradient(135deg,#6b4a9e,#2a2350)}.gmk h3,.gmk p{color:#fff}
 #mak{background:#141830}
+#home .greet{min-height:142px}#home .greet>img{height:128px}#home .mailb{width:44px;height:44px;font-size:22px}#home .moneyb{top:49px}.makb{top:98px;animation:none;padding:3px}.makb img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -521,7 +522,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="chip"><img src="i_coin.webp" alt=""><span id="hco">0</span></div>
       <div class="gear" onclick="tap();settings()">⚙️</div>
     </div>
-    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button></div>
+    <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button><button class="mailb makb" onclick="tap();openMak()" aria-label="مكتبتي"><img src="mak_icon.webp" alt=""></button></div>
     <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
     <div class="card lg" onclick="tap();go('league')">
       <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>
@@ -533,7 +534,6 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game gmk" onclick="tap();openMak()"><div class="ic"><img src="mak_icon.webp" alt="" style="width:100%"></div><div style="flex:1"><h3>مكتبتي</h3><p>قصص، مذكراتي، وخزنة أسراري 🔐</p></div><span class="tag">جديد!</span></div>
       <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">

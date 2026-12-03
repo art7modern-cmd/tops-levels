@@ -13,6 +13,9 @@ import android.os.Bundle;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -38,6 +41,8 @@ import java.io.FileOutputStream;
 public class MainActivity extends ComponentActivity {
     private WebView web;
     private String lastMsg = "";
+    private ValueCallback<Uri[]> pending;
+    private ActivityResultLauncher<Intent> picker;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -58,7 +63,27 @@ public class MainActivity extends ComponentActivity {
         s.setSupportZoom(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        web.setWebChromeClient(new WebChromeClient());
+        picker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), r -> {
+            if (pending == null) return;
+            Uri[] res = null;
+            if (r.getResultCode() == RESULT_OK && r.getData() != null && r.getData().getData() != null)
+                res = new Uri[]{r.getData().getData()};
+            pending.onReceiveValue(res);
+            pending = null;
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (pending != null) pending.onReceiveValue(null);
+                pending = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                try { picker.launch(Intent.createChooser(i, "اختار صورة")); }
+                catch (Exception e) { pending.onReceiveValue(null); pending = null; return false; }
+                return true;
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {

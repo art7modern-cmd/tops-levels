@@ -751,7 +751,7 @@ function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row">الأصوات<div class="sw ${opts.sound?"on":""}" onclick="opts.sound=!opts.sound;this.classList.toggle('on');persist();tap()"></div></div>
   <div class="row">الموسيقى<div class="sw ${opts.music?"on":""}" onclick="opts.music=!opts.music;this.classList.toggle('on');persist();tap();musicSet()"></div></div>
   <div class="row vrow">🔈<input type="range" min="0" max="100" step="5" value="${opts.mvol??25}" oninput="opts.mvol=+this.value;BGM.volume=opts.mvol/100;if(opts.music)musicStart()" onchange="persist()">🔊</div>
-  ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div>`:""}
+  ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div><div class="row" style="cursor:pointer" onclick="tap();notifTest()">جرّب الإشعار<span>🔔</span></div>`:""}
   <div class="row" style="cursor:pointer" onclick="closeM();go('who')">تغيير اللاعب<span>👥</span></div>
   <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Tops.Dev.Apps@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز توبس'))">راسلنا<span>✉️</span></div>
   <div class="row" style="border:0;cursor:pointer" onclick="tap();privacy()">سياسة الخصوصية<span>🔒</span></div>
@@ -1516,6 +1516,7 @@ function claimGift(){const g=giftState();if(!g)return;setTimeout(()=>{if(window.
 /* ===== الإشعارات 🔔 (داخل تطبيق أندرويد فقط) ===== */
 const inApp=()=>!!(window.AppInventor&&window.AppInventor.setWebViewString);
 function notifSet(on){opts.notif=on;persist();aiSend(on?"notif:on":"notif:off")}
+function notifTest(){if(!opts.notif)notifSet(true);aiSend("notif:test");toast("بعد ١٠ ثواني بيوصلك إشعار تجربة 🔔… طلاع من التطبيق إذا بدك")}
 function notifAskOnce(){if(!inApp()||opts.notifAsked)return;opts.notifAsked=1;persist();
  modal(`<div style="font-size:54px">🔔</div><h2>نذكّرك كل يوم؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">إشعار لطيف مرة باليوم: لغز جديد، طبخة اليوم، وهديتك اليومية 🎁</p>
  <button class="btn green" style="width:100%" onclick="closeM();notifSet(true);tap()">نعم، ذكّرني 👍</button><button class="btn white" style="width:100%;margin-top:8px" onclick="closeM();notifSet(false);tap()">لاحقًا</button>`)}

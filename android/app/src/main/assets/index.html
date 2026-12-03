@@ -1793,6 +1793,7 @@ document.querySelectorAll(".screen").forEach(sc=>{const h=sc.querySelector(":sco
 <script src="extra.js"></script><script src="remote.js"></script>
 <section id="mak" class="screen" style="padding:0"><iframe id="makF" title="مكتبتي" style="border:0;width:100%;height:100%;display:block;background:#141830"></iframe></section>
 <script src="maktabati.js"></script>
-<script>function openMak(){const f=$("makF");if(!f.srcdoc&&window.MAK_HTML)f.srcdoc=MAK_HTML;go("mak")}</script>
+<script>let makUid=null;function openMak(){const p=players[cur];if(!p)return;if(!p.mkid){p.mkid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);persist()}
+ const f=$("makF");if(window.MAK_HTML&&(makUid!==p.mkid||!f.srcdoc)){makUid=p.mkid;f.srcdoc=MAK_HTML.replace("<head>",`<head><script>window.MAK_UID=${JSON.stringify(p.mkid)}<\/script>`)}go("mak")}</script>
 </body>
 </html>

@@ -57,7 +57,7 @@ const SALAH=[
  ["السجود","نقول «الله أكبر» ونسجد: الجبهة والأنف واليدان والركبتان وأصابع القدمين على الأرض، ونقول:","سبحانَ ربّيَ الأعلى",6,"ثلاث مرات"],
  ["الجلوس بين السجدتين","نقول «الله أكبر» ونجلس بهدوء، ونقول:","ربِّ اغفرْ لي",7],
  ["السجدة الثانية","نقول «الله أكبر» ونسجد مرة ثانية مثل الأولى.","سبحانَ ربّيَ الأعلى",6,"هكذا أكملنا ركعة كاملة! 🌟 ثم نقوم للركعة التالية ونعيد نفس الخطوات"],
- ["التشهّد","بعد الركعة الثانية نجلس، ونقرأ التحيّات، ونرفع السبّابة فقط.","التحيّاتُ لله…",8,"جدّو أو بابا يعلّمك التحيّات كاملة 🤲"],
+ ["التشهّد","بعد الركعة الثانية نجلس، ونقرأ التحيّات، ونرفع السبّابة فقط.","التحيّاتُ لله…",8,"📖 تعلّم التحيّات كاملة في «جلسة مع جدّو»"],
  ["التسليم يمينًا","في آخر الصلاة نلتفت إلى اليمين ونقول:","السلامُ عليكم ورحمةُ الله",9],
  ["التسليم يسارًا","ثم نلتفت إلى اليسار ونقول:","السلامُ عليكم ورحمةُ الله",10,"تقبّل الله صلاتك! 🤍"]];
 
@@ -76,14 +76,14 @@ function home(){view="home";const d=P().kids;
   <div class="lc" style="--g:linear-gradient(135deg,#4fb3ff,#1f6fd1)" onclick="tap();__kids.lesson('w')"><div class="ic" style="background-image:url(${I("w5")})"></div><div><b class="stroke">الوضوء</b><small>١٠ خطوات سهلة 💧</small></div><span class="ok">${d.w?"⭐":""}</span></div>
   <div class="lc" style="--g:linear-gradient(135deg,#4fc3a1,#1e8c6e)" onclick="tap();__kids.lesson('p')"><div class="ic" style="background-image:url(${I("s6")});background-color:#fdf3e1;background-size:contain"></div><div><b class="stroke">الصلاة</b><small>مع سامي أو لولو 🧎</small></div><span class="ok">${d.p?"⭐":""}</span></div>
   <div class="lc" style="--g:linear-gradient(135deg,#ffb74d,#f08a1c)" onclick="tap();__kids.lesson('q')"><div class="ic" style="background-image:url(${I("j2")});background-size:contain;background-color:#fff8e6"></div><div><b class="stroke">اختبر نفسك</b><small>أسئلة سريعة 🎯</small></div><span class="ok">${d.q?"🏆":""}</span></div>
-  <div class="lc lk" onclick="tap();toast('📖 قريبًا إن شاء الله ✨')"><div class="ic" style="background:#fff;display:grid;place-items:center;font-size:40px">📖</div><div><b class="stroke">قصار السور والأدعية</b><small>قريبًا 🔒</small></div></div>
+  <div class="lc" style="--g:linear-gradient(135deg,#b388ff,#7c4dff)" onclick="tap();__kids.lesson('j')"><div class="ic" style="background-image:url(${I("s7")});background-color:#fdf3e1;background-size:contain"></div><div><b class="stroke">جلسة مع جدّو</b><small>التحيّات وقصار السور والأدعية 📖</small></div><span class="ok">${Object.keys(d.j||{}).length?"⭐"+Object.keys(d.j).length:""}</span></div>
   <div class="tbl">${[["الفجر",2],["الظهر",4],["العصر",4],["المغرب",3],["العشاء",4]].map(([n,k])=>`<div>${n}<b>${k}</b>${k===2?"ركعتان":"ركعات"}</div>`).join("")}</div>
  </div>`;try{B.parentElement.scrollTop=0}catch(e){}}
 
-function lesson(t){if(t==="q")return startQuiz();view=t;step=0;
+function lesson(t,k){if(t==="q")return startQuiz();if(t==="j")return majlis(k);view=t;step=0;
  pre(t==="w"?[1,2,3,4,5,6,7,8,9,10].map(i=>"w"+i):["bg",...[1,2,3,4,5,6,7,8,9,10].map(i=>who+i)]);draw()}
 function draw(){const W=view==="w",L=W?WUDU:SALAH,s=L[step],n=L.length,last=step===n-1;
- let say=s[2],tip=W?(s[3]?`<div class="tip">🔁 ${s[3]}</div>`:"")+(s[4]&&s[4]!==1?`<div class="tip">${s[4]}</div>`:""):(s[4]?`<div class="tip">${s[4]}</div>`:"");
+ let say=s[2],tip=W?(s[3]?`<div class="tip">🔁 ${s[3]}</div>`:"")+(s[4]&&s[4]!==1?`<div class="tip">${s[4]}</div>`:""):(s[4]?`<div class="tip" ${s[4].includes("جلسة")?`style="text-decoration:underline;cursor:pointer" onclick="tap();__kids.lesson('j','tah')"`:""}>${s[4]}</div>`:"");
  const stage=W?`<div class="stage" style="background:#dff1ff"><img src="${I("w"+(step+1))}"><span class="num">${step+1} / ${n}</span></div>`
   :`<div class="stage" style="background-image:url(${I("bg")})"><img class="fig" src="${I(who+s[3])}"><span class="num">${step+1} / ${n}</span></div>`;
  B.innerHTML=`<div class="kd">
@@ -132,6 +132,62 @@ function qEnd(){const z=quiz,n=z.L.length,full=z.ok===n;if(z.ok>=n-1){P().kids.q
   <div class="nav"><button class="btn white" onclick="tap();__kids.home()">رجوع 🏠</button><button class="btn green" onclick="tap();__kids.lesson('q')">🔁 مرة ثانية</button></div></div>`;
  try{full&&confetti()}catch(e){}}
 
-window.__kids={lesson,home,go:go1,ans,who:w=>{who=w;pre([1,2,3,4,5,6,7,8,9,10].map(i=>w+i));draw()}};
-TOPS.section("kids",box=>{B=box;window.__kidsOn=1;hookBack();pre(["j1","j2","w5","s6"]);home()});
+/* ---- جلسة مع جدّو: التحيّات وقصار السور والأدعية ---- */
+const MJ=[
+ {k:"tah",t:"التحيّات",e:"🤲",j:"يا أولاد، هذه التحيّات. نقرؤها ونحن جالسون في آخر الصلاة، وفي الجلسة بعد الركعة الثانية.",
+  l:["التحيّاتُ لله، والصلواتُ والطيّبات،","السلامُ عليكَ أيُّها النبيُّ ورحمةُ اللهِ وبركاتُه،","السلامُ علينا وعلى عبادِ اللهِ الصالحين،","أشهدُ أن لا إلهَ إلا الله،","وأشهدُ أنَّ محمدًا عبدُه ورسولُه."],
+  x:{t:"وفي آخر الصلاة نزيد الصلاة على النبي ﷺ:",l:["اللهمَّ صلِّ على محمدٍ وعلى آلِ محمد،","كما صلّيتَ على إبراهيمَ وعلى آلِ إبراهيم، إنّكَ حميدٌ مجيد.","اللهمَّ بارِكْ على محمدٍ وعلى آلِ محمد،","كما باركتَ على إبراهيمَ وعلى آلِ إبراهيم، إنّكَ حميدٌ مجيد."]}},
+ {k:"fat",t:"الفاتحة",e:"📖",q:1,j:"الفاتحة أعظم سورة في القرآن، ونقرؤها في كل ركعة من الصلاة.",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾","الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾","مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾"]},
+ {k:"ikh",t:"الإخلاص",e:"☝️",q:1,j:"سورة قصيرة جميلة تعلّمنا أنّ الله واحد لا شريك له.",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾","اللَّهُ الصَّمَدُ ﴿٢﴾","لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾"]},
+ {k:"kaw",t:"الكوثر",e:"🌊",q:1,j:"أقصر سورة في القرآن، ثلاث آيات فقط. تحفظونها بسرعة!",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾","فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾","إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾"]},
+ {k:"asr",t:"العصر",e:"⏳",q:1,j:"سورة العصر تعلّمنا أن نعمل الخير، وأن ننصح بعضنا بالحق والصبر.",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","وَالْعَصْرِ ﴿١﴾","إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ﴿٢﴾","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾"]},
+ {k:"fal",t:"الفلق",e:"🌅",q:1,j:"نقرأ الفلق والناس في الصباح والمساء وقبل النوم، فيحفظنا الله.",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾","مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾","وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾","وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾","وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾"]},
+ {k:"nas",t:"الناس",e:"🛡️",q:1,j:"آخر سورة في القرآن. نستعيذ فيها بالله من كل شرّ.",
+  l:["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾","مَلِكِ النَّاسِ ﴿٢﴾","إِلَهِ النَّاسِ ﴿٣﴾","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾","مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾"]},
+ {k:"dua",t:"أدعية يومية",e:"🌙",d:1,j:"وهذه أدعية صغيرة نقولها كل يوم. جرّبوا أن تحفظوا دعاءً كل يوم!",
+  l:[["🍽️ قبل الأكل","بسمِ الله"],["😋 بعد الأكل","الحمدُ للهِ الذي أطعمَني هذا ورزقَنيه من غيرِ حولٍ منّي ولا قوّة"],["😴 قبل النوم","باسمِكَ اللهمَّ أموتُ وأحيا"],["🌞 عند الاستيقاظ","الحمدُ للهِ الذي أحيانا بعدَ ما أماتَنا وإليه النُّشور"],["🚪 عند الخروج من البيت","بسمِ الله، توكّلتُ على الله، ولا حولَ ولا قوّةَ إلا بالله"],["🚿 قبل دخول الحمّام","اللهمَّ إنّي أعوذُ بكَ من الخُبُثِ والخبائث"],["✨ بعد الخروج من الحمّام","غُفرانَك"],["👨‍👩‍👧 للوالدين","ربِّ ارحمْهما كما ربّياني صغيرًا"],["📚 قبل الدرس","ربِّ زِدْني علمًا"]]}];
+let mk="tah",mHide=false;
+function majlis(k){view="j";if(k)mk=k;mHide=false;pre(["bg","mj1","mj2","mj3"]);mDraw()}
+function mDraw(){const T=MJ.find(x=>x.k===mk),got=P().kids.j||{},sc=T.d?"mj3":T.q?"mj2":"mj1";
+ const lines=T.d?T.l.map(([w,t],i)=>`<div class="ml du" data-i="${i}"><small>${w}</small><span>${t}</span></div>`).join("")
+  :T.l.map((t,i)=>`<div class="ml${T.q?" qr":""}" data-i="${i}"><span>${t}</span></div>`).join("")+(T.x?`<p class="mx">${T.x.t}</p>`+T.x.l.map((t,i)=>`<div class="ml" data-i="x${i}"><span>${t}</span></div>`).join(""):"");
+ B.innerHTML=`<div class="kd">
+  <div class="stage mj" style="background-image:url(${I("bg")})">
+   <img class="kl" src="${I("l7")}"><img class="ks" src="${I("s7")}"><img class="jd" src="${I("j1")}"><img class="scene" src="${I(sc)}" onerror="this.remove()">
+  </div>
+  <div class="mchips">${MJ.map(x=>`<button class="${x.k===mk?"on":""}" onclick="tap();__kids.mj('${x.k}')">${x.e} ${x.t}${got[x.k]?" ⭐":""}</button>`).join("")}</div>
+  <div class="jrow"><img src="${I("j1")}" style="width:64px"><div class="bub" style="font-size:16px;margin-bottom:10px">${T.j}</div></div>
+  <div class="card mtext pop ${mHide?"hid":""}"><h3>${T.q?"سورة "+T.t:T.t}</h3>${lines}</div>
+  <div class="nav"><button class="btn white" onclick="tap();__kids.mhide()">${mHide?"👀 أظهر الكل":"🙈 اختبر حفظك"}</button>
+  <button class="btn ${got[mk]?"white":"green"}" onclick="tap();__kids.mgot()">${got[mk]?"⭐ محفوظة":"حفظتها ⭐"}</button></div>
+  ${mHide?`<div class="tip" style="text-align:center">اقرأ من حفظك، ثم المس السطر لترى إن كنت على صواب 👆</div>`:`<div class="tip" style="text-align:center">المس أي سطر لتلوّنه وتقرأ معه 👆</div>`}
+ </div>`;
+ B.querySelectorAll(".ml").forEach(el=>el.onclick=()=>{tap();if(mHide)el.classList.toggle("show");else{B.querySelectorAll(".ml.on").forEach(x=>x!==el&&x.classList.remove("on"));el.classList.toggle("on")}});
+ const c=B.querySelector(".mchips .on");c&&c.scrollIntoView({inline:"center",block:"nearest"})}
+function mgot(){const p=P();p.kids.j=p.kids.j||{};if(p.kids.j[mk]){delete p.kids.j[mk];save();mDraw();return}
+ p.kids.j[mk]=1;save();try{confetti()}catch(e){}toast("⭐ ما شاء الله! جدّو فخور بك");const i=MJ.findIndex(x=>x.k===mk);setTimeout(()=>{if(view==="j"){mDraw()}},300)}
+if(!document.getElementById("kidsCss2")){const st=document.createElement("style");st.id="kidsCss2";st.textContent=`
+.kd .stage.mj{aspect-ratio:16/9;background-size:cover;background-position:center}
+.kd .stage.mj img{position:absolute;inset:auto;bottom:4%;height:auto;object-fit:contain;filter:drop-shadow(0 3px 0 #16204825)}
+.kd .stage.mj .scene{inset:0;bottom:0;width:100%;height:100%;object-fit:cover;filter:none}.kd .stage.mj .kl{left:-2%;width:40%}.kd .stage.mj .ks{left:22%;width:40%}.kd .stage.mj .jd{right:2%;width:34%;max-height:92%}
+.kd .mchips{display:flex;gap:7px;overflow-x:auto;width:100%;padding:2px 2px 6px;scrollbar-width:none}.kd .mchips::-webkit-scrollbar{display:none}
+.kd .mchips button{flex:none;font-family:inherit;font-weight:900;font-size:15px;border:2.5px solid var(--navy);border-radius:16px;padding:6px 12px;background:#fff;color:var(--navy);box-shadow:0 3px 0 var(--navy);cursor:pointer}
+.kd .mchips button.on{background:#ffc928}
+.kd .mtext{text-align:center;padding:12px 10px}
+.kd .ml{border-radius:14px;padding:6px 8px;margin:3px 0;font-weight:800;font-size:19px;line-height:1.9;transition:background .2s,filter .2s;cursor:pointer}
+.kd .ml.qr span{font-size:22px}.kd .ml.on{background:#fff2b3}
+.kd .ml.du{background:#f4f8ff;border:2px solid #c9d3ea;text-align:center;margin:7px 0}.kd .ml.du small{display:block;font-size:14px;color:#1e8c6e;font-weight:900}
+.kd .ml.du.on{background:#fff2b3}
+.kd .mtext.hid .ml span{filter:blur(7px);opacity:.55}.kd .mtext.hid .ml.show span{filter:none;opacity:1}.kd .mtext.hid .ml:not(.show){background:#eef2f8}
+.kd .mx{font-size:15px;font-weight:900;color:#7c4dff;margin:12px 0 2px}
+`;document.head.appendChild(st)}
+
+window.__kids={lesson,home,go:go1,ans,mj:k=>{mk=k;mHide=false;mDraw();try{B.parentElement.scrollTop=0}catch(e){}},mhide:()=>{mHide=!mHide;mDraw()},mgot,who:w=>{who=w;pre([1,2,3,4,5,6,7,8,9,10].map(i=>w+i));draw()}};
+function fixHead(){const sc=document.getElementById("xmod"),h=sc&&sc.querySelector(":scope > .ghead"),t=document.getElementById("xmodT");if(t)t.style.fontSize="30px";if(sc&&h&&!sc.__st){sc.__st=1;sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})}}
+TOPS.section("kids",box=>{B=box;window.__kidsOn=1;hookBack();fixHead();pre(["j1","j2","w5","s6"]);home()});
 })();

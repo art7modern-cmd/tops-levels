@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ألغاز توبس"><meta name="theme-color" content="#2F8CF0">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script>(function(){try{var m=Math.min(screen.width,screen.height);if(m>=600)document.getElementById("vp").setAttribute("content","width=480,user-scalable=no")}catch(e){}})()</script>
 <title>ألغاز توبس — الشكل الجديد (تجربة)</title>
 <style>
 @font-face{font-family:Tops;src:url(BalooBhaijaan2-SemiBold.ttf);font-weight:600}@font-face{font-family:Tops;src:url(BalooBhaijaan2-Bold.ttf);font-weight:700}@font-face{font-family:Tops;src:url(BalooBhaijaan2-ExtraBold.ttf);font-weight:800 900}
@@ -465,6 +466,8 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .gmk{background:linear-gradient(135deg,#6b4a9e,#2a2350)}.gmk h3,.gmk p{color:#fff}
 #mak{background:#141830}
 #home .greet{min-height:142px}#home .greet>img{height:128px}#home .mailb{width:44px;height:44px;font-size:22px}#home .moneyb{top:49px}.makb{top:96px;animation:none;padding:0;width:50px!important;height:50px!important;left:-3px;background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important;filter:drop-shadow(0 3px 2px #16204855)}.makb img{width:100%;height:100%;object-fit:contain;display:block}
+#g1o .opt.ok{box-shadow:0 0 0 4px #fff,0 0 0 8px #2fbf4a!important}
+#g1o .opt[disabled]:not(.ok){opacity:.55}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -1759,7 +1762,7 @@ function g1Done(good,b){if(G.lock)return;G.lock=1;clearInterval(G.tm);const q=G.
  if(q.hide){$("g1f").textContent=q.big;$("g1f").className=""}
  let msg;if(G.pk){if(good&&(G.str===2||G.str===5))tlPeek("yay",G.str===2?"٣ ورا بعض! 🔥":"ما حدا بيوقفك! 🚀");if(!good){G.pk.wrong++;if(G.pk.wrong===1||G.pk.wrong%3===0)tlPeek(G.left<=0&&!b?"timeout":"oops",G.left<=0&&!b?"خلص الوقت! 😮 الجاية أسرع":tlPick(["ولا يهمك! الجاية إلك 💪","أوبس! 🙈 بتصير","قريبة! جرّب كمان 😉"]))}}if(good){G.str++;G.best=Math.max(G.best,G.str);G.ok++;const sp=Math.ceil(G.left/G.T*10),bonus=G.str>=3?5:0,w=q.ty==="w"?5:0,got=10+sp+bonus+w;G.sc+=got;
   yay();msg=`✅ صحيح! +${AR(got)}${bonus?`&nbsp;&nbsp;🔥 ${AR(G.str)}`:""}`;if(q.ty==="t")msg+=`<br><small style="font-size:16px">${q.why}</small>`}
- else{G.str=0;beep(200,.3,"sawtooth",.08);const ans=q.ty==="t"?q.why:q.rev||`الجواب: ${q.a}`;msg=(b||q.ty==="w"&&G.left>0?"❌ ":"⏰ انتهى الوقت! ")+ans}
+ else{G.str=0;beep(200,.3,"sawtooth",.08);const ans=q.ty==="t"?`الجواب: ${q.a==="صح"?"صح ✔️":"خطأ ✖️"}<br><small style="font-size:16px">${q.why}</small>`:q.rev||`الجواب: ${q.a}`;msg=(b||q.ty==="w"&&G.left>0?"❌ ":"⏰ انتهى الوقت! ")+ans}
  $("g1sc").textContent=AR(G.sc);$("g1st").textContent=AR(G.str);
  $("g1fh").innerHTML=msg;$("g1ft").textContent=q.t?"💡 هل تعلم؟ "+q.t:"";$("g1ft").style.display=q.t?"":"none";
  $("g1fact").className="card fact "+(good?"g":"b");$("g1fact").style.display="";["hCut","hSkip","hTime"].forEach(id=>$(id).disabled=true);

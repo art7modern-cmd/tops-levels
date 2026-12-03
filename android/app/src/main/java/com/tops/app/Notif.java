@@ -43,6 +43,15 @@ public class Notif extends BroadcastReceiver {
         am.setInexactRepeating(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi(c));
     }
 
+    /** إشعار تجربة بعد ١٠ ثواني (من الإعدادات). */
+    static void test(Context c) {
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Intent i = new Intent(c, Notif.class).setAction("com.tops.app.TEST");
+        PendingIntent p = PendingIntent.getBroadcast(c, 9, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        am.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 10000, p);
+    }
+
     static void cancel(Context c) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am != null) am.cancel(pi(c));
@@ -52,9 +61,10 @@ public class Notif extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         String a = intent.getAction();
         SharedPreferences p = prefs(c);
-        if (!p.getBoolean(KEY_ON, false)) return;
+        boolean test = "com.tops.app.TEST".equals(a);
+        if (!test && !p.getBoolean(KEY_ON, false)) return;
         if (Intent.ACTION_BOOT_COMPLETED.equals(a) || "android.intent.action.MY_PACKAGE_REPLACED".equals(a)) { schedule(c); return; }
-        if (p.getInt(KEY_DAY, 0) == today()) return; // لعب اليوم، لا داعي للتذكير
+        if (!test && p.getInt(KEY_DAY, 0) == today()) return; // لعب اليوم، لا داعي للتذكير
         if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return;
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
@@ -62,7 +72,7 @@ public class Notif extends BroadcastReceiver {
         }
         Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent op = PendingIntent.getActivity(c, 8, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        String msg = MSG[(today() % 1000) % MSG.length];
+        String msg = test ? "هيك رح يوصلك التذكير اليومي 🔔" : MSG[(today() % 1000) % MSG.length];
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_notif)
                 .setColor(0xFF2F8CF0)

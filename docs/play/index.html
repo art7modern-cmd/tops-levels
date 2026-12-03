@@ -462,6 +462,8 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 
 #home .greet .bubble{max-width:calc(100% - 118px)}
 #home .nm b{white-space:nowrap}@media (max-width:340px){#home .chip{font-size:15px;padding:2px 8px}}
+.gmk{background:linear-gradient(135deg,#6b4a9e,#2a2350)}.gmk h3,.gmk p{color:#fff}
+#mak{background:#141830}
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -531,6 +533,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
       <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
+      <div class="game gmk" onclick="tap();openMak()"><div class="ic"><img src="mak_icon.webp" alt="" style="width:100%"></div><div style="flex:1"><h3>مكتبتي</h3><p>قصص، مذكراتي، وخزنة أسراري 🔐</p></div><span class="tag">جديد!</span></div>
       <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
     </div>
     <div class="more">
@@ -1362,8 +1365,8 @@ window.adDone=function(ok){if(!adWait)return;adWait=false;clearTimeout(adT);clos
  if(+ok===1){p.adN=(p.adN||0)+1;if(adCb){const f=adCb;adCb=null;persist();f();return}p.coins+=AD_COINS;persist();yay();confetti();toast(`+${AR(AD_COINS)} 🪙 شكرًا لك!`);refreshCoins()}else toast("لم يكتمل الإعلان، فلم تُضَف العملات")};
 function refreshCoins(){const p=players[cur];if($("hco"))$("hco").textContent=AR(p.coins);if(window.curScr==="closet")drawCloset()}
 window.goBack=function(){if($("modal").classList.contains("on")){if(!adWait)closeM();return}
- const s=window.curScr;if(s==="home"&&document.querySelector("#home .hsheet.on")){tap();hSheet();return}if(s==="play"){quitQuiz();return}if(s==="ag"){agQuit();return}if(s==="case"){tap();go("g4");return}
- const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen",xmod:"home"}[s]||"exit";
+ const s=window.curScr;if(s==="mak"){try{const w=$("makF").contentWindow;if(w.closeTop&&w.closeTop())return}catch(e){}}if(s==="home"&&document.querySelector("#home .hsheet.on")){tap();hSheet();return}if(s==="play"){quitQuiz();return}if(s==="ag"){agQuit();return}if(s==="case"){tap();go("g4");return}
+ const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen",xmod:"home",mak:"home"}[s]||"exit";
  if(up==="exit")aiSend("exit");else{tap();go(up)}};
 /* ===== مطبخ ماما ===== */
 const DISH_IMG=new Set(RECIPES.map(r=>r.id));          // ids that have img/dish_<id>.webp
@@ -1788,5 +1791,8 @@ $("home").addEventListener("scroll",function(){this.querySelector(".top").classL
 document.querySelectorAll(".screen").forEach(sc=>{const h=sc.querySelector(":scope > .ghead");if(h)sc.addEventListener("scroll",()=>h.classList.toggle("stuck",sc.scrollTop>6),{passive:true})});
 </script>
 <script src="extra.js"></script><script src="remote.js"></script>
+<section id="mak" class="screen" style="padding:0"><iframe id="makF" title="مكتبتي" style="border:0;width:100%;height:100%;display:block;background:#141830"></iframe></section>
+<script src="maktabati.js"></script>
+<script>function openMak(){const f=$("makF");if(!f.srcdoc&&window.MAK_HTML)f.srcdoc=MAK_HTML;go("mak")}</script>
 </body>
 </html>

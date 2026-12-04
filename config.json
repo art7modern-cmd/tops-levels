@@ -41,10 +41,5 @@
  "patch": "patch.js",
  "patchV": 1,
  "msg": null,
- "hero": [
-  {
-   "img": "hero/jiddo_kids.webp",
-   "v": 1
-  }
- ]
+ "hero": []
 }

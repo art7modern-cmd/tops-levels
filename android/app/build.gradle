@@ -30,12 +30,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix '.test'
-            resValue 'string', 'app_name', 'توبس (تجربة)'
+            resValue 'string', 'app_name', 'ألغاز Tops (تجربة)'
             signingConfig signingConfigs.test
         }
         release {
             minifyEnabled false
-            resValue 'string', 'app_name', 'ألغاز توبس-Tops'
+            resValue 'string', 'app_name', 'ألغاز Tops'
             if (env.UPLOAD_KEYSTORE) signingConfig signingConfigs.upload
         }
     }

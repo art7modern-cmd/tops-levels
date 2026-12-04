@@ -762,7 +762,7 @@ function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row vrow">🔈<input type="range" min="0" max="100" step="5" value="${opts.mvol??25}" oninput="opts.mvol=+this.value;BGM.volume=opts.mvol/100;if(opts.music)musicStart()" onchange="persist()">🔊</div>
   ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div>`:""}
   <div class="row" style="cursor:pointer" onclick="closeM();go('who')">تغيير اللاعب<span>👥</span></div>
-  <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Tops.Dev.Apps@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز Tops'))">راسلنا<span>✉️</span></div>
+  <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Topsworld.dev@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز Tops'))">راسلنا<span>✉️</span></div>
   <div class="row" style="border:0;cursor:pointer" onclick="tap();privacy()">سياسة الخصوصية<span>🔒</span></div>
   <button class="btn" style="margin-top:14px" onclick="tap();closeM()">حسنًا</button>`)}
 function soon(n){tap();toast(`نعمل على تطوير «${n}»… قريبًا! 🛠️`)}

@@ -32,7 +32,7 @@
 - يمكنك حذف أي لاعب من داخل التطبيق، أو حذف كل البيانات بإلغاء تثبيت التطبيق.
 ## التواصل
 
-- للأسئلة: Tops.Dev.Apps@gmail.com، أو عبر صفحة التطبيق على Google Play.
+- للأسئلة: Topsworld.dev@gmail.com، أو عبر صفحة التطبيق على Google Play.
 
 ---
 
@@ -50,4 +50,4 @@ Last updated: December 4, 2026
 - **Recipes** are for home cooking only and are not medical or nutritional advice.
 - **Children:** the app is family-friendly; we do not collect personal information from children or anyone else.
 - **Deleting data:** delete a player inside the app, or uninstall the app to remove all data.
-- **Contact:** Tops.Dev.Apps@gmail.com or via the app's Google Play page.
+- **Contact:** Topsworld.dev@gmail.com or via the app's Google Play page.

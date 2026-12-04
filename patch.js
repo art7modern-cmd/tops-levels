@@ -8,3 +8,9 @@
  window.MAK_HTML=h;
  try{makUid=null;var f=document.getElementById("makF");if(f&&f.srcdoc&&window.curScr!=="mak")f.removeAttribute("srcdoc")}catch(e){}
 })();
+
+/* رقعة ٢: إيميل التواصل الصحيح Topsworld.dev@gmail.com */
+(function(){
+ if(window.__mailFix||typeof openUrl!=="function")return;window.__mailFix=1;
+ var o=openUrl;window.openUrl=function(u){return o(String(u).replace(/Tops\.Dev\.Apps@gmail\.com/i,"Topsworld.dev@gmail.com"))};
+})();

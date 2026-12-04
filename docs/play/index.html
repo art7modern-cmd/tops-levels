@@ -40,6 +40,8 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 #splash .hero{position:relative;width:min(380px,94%);margin-top:auto;margin-bottom:-4px;z-index:1;animation:pop .7s .15s cubic-bezier(.3,1.5,.5,1) both}
 #splash .fam{width:100%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+#splash .hero.alt .fl{display:none}
+#splash .fam.alt{width:auto;max-width:100%;height:min(300px,37vh);margin:0 auto 8px;object-fit:contain;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 6px 10px #16204838)}
 #splash .fl{position:absolute;width:46px;filter:drop-shadow(0 4px 4px #16204840);animation:float 3s ease-in-out infinite}
 #splash .f1{top:-18%;right:6%}#splash .f2{top:-6%;left:2%;animation-delay:-1s;width:40px}#splash .f3{top:-30%;left:30%;animation-delay:-2s;width:42px}#splash .f4{top:-24%;right:38%;animation-delay:-.5s;width:38px}#splash .f5{top:-2%;right:-2%;animation-delay:-1.5s;width:40px;display:none}
 @keyframes float{50%{transform:translateY(-10px) rotate(-6deg)}}
@@ -483,6 +485,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
     <div class="tag">ألغاز وتحدّيات لكل العيلة</div>
     <div class="hero">
       <img class="fam" src="family_selfie.webp" alt="">
+      <script>(function(){const n=Math.random()*6|0;if(n){const f=document.querySelector("#splash .fam");f.classList.add("alt");f.parentElement.classList.add("alt");f.src="hero"+n+".webp"}})()</script>
       <img class="fl f1" src="i_star.webp" alt=""><img class="fl f2" src="i_coin.webp" alt=""><img class="fl f3" src="i_search.webp" alt=""><img class="fl f4" src="i_bulb.webp" alt=""><img class="fl f5" src="i_trophy.webp" alt="">
     </div>
     <div class="panel"><div class="spb">

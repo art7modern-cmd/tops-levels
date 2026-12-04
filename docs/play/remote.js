@@ -62,7 +62,7 @@ async function applyHero(){try{const L=(CFG.hero||[]).filter(h=>h&&h.img);const 
  const pool=dated.length?dated:[...(CFG.heroKeep===false&&plain.length?[]:[null]),...plain];
  const h=pool[Math.random()*pool.length|0];if(!h)return;
  const c=await dbGet("H:"+h.img).catch(()=>null);if(!c||c.v!==(h.v||1)||!c.b)return;
- fam.style.transition="opacity .3s";fam.style.opacity=0;fam.onload=()=>{fam.style.opacity=1};fam.src=URL.createObjectURL(c.b)}catch(e){}}
+ fam.style.transition="opacity .3s";fam.style.opacity=0;fam.onload=()=>{fam.style.opacity=1};fam.classList.toggle("alt",!!h.alt);fam.parentElement.classList.toggle("alt",!!h.alt);fam.src=URL.createObjectURL(c.b)}catch(e){}}
 async function cacheHero(){for(const h of (CFG.hero||[])){if(!h||!h.img)continue;try{const c=await dbGet("H:"+h.img);if(c&&c.v===(h.v||1))continue;
  const r=await fetch(LV_BASE+h.img+"?v="+(h.v||1));if(!r.ok)continue;await dbPut("H:"+h.img,{v:h.v||1,b:await r.blob()})}catch(e){}}}
 function applyAll(){drawSoon();applyTheme();applyCss()}

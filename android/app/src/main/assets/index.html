@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <script>(function(){try{var m=Math.min(screen.width,screen.height);if(m>=600)document.getElementById("vp").setAttribute("content","width=480,user-scalable=no")}catch(e){}})()</script>
-<title>ألغاز توبس — الشكل الجديد (تجربة)</title>
+<title>ألغاز Tops</title>
 <style>
 @font-face{font-family:Tops;src:url(BalooBhaijaan2-SemiBold.ttf);font-weight:600}@font-face{font-family:Tops;src:url(BalooBhaijaan2-Bold.ttf);font-weight:700}@font-face{font-family:Tops;src:url(BalooBhaijaan2-ExtraBold.ttf);font-weight:800 900}
 @font-face{font-family:Tops;src:url(BalooBhaijaan2-Medium.ttf);font-weight:400 500}
@@ -41,6 +41,12 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 #splash .hero{position:relative;width:min(380px,94%);margin-top:auto;margin-bottom:-4px;z-index:1;animation:pop .7s .15s cubic-bezier(.3,1.5,.5,1) both}
 #splash .fam{width:100%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
 #splash .hero.alt .fl{display:none}
+#splash .hwrap{position:relative;width:fit-content;max-width:100%;margin:0 auto 8px;line-height:0}#splash .hwrap .fam.alt{margin:0}
+#splash .hs{position:absolute;display:block;background-repeat:no-repeat;pointer-events:none;will-change:transform}
+#splash .hs.fl2{animation:hsF 3s ease-in-out infinite}#splash .hs.tw{animation:hsT 2.6s ease-in-out infinite}
+@keyframes hsF{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(var(--r))}}
+@keyframes hsT{0%,100%{transform:scale(.7);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash .hs{animation:none}}
 #splash .fam.alt{width:auto;max-width:100%;height:min(300px,37vh);margin:0 auto 8px;object-fit:contain;-webkit-mask-image:none;mask-image:none;filter:drop-shadow(0 6px 10px #16204838)}
 #splash .fl{position:absolute;width:46px;filter:drop-shadow(0 4px 4px #16204840);animation:float 3s ease-in-out infinite}
 #splash .f1{top:-18%;right:6%}#splash .f2{top:-6%;left:2%;animation-delay:-1s;width:40px}#splash .f3{top:-30%;left:30%;animation-delay:-2s;width:42px}#splash .f4{top:-24%;right:38%;animation-delay:-.5s;width:38px}#splash .f5{top:-2%;right:-2%;animation-delay:-1.5s;width:40px;display:none}
@@ -312,7 +318,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
 .foot{font-weight:600;font-size:13px;color:#fff;opacity:.9;margin:6px 0 4px}.foot a{text-decoration:underline;cursor:pointer}
 .shs{gap:14px}.shs .si{width:52px;height:52px}.shs button{color:var(--navy);-webkit-text-stroke:0;text-shadow:none;font-size:13px}
 .si.wa{background:linear-gradient(#5fe07a,#25b347)}.si.tg{background:linear-gradient(#5cc6f5,#229ed9)}.si.fb{background:linear-gradient(#5b8df2,#2f62d8)}.si.cp{background:linear-gradient(#a8b3cc,#76829e)}
-/* مطبخ ماما */
+/* مطبخ العيلة */
 .momk{width:94%;display:flex;align-items:flex-end;gap:4px;margin:-2px 0 8px;cursor:pointer}
 .momk .mkb{flex:1;position:relative;background:#fff;border:2.5px solid var(--navy);border-radius:22px;padding:8px 14px 10px;margin-bottom:22px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 3px 0 #16204833}
 .momk .mkb:after{content:"";position:absolute;left:-13px;bottom:16px;border:7px solid transparent;border-right-color:var(--navy)}
@@ -485,7 +491,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
     <div class="tag">ألغاز وتحدّيات لكل العيلة</div>
     <div class="hero">
       <img class="fam" src="family_selfie.webp" alt="">
-      <script>(function(){const n=Math.random()*6|0;if(n){const f=document.querySelector("#splash .fam");f.classList.add("alt");f.parentElement.classList.add("alt");f.src="hero"+n+".webp"}})()</script>
+      <script>(function(){const n=Math.random()*6|0;if(!n)return;const f=document.querySelector("#splash .fam");f.classList.add("alt");f.parentElement.classList.add("alt");f.src="hero"+n+".webp";const D={"1":[720,604,[[302,23,19,20,1],[500,33,22,24,0],[492,51,89,102,0],[181,56,42,47,0],[155,66,14,15,1],[200,98,20,19,0],[230,101,24,26,0],[593,105,57,57,0],[217,137,58,54,0],[497,166,14,14,1],[647,166,18,17,1],[34,169,24,26,0],[8,264,54,54,0],[685,274,18,19,1],[65,277,13,13,1],[651,277,30,35,0],[678,307,20,20,0],[674,365,46,63,0],[0,370,49,64,0],[49,390,16,17,1],[685,441,24,28,0],[7,442,25,28,0]]],"2":[720,575,[[328,4,21,23,1],[266,20,59,81,0],[514,51,63,69,0],[586,53,29,35,0],[606,88,56,69,0],[41,99,30,35,0],[579,107,17,18,1],[248,113,59,55,0],[495,116,34,48,0],[22,141,48,60,0],[26,219,20,22,1],[686,256,17,19,1],[653,260,29,34,0],[0,263,59,63,0],[679,289,20,19,0],[617,299,66,60,0],[295,324,29,33,0],[102,338,29,34,0],[675,345,45,62,0],[17,349,51,63,0],[68,369,15,16,1],[435,401,85,103,0],[27,419,24,28,0],[686,419,23,27,0],[263,449,38,55,0]]],"3":[720,609,[[296,13,36,39,0],[499,25,35,40,0],[184,29,69,72,0],[270,53,43,43,0],[585,60,34,34,0],[148,61,25,25,0],[507,62,69,84,0],[258,94,24,24,0],[595,108,60,61,0],[204,113,24,23,0],[223,114,62,69,0],[473,139,23,23,0],[489,156,13,13,1],[495,161,27,28,0],[651,162,29,29,0],[27,164,36,39,0],[6,205,63,66,0],[507,253,20,19,0],[688,275,24,24,0],[61,277,21,20,0],[3,278,56,49,0],[33,317,72,71,0],[692,328,24,24,0],[0,354,26,29,0],[104,359,34,34,0],[658,359,43,48,0],[612,363,32,32,0],[46,392,20,21,1],[11,400,41,41,0],[686,440,34,40,0],[2,443,32,36,0],[15,490,20,34,0]]],"4":[720,566,[[425,5,17,20,1],[270,10,29,32,0],[213,26,65,71,0],[496,32,18,27,0],[138,50,67,72,0],[111,54,21,22,1],[487,58,14,15,1],[597,59,27,29,0],[276,87,20,21,1],[219,96,21,50,0],[140,115,17,19,1],[200,123,33,46,0],[235,124,25,51,0],[427,150,63,59,0],[247,184,21,28,0],[439,212,35,45,0],[26,216,29,31,0],[668,220,22,23,0],[255,226,41,38,0],[445,231,38,44,0],[681,244,29,32,0],[10,246,18,19,1],[225,252,23,20,0],[14,265,67,72,0],[639,277,66,72,0],[630,279,12,24,1],[94,291,20,23,1],[487,292,24,28,0],[613,302,23,24,0],[9,319,21,23,0],[688,336,18,18,1],[13,346,70,67,0],[638,352,17,18,1],[661,360,41,37,0],[674,404,22,21,0],[20,415,27,31,0],[673,430,30,26,0],[527,440,17,21,1],[480,450,24,19,0],[664,465,29,22,0],[481,482,21,23,0],[649,495,20,25,0]]],"5":[720,609,[[133,39,65,68,0],[218,57,17,19,1],[601,57,20,32,0],[360,64,30,32,0],[95,77,19,19,1],[207,89,12,12,1],[622,99,34,34,0],[82,115,34,35,0],[577,119,39,40,0],[132,121,13,13,1],[161,123,29,31,0],[648,145,28,31,0],[627,156,13,13,1],[37,158,25,28,0],[12,250,15,15,1],[683,251,26,24,0],[24,267,37,37,0],[697,275,23,25,0],[653,278,29,35,0],[0,301,22,22,1],[669,316,36,37,0],[15,320,32,33,0],[13,378,18,18,1],[679,382,31,29,0],[700,426,16,17,1],[21,485,16,16,1],[44,490,35,36,0],[678,517,22,27,0],[53,536,20,18,1]]]}[n];if(!D)return;const W=D[0],H=D[1],w=document.createElement("div");w.className="hwrap";f.parentNode.insertBefore(w,f);w.appendChild(f);const it="url(hero"+n+"i.webp)";D[2].forEach(([x,y,a,b,t])=>{const e=document.createElement("i");e.className="hs "+(t?"tw":"fl2");e.style.cssText=`left:${x/W*100}%;top:${y/H*100}%;width:${a/W*100}%;height:${b/H*100}%;background-image:${it};background-size:${W/a*100}% ${H/b*100}%;background-position:${a<W?x/(W-a)*100:0}% ${b<H?y/(H-b)*100:0}%;animation-delay:${-(Math.random()*4).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.8).toFixed(2)}s;--r:${(Math.random()*12-6).toFixed(1)}deg`;w.appendChild(e)})})()</script>
       <img class="fl f1" src="i_star.webp" alt=""><img class="fl f2" src="i_coin.webp" alt=""><img class="fl f3" src="i_search.webp" alt=""><img class="fl f4" src="i_bulb.webp" alt=""><img class="fl f5" src="i_trophy.webp" alt="">
     </div>
     <div class="panel"><div class="spb">
@@ -529,7 +535,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
       <div class="gear" onclick="tap();settings()">⚙️</div>
     </div>
     <div class="greet"><img src="tops.webp" alt=""><div class="bubble" id="hello"></div><button class="mailb" onclick="showMsg()" aria-label="رسالة اليوم">📩</button><button class="mailb moneyb" onclick="moneyOpen()" aria-label="مصروف البيت">💰</button><button class="mailb makb" onclick="tap();openMak()" aria-label="مكتبتي"><img src="f2_key.webp" alt=""><span>مكتبتي</span></button></div>
-    <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ ماما 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
+    <div class="momk" onclick="tap();go('kitchen')"><div class="mkb"><b id="mkq">ماذا نطبخ اليوم؟ 🤔</b><span class="mkgo">مطبخ العيلة 🍲 ◀</span></div><div class="mkimg"><img src="mom_meh.webp" alt=""></div></div>
     <div class="card lg" onclick="tap();go('league')">
       <div class="lg-top"><span id="lgB">🥉</span><span id="lgN">دوري برونزي</span><span class="rk" id="lgR"></span></div>
       <div class="lg-msg" id="lgM"></div>
@@ -554,14 +560,14 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
         <button onclick="shareApp()"><span class="si sh"><svg viewBox="0 0 48 48"><circle cx="34" cy="13" r="5" fill="#fff"/><circle cx="14" cy="24" r="5" fill="#fff"/><circle cx="34" cy="35" r="5" fill="#fff"/><path d="M18 22l12-7M18 26l12 7" stroke="#fff" stroke-width="2.8"/></svg></span>شارك</button>
         <button onclick="openUrl(STORE)"><span class="si rt"><svg viewBox="0 0 48 48"><path d="M24 8l4.9 10 11 1.6-8 7.8 1.9 11L24 33.3 14.2 38.4l1.9-11-8-7.8 11-1.6z" fill="#fff"/></svg></span>قيّمنا</button>
       </div>
-      <div class="foot">ألغاز توبس © 2026 • <a onclick="tap();settings()">الإعدادات</a></div>
+      <div class="foot">ألغاز Tops © 2026 • <a onclick="tap();settings()">الإعدادات</a></div>
     </div>
   </section>
 
 
-  <!-- مطبخ ماما -->
+  <!-- مطبخ العيلة -->
   <section id="kitchen" class="screen kscr">
-    <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:30px;flex:1">🍲 مطبخ ماما</div><button class="kheart kcart" onclick="kShopOpen()">🛒<i id="kshopn"></i></button></div>
+    <div class="ghead"><div class="xbtn" onclick="tap();go('home')">→</div><div class="big stroke" style="font-size:30px;flex:1">🍲 مطبخ العيلة</div><button class="kheart kcart" onclick="kShopOpen()">🛒<i id="kshopn"></i></button></div>
     <div class="khero"><div class="kbub" id="kbub"></div><img src="mom_wave.webp" alt=""></div>
     <div class="ktoday card" id="ktoday"></div>
     <div class="krow"><button class="kbtn pick" onclick="kPick()"><img src="ki_pick.webp" alt="">ساعديني أختار</button><button class="kbtn fav" onclick="tap();kCat('fav')"><img src="ki_book.webp" alt="">وصفاتي ❤️</button></div>
@@ -756,7 +762,7 @@ function settings(){modal(`<h2>⚙️ الإعدادات</h2>
   <div class="row vrow">🔈<input type="range" min="0" max="100" step="5" value="${opts.mvol??25}" oninput="opts.mvol=+this.value;BGM.volume=opts.mvol/100;if(opts.music)musicStart()" onchange="persist()">🔊</div>
   ${inApp()?`<div class="row">الإشعارات اليومية<div class="sw ${opts.notif?"on":""}" onclick="this.classList.toggle('on');notifSet(this.classList.contains('on'));tap()"></div></div>`:""}
   <div class="row" style="cursor:pointer" onclick="closeM();go('who')">تغيير اللاعب<span>👥</span></div>
-  <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Tops.Dev.Apps@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز توبس'))">راسلنا<span>✉️</span></div>
+  <div class="row" style="cursor:pointer" onclick="openUrl('mailto:Tops.Dev.Apps@gmail.com?subject='+encodeURIComponent('تطبيق ألغاز Tops'))">راسلنا<span>✉️</span></div>
   <div class="row" style="border:0;cursor:pointer" onclick="tap();privacy()">سياسة الخصوصية<span>🔒</span></div>
   <button class="btn" style="margin-top:14px" onclick="tap();closeM()">حسنًا</button>`)}
 function soon(n){tap();toast(`نعمل على تطوير «${n}»… قريبًا! 🛠️`)}
@@ -1339,7 +1345,7 @@ function showMsg(){const m=todayMsg(),t=MT[m[1]];tap();
  <div style="display:flex;gap:8px"><button class="btn blue" style="flex:1;font-size:19px;padding:12px 6px" onclick="shareMsg()">📤 شارك</button><button class="btn green" style="flex:1.3;font-size:20px;padding:12px 6px" onclick="tap();closeM()">شكرًا ❤️</button></div><small class="msgn">📩 الرسالة التالية بعد ${nextIn()}</small>`)}
 const STORE="https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops";
 let shTxt="";
-function shareText(t){shTxt=t+"\n\n🔎 من تطبيق «ألغاز توبس»:\n"+STORE;tap();
+function shareText(t){shTxt=t+"\n\n🔎 من تطبيق «ألغاز Tops»:\n"+STORE;tap();
  const U=x=>encodeURIComponent(x).replace(/'/g,"%27"),e=U(shTxt);
  const B=(c,ic,n,f)=>`<button onclick="${f}"><span class="si ${c}">${ic}</span>${n}</button>`;
  modal(`<h2 style="margin:0 0 4px">شارك مع صديق 📤</h2><p style="margin:0 0 14px;color:#6a7395;font-weight:600">اختر طريقة الإرسال</p>
@@ -1374,7 +1380,7 @@ window.goBack=function(){if($("modal").classList.contains("on")){if(!adWait)clos
  const s=window.curScr;if(s==="mak"){try{const w=$("makF").contentWindow;if(w.closeTop&&w.closeTop())return}catch(e){}}if(s==="home"&&document.querySelector("#home .hsheet.on")){tap();hSheet();return}if(s==="play"){quitQuiz();return}if(s==="ag"){agQuit();return}if(s==="case"){tap();go("g4");return}
  const up={who:players.length&&cur!=null?"home":"exit",new:"who",league:"home",arcade:"home",money:"home",g1:"home",g2:"home",g3:"home",g4:"home",closet:"home",kitchen:"home",recipe:"kitchen",xmod:"home",mak:"home"}[s]||"exit";
  if(up==="exit")aiSend("exit");else{tap();go(up)}};
-/* ===== مطبخ ماما ===== */
+/* ===== مطبخ العيلة ===== */
 const DISH_IMG=new Set(RECIPES.map(r=>r.id));          // ids that have img/dish_<id>.webp
 const UNITS={"م.ك":"ملعقة كبيرة","م.ص":"ملعقة صغيرة"};
 const MOM_Q=["ماذا نطبخ اليوم؟ 🤔","عندي وصفة جديدة لكِ! 😋","محتارة بالغداء؟ تعالي 🍲","طبخة اليوم جاهزة! 👩‍🍳","شو رأيك نطبخ سوا؟ 🥘"];
@@ -1418,7 +1424,7 @@ function kChk(t,i,e){e&&e.preventDefault();tap();kR._done[t][i]=!kR._done[t][i];
 function kFav(){const p=kP(),i=p.kfav.indexOf(kR.id);tap();if(i<0){p.kfav.push(kR.id);toast("حفظناها في وصفاتكِ ❤️")}else p.kfav.splice(i,1);persist();$("rfav").textContent=i<0?"❤️":"🤍"}
 function kDone(){const p=kP();if(p.kdone[kR.id]){toast("صحتين وعافية! 😋");return}p.kdone[kR.id]=Date.now();p.coins+=10;persist();refreshCoins();yay();confetti();toast("صحتين وعافية! +10 🪙");const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
 function kShare(){const r=kR,k=kS/r.s,strip=h=>h.replace(/<[^>]+>/g,"");
- shareText(`🍲 ${r.n} (${r.o})\n👥 لـ${AR(kS)} أشخاص • ⏱ ${kTime(r.t)}\n\n🧺 المقادير:\n${r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n")}\n\n👩‍🍳 الطريقة:\n${r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n")}\n\n💡 نصيحة ماما: ${r.tip}\n\nمن «مطبخ ماما»`)}
+ shareText(`🍲 ${r.n} (${r.o})\n👥 لـ${AR(kS)} أشخاص • ⏱ ${kTime(r.t)}\n\n🧺 المقادير:\n${r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n")}\n\n👩‍🍳 الطريقة:\n${r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n")}\n\n💡 نصيحة ماما: ${r.tip}\n\nمن «مطبخ العيلة»`)}
 /* ===== بطاقة الوصفة كصورة ===== */
 function kLoadImgs(){return window.KIMG?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="kitchen_imgs.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const kImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
@@ -1437,7 +1443,7 @@ async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d
  c.fillStyle="#ffffff";c.beginPath();c.arc(W/2,340,265,0,7);c.fill();
  if(dish){const s=Math.min(540/dish.width,500/dish.height);const dw=dish.width*s,dh=dish.height*s;c.drawImage(dish,(W-dw)/2,340-dh/2+10,dw,dh)}
  // الشريط العلوي
- c.fillStyle=NAVY;kRR(c,W/2-210,34,420,64,32);c.fill();F(900,34);c.fillStyle="#ffc928";c.textAlign="center";c.fillText("🍲 مطبخ ماما",W/2,78);
+ c.fillStyle=NAVY;kRR(c,W/2-210,34,420,64,32);c.fill();F(900,34);c.fillStyle="#ffc928";c.textAlign="center";c.fillText("🍲 مطبخ العيلة",W/2,78);
  let y=720;c.textAlign="center";c.fillStyle=NAVY;F(900,76);kWrap(c,r.n,W-120).forEach(l=>{c.fillText(l,W/2,y);y+=88});
  F(600,34);c.fillStyle="#7a6152";c.fillText(`📍 ${r.o}   ⏱ ${kTime(r.t)}   👥 ${AR(kS)} أشخاص`,W/2,y+4);y+=60;
  const sec=(t)=>{y+=30;c.textAlign="right";F(900,50);c.fillStyle=OR;c.fillText(t,R,y);y+=22;c.fillStyle="#f1d9bf";c.fillRect(60,y,W-120,4);y+=50};
@@ -1457,7 +1463,7 @@ async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d
  const fh=250;c.fillStyle=NAVY;c.fillRect(0,y,W,fh);c.fillStyle="#ffc928";c.fillRect(0,y,W,10);
  if(logo){const s=170/logo.height;c.drawImage(logo,70,y+40,logo.width*s,170)}
  c.textAlign="right";F(900,48);c.fillStyle="#fff";c.fillText("طبخات عيلتنا 🍲",R,y+92);
- F(600,32);c.fillStyle="#ffc928";c.fillText("من «مطبخ ماما» في تطبيق ألغاز توبس",R,y+146);
+ F(600,32);c.fillStyle="#ffc928";c.fillText("من «مطبخ العيلة» في تطبيق ألغاز Tops",R,y+146);
  F(500,28);c.fillStyle="#c9d3f2";c.fillText("حمّلي التطبيق مجانًا من Google Play ▶",R,y+196);
  y+=fh;const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);
  return out.toDataURL("image/jpeg",.88)}
@@ -1467,7 +1473,7 @@ async function kShareCard(){tap();modal(`<h2>جارٍ تجهيز البطاقة�
  modal(`<h2>بطاقة الوصفة 📸</h2><div class="kcprev"><img src="${kCardUrl}" alt=""></div>
  <div class="ract" style="margin-top:12px"><button class="btn green" onclick="kSendCard()">📤 شاركي الصورة</button><button class="btn blue" onclick="closeM();kShare()">📝 كنص</button></div>
  <button class="btn white" style="margin-top:10px;font-size:17px;padding:6px 22px" onclick="tap();closeM()">إغلاق</button>`)}
-function kSendCard(){tap();const b64=kCardUrl.split(",")[1],msg=`🍲 ${kR.n} من «مطبخ ماما» في تطبيق ألغاز توبس\n${STORE}`;
+function kSendCard(){tap();const b64=kCardUrl.split(",")[1],msg=`🍲 ${kR.n} من «مطبخ العيلة» في تطبيق ألغاز Tops\n${STORE}`;
  if(aiSend("shareimg:"+kR.id+"|"+msg+"|"+b64)){closeM();return}
  const a=document.createElement("a");a.href=kCardUrl;a.download=`وصفة-${kR.n}.jpg`;document.body.appendChild(a);a.click();a.remove();toast("حفظنا الصورة 📥")}
 /* المؤقّت */
@@ -1494,13 +1500,13 @@ setInterval(()=>{const e=$("mkq");if(e&&window.curScr==="home")e.textContent=MOM
 function privacy(){const S=[["ما الذي نحفظه؟","أسماء اللاعبين وتقدّمهم (النجوم، العملات، الصور، الوصفات المحفوظة) تُحفظ على جهازك فقط، ولا تُرسل إلينا ولا إلى أي خادم. لا نطلب حسابًا، ولا نجمع البريد أو الهاتف أو الموقع أو جهات الاتصال."],
 ["الإنترنت","نستعمل الإنترنت لتنزيل ألغاز ووصفات جديدة فقط، دون إرسال أي معلومات عنك. الروابط (يوتيوب، إنستغرام، المشاركة، المتجر) تُفتح في تطبيقاتها وتخضع لسياساتها."],
 ...(ADS?[["الإعلانات","قد نعرض إعلانات اختيارية بمكافأة عبر Google AdMob، ولا تظهر إلا إذا اخترت مشاهدتها. قد تجمع Google معرّف الجهاز وبيانات الاستخدام لعرض الإعلانات."]]:[["الإعلانات","لا يحتوي التطبيق على أي إعلانات."]]),
-["الوصفات","وصفات «مطبخ ماما» للطبخ المنزلي فقط، وليست نصيحة طبية أو غذائية."],
+["الوصفات","وصفات «مطبخ العيلة» للطبخ المنزلي فقط، وليست نصيحة طبية أو غذائية."],
 ["الأطفال","التطبيق مناسب للعائلة، ولا نجمع عمدًا أي معلومات شخصية من الأطفال."],
 ["حذف البيانات","احذف أي لاعب من شاشة اختيار اللاعب، أو احذف كل شيء بإلغاء تثبيت التطبيق."]];
  modal(`<h2>🔒 سياسة الخصوصية</h2><div class="pvc">${S.map(x=>`<b>${x[0]}</b><p>${x[1]}</p>`).join("")}<small>آخر تحديث: 1 ديسمبر 2026 • Tops World</small></div><button class="btn" style="margin-top:12px" onclick="tap();closeM()">حسنًا</button>`)}
 /* ===== طلب تقييم ⭐ (مرة بعد 3 ألغاز، ومرة ثانية بعد 10 إذا قال لاحقًا) ===== */
 function maybeRate(){if(cur==null)return false;const p=players[cur];if(opts.rated||(p.wins||0)<(opts.rateAt||3))return false;
- setTimeout(()=>modal(`<div style="font-size:56px">😍</div><h2>عاجبك «ألغاز توبس»؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">قيّمنا بـ5 نجوم ⭐ تقييمك بيساعدنا نزيد ألغاز ووصفات جديدة كل أسبوع!</p>
+ setTimeout(()=>modal(`<div style="font-size:56px">😍</div><h2>عاجبك «ألغاز Tops»؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">قيّمنا بـ5 نجوم ⭐ تقييمك بيساعدنا نزيد ألغاز ووصفات جديدة كل أسبوع!</p>
  <button class="btn green" style="width:100%" onclick="opts.rated=1;persist();closeM();openUrl(STORE)">⭐ قيّمنا الآن</button><button class="btn white" style="width:100%;margin-top:8px" onclick="opts.rateAt=(players[cur].wins||0)+7;persist();tap();closeM()">لاحقًا</button>`),700);
  opts.rateAt=(p.wins||0)+7;persist();return true}
 /* ===== هدية يومية 🎁 ===== */
@@ -1591,7 +1597,7 @@ function kShopShare(){const p=players[cur],items=shList().filter(x=>!p.shopOk[x.
  shareText("🛒 قائمة المشتريات\n(لطبخات: "+names+")\n\n"+Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c)).map(c=>SH_CAT[c]+"\n"+items.filter(x=>x.cat===c).map(x=>"▫️ "+x.name+(x.v!=null?" — "+shFmt(x):"")).join("\n")).join("\n\n"))}
 const LINKS={yt:"https://www.youtube.com/@Topstobe",ig:"https://www.instagram.com/topstobe",privacy:"https://github.com/art7modern-cmd/tops-levels/blob/main/privacy.md"};
 function openUrl(u){tap();if(aiSend("url:"+u))return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
-function shareApp(){shareText("🧩 جرّب تطبيق «ألغاز توبس»: ألغاز وتحدّيات لكل العيلة!")}
+function shareApp(){shareText("🧩 جرّب تطبيق «ألغاز Tops»: ألغاز وتحدّيات لكل العيلة!")}
 function maybeMsg(){const p=players[cur],d=slotN();if(p.msgSlot===d)return;p.msgSlot=d;persist();setTimeout(showMsg,700)}
 /* ---------- أدوات مشتركة للألغاز الجديدة ---------- */
 function setScene(bg,top,bot){C.bg=bg;$("scene").innerHTML="";const r=$("croot");r.querySelectorAll(".dark,.ov,.spot").forEach(x=>x.remove());r.style.background=`linear-gradient(${top} 50%,${bot} 50%)`;caseLayout()}

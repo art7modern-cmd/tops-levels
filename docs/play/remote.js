@@ -49,13 +49,29 @@ async function applyPatch(){if(!CFG.patch)return;try{const js=await getTxt(CFG.p
 function maybeMsg(){const m=CFG.msg;if(!m||!m.id)return;if(localStorage.getItem("tops_msg_"+m.id))return;
  const show=()=>{if(window.curScr!=="home"||document.getElementById("modal").classList.contains("on")){setTimeout(show,3000);return}
   localStorage.setItem("tops_msg_"+m.id,"1");modal(`<div style="font-size:50px">${m.e||"📣"}</div><h2>${m.t||""}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px;line-height:1.6">${m.b||""}</p><button class="btn green" style="width:100%" onclick="tap();closeM()">تمام 👍</button>`)};setTimeout(show,2500)}
+
+/* ---- صورة شاشة البداية: عشوائية أو حسب المناسبة ----
+   "hero":[{"img":"hero/eid.webp","v":1,"from":"03-20","to":"03-23"},   ← كل سنة (أو "2027-03-20")
+           {"img":"hero/tops2.webp","v":1}],                            ← بدون تاريخ = تدخل بالقرعة مع صورة العيلة
+   "heroKeep":false  ← (اختياري) لإخراج صورة العيلة الأصلية من القرعة */
+function heroOn(h){if(!h.from||!h.to)return false;const n=new Date(),p=x=>String(x).padStart(2,"0");
+ const md=p(n.getMonth()+1)+"-"+p(n.getDate()),k=h.from.length>5?n.getFullYear()+"-"+md:md;
+ return h.from<=h.to?(k>=h.from&&k<=h.to):(k>=h.from||k<=h.to)}
+async function applyHero(){try{const L=(CFG.hero||[]).filter(h=>h&&h.img);const fam=document.querySelector("#splash .fam");if(!fam||!L.length)return;
+ const dated=L.filter(heroOn),plain=L.filter(h=>!h.from&&!h.to);
+ const pool=dated.length?dated:[...(CFG.heroKeep===false&&plain.length?[]:[null]),...plain];
+ const h=pool[Math.random()*pool.length|0];if(!h)return;
+ const c=await dbGet("H:"+h.img).catch(()=>null);if(!c||c.v!==(h.v||1)||!c.b)return;
+ fam.style.transition="opacity .3s";fam.style.opacity=0;fam.onload=()=>{fam.style.opacity=1};fam.src=URL.createObjectURL(c.b)}catch(e){}}
+async function cacheHero(){for(const h of (CFG.hero||[])){if(!h||!h.img)continue;try{const c=await dbGet("H:"+h.img);if(c&&c.v===(h.v||1))continue;
+ const r=await fetch(LV_BASE+h.img+"?v="+(h.v||1));if(!r.ok)continue;await dbPut("H:"+h.img,{v:h.v||1,b:await r.blob()})}catch(e){}}}
 function applyAll(){drawSoon();applyTheme();applyCss()}
-applyAll();applyPatch();
+applyAll();applyPatch();applyHero();
 /* ---- جلب الإعدادات الجديدة ---- */
 (async()=>{try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
  const r=await fetch(LV_BASE+"config.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});if(!r.ok)return;const c=await r.json();
  if(!c||!Array.isArray(c.soon))return;const patchChanged=c.patch&&(c.patch!==CFG.patch||c.patchV!==CFG.patchV);
- CFG=c;localStorage.setItem("tops_cfg",JSON.stringify(c));applyAll();if(patchChanged)applyPatch();maybeMsg()}catch(e){}})();
+ CFG=c;localStorage.setItem("tops_cfg",JSON.stringify(c));applyAll();if(patchChanged)applyPatch();maybeMsg();cacheHero()}catch(e){}})();
 maybeMsg();
 const _go=window.go;window.go=function(id){_go(id);if(id==="home")drawSoon()};
 })();

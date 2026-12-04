@@ -73,7 +73,7 @@ function hookBack(){window.__kidsBack=()=>window.curScr==="xmod"&&window.__kidsO
 function home(){view="home";const d=P().kids;
  B.innerHTML=`<div class="kd pop">
   <div class="jrow"><img src="${I("j1")}"><div class="bub">أهلًا يا أبطال! 👋<br>أنا جدّو، وسأعلّمكم مع سامي ولولو الوضوء والصلاة خطوة خطوة.</div></div>
-  <div class="lc" style="--g:linear-gradient(135deg,#4fb3ff,#1f6fd1)" onclick="tap();__kids.lesson('w')"><div class="ic" style="background-image:url(${I("w5")})"></div><div><b class="stroke">الوضوء</b><small>١٠ خطوات سهلة 💧</small></div><span class="ok">${d.w?"⭐":""}</span></div>
+  <div class="lc" style="--g:linear-gradient(135deg,#4fb3ff,#1f6fd1)" onclick="tap();__kids.lesson('w')"><div class="ic" style="background-image:url(${I("w5")})"></div><div><b class="stroke">الوضوء</b><small>10 خطوات سهلة 💧</small></div><span class="ok">${d.w?"⭐":""}</span></div>
   <div class="lc" style="--g:linear-gradient(135deg,#4fc3a1,#1e8c6e)" onclick="tap();__kids.lesson('p')"><div class="ic" style="background-image:url(${I("s6")});background-color:#fdf3e1;background-size:contain"></div><div><b class="stroke">الصلاة</b><small>مع سامي أو لولو 🧎</small></div><span class="ok">${d.p?"⭐":""}</span></div>
   <div class="lc" style="--g:linear-gradient(135deg,#ffb74d,#f08a1c)" onclick="tap();__kids.lesson('q')"><div class="ic" style="background-image:url(${I("j2")});background-size:contain;background-color:#fff8e6"></div><div><b class="stroke">اختبر نفسك</b><small>أسئلة سريعة 🎯</small></div><span class="ok">${d.q?"🏆":""}</span></div>
   <div class="lc" style="--g:linear-gradient(135deg,#b388ff,#7c4dff)" onclick="tap();__kids.lesson('j')"><div class="ic" style="background-image:url(${I("s7")});background-color:#fdf3e1;background-size:contain"></div><div><b class="stroke">جلسة مع جدّو</b><small>التحيّات وقصار السور والأدعية 📖</small></div><span class="ok">${Object.keys(d.j||{}).length?"⭐"+Object.keys(d.j).length:""}</span></div>
@@ -110,7 +110,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 function startQuiz(){view="q";const qs=[];
  shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,3).forEach(i=>qs.push({img:"w"+(i+1),bg:0,a:WUDU[i][0],pool:WUDU.map(x=>x[0]),q:"ماذا يفعل سامي في الصورة؟"}));
  shuffle([0,1,2,3,4,5,6,8,9]).slice(0,3).forEach(i=>qs.push({img:(Math.random()<.5?"s":"l")+SALAH[i][3],bg:1,a:SALAH[i][0],pool:[...new Set(SALAH.map(x=>x[0]).filter(x=>x!=="السجدة الثانية"))],q:"ما اسم هذه الحركة في الصلاة؟"}));
- qs.push({q:"كم ركعة في صلاة المغرب؟",a:"٣ ركعات",opts:["٢ ركعتان","٣ ركعات","٤ ركعات"]});
+ qs.push({q:"كم ركعة في صلاة المغرب؟",a:"3 ركعات",opts:["2 ركعتان","3 ركعات","4 ركعات"]});
  qs.push({q:"بماذا نبدأ في غسل اليدين والقدمين؟",a:"باليمين",opts:["باليمين","باليسار","لا فرق"]});
  qs.push({q:"ماذا نقول في السجود؟",a:"سبحانَ ربّيَ الأعلى",opts:["سبحانَ ربّيَ العظيم","سبحانَ ربّيَ الأعلى","ربِّ اغفرْ لي"]});
  quiz={L:shuffle(qs).slice(0,7),i:0,ok:0};pre(quiz.L.filter(x=>x.img).map(x=>x.img));qDraw()}

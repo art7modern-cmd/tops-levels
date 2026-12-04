@@ -9,7 +9,7 @@
    "c": "#4fc3a1,#1e8c6e",
    "state": "open",
    "js": "modules/kids.js",
-   "v": 2
+   "v": 3
   },
   {
    "id": "ramadan",
@@ -40,5 +40,11 @@
  "css": "",
  "patch": "patch.js",
  "patchV": 1,
- "msg": null
+ "msg": null,
+ "hero": [
+  {
+   "img": "hero/jiddo_kids.webp",
+   "v": 1
+  }
+ ]
 }

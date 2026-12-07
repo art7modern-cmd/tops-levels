@@ -12,6 +12,16 @@
    "v": 5
   },
   {
+   "id": "cards",
+   "e": "✍️",
+   "t": "بطاقاتي",
+   "d": "اكتب جملتك وشاركها",
+   "c": "#ffd1e0,#ef4f78",
+   "state": "open",
+   "js": "modules/cards.js",
+   "v": 1
+  },
+  {
    "id": "quiz",
    "e": "🏆",
    "t": "اختبر معلوماتك",
@@ -59,7 +69,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 8,
+ "patchV": 9,
  "msg": null,
  "hero": []
 }

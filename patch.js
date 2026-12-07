@@ -68,3 +68,24 @@
   var im=document.querySelector('#kcats img[src="ki_wd.webp"]');if(im)im.src=LV_BASE+"recipes/ki_wd.webp?v=1";return r}}
  try{if(window.curScr==="kitchen")kHome()}catch(e){}
 })();
+
+/* رقعة ٧: زر «بطاقاتي ✍️» تحت «مكتبتي» بالرئيسية (بيفتح القسم الأونلاين cards) */
+(function(){
+ if(window.__cdBtn)return;window.__cdBtn=1;
+ var st=document.createElement("style");st.id="cdBtnCss";
+ st.textContent='#soonBox .sc[onclick*="\'cards\'"]{display:none}'
+ +'#home .greet{min-height:222px!important}'
+ +'#home .mailb.cdb{top:166px;font-size:23px;overflow:visible;animation:none;display:grid;place-items:center;padding:0}'
+ +'.cdb>b{display:block;line-height:1;animation:cdw 3.2s ease-in-out infinite;transform-origin:70% 80%}'
+ +'@keyframes cdw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-16deg)}86%{transform:rotate(10deg)}93%{transform:rotate(-4deg)}}'
+ +'.cdb span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap;background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:0 5px;line-height:1.35}'
+ +'.cdb i{position:absolute;top:-7px;right:-9px;background:linear-gradient(#ff6b5a,#e0352a);color:#fff;font-style:normal;font-weight:900;font-size:10px;line-height:1;border:1.5px solid var(--navy);border-radius:8px;padding:2px 4px;animation:jzpulse 1.4s ease-in-out infinite}';
+ document.head.appendChild(st);
+ function add(){var g=document.querySelector("#home .greet");if(!g||g.querySelector(".cdb"))return;
+  var b=document.createElement("button");b.className="mailb cdb";b.setAttribute("aria-label","بطاقاتي");
+  var seen=false;try{seen=!!localStorage.getItem("tops_cd_seen")}catch(e){}
+  b.innerHTML='<b>✍️</b><span>بطاقاتي</span>'+(seen?'':'<i>جديد</i>');
+  b.onclick=function(){if(typeof soonTap==="function")soonTap("cards")};
+  var mk=g.querySelector(".makb");if(mk&&mk.nextSibling)g.insertBefore(b,mk.nextSibling);else g.appendChild(b)}
+ add();setTimeout(add,1500);
+})();

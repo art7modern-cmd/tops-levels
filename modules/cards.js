@@ -9,7 +9,7 @@ function open(){
  const f=document.createElement("iframe");f.title="بطاقاتي";f.style.cssText="width:100%;height:100%;border:0;display:block";
  f.srcdoc=HTML.replace('const IMG="img/"','const IMG="'+BASE+'img/"').replace(/src="thumbs\//g,'src="'+BASE+'thumbs/').replace(/url\((ArefRuqaa|Amiri)/g,"url("+BASE+"fonts/$1");
  w.appendChild(f);document.body.appendChild(w);
- try{localStorage.setItem("tops_cd_seen","1");const d=document.querySelector(".cdp i");if(d)d.remove()}catch(e){}
+ try{localStorage.setItem("tops_cd_seen","1");const d=document.querySelector(".cdr i");if(d)d.remove()}catch(e){}
 }
 window.CDhost={close:()=>window.CDclose(),
  share:b64=>{const msg="✍️ بطاقة صنعتها بتطبيق Topstobe\n"+(typeof STORE!=="undefined"?STORE:"");return typeof aiSend==="function"&&aiSend("shareimg:card"+Date.now()+"|"+msg+"|"+b64)}};

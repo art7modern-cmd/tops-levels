@@ -35,3 +35,10 @@
   g.insertBefore(d,g.firstChild)}
  draw();
 })();
+
+/* رقعة ٤: «شخصيات العيلة» بخزانة الصور صارت للعيلة بس (طلعنا الجيران: أبو صالح، الجارة، الدليفري).
+   اللي عم يستعمل وحدة منهن من قبل بتضل صورته متل ما هي. */
+(function(){
+ if(window.__avFam||typeof AVP==="undefined")return;window.__avFam=1;
+ ["abu","neighbor","delivery"].forEach(function(k){var i=AVP.findIndex(function(a){return a[0]===k});if(i>=0)AVP.splice(i,1)});
+})();

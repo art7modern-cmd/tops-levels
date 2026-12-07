@@ -59,3 +59,12 @@
  try{var p=players[cur],h=document.getElementById("hav");if(p&&h)h.innerHTML=pav(p.av,p.fr)+'<i class="paint">🎨</i>'}catch(e){}
  try{if(window.curScr==="closet")drawCloset()}catch(e){}
 })();
+
+/* رقعة ٦: قسم «من حول العالم 🌍» بمطبخ العيلة (وصفاته بـ recipes.json بـ c:"wd"، وأيقونته recipes/ki_wd.webp) */
+(function(){
+ if(window.__kWorld||typeof KITCHEN_CATS==="undefined")return;window.__kWorld=1;
+ KITCHEN_CATS.wd=["من حول العالم","🌍"];
+ if(typeof kHome==="function"){var kh=kHome;kHome=function(){var r=kh.apply(this,arguments);
+  var im=document.querySelector('#kcats img[src="ki_wd.webp"]');if(im)im.src=LV_BASE+"recipes/ki_wd.webp?v=1";return r}}
+ try{if(window.curScr==="kitchen")kHome()}catch(e){}
+})();

@@ -14,3 +14,24 @@
  if(window.__mailFix||typeof openUrl!=="function")return;window.__mailFix=1;
  var o=openUrl;window.openUrl=function(u){return o(String(u).replace(/Tops\.Dev\.Apps@gmail\.com/i,"Topsworld.dev@gmail.com"))};
 })();
+
+/* رقعة ٣: بانر «عصاير تيتا» الجديد فوق الألعاب بالرئيسية (بيفتح القسم الأونلاين juice) */
+(function(){
+ if(window.__jzBan)return;window.__jzBan=1;
+ var B=LV_BASE+"modules/juice/img/";
+ var st=document.createElement("style");st.id="jzBanCss";
+ st.textContent='#soonBox .sc[onclick*="\'juice\'"]{display:none}'
+ +'.game.jzb{min-height:122px;margin-top:26px;overflow:visible;padding:12px 16px 12px min(150px,38vw);border-width:3px;background:radial-gradient(120% 140% at 20% 30%,#8fe2ff,#2f8cf0 60%,#1f6fd1);box-shadow:0 5px 0 var(--navy),0 0 0 4px #ffd23c,0 8px 22px #1f6fd166}'
+ +'.game.jzb::before{content:"";position:absolute;inset:0;border-radius:26px;background:repeating-conic-gradient(from 0deg at 22% 45%,#ffffff26 0 9deg,#ffffff00 9deg 20deg);pointer-events:none}'
+ +'.game.jzb .jzl{position:absolute;left:-2px;bottom:-4px;width:min(150px,38vw);filter:drop-shadow(0 4px 4px #16204855);animation:jzbob 2.6s ease-in-out infinite}.game.jzb .jzl img{width:100%;display:block}'
+ +'.game.jzb .jzl b{position:absolute;left:15%;right:15%;top:60.5%;transform:translateY(-50%);text-align:center;font-weight:900;font-size:min(16px,4.1vw);line-height:1;color:var(--navy);text-shadow:none;white-space:nowrap}'
+ +'.game.jzb h3{font-size:27px}.game.jzb p{font-size:15px}'
+ +'.game.jzb .jzn{position:absolute;top:-14px;right:14px;background:linear-gradient(#ff6b5a,#e0352a);color:#fff;font-weight:900;font-size:16px;border:2.5px solid var(--navy);border-radius:14px;padding:1px 12px;transform:rotate(4deg);box-shadow:0 3px 0 var(--navy);animation:jzpulse 1.4s ease-in-out infinite}'
+ +'@keyframes jzbob{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes jzpulse{50%{transform:rotate(4deg) scale(1.1)}}';
+ document.head.appendChild(st);
+ function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("jzBan"))return;
+  var d=document.createElement("div");d.id="jzBan";d.className="game jzb";d.onclick=function(){if(window.soonTap)soonTap("juice")};
+  d.innerHTML='<div class="jzl"><img src="'+B+'logo_badge.webp" alt=""><b>عصاير تيتا</b></div><div style="flex:1;position:relative"><h3>عصاير تيتا</h3><p>رتّب العصير بالقزايز! 🧃</p></div><span class="jzn">جديد!</span>';
+  g.insertBefore(d,g.firstChild)}
+ draw();
+})();

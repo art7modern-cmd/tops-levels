@@ -2,6 +2,16 @@
  "v": 1,
  "soon": [
   {
+   "id": "juice",
+   "e": "🧃",
+   "t": "عصاير تيتا",
+   "d": "رتّب العصير بالقزايز",
+   "c": "#7fdcff,#2a83e6",
+   "state": "open",
+   "js": "modules/juice.js",
+   "v": 1
+  },
+  {
    "id": "kids",
    "e": "🕌",
    "t": "ركن الصغار",
@@ -39,7 +49,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 2,
+ "patchV": 3,
  "msg": null,
  "hero": []
 }

@@ -49,7 +49,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 4,
+ "patchV": 5,
  "msg": null,
  "hero": []
 }

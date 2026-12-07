@@ -12,6 +12,16 @@
    "v": 5
   },
   {
+   "id": "quiz",
+   "e": "🏆",
+   "t": "اختبر معلوماتك",
+   "d": "6 أسئلة من السهل للمستحيل",
+   "c": "#ffcf5c,#e07b12",
+   "state": "open",
+   "js": "modules/quiz.js",
+   "v": 1
+  },
+  {
    "id": "kids",
    "e": "🕌",
    "t": "ركن الصغار",
@@ -49,7 +59,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 5,
+ "patchV": 6,
  "msg": null,
  "hero": []
 }

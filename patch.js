@@ -59,3 +59,17 @@
  try{var p=players[cur],h=document.getElementById("hav");if(p&&h)h.innerHTML=pav(p.av,p.fr)+'<i class="paint">🎨</i>'}catch(e){}
  try{if(window.curScr==="closet")drawCloset()}catch(e){}
 })();
+
+/* رقعة ٦: بطاقة «اختبر معلوماتك» تحت بانر عصاير تيتا (بتفتح القسم الأونلاين quiz) */
+(function(){
+ if(window.__qzCard)return;window.__qzCard=1;
+ var st=document.createElement("style");st.id="qzCardCss";
+ st.textContent='#soonBox .sc[onclick*="\'quiz\'"]{display:none}'
+ +'.game.qzc{background:linear-gradient(135deg,#ffcf5c,#f5a623 55%,#e07b12)}.game.qzc .ic{font-size:46px}';
+ document.head.appendChild(st);
+ function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("qzCard"))return;
+  var d=document.createElement("div");d.id="qzCard";d.className="game qzc";d.onclick=function(){if(window.soonTap)soonTap("quiz")};
+  d.innerHTML='<div class="ic">🏆</div><div style="flex:1"><h3>اختبر معلوماتك</h3><p>6 أسئلة من السهل للمستحيل ⏱️</p></div><span class="tag">جديد!</span>';
+  var after=document.getElementById("jzBan");if(after&&after.parentNode===g)g.insertBefore(d,after.nextSibling);else g.insertBefore(d,g.firstChild)}
+ draw();
+})();

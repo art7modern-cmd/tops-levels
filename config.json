@@ -17,7 +17,7 @@
    "t": "اختبر معلوماتك",
    "d": "6 أسئلة من السهل للمستحيل",
    "c": "#ffcf5c,#e07b12",
-   "state": "open",
+   "state": "hide",
    "js": "modules/quiz.js",
    "v": 1
   },
@@ -59,7 +59,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 6,
+ "patchV": 7,
  "msg": null,
  "hero": []
 }

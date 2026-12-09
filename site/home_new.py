@@ -25,8 +25,6 @@ def social_links(YT, IG, TT, FB):
     return [("game", "#f7931e", "العب على موقعنا", "ألعاب بدون تحميل", "play/"),
             ("yt", "#ff1d3d", "ألغاز توبس على يوتيوب", "فيديوهات ألغاز جديدة كل أسبوع", YT),
             ("tt", "#111", "تابعنا على تيك توك", "مقاطع قصيرة وألغاز سريعة", TT),
-            ("ig", "linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)", "تابعنا على إنستغرام", "ألغاز وشورتات كل يوم", IG),
-            ("fb", "#1877f2", "صفحتنا على فيسبوك", "أخبار وألغاز جديدة", FB),
             ("mail", "#7c5cc4", "راسلنا", "Topsworld.dev@gmail.com", "mailto:Topsworld.dev@gmail.com")]
 
 GAMES2 = [("cov_case", "ألغاز عيلتنا", "حرّك الأغراض واكبس الأزرار وحلّ ألغاز البيت", "app"),
@@ -90,7 +88,7 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
 
 <section class="wrap"><div class="hd"><div><h2>فيديوهاتنا</h2></div></div>
 <div class="card vd"><img src="img/new/sec_videos.webp" alt="" loading="lazy"><div><b style="font-size:22px">ألغاز توبس على يوتيوب</b><p>مين الكذّاب؟ ألغاز البناية؟ تحدّيات للعيلة كلها، وفيديو جديد كل أسبوع.</p>
-<div class="row"><a class="b dk" href="{YT}">▶ اشترك بالقناة</a><a class="b lt" href="{TT}">تيك توك</a><a class="b lt" href="{IG}">إنستغرام</a></div></div></div></section>
+<div class="row"><a class="b dk" href="{YT}">▶ اشترك بالقناة</a></div></div></div></section>
 
 <section class="wrap fq" id="faq"><div class="hd"><div><h2>أسئلة شائعة</h2></div></div>{faq}</section>
 
@@ -123,3 +121,30 @@ def story_pages(page, STORE):
         page(f"stories/{s['id']}.html", f"{s['t']} | قصص توبس", f"قصة قصيرة للأطفال من قصص عيلة توبس: {s['t']}. العبرة: {s['lesson']}", body, "../",
              None, f'<link rel="stylesheet" href="../home.css?v=5"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/stories/{s["id"]}.html">')
     return [f"stories/{s['id']}.html" for s in STORIES]
+
+
+# الألعاب على الموقع: كم مرحلة تجربة، وبعدها «حمّل التطبيق» (التطبيق نفسه وصفحة /play ما عليهم حد)
+GATE = {"juice": ("function startLevel(L){", 5), "cases": ("function start(L){", 4)}
+
+def gate_games(DOCS, STORE):
+    import os
+    for g, (fn, lim) in GATE.items():
+        f = os.path.join(DOCS, "games", g, "index.html")
+        if not os.path.exists(f): continue
+        s = open(f, encoding="utf-8").read()
+        if "__gate" in s or fn not in s: continue
+        s = s.replace(fn, fn + "if(window.__gate&&window.__gate(L))return;", 1)
+        box = f"""<style>#gate{{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:rgba(10,16,45,.72);padding:18px;font-family:Baloo,system-ui,sans-serif}}#gate.on{{display:grid}}
+#gate .gb{{background:#fff;border-radius:28px;max-width:380px;width:100%;padding:22px 20px 20px;text-align:center;color:#162048;box-shadow:0 20px 60px #0008;animation:gp .45s cubic-bezier(.2,.9,.3,1.3) both}}
+@keyframes gp{{from{{opacity:0;transform:scale(.85)}}}}#gate img.t{{width:150px;margin:-60px auto 0;display:block}}#gate h3{{margin:6px 0 4px;font-size:25px}}#gate p{{margin:0 0 16px;color:#5d6890;font-weight:600;font-size:16px;line-height:1.6}}
+#gate .gp{{direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px;background:#000;color:#fff;border-radius:12px;height:54px;text-decoration:none;border:1px solid #a6a6a6}}#gate .gp svg{{width:26px;height:26px}}#gate .gp span{{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}}#gate .gp small{{font-size:11px}}#gate .gp b{{font:500 19px "Segoe UI",Roboto,Arial,sans-serif}}
+#gate .lk{{display:block;margin-top:12px;color:#2F8CF0;font-weight:700;text-decoration:none;font-size:15px}}</style>
+<div id="gate" role="dialog" aria-modal="true"><div class="gb"><img class="t" src="../../img/new/sec_riddle.webp" alt=""><h3>برافو! خلّصت مراحل التجربة 🎉</h3>
+<p>كمّل باقي المراحل مجانًا بتطبيق ألغاز توبس، وفيه ألعاب وألغاز أكتر كمان.</p>
+<a class="gp" href="{STORE}">{GP}<span><small>احصل عليه من</small><b>Google Play</b></span></a>
+<a class="lk" href="../../play/">على الآيفون؟ كمّل من المتصفح ‹</a><a class="lk" href="../../" style="color:#5d6890">رجوع للموقع</a></div></div>
+"""
+        js = f'<script>window.__gate=function(L){{if(L<={lim})return false;var on=function(){{var g=document.getElementById("gate");if(g)g.classList.add("on")}};if(document.getElementById("gate"))on();else addEventListener("DOMContentLoaded",on);return true}};</script>'
+        s = s.replace("<head>", "<head>" + js, 1) if "<head>" in s else js + s
+        s = s.replace("</body>", box + "</body>", 1) if "</body>" in s else s + box
+        open(f, "w", encoding="utf-8").write(s)

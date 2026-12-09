@@ -19,7 +19,7 @@ def head(SITE, path, title, desc, root, ar_path):
 <link rel="icon" href="{root}../img/icon.png"><link rel="stylesheet" href="{root}../site.css"><link rel="stylesheet" href="{root}../home.css?v=5"></head><body>
 <header class="top"><a href="{root}" class="brand"><img src="{root}../img/logo.webp" alt="Tops Puzzles"></a>
 <nav><a href="{root}#games">Games</a><a href="{root}#daily">Riddle of the day</a><a href="{root}#stories">Stories</a><a href="{root}#family">Family</a><a href="{root}#faq">FAQ</a></nav>
-<a href="{root}../{ar_path}" class="lng" lang="ar">العربية</a><a href="{{STORE}}" class="pl">▶ Get the app</a></header>
+<a href="{root}../{ar_path}" class="lng" lang="ar">العربية</a></header>
 """
 
 def foot(root, YT, IG, TT, FB):
@@ -27,7 +27,6 @@ def foot(root, YT, IG, TT, FB):
 <p class="ftd">Riddles, games, stories and recipes for the whole family. Free.</p>
 <div class="fts"><a href="{YT}" aria-label="YouTube" style="background:#ff1d3d">{I["yt"]}</a><a href="{TT}" aria-label="TikTok" style="background:#111">{I["tt"]}</a><a href="{IG}" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">{I["ig"]}</a><a href="{FB}" aria-label="Facebook" style="background:#1877f2">{I["fb"]}</a></div>
 <nav class="ftn"><a href="{root}#games">Games</a><a href="{root}#stories">Stories</a><a href="{root}#daily">Riddle of the day</a><a href="{root}../app/">The app</a><a href="{root}../privacy.html">Privacy</a><a href="{root}../" lang="ar">العربية</a></nav>
-<p class="ftm">Topsworld.dev@gmail.com</p>
 <p class="ftc">© 2026 Tops Puzzles • Topstobe</p></div></footer></body></html>"""
 
 GAMES = [("cov_case", "Family Riddles", "Move things, press buttons and solve puzzles around the house", "app"),
@@ -43,8 +42,6 @@ def build(DOCS, SITE, STORE, YT, IG, TT, FB):
     links = [("game", "#f7931e", "Play on our website", "No download needed", "../play/"),
              ("yt", "#ff1d3d", "Tops Puzzles on YouTube", "New riddle videos every week", YT),
              ("tt", "#111", "Follow us on TikTok", "Short clips and quick riddles", TT),
-             ("ig", "linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)", "Follow us on Instagram", "Riddles and shorts every day", IG),
-             ("fb", "#1877f2", "Our Facebook page", "News and new riddles", FB),
              ("mail", "#7c5cc4", "Contact us", "Topsworld.dev@gmail.com", "mailto:Topsworld.dev@gmail.com")]
     ql = "".join(f'<a class="card" href="{u}"><span class="ic" style="background:{c}">{I[k]}</span><span><b>{e(t)}</b><small>{e(s)}</small></span><span class="go">›</span></a>' for k, c, t, s, u in links)
     gm = ""
@@ -93,7 +90,7 @@ def build(DOCS, SITE, STORE, YT, IG, TT, FB):
 
 <section class="wrap"><div class="hd"><div><h2>Our videos</h2></div></div>
 <div class="card vd"><img src="../img/new/sec_videos.webp" alt="" loading="lazy"><div><b style="font-size:22px">Tops Puzzles on YouTube</b><p>Who's the liar? Building riddles? Family challenges, with a new video every week (in Arabic).</p>
-<div class="row"><a class="b dk" href="{YT}">▶ Subscribe</a><a class="b lt" href="{TT}">TikTok</a><a class="b lt" href="{IG}">Instagram</a></div></div></div></section>
+<div class="row"><a class="b dk" href="{YT}">▶ Subscribe</a></div></div></div></section>
 
 <section class="wrap fq" id="faq"><div class="hd"><div><h2>Questions</h2></div></div>{faq}</section>
 

@@ -55,13 +55,12 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <link rel="stylesheet" href="{root}site.css">{extra}</head><body>
 <header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a>
 <nav><a href="{root}#games">الألعاب</a><a href="{root}#family">العيلة</a><a href="{root}recipes/">المطبخ</a><a href="{root}games/cards/">البطاقات</a><a href="{root}#stories">القصص</a><a href="{root}#daily">لغز اليوم</a></nav>
-<a href="{root}en/" class="lng" lang="en">English</a><a href="{STORE}" class="pl">▶ حمّل التطبيق</a></header>
+<a href="{root}en/" class="lng" lang="en">English</a></header>
 """
 FOOT = """<footer class="ft"><div class="ftw"><a href="{root}" class="ftl"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a>
 <p class="ftd">ألغاز وألعاب وقصص ووصفات لكل العيلة، بالعربي ومجانًا.</p>
 <div class="fts"><a href="{YT}" aria-label="يوتيوب" style="background:#ff1d3d">{IYT}</a><a href="{TT}" aria-label="تيك توك" style="background:#111">{ITT}</a><a href="{IG}" aria-label="إنستغرام" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">{IIG}</a><a href="{FB}" aria-label="فيسبوك" style="background:#1877f2">{IFB}</a></div>
 <nav class="ftn"><a href="{root}#games">الألعاب</a><a href="{root}#stories">القصص</a><a href="{root}recipes/">مطبخ العيلة</a><a href="{root}games/cards/">البطاقات</a><a href="{root}app/">التطبيق</a><a href="{root}privacy.html">الخصوصية</a></nav>
-<p class="ftm">Topsworld.dev@gmail.com</p>
 <p class="ftc">© 2026 ألغاز توبس • Topstobe</p></div></footer></body></html>"""
 
 def page(path, title, desc, body, root, img=None, extra=""):
@@ -204,6 +203,7 @@ def main():
     g = os.path.join(ROOT, "site/games")
     if os.path.isdir(g):
         shutil.rmtree(os.path.join(DOCS, "games"), ignore_errors=True); shutil.copytree(g, os.path.join(DOCS, "games"))
+        home_new.gate_games(DOCS, STORE)
     for f in ["icon.png", "og.jpg"]:
         if os.path.exists(os.path.join(ROOT, "site", f)): shutil.copy(os.path.join(ROOT, "site", f), os.path.join(DOCS, "img", f))
     # التطبيق من المتصفح

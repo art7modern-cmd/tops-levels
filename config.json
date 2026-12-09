@@ -19,7 +19,7 @@
    "c": "#c9a8ff,#5b33c4",
    "state": "open",
    "js": "modules/cases.js",
-   "v": 1
+   "v": 2
   },
   {
    "id": "cards",
@@ -79,7 +79,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 12,
+ "patchV": 13,
  "msg": null,
  "hero": []
 }

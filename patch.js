@@ -107,3 +107,15 @@
   var j=document.getElementById("jzBan");if(j&&j.nextSibling)g.insertBefore(d,j.nextSibling);else if(j)g.appendChild(d);else g.insertBefore(d,g.firstChild)}
  draw();setTimeout(draw,1500);
 })();
+
+/* رقعة ٩: نزّلنا التطبيق شوي من فوق لأن الكاميرا كانت فوق المحتوى، وخطوط النصوص صارت أنعم بستروك خفيف */
+(function(){
+ if(window.__safeTop)return;window.__safeTop=1;
+ try{var vp=document.getElementById("vp");if(vp&&vp.content.indexOf("viewport-fit")<0)vp.content+=",viewport-fit=cover"}catch(e){}
+ var st=document.createElement("style");st.id="safeTopCss";
+ st.textContent=':root{--st:max(env(safe-area-inset-top,0px),26px)}'
+ +'#app{height:calc(100% - var(--st));margin-top:var(--st)}'
+ +'#jzWrap,#csWrap{top:var(--st)!important}'
+ +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li{-webkit-text-stroke:.35px currentColor}';
+ document.head.appendChild(st);
+})();

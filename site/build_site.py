@@ -53,7 +53,7 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a><nav><a href="{root}play/">🎮 العب</a><a href="{root}recipes/">🍲 مطبخ ماما</a><a href="{STORE}" class="pl">▶ حمّل التطبيق</a></nav></header>
 """
 FOOT = """<footer><div class="soc"><a href="{YT}">▶️ يوتيوب</a><a href="{IG}">📷 إنستغرام</a><a href="{STORE}">⭐ Google Play</a></div>
-<p>ألغاز توبس © ٢٠٢٦ • <a href="{root}privacy.html">سياسة الخصوصية</a> • <a href="mailto:Tops.Dev.Apps@gmail.com">راسلنا</a></p></footer></body></html>"""
+<p>ألغاز توبس © ٢٠٢٦ • <a href="{root}privacy.html">سياسة الخصوصية</a> • <a href="mailto:Topsworld.dev@gmail.com">راسلنا</a></p></footer></body></html>"""
 
 def page(path, title, desc, body, root, img=None, extra=""):
     url = SITE + path.replace("index.html", "")

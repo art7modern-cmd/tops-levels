@@ -24,3 +24,9 @@
 - المشاركة بتمرّ على التطبيق: shareimg:<id>|<نص>|<base64>.
 - كود الـ QR على كل بطاقة بيفتح صفحة التطبيق على Google Play (modules/cards/img/qr.webp). لما يصير في موقع، منبدّل الصورة.
 - المصدر: /home/claude/cards/index.html ومنبنيه بـ build_cards.py. عند أي تعديل: زيد v تبع cards بـ config.json.
+
+## قضايا عيلتنا 🕵️ (تجريبي) (modules/cases.js)
+- ألغاز تفكير وتحقيق بشخصيات العيلة، والمراحل بتتولّد لحالها بلا نهاية، وكل مرحلة إلها حل واحد بس. الأنواع: قضايا البيت، حديقة جدو، دور الحمّام، ملف القضية (المشتبه بهم)، مين بيكذب، عمارة الجيران، وين بيقعد كل واحد.
+- البانر البنفسجي «🧪 تجريبي» تحت بانر عصاير تيتا (رقعة ٨ بـ patch.js)، وكرتها بـ«قريبًا» مخفي بالـ CSS.
+- بتستعمل عملات اللاعب، ومرحلته بتنحفظ بـ players[cur].casesLvl.
+- المصدر: /home/claude/seats (scenes_seat.js + scenes_more.js + main.js + ui.js → index.html) ومنبنيه بـ /home/claude/seats_tools/build_cases.py. عند أي تعديل: زيد v تبع cases بـ config.json.

@@ -12,6 +12,16 @@
    "v": 24
   },
   {
+   "id": "cases",
+   "e": "🕵️",
+   "t": "قضايا عيلتنا",
+   "d": "ألغاز تحقيق مع العيلة (تجريبي)",
+   "c": "#c9a8ff,#5b33c4",
+   "state": "open",
+   "js": "modules/cases.js",
+   "v": 1
+  },
+  {
    "id": "cards",
    "e": "✍️",
    "t": "بطاقاتي",
@@ -69,7 +79,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 11,
+ "patchV": 12,
  "msg": null,
  "hero": []
 }

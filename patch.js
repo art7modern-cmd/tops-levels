@@ -86,3 +86,24 @@
   b.onclick=function(){if(typeof soonTap==="function")soonTap("cards")};g.appendChild(b)}
  add();setTimeout(add,1500);
 })();
+
+/* رقعة ٨: بانر «قضايا عيلتنا 🕵️» (تجريبي) تحت بانر عصاير تيتا بالرئيسية (بيفتح القسم الأونلاين cases) */
+(function(){
+ if(window.__csBan)return;window.__csBan=1;
+ var B=LV_BASE+"modules/cases/img/";
+ var st=document.createElement("style");st.id="csBanCss";
+ st.textContent='#soonBox .sc[onclick*="\'cases\'"]{display:none}'
+ +'.game.csb{min-height:112px;margin-top:22px;overflow:visible;padding:12px 16px 12px min(130px,34vw);border-width:3px;background:radial-gradient(120% 140% at 20% 30%,#c9a8ff,#7b4fe0 60%,#5b33c4);box-shadow:0 5px 0 var(--navy),0 8px 22px #5b33c466}'
+ +'.game.csb .csl{position:absolute;left:10px;bottom:8px;width:min(104px,28vw);aspect-ratio:1;animation:csbob 2.8s ease-in-out infinite}'
+ +'.game.csb .csl img{width:100%;height:100%;border-radius:50%;border:3px solid var(--navy);background:#fff;display:block;box-shadow:0 4px 0 #16204866}'
+ +'.game.csb .csl b{position:absolute;right:-12px;bottom:-6px;font-size:40px;line-height:1;transform:rotate(-12deg);filter:drop-shadow(0 2px 2px #0005)}'
+ +'.game.csb h3{font-size:25px;color:#fff}.game.csb p{font-size:14.5px;color:#f1e9ff}'
+ +'.game.csb .csn{position:absolute;top:-14px;right:14px;background:linear-gradient(#ffe066,#ffb51f);color:var(--navy);font-weight:900;font-size:14px;border:2.5px solid var(--navy);border-radius:14px;padding:1px 10px;transform:rotate(4deg);box-shadow:0 3px 0 var(--navy)}'
+ +'@keyframes csbob{50%{transform:translateY(-5px) rotate(3deg)}}';
+ document.head.appendChild(st);
+ function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("csBan"))return;
+  var d=document.createElement("div");d.id="csBan";d.className="game csb";d.onclick=function(){if(window.soonTap)soonTap("cases")};
+  d.innerHTML='<div class="csl"><img src="'+B+'av_tops.webp" alt=""><b>🔍</b></div><div style="flex:1;position:relative"><h3>قضايا عيلتنا</h3><p>مين أكل الكنافة؟ اكتشف الفاعل! 🕵️</p></div><span class="csn">🧪 تجريبي</span>';
+  var j=document.getElementById("jzBan");if(j&&j.nextSibling)g.insertBefore(d,j.nextSibling);else if(j)g.appendChild(d);else g.insertBefore(d,g.firstChild)}
+ draw();setTimeout(draw,1500);
+})();

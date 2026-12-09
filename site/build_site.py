@@ -63,6 +63,7 @@ def page(path, title, desc, body, root, img=None, extra=""):
     url = SITE + path.replace("index.html", "")
     out = HEAD.format(title=e(title), desc=e(desc), url=url, img=img or SITE + "img/og.jpg", root=root, extra=extra, STORE=STORE) + body + FOOT.format(root=root, YT=YT, IG=IG, STORE=STORE)
     full = os.path.join(DOCS, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    out = out.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))  # كل الأرقام إنجليزية
     open(full, "w", encoding="utf-8").write(out)
 
 def load():

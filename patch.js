@@ -111,10 +111,10 @@
 /* رقعة ٩: نزّلنا التطبيق كله شوي من فوق لأن الكاميرا كانت فوق المحتوى (الشريط الكحلي فوق مكان الكاميرا)،
    وخطوط النصوص صارت أنعم بستروك خفيف كتير من برّا الحرف بس */
 (function(){
- if(window.__safeTop)return;window.__safeTop=1;
+ var old=document.getElementById("safeTopCss");if(old)old.remove(); // نسخة قديمة من الرقعة بنفس الجلسة
  try{var vp=document.getElementById("vp");if(vp&&vp.content.indexOf("viewport-fit")<0)vp.content+=",viewport-fit=cover"}catch(e){}
  var st=document.createElement("style");st.id="safeTopCss";
- st.textContent=':root{--st:max(env(safe-area-inset-top,0px),26px)}'
+ st.textContent=':root{--st:max(env(safe-area-inset-top,0px),32px)}'
  +'html{background:#0c1230}'
  +'body{position:relative;top:var(--st);height:calc(100% - var(--st))!important}'
  +'.back{top:calc(12px + var(--st))!important}'

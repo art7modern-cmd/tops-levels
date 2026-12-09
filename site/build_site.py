@@ -238,12 +238,26 @@ def main():
     body = home_body(latest)
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
          "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "")
+    # صفحة التحميل القصيرة topstobe.com/app (للبايو واليوتيوب ومشاركات التطبيق)
+    app_body = f"""<main class="home">
+<section class="hero"><div class="sky"><i></i><i></i><i></i></div>
+ <div class="ht"><span class="pill">📱 مجاني • بالعربي • بدون حساب</span>
+  <h1>ألغاز <em>Tops</em><br><span>ألعاب ذكاء لكل العيلة</span></h1>
+  <p>ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. كلها بتطبيق واحد!</p>
+  <div class="hb"><a class="btn big" href="{STORE}"><span class="gp">▶</span> حمّل من Google Play</a><a class="btn big blue" href="../play/">🎮 العب من المتصفح</a></div>
+  <small>📱 أندرويد من Google Play • الآيفون والكمبيوتر من المتصفح</small></div>
+ <div class="hv"><div class="phone p1"><img src="../img/shots/home.webp" alt="الشاشة الرئيسية في ألغاز Tops"></div><div class="phone p2"><img src="../img/shots/cases.webp" alt="قضايا عيلتنا"></div>
+  <img class="fl f1" src="../img/av/av_tops.webp" alt=""><img class="fl f2" src="../img/av/av_teta.webp" alt=""><img class="fl f3" src="../img/av/av_jiddo.webp" alt=""></div></section>
+<section class="trust"><span>✅ مجاني بالكامل</span><span>🗣️ بالعربي</span><span>👨‍👩‍👧 لكل الأعمار</span><span>🔒 بدون حساب</span><span>✨ ألغاز جديدة باستمرار</span></section>
+<section class="final"><h2>جاهز للتحدّي؟ 🧩</h2><p>اكتشف كل الألعاب والوصفات على موقعنا.</p><div class="hb"><a class="btn big" href="{STORE}">▶ حمّل من Google Play</a><a class="btn big blue" href="../">🏠 الموقع</a></div></section>
+</main>"""
+    page("app/index.html", "حمّل ألغاز Tops مجانًا | ألعاب ذكاء لكل العيلة", "حمّل تطبيق ألغاز Tops المجاني من Google Play: ألغاز وألعاب ذكاء ووصفات لكل العيلة، بالعربي وبدون حساب.", app_body, "../")
     # الخصوصية
     pv = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
     m = re.search(r"<main>(.*)</main>", pv, re.S)
     page("privacy.html", "سياسة الخصوصية | ألغاز توبس", "سياسة الخصوصية لتطبيق ألغاز توبس", f'<main class="pv">{m.group(1) if m else ""}</main>', "")
     # خريطة الموقع
-    urls = [SITE, SITE + "recipes/", SITE + "play/", SITE + "games/juice/", SITE + "games/cases/", SITE + "games/cards/", SITE + "privacy.html"] + [SITE + f"recipes/{r['id']}.html" for r, _ in cards]
+    urls = [SITE, SITE + "app/", SITE + "recipes/", SITE + "play/", SITE + "games/juice/", SITE + "games/cases/", SITE + "games/cards/", SITE + "privacy.html"] + [SITE + f"recipes/{r['id']}.html" for r, _ in cards]
     open(os.path.join(DOCS, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
     open(os.path.join(DOCS, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     open(os.path.join(DOCS, ".nojekyll"), "w").write("")

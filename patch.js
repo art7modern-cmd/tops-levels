@@ -123,3 +123,15 @@
  +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li,#xmod .big{-webkit-text-stroke:.25px currentColor;paint-order:stroke fill}';
  document.head.appendChild(st);
 })();
+
+/* رقعة ١٠: رابط المشاركة صار قصير topstobe.com/app (صفحة الموقع وفيها زر التحميل من Google Play)
+   بكل رسائل «شارك» وكرت الوصفة. زر «قيّمنا» بيضل يفتح Google Play مباشرة. */
+(function(){
+ if(window.__shortLink)return;window.__shortLink=1;
+ var L="https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops",S="https://topstobe.com/app";
+ var LE=encodeURIComponent(L),SE=encodeURIComponent(S);
+ function fix(x){return String(x).split(LE).join(SE).split(L).join(S)}
+ if(typeof shareText==="function"){var st=shareText;window.shareText=function(){var r=st.apply(this,arguments);try{shTxt=fix(shTxt)}catch(e){}return r}}
+ if(typeof shareGo==="function"){var sg=shareGo;window.shareGo=function(u){return sg(fix(u))}}
+ if(typeof aiSend==="function"){var as=aiSend;window.aiSend=function(m){m=String(m);if(/^share/.test(m))m=fix(m);return as(m)}}
+})();

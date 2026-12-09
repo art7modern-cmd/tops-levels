@@ -1,129 +1,180 @@
 # English site: topstobe.com/en (home + stories), same look as the Arabic home
 import os, json, html
 import home_new
-from content_en import RIDDLES, FACTS, FAMILY, FAQ, STORIES
+import content_en, content_de
+C = {"en": content_en, "de": content_de}
+T = {
+ "en": dict(get="GET IT ON", web="PLAY IN YOUR BROWSER", webb="on iPhone", brand="Tops Puzzles",
+   nav=["Games", "Riddle of the day", "Stories", "Family", "FAQ"], fdesc="Riddles, games, stories and recipes for the whole family. Free.",
+   fnav=["Games", "Stories", "Riddle of the day", "The app", "Privacy"],
+   ql=[("Play on our website", "No download needed"), ("Tops Puzzles on YouTube", "New riddle videos every week"), ("Follow us on TikTok", "Short clips and quick riddles"), ("Contact us", "Topsworld.dev@gmail.com")],
+   games=[("Family Riddles", "Move things, press buttons and solve puzzles around the house"), ("Family Cases", "Who did it? Read the clues and find out"), ("Teta's Juices", "Sort the juice colours into the bottles"), ("Guess the Country", "Flags, capitals and maps from all over the world"), ("Quiz Time", "Faith, science, history… four levels"), ("Family Kitchen", "Tried and tested home recipes"), ("Your Words Cards", "Write your words and share a pretty card"), ("Little Ones' Corner", "Learning wudu and prayer with Jiddo")],
+   tags=("Play online", "Recipes", "In the app"),
+   pill="Brain games • Stories • Fun facts", h1="Play and think with the Tops family", lead="Riddles, games, stories and recipes for the whole family. Free.",
+   note="The app and games are in Arabic for now. More languages are on the way!",
+   chips=["Totally free", "Brain games", "No account", "For all the family"], hql="Quick links",
+   hg="Our games", sg="Play some of them right here, and the rest in the app (in Arabic for now).", swipe="Swipe for more →",
+   hd="Something new every day", sd="A riddle to test your family, and a fact to surprise your friends.",
+   rd="Riddle of the day", show="Show answer", hide="Hide answer", another="Another riddle", ans="Answer: ", dyk="Did you know?", prev="← Previous", nxt="Next →", of=" of ",
+   hs="Tops stories", ss="Short stories from the family home, each with a lesson at the end.", lead2b="Story time with Jiddo…", lead2="Read them with your children at bedtime, or let them read on their own.",
+   hf="Meet the family", sf="Every riddle has a story with one of them.",
+   hv="Our videos", vt="Tops Puzzles on YouTube", vp="Who's the liar? Building riddles? Family challenges, with a new video every week (in Arabic).", sub="▶ Subscribe",
+   hq="Questions", fin="Ready for the challenge?", fins="Get Tops Puzzles for free, or start playing in your browser now.",
+   title="Tops Puzzles: brain games, riddles and stories for the whole family",
+   desc="Tops Puzzles: free family brain games, a riddle of the day, fun facts and short stories with a lesson. Play in your browser or get the app on Google Play.",
+   allst="← All stories", lesson="The lesson", nexts="Next story", wait="The Tops family is waiting for you!", waits="More riddles and games in the app, for free.",
+   stt="Tops stories", stdesc="A short story for children from the Tops family: {t}. The lesson: {l}", family_alt="The Tops family"),
+ "de": dict(get="JETZT BEI", web="IM BROWSER SPIELEN", webb="auf dem iPhone", brand="Tops Rätsel",
+   nav=["Spiele", "Rätsel des Tages", "Geschichten", "Familie", "Fragen"], fdesc="Rätsel, Spiele, Geschichten und Rezepte für die ganze Familie. Kostenlos.",
+   fnav=["Spiele", "Geschichten", "Rätsel des Tages", "Die App", "Datenschutz"],
+   ql=[("Auf unserer Website spielen", "Ganz ohne Download"), ("Tops Rätsel auf YouTube", "Jede Woche neue Rätselvideos"), ("Folge uns auf TikTok", "Kurze Clips und schnelle Rätsel"), ("Schreib uns", "Topsworld.dev@gmail.com")],
+   games=[("Familienrätsel", "Dinge verschieben, Knöpfe drücken und Rätsel im ganzen Haus lösen"), ("Familienfälle", "Wer war es? Lies die Hinweise und finde es heraus"), ("Tetas Säfte", "Sortiere die Saftfarben in die Flaschen"), ("Rate das Land", "Flaggen, Hauptstädte und Karten aus aller Welt"), ("Quiz-Zeit", "Glaube, Wissenschaft, Geschichte… vier Stufen"), ("Familienküche", "Erprobte Rezepte von zu Hause"), ("Deine Wortkarten", "Schreib deine Worte und teile eine schöne Karte"), ("Kinderecke", "Wudu und Gebet lernen mit Jiddo")],
+   tags=("Online spielen", "Rezepte", "In der App"),
+   pill="Denkspiele • Geschichten • Fakten", h1="Spielen und denken mit der Familie Tops", lead="Rätsel, Spiele, Geschichten und Rezepte für die ganze Familie. Kostenlos.",
+   note="Die App und die Spiele sind im Moment auf Arabisch. Weitere Sprachen kommen bald!",
+   chips=["Ganz kostenlos", "Denkspiele", "Kein Konto", "Für die ganze Familie"], hql="Schnelle Links",
+   hg="Unsere Spiele", sg="Einige kannst du direkt hier spielen, den Rest in der App (im Moment auf Arabisch).", swipe="Wischen für mehr →",
+   hd="Jeden Tag etwas Neues", sd="Ein Rätsel für deine Familie und ein Fakt, der deine Freunde überrascht.",
+   rd="Rätsel des Tages", show="Lösung zeigen", hide="Lösung verstecken", another="Neues Rätsel", ans="Lösung: ", dyk="Wusstest du?", prev="← Zurück", nxt="Weiter →", of=" von ",
+   hs="Tops Geschichten", ss="Kurze Geschichten aus dem Familienhaus, jede mit einer Lehre am Ende.", lead2b="Geschichtenzeit mit Jiddo…", lead2="Lies sie deinen Kindern vor dem Schlafen vor, oder lass sie selbst lesen.",
+   hf="Lerne die Familie kennen", sf="Hinter jedem Rätsel steckt eine Geschichte mit einem von ihnen.",
+   hv="Unsere Videos", vt="Tops Rätsel auf YouTube", vp="Wer ist der Lügner? Rätsel im Hochhaus? Familien-Challenges, jede Woche ein neues Video (auf Arabisch).", sub="▶ Abonnieren",
+   hq="Fragen", fin="Bereit für die Herausforderung?", fins="Hol dir Tops Rätsel kostenlos, oder spiel jetzt direkt im Browser.",
+   title="Tops Rätsel: Denkspiele, Rätsel und Geschichten für die ganze Familie",
+   desc="Tops Rätsel: kostenlose Denkspiele für die Familie, ein Rätsel des Tages, spannende Fakten und kurze Geschichten mit einer Lehre. Im Browser spielen oder die App bei Google Play holen.",
+   allst="← Alle Geschichten", lesson="Die Lehre", nexts="Nächste Geschichte", wait="Die Familie Tops wartet auf dich!", waits="Mehr Rätsel und Spiele in der App, kostenlos.",
+   stt="Tops Geschichten", stdesc="Eine kurze Kindergeschichte von der Familie Tops: {t}. Die Lehre: {l}", family_alt="Die Familie Tops"),
+}
+LN = {"ar": ("العربية", ""), "en": ("English", "en/"), "de": ("Deutsch", "de/")}
 
 def e(x): return html.escape(str(x), quote=True)
 I = home_new.ICON
 
-def badges(STORE, playhref):
-    return (f'<div class="bdg"><a href="{STORE}" aria-label="Get it on Google Play">{home_new.GP}<span><small>GET IT ON</small><b>Google Play</b></span></a>'
-            f'<a href="{playhref}" aria-label="Play in your browser on iPhone">{home_new.PH}<span><small>PLAY IN YOUR BROWSER</small><b>on iPhone</b></span></a></div>')
+def badges(L, STORE, playhref):
+    t = T[L]
+    return (f'<div class="bdg"><a href="{STORE}" aria-label="Google Play">{home_new.GP}<span><small>{t["get"]}</small><b>Google Play</b></span></a>'
+            f'<a href="{playhref}" aria-label="{e(t["web"])}">{home_new.PH}<span><small>{t["web"]}</small><b>{t["webb"]}</b></span></a></div>')
 
-def head(SITE, path, title, desc, root, ar_path):
-    url = SITE + "en/" + path.replace("index.html", "")
-    return f"""<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="ar" href="{SITE}{ar_path}"><link rel="alternate" hreflang="x-default" href="{SITE}{ar_path}">
+def langs(L, root, path):
+    # root: من صفحة اللغة لجذر الموقع، path: نفس الصفحة باللغات التانية
+    return "".join(f'<a href="{root}{LN[k][1]}{path}" class="lng" lang="{k}">{LN[k][0]}</a>' for k in ("ar", "en", "de") if k != L)
+
+def head(L, SITE, path, title, desc, up):
+    t = T[L]; url = SITE + L + "/" + path.replace("index.html", "")
+    alts = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{LN[k][1]}{path.replace("index.html", "")}">' for k in ("ar", "en", "de"))
+    return f"""<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{path.replace("index.html", "")}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
-<link rel="icon" href="{root}../img/icon.png"><link rel="stylesheet" href="{root}../site.css"><link rel="stylesheet" href="{root}../home.css?v=5"></head><body>
-<header class="top"><a href="{root}" class="brand"><img src="{root}../img/logo.webp" alt="Tops Puzzles"></a>
-<nav><a href="{root}#games">Games</a><a href="{root}#daily">Riddle of the day</a><a href="{root}#stories">Stories</a><a href="{root}#family">Family</a><a href="{root}#faq">FAQ</a></nav>
-<a href="{root}../{ar_path}" class="lng" lang="ar">العربية</a></header>
+<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css"><link rel="stylesheet" href="{up}home.css?v=7"></head><body>
+<header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
+<nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}</nav>
+{langs(L, up, path.replace("index.html", ""))}</header>
 """
 
-def foot(root, YT, IG, TT, FB):
-    return f"""<footer class="ft"><div class="ftw"><a href="{root}" class="ftl"><img src="{root}../img/logo.webp" alt="Tops Puzzles"></a>
-<p class="ftd">Riddles, games, stories and recipes for the whole family. Free.</p>
+def foot(L, up, YT, IG, TT, FB):
+    t = T[L]
+    return f"""<footer class="ft"><div class="ftw"><a href="{up}{L}/" class="ftl"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
+<p class="ftd">{t['fdesc']}</p>
 <div class="fts"><a href="{YT}" aria-label="YouTube" style="background:#ff1d3d">{I["yt"]}</a><a href="{TT}" aria-label="TikTok" style="background:#111">{I["tt"]}</a><a href="{IG}" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">{I["ig"]}</a><a href="{FB}" aria-label="Facebook" style="background:#1877f2">{I["fb"]}</a></div>
-<nav class="ftn"><a href="{root}#games">Games</a><a href="{root}#stories">Stories</a><a href="{root}#daily">Riddle of the day</a><a href="{root}../app/">The app</a><a href="{root}../privacy.html">Privacy</a><a href="{root}../" lang="ar">العربية</a></nav>
-<p class="ftc">© 2026 Tops Puzzles • Topstobe</p></div></footer></body></html>"""
+<nav class="ftn">{"".join(f'<a href="{u}">{n}</a>' for u, n in zip([f"{up}{L}/#games", f"{up}{L}/#stories", f"{up}{L}/#daily", f"{up}app/", f"{up}privacy.html"], t["fnav"]))}{"".join(f'<a href="{up}{LN[k][1]}" lang="{k}">{LN[k][0]}</a>' for k in ("ar", "en", "de") if k != L)}</nav>
+<p class="ftc">© 2026 {t['brand']} • Topstobe</p></div></footer></body></html>"""
 
-GAMES = [("cov_case", "Family Riddles", "Move things, press buttons and solve puzzles around the house", "app"),
-         ("cov_cases", "Family Cases", "Who did it? Read the clues and find out", "games/cases/"),
-         ("cov_juice", "Teta's Juices", "Sort the juice colours into the bottles", "games/juice/"),
-         ("cov_g1", "Guess the Country", "Flags, capitals and maps from all over the world", "app"),
-         ("cov_quiz", "Quiz Time", "Faith, science, history… four levels", "app"),
-         ("cov_kitchen", "Family Kitchen", "Tried and tested home recipes", "recipes/"),
-         ("cov_cards", "Your Words Cards", "Write your words and share a pretty card", "games/cards/"),
-         ("cov_kids", "Little Ones' Corner", "Learning wudu and prayer with Jiddo", "app")]
+LINKS = [("game", "#f7931e", "play/"), ("yt", "#ff1d3d", "YT"), ("tt", "#111", "TT"), ("mail", "#7c5cc4", "mailto:Topsworld.dev@gmail.com")]
+GAMES = [("cov_case", "app"), ("cov_cases", "games/cases/"), ("cov_juice", "games/juice/"), ("cov_g1", "app"), ("cov_quiz", "app"), ("cov_kitchen", "recipes/"), ("cov_cards", "games/cards/"), ("cov_kids", "app")]
 
 def build(DOCS, SITE, STORE, YT, IG, TT, FB):
-    links = [("game", "#f7931e", "Play on our website", "No download needed", "../play/"),
-             ("yt", "#ff1d3d", "Tops Puzzles on YouTube", "New riddle videos every week", YT),
-             ("tt", "#111", "Follow us on TikTok", "Short clips and quick riddles", TT),
-             ("mail", "#7c5cc4", "Contact us", "Topsworld.dev@gmail.com", "mailto:Topsworld.dev@gmail.com")]
-    ql = "".join(f'<a class="card" href="{u}"><span class="ic" style="background:{c}">{I[k]}</span><span><b>{e(t)}</b><small>{e(s)}</small></span><span class="go">›</span></a>' for k, c, t, s, u in links)
+    urls = []
+    for L in ("en", "de"):
+        urls += build_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB)
+    return urls
+
+def build_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB):
+    t, c, up = T[L], C[L], "../"
+    real = {"YT": YT, "TT": TT}
+    ql = "".join(f'<a class="card" href="{up + u if u == "play/" else real.get(u, u)}"><span class="ic" style="background:{col}">{I[k]}</span><span><b>{e(a)}</b><small>{e(b)}</small></span><span class="go">›</span></a>'
+                 for (k, col, u), (a, b) in zip(LINKS, t["ql"]))
     gm = ""
-    for img, t, d, link in GAMES:
+    for (img, link), (nm, d) in zip(GAMES, t["games"]):
         web = link != "app"
-        tag = "Play online" if link.startswith("games/") else ("Recipes" if link == "recipes/" else "In the app")
-        gm += f'<a class="card gm" href="{"../" + link if web else "../app/"}"><img src="../img/new/{img}.webp" alt="{e(t)}" loading="lazy"><div><span class="tg{"" if web else " app"}">{tag}</span><b>{e(t)}</b><small>{e(d)}</small></div></a>'
-    st = "".join(f'<a class="card" href="stories/{s["id"]}.html"><img src="../img/av/av_{s["who"]}.webp" alt="" loading="lazy"><span><b>{e(s["t"])}</b><small>{e(s["lesson"])}</small></span></a>' for s in STORIES)
-    fam = "".join(f'<div class="card fm"><img src="../img/av/av_{k}.webp" alt="{e(n)}" loading="lazy"><b>{e(n)}</b><small>{e(d)}</small></div>' for k, n, d in FAMILY)
-    faq = "".join(f'<details class="card"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
-    data = json.dumps({"r": RIDDLES, "f": FACTS}, ensure_ascii=False).replace("</", "<\\/")
-    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
+        tag = t["tags"][0] if link.startswith("games/") else (t["tags"][1] if link == "recipes/" else t["tags"][2])
+        gm += f'<a class="card gm" href="{up + link if web else up + "app/"}"><img src="{up}img/new/{img}.webp" alt="{e(nm)}" loading="lazy"><div><span class="tg{"" if web else " app"}">{tag}</span><b>{e(nm)}</b><small>{e(d)}</small></div></a>'
+    st = "".join(f'<a class="card" href="stories/{s["id"]}.html"><img src="{up}img/av/av_{s["who"]}.webp" alt="" loading="lazy"><span><b>{e(s["t"])}</b><small>{e(s["lesson"])}</small></span></a>' for s in c.STORIES)
+    fam = "".join(f'<div class="card fm"><img src="{up}img/av/av_{k}.webp" alt="{e(n)}" loading="lazy"><b>{e(n)}</b><small>{e(d)}</small></div>' for k, n, d in c.FAMILY)
+    faq = "".join(f'<details class="card"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c.FAQ)
+    data = json.dumps({"r": c.RIDDLES, "f": c.FACTS, "t": {k: t[k] for k in ("show", "hide", "ans", "of")}}, ensure_ascii=False).replace("</", "<\\/")
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c.FAQ]}, ensure_ascii=False)
+    chips = "".join(f'<div><i style="background:{bg}">{em}</i>{e(x)}</div>' for (bg, em), x in zip([("#ffe1e6", "🎁"), ("#e4f1ff", "🧠"), ("#e6f8ea", "🔒"), ("#efe7ff", "👨‍👩‍👧")], t["chips"]))
     body = f"""<main class="h2">
-<div id="spl" aria-hidden="true"><div class="lg"><img src="../img/logo.webp" alt=""><i></i><span class="sh"></span></div></div>
+<div id="spl" aria-hidden="true"><div class="lg"><img src="{up}img/logo.webp" alt=""><i></i><span class="sh"></span></div></div>
 <script>try{{if(sessionStorage.getItem("spl"))document.getElementById("spl").remove();else sessionStorage.setItem("spl","1")}}catch(e){{}}
 (function(){{var s=document.getElementById("spl");if(!s)return;var t0=Date.now();function go(){{setTimeout(function(){{s.classList.add("out");setTimeout(function(){{s.remove()}},500)}},Math.max(0,1900-(Date.now()-t0)))}}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(function(){{s.classList.add("out")}},3500)}})();</script>
 <section class="hx wrap">
- <img class="pic" src="../img/new/hero_family.webp?v=3" alt="The Tops family" width="1100" height="543">
- <span class="pill">Brain games • Stories • Fun facts</span>
- <h1>Play and think with the Tops family</h1>
- <p>Riddles, games, stories and recipes for the whole family. Free.</p>
- {badges(STORE, "../play/")}
- <p class="lnote">The app and games are in Arabic for now. English is on the way!</p>
- <div class="chips"><div><i style="background:#ffe1e6">🎁</i>Totally free</div><div><i style="background:#e4f1ff">🧠</i>Brain games</div><div><i style="background:#e6f8ea">🔒</i>No account</div><div><i style="background:#efe7ff">👨‍👩‍👧</i>For all the family</div></div>
+ <img class="pic" src="{up}img/new/hero_family.webp?v=3" alt="{e(t['family_alt'])}" width="1100" height="543">
+ <span class="pill">{t['pill']}</span>
+ <h1>{t['h1']}</h1>
+ <p>{t['lead']}</p>
+ {badges(L, STORE, up + "play/")}
+ <p class="lnote">{t['note']}</p>
+ <div class="chips">{chips}</div>
 </section>
 
-<section class="wrap"><div class="hd"><div><h2>Quick links</h2></div></div><div class="ql">{ql}</div></section>
+<section class="wrap"><div class="hd"><div><h2>{t['hql']}</h2></div></div><div class="ql">{ql}</div></section>
 
-<section class="wrap" id="games"><div class="hd"><div><h2>Our games</h2><p class="sub">Play some of them right here, and the rest in the app (in Arabic for now).</p></div></div>
-<div class="scr">{gm}</div><p class="hint">Swipe for more →</p></section>
+<section class="wrap" id="games"><div class="hd"><div><h2>{t['hg']}</h2><p class="sub">{t['sg']}</p></div></div>
+<div class="scr">{gm}</div><p class="hint">{t['swipe']}</p></section>
 
-<section class="wrap" id="daily"><div class="hd"><div><h2>Something new every day</h2><p class="sub">A riddle to test your family, and a fact to surprise your friends.</p></div></div>
+<section class="wrap" id="daily"><div class="hd"><div><h2>{t['hd']}</h2><p class="sub">{t['sd']}</p></div></div>
 <div class="duo">
- <div class="card box r1"><img class="art" src="../img/new/sec_riddle.webp" alt="" loading="lazy"><h3>Riddle of the day</h3><div class="q" id="rq"></div><div class="ans" id="ra"></div>
-  <div class="row"><button class="b y" id="rs">Show answer</button><button class="b lt" id="rn">Another riddle</button></div></div>
- <div class="card box r2"><img class="art" src="../img/new/sec_facts.webp" alt="" loading="lazy"><h3>Did you know?</h3><div class="q" id="fq"></div>
-  <div class="row"><button class="b lt" id="fp">← Previous</button><button class="b dk" id="fn">Next →</button></div><span class="cnt" id="fc"></span></div>
+ <div class="card box r1"><img class="art" src="{up}img/new/sec_riddle.webp" alt="" loading="lazy"><h3>{t['rd']}</h3><div class="q" id="rq"></div><div class="ans" id="ra"></div>
+  <div class="row"><button class="b y" id="rs">{t['show']}</button><button class="b lt" id="rn">{t['another']}</button></div></div>
+ <div class="card box r2"><img class="art" src="{up}img/new/sec_facts.webp" alt="" loading="lazy"><h3>{t['dyk']}</h3><div class="q" id="fq"></div>
+  <div class="row"><button class="b lt" id="fp">{t['prev']}</button><button class="b dk" id="fn">{t['nxt']}</button></div><span class="cnt" id="fc"></span></div>
 </div></section>
 
-<section class="wrap" id="stories"><div class="hd"><div><h2>Tops stories</h2><p class="sub">Short stories from the family home, each with a lesson at the end.</p></div></div>
-<div class="card lead"><img src="../img/new/sec_stories.webp" alt="" loading="lazy"><p><b>Story time with Jiddo…</b>Read them with your children at bedtime, or let them read on their own.</p></div>
+<section class="wrap" id="stories"><div class="hd"><div><h2>{t['hs']}</h2><p class="sub">{t['ss']}</p></div></div>
+<div class="card lead"><img src="{up}img/new/sec_stories.webp" alt="" loading="lazy"><p><b>{t['lead2b']}</b>{t['lead2']}</p></div>
 <div class="st">{st}</div></section>
 
-<section class="wrap" id="family"><div class="hd"><div><h2>Meet the family</h2><p class="sub">Every riddle has a story with one of them.</p></div></div>
+<section class="wrap" id="family"><div class="hd"><div><h2>{t['hf']}</h2><p class="sub">{t['sf']}</p></div></div>
 <div class="scr">{fam}</div></section>
 
-<section class="wrap"><div class="hd"><div><h2>Our videos</h2></div></div>
-<div class="card vd"><img src="../img/new/sec_videos.webp" alt="" loading="lazy"><div><b style="font-size:22px">Tops Puzzles on YouTube</b><p>Who's the liar? Building riddles? Family challenges, with a new video every week (in Arabic).</p>
-<div class="row"><a class="b dk" href="{YT}">▶ Subscribe</a></div></div></div></section>
+<section class="wrap"><div class="hd"><div><h2>{t['hv']}</h2></div></div>
+<div class="card vd"><img src="{up}img/new/sec_videos.webp" alt="" loading="lazy"><div><b style="font-size:22px">{t['vt']}</b><p>{t['vp']}</p>
+<div class="row"><a class="b dk" href="{YT}">{t['sub']}</a></div></div></div></section>
 
-<section class="wrap fq" id="faq"><div class="hd"><div><h2>Questions</h2></div></div>{faq}</section>
+<section class="wrap fq" id="faq"><div class="hd"><div><h2>{t['hq']}</h2></div></div>{faq}</section>
 
-<section class="wrap"><div class="card fin"><h2>Ready for the challenge?</h2><p class="sub">Get Tops Puzzles for free, or start playing in your browser now.</p>
-{badges(STORE, "../play/")}</div></section>
+<section class="wrap"><div class="card fin"><h2>{t['fin']}</h2><p class="sub">{t['fins']}</p>
+{badges(L, STORE, up + "play/")}</div></section>
 <script type="application/ld+json">{ld}</script>
 <script>
 {{const D={data};const $=i=>document.getElementById(i);
 const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 let ri=day%D.r.length,fi=day%D.f.length;
-function R(){{$("rq").textContent=D.r[ri][0];$("ra").textContent="Answer: "+D.r[ri][1];$("ra").classList.remove("on");$("rs").textContent="Show answer"}}
-function F(){{$("fq").textContent=D.f[fi];$("fc").textContent=(fi+1)+" of "+D.f.length}}
-$("rs").onclick=()=>{{const a=$("ra");a.classList.toggle("on");$("rs").textContent=a.classList.contains("on")?"Hide answer":"Show answer"}};
+function R(){{$("rq").textContent=D.r[ri][0];$("ra").textContent=D.t.ans+D.r[ri][1];$("ra").classList.remove("on");$("rs").textContent=D.t.show}}
+function F(){{$("fq").textContent=D.f[fi];$("fc").textContent=(fi+1)+D.t.of+D.f.length}}
+$("rs").onclick=()=>{{const a=$("ra");a.classList.toggle("on");$("rs").textContent=a.classList.contains("on")?D.t.hide:D.t.show}};
 $("rn").onclick=()=>{{ri=(ri+1)%D.r.length;R()}};
 $("fn").onclick=()=>{{fi=(fi+1)%D.f.length;F()}};$("fp").onclick=()=>{{fi=(fi-1+D.f.length)%D.f.length;F()}};
 R();F();}}
 </script>
 </main>"""
-    os.makedirs(os.path.join(DOCS, "en", "stories"), exist_ok=True)
-    out = head(SITE, "index.html", "Tops Puzzles: brain games, riddles and stories for the whole family",
-               "Tops Puzzles: free family brain games, a riddle of the day, fun facts and short stories with a lesson. Play in your browser or get the app on Google Play.", "", "").replace("{STORE}", STORE) + body + foot("", YT, IG, TT, FB)
-    open(os.path.join(DOCS, "en", "index.html"), "w", encoding="utf-8").write(out)
-    urls = ["en/"]
-    for i, s in enumerate(STORIES):
-        nxt = STORIES[(i + 1) % len(STORIES)]
+    os.makedirs(os.path.join(DOCS, L, "stories"), exist_ok=True)
+    out = head(L, SITE, "index.html", t["title"], t["desc"], up) + body + foot(L, up, YT, IG, TT, FB)
+    open(os.path.join(DOCS, L, "index.html"), "w", encoding="utf-8").write(out)
+    urls = [f"{L}/"]
+    up2 = "../../"
+    for i, s in enumerate(c.STORIES):
+        nxt = c.STORIES[(i + 1) % len(c.STORIES)]
         paras = "".join(f"<p>{e(p)}</p>" for p in s["body"])
-        b = f"""<main class="h2"><div class="sp"><a class="back" href="../#stories">← All stories</a>
-<div class="card"><div class="who"><img src="../../img/av/av_{s['who']}.webp" alt=""><h1>{e(s['t'])}</h1></div>
-<article>{paras}</article><div class="moral"><span>The lesson</span>{e(s['lesson'])}</div></div>
-<div class="card lead" style="margin-top:14px"><img src="../../img/av/av_{nxt['who']}.webp" alt="" style="width:70px;border-radius:50%"><p><b>Next story</b><a href="{nxt['id']}.html" style="color:inherit">{e(nxt['t'])} ›</a></p></div>
-<div class="card fin"><h2>The Tops family is waiting for you!</h2><p class="sub">More riddles and games in the app, for free.</p>{badges(STORE, "../../play/")}</div>
+        b = f"""<main class="h2"><div class="sp"><a class="back" href="../#stories">{t['allst']}</a>
+<div class="card"><div class="who"><img src="{up2}img/av/av_{s['who']}.webp" alt=""><h1>{e(s['t'])}</h1></div>
+<article>{paras}</article><div class="moral"><span>{t['lesson']}</span>{e(s['lesson'])}</div></div>
+<div class="card lead" style="margin-top:14px"><img src="{up2}img/av/av_{nxt['who']}.webp" alt="" style="width:70px;border-radius:50%"><p><b>{t['nexts']}</b><a href="{nxt['id']}.html" style="color:inherit">{e(nxt['t'])} ›</a></p></div>
+<div class="card fin"><h2>{t['wait']}</h2><p class="sub">{t['waits']}</p>{badges(L, STORE, up2 + "play/")}</div>
 </div></main>"""
-        page = head(SITE, f"stories/{s['id']}.html", f"{s['t']} | Tops stories", f"A short story for children from the Tops family: {s['t']}. The lesson: {s['lesson']}", "../", f"stories/{s['id']}.html").replace("{STORE}", STORE)
-        open(os.path.join(DOCS, "en", "stories", f"{s['id']}.html"), "w", encoding="utf-8").write(page + b + foot("../", YT, IG, TT, FB))
-        urls.append(f"en/stories/{s['id']}.html")
+        path = f"stories/{s['id']}.html"
+        pg = head(L, SITE, path, f"{s['t']} | {t['stt']}", t["stdesc"].format(t=s["t"], l=s["lesson"]), up2)
+        open(os.path.join(DOCS, L, "stories", f"{s['id']}.html"), "w", encoding="utf-8").write(pg + b + foot(L, up2, YT, IG, TT, FB))
+        urls.append(f"{L}/{path}")
     return urls

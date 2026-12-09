@@ -148,3 +148,4 @@ main.h2{max-width:none;width:100%;margin:0}
 [dir=ltr] .fq summary::after{float:right}
 [dir=ltr] .bdg small{direction:ltr;letter-spacing:.4px}
 [dir=ltr] .h2 .st small,[dir=ltr] .h2 .ql small{line-height:1.4}
+.chips div{line-height:1.25}

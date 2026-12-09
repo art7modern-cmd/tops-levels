@@ -1611,7 +1611,7 @@ function kShopClearYes(){const p=players[cur];p.shopR=[];p.shopOk={};persist();k
 function kShopShare(){const p=players[cur],items=shList().filter(x=>!p.shopOk[x.name]);if(!items.length){toast("اشتريتي كل شي! 👏");return}
  const names=kShopR().map(x=>{const r=kById(x.id);return r?r.n:""}).filter(Boolean).join("، ");closeM();
  shareText("🛒 قائمة المشتريات\n(لطبخات: "+names+")\n\n"+Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c)).map(c=>SH_CAT[c]+"\n"+items.filter(x=>x.cat===c).map(x=>"▫️ "+x.name+(x.v!=null?" — "+shFmt(x):"")).join("\n")).join("\n\n"))}
-const LINKS={yt:"https://www.youtube.com/@Topstobe",ig:"https://www.instagram.com/topstobe",privacy:"https://topstobe.com/privacy.html"};
+const LINKS={yt:"https://www.youtube.com/@Topstobe",ig:"https://www.instagram.com/topstobe",privacy:"https://art7modern-cmd.github.io/tops-levels/privacy.html"};
 function openUrl(u){tap();if(aiSend("url:"+u))return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function shareApp(){shareText("🧩 جرّب تطبيق «ألغاز Tops»: ألغاز وتحدّيات لكل العيلة!")}
 function maybeMsg(){const p=players[cur],d=slotN();if(p.msgSlot===d)return;p.msgSlot=d;persist();setTimeout(showMsg,700)}

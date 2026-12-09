@@ -247,7 +247,7 @@ def main():
     shutil.copy(os.path.join(ROOT, "site/home.css"), os.path.join(DOCS, "home.css"))
     story_urls = home_new.story_pages(page, STORE)
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
-         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=3">')
+         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=4">')
     # صفحة التحميل القصيرة topstobe.com/app: هادية ومختلفة عن الموقع، زرّين بس
     app_html = f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حمّل ألغاز Tops مجانًا</title><meta name="description" content="حمّل تطبيق ألغاز Tops المجاني من Google Play، أو العب على الآيفون من المتصفح.">

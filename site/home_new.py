@@ -53,6 +53,9 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
     data = json.dumps({"r": RIDDLES, "f": [t for _, t in FACTS]}, ensure_ascii=False).replace("</", "<\\/")
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
     return f"""<main class="h2">
+<div id="spl" aria-hidden="true"><div class="lg"><img src="img/logo.webp" alt=""><i></i><span class="sh"></span></div></div>
+<script>try{{if(sessionStorage.getItem("spl"))document.getElementById("spl").remove();else sessionStorage.setItem("spl","1")}}catch(e){{}}
+(function(){{var s=document.getElementById("spl");if(!s)return;var t0=Date.now();function go(){{setTimeout(function(){{s.classList.add("out");setTimeout(function(){{s.remove()}},500)}},Math.max(0,1900-(Date.now()-t0)))}}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(function(){{s.classList.add("out")}},3500)}})();</script>
 <section class="hx wrap">
  <img class="pic" src="img/new/hero_family.webp?v=3" alt="عيلة توبس" width="1100" height="543">
  <span class="pill">ألعاب ذكاء • قصص • معلومات</span>

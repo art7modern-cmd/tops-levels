@@ -30,3 +30,10 @@
 - البانر البنفسجي «🧪 تجريبي» تحت بانر عصاير تيتا (رقعة ٨ بـ patch.js)، وكرتها بـ«قريبًا» مخفي بالـ CSS.
 - بتستعمل عملات اللاعب، ومرحلته بتنحفظ بـ players[cur].casesLvl.
 - المصدر: /home/claude/seats (scenes_seat.js + scenes_more.js + main.js + ui.js → index.html) ومنبنيه بـ /home/claude/seats_tools/build_cases.py. عند أي تعديل: زيد v تبع cases بـ config.json.
+
+## الموقع (GitHub Pages) — https://art7modern-cmd.github.io/tops-levels/
+- بيتبنى من site/build_site.py لمجلد docs/ (GitHub Actions بيبنيه لحاله عند أي تغيير بـ site/ أو recipes.json أو التطبيق).
+- الصفحة الرئيسية: الألعاب، بطاقات بكلماتك، العيلة، جولة بالتطبيق (صور site/shots)، المطبخ، يوتيوب، أسئلة شائعة.
+- ألعاب بتنلعب من الموقع: site/games/{juice,cases,cards} (نسخ مستقلة، منحدّثها بـ /home/claude/seats_tools/site_games.py بعد أي تعديل عاللعبة).
+- الأرقام إنجليزية، والخط Baloo من site/fonts.
+- كود الـ QR على البطاقات صار يفتح الموقع (الصورة القديمة تبع Google Play: /home/claude/cards/img/qr_play.webp).

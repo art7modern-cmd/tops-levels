@@ -16,7 +16,7 @@ SITE = "https://art7modern-cmd.github.io/tops-levels/"
 STORE = "https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops"
 YT = "https://www.youtube.com/@Topstobe"
 IG = "https://www.instagram.com/topstobe"
-AR_D = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+AR_D = str.maketrans("", "")  # الأرقام إنجليزية بكل الموقع متل التطبيق
 UNITS = {"م.ك": "ملعقة كبيرة", "م.ص": "ملعقة صغيرة"}
 PL = {"حبة": "حبّات", "فص": "فصوص", "رغيف": "أرغفة", "عود": "أعواد", "ورقة": "ورقات", "حزمة": "حزم", "علبة": "علب", "كوب": "أكواب", "ملعقة كبيرة": "ملاعق كبيرة", "ملعقة صغيرة": "ملاعق صغيرة"}
 FR = [(0, ""), (.25, "¼"), (1 / 3, "⅓"), (.5, "½"), (2 / 3, "⅔"), (.75, "¾"), (1, "")]
@@ -48,12 +48,16 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img}"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
 <link rel="icon" href="{root}img/icon.png"><link rel="apple-touch-icon" href="{root}img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}site.css">{extra}</head><body>
-<header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a><nav><a href="{root}play/">🎮 العب</a><a href="{root}recipes/">🍲 مطبخ ماما</a><a href="{STORE}" class="pl">▶ حمّل التطبيق</a></nav></header>
+<header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a>
+<nav><a href="{root}#games">الألعاب</a><a href="{root}#family">العيلة</a><a href="{root}recipes/">المطبخ</a><a href="{root}games/cards/">البطاقات</a><a href="{root}#faq">أسئلة</a></nav>
+<a href="{STORE}" class="pl">▶ حمّل التطبيق</a></header>
 """
-FOOT = """<footer><div class="soc"><a href="{YT}">▶️ يوتيوب</a><a href="{IG}">📷 إنستغرام</a><a href="{STORE}">⭐ Google Play</a></div>
-<p>ألغاز توبس © ٢٠٢٦ • <a href="{root}privacy.html">سياسة الخصوصية</a> • <a href="mailto:Topsworld.dev@gmail.com">راسلنا</a></p></footer></body></html>"""
+FOOT = """<footer><div class="fwrap"><div class="fb"><img src="{root}img/logo.webp" alt="ألغاز توبس"><p>ألغاز وألعاب ووصفات لكل العيلة، بالعربي ومجانًا.</p></div>
+<div class="fl"><b>اكتشف</b><a href="{root}#games">الألعاب</a><a href="{root}play/">العب من المتصفح</a><a href="{root}recipes/">مطبخ العيلة</a><a href="{root}games/cards/">بطاقات بكلماتك</a></div>
+<div class="fl"><b>تابعنا</b><a href="{YT}">يوتيوب</a><a href="{IG}">إنستغرام</a><a href="{STORE}">Google Play</a></div>
+<div class="fl"><b>تواصل</b><a href="mailto:Topsworld.dev@gmail.com">Topsworld.dev@gmail.com</a><a href="{root}privacy.html">سياسة الخصوصية</a></div></div>
+<p class="copy">© 2026 ألغاز Tops • Topstobe</p></footer></body></html>"""
 
 def page(path, title, desc, body, root, img=None, extra=""):
     url = SITE + path.replace("index.html", "")
@@ -105,6 +109,80 @@ def recipe_page(r, cats, img):
 <section class="cta"><h2>📱 كل وصفات «مطبخ ماما» بالتطبيق</h2><p>غيّري عدد الأشخاص والمقادير بتتعدّل لحالها، ومؤقّت لكل خطوة، وقائمة مشتريات بترسليها على واتساب، وطبخة جديدة كل أسبوع.</p><a class="btn" href="{STORE}">▶ حمّلي تطبيق ألغاز توبس مجانًا</a></section></main>"""
     page(f"recipes/{r['id']}.html", title, desc, body, "../", SITE + img if img else None, extra)
 
+FAMILY = [("tops", "توبس", "بطل الألغاز. لا يفارق نظارته الزرقاء ولا عدسته المكبّرة 🔍"),
+          ("jiddo", "جدو", "حكيم البيت، يحب الشاي والكتب القديمة… ويضيّع نظارته دائمًا!"),
+          ("teta", "تيتا", "أطيب قلب وأطيب حلويات، وصاحبة «عصاير تيتا» 🧃"),
+          ("mom", "ماما", "ملكة المطبخ، عندها وصفة لكل يوم 🍲"),
+          ("dad", "بابا", "مرح وطيّب، لا يترك جريدته ولا كاسة الشاي ☕"),
+          ("sami", "سامي", "8 سنين، يحب الكرة والمغامرات ⚽"),
+          ("lulu", "لولو", "7 سنين، أخت سامي، تحب الرسم ودبدوبها 🧸"),
+          ("ziad", "زياد", "ابن العم، يحب ألعاب الفيديو والطيارات الورقية 🪁"),
+          ("uncle", "عمّو", "صاحب المقالب… انتبه منه! 😜"),
+          ("neighbor", "الجارة", "تعرف أخبار الحارة كلها قبل الجميع 😄")]
+GAMES = [("case", "ألغاز عيلتنا", "🕵️", "جدو ضيّع نظارته، والمصعد علق… حرّك الأغراض، اكبس الأزرار، وحلّ اللغز مع العيلة.", "الأقوى", None),
+         ("cases", "قضايا عيلتنا", "🔍", "مين أكل الكنافة؟ اقرأ كلام كل واحد، رتّب الأماكن، واكتشف الفاعل. مراحل بلا نهاية!", "جديد", "games/cases/"),
+         ("juice", "عصاير تيتا", "🧃", "رتّب ألوان العصير في القناني، مع قناني مجمّدة ومراحل ألغاز ❓ تزداد متعة كل مرة.", "جديد", "games/juice/"),
+         ("g1", "خمّن البلد", "🌍", "أعلام وعواصم وخرائط من كل العالم، من السهل للخبير.", None, None)]
+MORE = [("🧠", "سؤال وجواب", "ديني، علوم، تاريخ، ألغاز… أربعة مستويات."),
+        ("😜", "خمّن الإيموجي", "أكلات ومهن وأمثال بالإيموجي."),
+        ("🎈", "ألعاب سريعة", "بالونات، ذاكرة، حساب، وتمرين العقل."),
+        ("🕌", "ركن الصغار", "الوضوء والصلاة وجلسة مع جدو."),
+        ("🏆", "دوري أسبوعي", "اجمع النقاط وتنافس مع العيلة."),
+        ("🎁", "هدية كل يوم", "عملات وصور شخصيات وإطارات فخمة.")]
+FAQ = [("هل التطبيق مجاني؟", "نعم، ألغاز Tops مجاني بالكامل، وتقدر تلعب من المتصفح كمان."),
+       ("هل يعمل على الآيفون؟", "التطبيق متوفر على أندرويد من Google Play. على الآيفون أو الكمبيوتر اضغط «العب من المتصفح»، ومن Safari اختر «إضافة إلى الشاشة الرئيسية» ليصير مثل التطبيق."),
+       ("هل أحتاج إلى حساب؟", "لا. اكتب اسمك واختر صورتك وابدأ اللعب مباشرة."),
+       ("هل هو مناسب للأطفال؟", "نعم، كل المحتوى عائلي، وفيه «ركن الصغار» لتعلّم الوضوء والصلاة مع جدو."),
+       ("كيف تصل الألغاز الجديدة؟", "نضيف ألغازًا ووصفات وألعابًا جديدة باستمرار، وتصلك تلقائيًا عند فتح التطبيق وأنت متصل بالإنترنت."),
+       ("كيف أتواصل معكم؟", "راسلنا على Topsworld.dev@gmail.com، ويسعدنا سماع أفكارك وملاحظاتك.")]
+
+def home_body(latest):
+    shots = ["home", "cases", "juice", "case", "kitchen", "g1", "cards"]
+    shot_names = {"home": "الرئيسية", "cases": "قضايا عيلتنا", "juice": "عصاير تيتا", "case": "ألغاز عيلتنا", "kitchen": "مطبخ العيلة", "g1": "خمّن البلد", "cards": "بطاقات بكلماتك"}
+    gcards = ""
+    for k, t, emo, d, tag, link in GAMES:
+        tg = f'<i class="tag{" hot" if tag == "جديد" else ""}">{tag}</i>' if tag else ""
+        btn = f'<a class="btn sm" href="{link}">▶ العب الآن على الموقع</a>' if link else f'<a class="btn sm white" href="{STORE}">📱 في التطبيق</a>'
+        gcards += f'<article class="game">{tg}<div class="ph"><img src="img/shots/{k}.webp" alt="{e(t)}" loading="lazy"></div><div class="gt"><h3>{emo} {e(t)}</h3><p>{e(d)}</p>{btn}</div></article>'
+    more = "".join(f'<div class="mini"><b>{x}</b><h4>{e(t)}</h4><p>{e(d)}</p></div>' for x, t, d in MORE)
+    fam = "".join(f'<div class="mem"><img src="img/av/av_{k}.webp" alt="{e(n)}" loading="lazy"><h4>{e(n)}</h4><p>{e(d)}</p></div>' for k, n, d in FAMILY)
+    gal = "".join(f'<figure><div class="phone"><img src="img/shots/{k}.webp" alt="{shot_names[k]}" loading="lazy"></div><figcaption>{shot_names[k]}</figcaption></figure>' for k in shots)
+    faq = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
+    app_ld = json.dumps({"@context": "https://schema.org", "@type": "MobileApplication", "name": "ألغاز Tops", "operatingSystem": "Android", "applicationCategory": "GameApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": SITE, "installUrl": STORE, "inLanguage": "ar"}, ensure_ascii=False)
+    return f"""<main class="home">
+<section class="hero"><div class="sky"><i></i><i></i><i></i></div>
+ <div class="ht"><span class="pill">🎉 جديد: قضايا عيلتنا وعصاير تيتا</span>
+  <h1>ألغاز <em>Tops</em><br><span>ألعاب ذكاء لكل العيلة</span></h1>
+  <p>حلّ الألغاز مع توبس وعيلته، اكتشف الفاعل في «قضايا عيلتنا»، رتّب «عصاير تيتا»، واطبخ مع ماما. تطبيق عربي مجاني، بدون حساب.</p>
+  <div class="hb"><a class="btn big" href="{STORE}"><span class="gp">▶</span> حمّل من Google Play</a><a class="btn big blue" href="play/">🎮 العب من المتصفح</a></div>
+  <small>📱 أندرويد من Google Play • الآيفون والكمبيوتر من المتصفح</small></div>
+ <div class="hv"><div class="phone p1"><img src="img/shots/home.webp" alt="الشاشة الرئيسية في ألغاز Tops"></div><div class="phone p2"><img src="img/shots/cases.webp" alt="قضايا عيلتنا"></div>
+  <img class="fl f1" src="img/av/av_tops.webp" alt=""><img class="fl f2" src="img/av/av_teta.webp" alt=""><img class="fl f3" src="img/av/av_jiddo.webp" alt=""></div></section>
+<section class="trust"><span>✅ مجاني بالكامل</span><span>🗣️ بالعربي</span><span>👨‍👩‍👧 لكل الأعمار</span><span>🔒 بدون حساب</span><span>✨ ألغاز جديدة باستمرار</span></section>
+
+<section id="games" class="blk"><h2 class="st">🎮 الألعاب</h2><p class="sd">ألعاب ذكاء وألغاز بشخصيات العيلة، وبعضها تقدر تلعبه هنا على الموقع مباشرة!</p>
+<div class="games">{gcards}</div><div class="minis">{more}</div></section>
+
+<section class="blk cardsx"><div class="cx"><div><span class="pill y">✍️ جديد</span><h2>بطاقات بكلماتك</h2><p>اكتب جملتك، اختر الستايل الذي يعجبك (مرِح أو ديني وجمعة)، وشاركها مع أحبابك على واتساب وإنستغرام. أكثر من 100 جملة جاهزة!</p>
+<a class="btn big" href="games/cards/">✍️ اصنع بطاقتك الآن</a></div><div class="phone"><img src="img/shots/cards.webp" alt="بطاقات بكلماتك" loading="lazy"></div></div></section>
+
+<section id="family" class="blk"><h2 class="st">👨‍👩‍👧‍👦 تعرّف على عيلة توبس</h2><p class="sd">كل لغز فيه قصة مع واحد من العيلة… مين المفضّل عندك؟</p><div class="fam">{fam}</div></section>
+
+<section class="blk tour"><h2 class="st">📱 جولة في التطبيق</h2><div class="gal">{gal}</div></section>
+
+<section class="blk"><h2 class="st">🍲 من مطبخ العيلة</h2><p class="sd">وصفات بيتية مجرّبة من كل البيوت العربية، بمقادير دقيقة وخطوات سهلة.</p><div class="grid">{latest}</div><p class="more"><a class="btn white" href="recipes/">كل الوصفات ◀</a></p></section>
+
+<section class="blk yt"><div><h2>🎬 ألغاز توبس على يوتيوب</h2><p>فيديوهات ألغاز جديدة كل أسبوع: مين الكذّاب؟ وين راح الدينار؟ وتحدّيات للعيلة كلها.</p>
+<div class="hb"><a class="btn red" href="{YT}">▶ اشترك بالقناة</a><a class="btn white" href="{IG}">📷 إنستغرام</a></div></div><img src="img/av/av_tops.webp" alt=""></section>
+
+<section id="faq" class="blk"><h2 class="st">❓ أسئلة شائعة</h2><div class="faq">{faq}</div></section>
+
+<section class="final"><h2>جاهز للتحدّي؟ 🧩</h2><p>حمّل ألغاز Tops مجانًا، أو ابدأ اللعب الآن من المتصفح.</p><div class="hb"><a class="btn big" href="{STORE}">▶ حمّل من Google Play</a><a class="btn big blue" href="play/">🎮 العب من المتصفح</a></div></section>
+<script type="application/ld+json">{ld}</script><script type="application/ld+json">{app_ld}</script>
+</main>"""
+
+
 def main():
     os.makedirs(DOCS, exist_ok=True)
     # الصور والخط والأيقونات
@@ -112,6 +190,14 @@ def main():
     for f in ["logo.webp", "family_selfie.webp", "mom_head.webp", "mom_wave.webp", "kitchen_bg.webp"]:
         if os.path.exists(os.path.join(ASSETS, f)): shutil.copy(os.path.join(ASSETS, f), os.path.join(DOCS, "img", f))
     shutil.copy(os.path.join(ROOT, "site/site.css"), os.path.join(DOCS, "site.css"))
+    for sub in ("shots", "av", "fonts"):
+        os.makedirs(os.path.join(DOCS, "img" if sub != "fonts" else "", sub), exist_ok=True)
+        for f in os.listdir(os.path.join(ROOT, "site", sub)):
+            shutil.copy(os.path.join(ROOT, "site", sub, f), os.path.join(DOCS, "img" if sub != "fonts" else "", sub, f))
+    # ألعاب بتنلعب من الموقع (عصاير تيتا، قضايا عيلتنا، بطاقات بكلماتك)
+    g = os.path.join(ROOT, "site/games")
+    if os.path.isdir(g):
+        shutil.rmtree(os.path.join(DOCS, "games"), ignore_errors=True); shutil.copytree(g, os.path.join(DOCS, "games"))
     for f in ["icon.png", "og.jpg"]:
         if os.path.exists(os.path.join(ROOT, "site", f)): shutil.copy(os.path.join(ROOT, "site", f), os.path.join(DOCS, "img", f))
     # التطبيق من المتصفح
@@ -141,30 +227,18 @@ def main():
         if items: secs += f'<h2 class="sec">{ce} {cn}</h2><div class="grid">{items}</div>'
     page("recipes/index.html", "مطبخ ماما: وصفات عربية مجرّبة بمقادير دقيقة | ألغاز توبس",
          "وصفات من سوريا وفلسطين ولبنان والمغرب والخليج ومصر: مقلوبة، كبسة، ملوخية، كبة، فتوش، حريرة، حلويات… بمقادير دقيقة وخطوات سهلة.",
-         f'<main><section class="khero"><img src="../img/mom_wave.webp" alt=""><div><h1>🍲 مطبخ ماما</h1><p>وصفات بيتية مجرّبة من كل البيوت العربية، بمقادير دقيقة وخطوات سهلة.</p></div></section>{secs}</main>', "../")
+         f'<main><section class="khero"><img src="../img/mom_wave.webp" alt=""><div><h1>🍲 مطبخ العيلة</h1><p>وصفات بيتية مجرّبة من كل البيوت العربية، بمقادير دقيقة وخطوات سهلة.</p></div></section>{secs}</main>', "../")
     # الرئيسية
     latest = "".join(card(r, img, "") for r, img in (cards[::-1][:8]))
-    body = f"""<main><section class="hero"><div class="ht"><h1>ألغاز وتحدّيات<br><span>لكل العيلة</span></h1>
-<p>ألعاب ذكاء، «ألغاز عيلتنا» التفاعلية، و«مطبخ ماما» بوصفاته اللذيذة… كلها بتطبيق واحد مجاني.</p>
-<div class="hb"><a class="btn" href="{STORE}">▶ حمّل من Google Play</a><a class="btn blue" href="play/">🎮 العب الآن من المتصفح</a></div>
-<small>📱 عندك آيفون؟ اكبس «العب الآن»، ومن Safari اختار «إضافة إلى الشاشة الرئيسية».</small></div>
-<img class="fam" src="img/family_selfie.webp" alt="عائلة ألغاز توبس"></section>
-<section class="feat"><div class="f"><b>🕵️</b><h3>ألغاز عيلتنا</h3><p>جدو ضيّع نظارته، المصعد علق… حرّك الأغراض وحلّ اللغز! ألغاز جديدة كل أسبوع.</p></div>
-<div class="f"><b>🌍</b><h3>خمّن البلد</h3><p>أعلام وعواصم وخرائط من كل العالم.</p></div>
-<div class="f"><b>🧠</b><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… من السهل للخبير.</p></div>
-<div class="f"><b>😜</b><h3>خمّن الإيموجي</h3><p>أكلات ومهن وأمثال بالإيموجي.</p></div>
-<div class="f"><b>🍲</b><h3>مطبخ ماما</h3><p>وصفات بمقادير دقيقة، مؤقّت لكل خطوة، وقائمة مشتريات.</p></div>
-<div class="f"><b>🎁</b><h3>هدية كل يوم</h3><p>عملات وصور شخصيات وإطارات، ودوري أسبوعي.</p></div></section>
-<h2 class="sec">🍲 من مطبخ ماما</h2><div class="grid">{latest}</div><p class="more"><a class="btn white" href="recipes/">كل الوصفات ◀</a></p>
-<section class="cta yt"><h2>🎬 شاهد ألغاز توبس على يوتيوب</h2><p>فيديوهات وألغاز جديدة كل أسبوع: مين الكذّاب؟ ألغاز الذكاء، وتحدّيات للعيلة.</p><a class="btn red" href="{YT}">▶ اشترك بالقناة</a></section></main>"""
-    page("index.html", "ألغاز توبس: ألغاز وتحدّيات ووصفات لكل العيلة",
-         "تطبيق ألغاز توبس المجاني: ألغاز عيلتنا التفاعلية، خمّن البلد، سؤال وجواب، خمّن الإيموجي، ومطبخ ماما بوصفات عربية مجرّبة.", body, "")
+    body = home_body(latest)
+    page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
+         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "")
     # الخصوصية
     pv = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
     m = re.search(r"<main>(.*)</main>", pv, re.S)
     page("privacy.html", "سياسة الخصوصية | ألغاز توبس", "سياسة الخصوصية لتطبيق ألغاز توبس", f'<main class="pv">{m.group(1) if m else ""}</main>', "")
     # خريطة الموقع
-    urls = [SITE, SITE + "recipes/", SITE + "play/", SITE + "privacy.html"] + [SITE + f"recipes/{r['id']}.html" for r, _ in cards]
+    urls = [SITE, SITE + "recipes/", SITE + "play/", SITE + "games/juice/", SITE + "games/cases/", SITE + "games/cards/", SITE + "privacy.html"] + [SITE + f"recipes/{r['id']}.html" for r, _ in cards]
     open(os.path.join(DOCS, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>")
     open(os.path.join(DOCS, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     open(os.path.join(DOCS, ".nojekyll"), "w").write("")

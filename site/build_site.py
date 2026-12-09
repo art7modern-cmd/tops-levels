@@ -273,15 +273,16 @@ a.b:active{{transform:scale(.97)}}
 small{{display:block;color:#8a94c0;font-weight:500;font-size:13px;margin-top:-4px}}
 footer{{margin-top:44px}}footer a{{color:#6f79a8;font-weight:500;font-size:14px;text-decoration:none}}
 @keyframes in{{from{{opacity:0;transform:scale(.8)}}}}
+.bdg{{display:flex;flex-direction:column;gap:12px;align-items:center}}
+.bdg a{{direction:ltr;display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:7px 16px 7px 12px;width:min(100%,280px);height:62px;text-decoration:none;box-shadow:0 8px 24px #0006}}
+.bdg svg{{width:32px;height:32px;flex:none}}.bdg span{{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}}
+.bdg small{{font-size:12px;font-weight:500;direction:rtl;color:#fff;margin:0}}.bdg b{{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:23px;font-weight:500}}.bdg b.ar{{font-family:inherit;font-size:21px;font-weight:800;direction:rtl}}
+
 </style></head><body><main>
 <img class="ic" src="../img/icon.png" alt="ألغاز Tops">
 <h1>ألغاز Tops</h1>
 <p>ألعاب ذكاء لكل العيلة • مجاني</p>
-<div class="btns">
- <a class="b dl" href="{STORE}"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5z" fill="#121a3d"/></svg>حمّل من Google Play</a>
- <a class="b ip" href="../play/">العب على الآيفون</a>
- <small>من المتصفح، بدون تحميل</small>
-</div>
+<div class="btns">{home_new.badges(STORE, "../play/")}</div>
 <footer><a href="../">topstobe.com</a></footer>
 </main></body></html>"""
     os.makedirs(os.path.join(DOCS, "app"), exist_ok=True)

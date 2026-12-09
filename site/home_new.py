@@ -14,6 +14,13 @@ ICON = {
  "mail": '<svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="3.5" fill="#fff"/><path d="M6 10l10 7 10-7" fill="none" stroke="#7c5cc4" stroke-width="2.2"/></svg>',
 }
 
+GP = '<svg viewBox="0 0 512 512"><path d="M60 30L290 256 60 482c-10-6-16-17-16-31V61c0-14 6-25 16-31z" fill="#00c3ff"/><path d="M60 30c9-6 22-7 34-1l270 156-74 71z" fill="#00e077"/><path d="M60 482l230-226 74 71L94 483c-12 6-25 5-34-1z" fill="#ff3a44"/><path d="M364 185l70 40c24 14 24 48 0 62l-70 40-74-71z" fill="#ffd000"/></svg>'
+PH = '<svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 12.5v7l6-3.5z" fill="#ffc928"/><path d="M14 25.5h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+
+def badges(STORE, playhref):
+    return (f'<div class="bdg"><a href="{STORE}" aria-label="احصل عليه من Google Play">{GP}<span><small>احصل عليه من</small><b>Google Play</b></span></a>'
+            f'<a href="{playhref}" aria-label="العب على الآيفون من المتصفح">{PH}<span><small>بدون تحميل، العب على</small><b class="ar">الآيفون</b></span></a></div>')
+
 def social_links(YT, IG, TT, FB):
     return [("game", "#f7931e", "العب على موقعنا", "ألعاب بدون تحميل", "play/"),
             ("yt", "#ff1d3d", "ألغاز توبس على يوتيوب", "فيديوهات ألغاز جديدة كل أسبوع", YT),
@@ -51,8 +58,7 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
  <span class="pill">ألعاب ذكاء • قصص • معلومات</span>
  <h1>العب وفكّر مع عيلة توبس</h1>
  <p>ألغاز وألعاب وقصص ووصفات لكل العيلة، بالعربي ومجانًا.</p>
- <div class="btns"><a class="b dk" href="{STORE}">{ICON["play"]} حمّل من Google Play</a><a class="b lt" href="play/">العب على الآيفون</a></div>
- <span class="note">على الآيفون والكمبيوتر بتلعب من المتصفح، بدون تحميل</span>
+ {badges(STORE, "play/")}
  <div class="chips"><div><i style="background:#ffe1e6">🎁</i>مجاني بالكامل</div><div><i style="background:#e4f1ff">🗣️</i>بالعربي</div><div><i style="background:#e6f8ea">🔒</i>بدون حساب</div><div><i style="background:#efe7ff">👨‍👩‍👧</i>لكل العيلة</div></div>
 </section>
 
@@ -86,7 +92,7 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
 <section class="wrap fq" id="faq"><div class="hd"><div><h2>أسئلة شائعة</h2></div></div>{faq}</section>
 
 <section class="wrap"><div class="card fin"><h2>جاهز للتحدّي؟</h2><p class="sub">حمّل ألغاز توبس مجانًا، أو ابدأ اللعب الآن من المتصفح.</p>
-<div class="btns"><a class="b dk" href="{STORE}">{ICON["play"]} حمّل من Google Play</a><a class="b y" href="play/">العب من المتصفح</a></div></div></section>
+{badges(STORE, "play/")}</div></section>
 <script type="application/ld+json">{ld}</script>
 <script>
 {{const D={data};const $=i=>document.getElementById(i);
@@ -109,7 +115,7 @@ def story_pages(page, STORE):
 <div class="card"><div class="who"><img src="../img/av/av_{s['who']}.webp" alt=""><h1>{e(s['t'])}</h1></div>
 <article>{paras}</article><div class="moral"><span>العبرة</span>{e(s['lesson'])}</div></div>
 <div class="card lead" style="margin-top:14px"><img src="../img/av/av_{nxt['who']}.webp" alt="" style="width:70px;border-radius:50%"><p><b>القصة التالية</b><a href="{nxt['id']}.html" style="color:inherit">{e(nxt['t'])} ‹</a></p></div>
-<div class="card fin"><h2>عيلة توبس بتستناك!</h2><p class="sub">ألغاز وألعاب أكثر بالتطبيق، مجانًا.</p><div class="btns"><a class="b dk" href="{STORE}">حمّل من Google Play</a><a class="b y" href="../play/">العب من المتصفح</a></div></div>
+<div class="card fin"><h2>عيلة توبس بتستناك!</h2><p class="sub">ألغاز وألعاب أكثر بالتطبيق، مجانًا.</p>{badges(STORE, "../play/")}</div>
 </div></main>"""
         page(f"stories/{s['id']}.html", f"{s['t']} | قصص توبس", f"قصة قصيرة للأطفال من قصص عيلة توبس: {s['t']}. العبرة: {s['lesson']}", body, "../",
              None, '<link rel="stylesheet" href="../home.css">')

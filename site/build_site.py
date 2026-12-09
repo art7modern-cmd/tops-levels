@@ -12,7 +12,7 @@ import html, json, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 ASSETS = os.path.join(ROOT, "android/app/src/main/assets")
-SITE = "https://art7modern-cmd.github.io/tops-levels/"
+SITE = "https://topstobe.com/"
 STORE = "https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops"
 YT = "https://www.youtube.com/@Topstobe"
 IG = "https://www.instagram.com/topstobe"

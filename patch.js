@@ -108,14 +108,18 @@
  draw();setTimeout(draw,1500);
 })();
 
-/* رقعة ٩: نزّلنا التطبيق شوي من فوق لأن الكاميرا كانت فوق المحتوى، وخطوط النصوص صارت أنعم بستروك خفيف */
+/* رقعة ٩: نزّلنا التطبيق كله شوي من فوق لأن الكاميرا كانت فوق المحتوى (الشريط الكحلي فوق مكان الكاميرا)،
+   وخطوط النصوص صارت أنعم بستروك خفيف كتير من برّا الحرف بس */
 (function(){
  if(window.__safeTop)return;window.__safeTop=1;
  try{var vp=document.getElementById("vp");if(vp&&vp.content.indexOf("viewport-fit")<0)vp.content+=",viewport-fit=cover"}catch(e){}
  var st=document.createElement("style");st.id="safeTopCss";
  st.textContent=':root{--st:max(env(safe-area-inset-top,0px),26px)}'
- +'#app{height:calc(100% - var(--st));margin-top:var(--st)}'
- +'#jzWrap,#csWrap{top:var(--st)!important}'
- +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li{-webkit-text-stroke:.35px currentColor}';
+ +'html{background:#0c1230}'
+ +'body{position:relative;top:var(--st);height:calc(100% - var(--st))!important}'
+ +'.back{top:calc(12px + var(--st))!important}'
+ +'#jzWrap,#csWrap{background:#0c1230!important}'
+ +'#jzWrap iframe,#csWrap iframe{margin-top:var(--st);height:calc(100% - var(--st))!important}'
+ +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li,#xmod .big{-webkit-text-stroke:.25px currentColor;paint-order:stroke fill}';
  document.head.appendChild(st);
 })();

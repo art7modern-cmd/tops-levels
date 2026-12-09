@@ -117,7 +117,8 @@
  var st=document.createElement("style");st.id="safeTopCss";
  st.textContent=':root{--st:max(env(safe-area-inset-top,0px),32px)}'
  +'.screen{padding-top:var(--st)!important}'
- +'#home .top{top:calc(-1 * var(--st));margin-top:calc(-1 * var(--st));padding-top:calc(10px + var(--st))}'
+ +'.screen .top{top:calc(-1 * var(--st))!important;margin-top:calc(-1 * var(--st))!important;padding-top:calc(10px + var(--st))!important}'
+ +'.screen .ghead{top:calc(-1 * var(--st))!important;margin-top:calc(2px - var(--st))!important;padding-top:calc(10px + var(--st))!important}'
  +'.back{top:calc(12px + var(--st))!important}'
  +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li,#xmod .big{-webkit-text-stroke:.25px currentColor;paint-order:stroke fill}';
  document.head.appendChild(st);

@@ -15,11 +15,11 @@ ICON = {
 }
 
 GP = '<svg viewBox="0 0 512 512"><path d="M60 30L290 256 60 482c-10-6-16-17-16-31V61c0-14 6-25 16-31z" fill="#00c3ff"/><path d="M60 30c9-6 22-7 34-1l270 156-74 71z" fill="#00e077"/><path d="M60 482l230-226 74 71L94 483c-12 6-25 5-34-1z" fill="#ff3a44"/><path d="M364 185l70 40c24 14 24 48 0 62l-70 40-74-71z" fill="#ffd000"/></svg>'
-PH = '<svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 12.5v7l6-3.5z" fill="#ffc928"/><path d="M14 25.5h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+PH = '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#fff" stroke-width="2.2"/><ellipse cx="16" cy="16" rx="5.2" ry="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M4.5 12h23M4.5 20h23" stroke="#fff" stroke-width="2"/></svg>'
 
 def badges(STORE, playhref):
     return (f'<div class="bdg"><a href="{STORE}" aria-label="احصل عليه من Google Play">{GP}<span><small>احصل عليه من</small><b>Google Play</b></span></a>'
-            f'<a href="{playhref}" aria-label="العب على الآيفون من المتصفح">{PH}<span><small>بدون تحميل، العب على</small><b class="ar">الآيفون</b></span></a></div>')
+            f'<a href="{playhref}" aria-label="العب على الآيفون من المتصفح">{PH}<span><small>من المتصفح، العب على</small><b class="ar">الآيفون</b></span></a></div>')
 
 def social_links(YT, IG, TT, FB):
     return [("game", "#f7931e", "العب على موقعنا", "ألعاب بدون تحميل", "play/"),
@@ -54,7 +54,7 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
     return f"""<main class="h2">
 <section class="hx wrap">
- <img class="pic" src="img/new/hero_family.webp" alt="عيلة توبس" width="1100" height="543">
+ <img class="pic" src="img/new/hero_family.webp?v=3" alt="عيلة توبس" width="1100" height="543">
  <span class="pill">ألعاب ذكاء • قصص • معلومات</span>
  <h1>العب وفكّر مع عيلة توبس</h1>
  <p>ألغاز وألعاب وقصص ووصفات لكل العيلة، بالعربي ومجانًا.</p>

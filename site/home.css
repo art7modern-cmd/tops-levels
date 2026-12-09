@@ -121,14 +121,14 @@ main.h2{max-width:none;width:100%;margin:0}
 .sp .moral span{display:block;color:#b07c00;font-size:14px}
 .sp .back{display:inline-block;margin:0 0 12px;color:var(--s);font-weight:700;text-decoration:none}
 
-/* شارات التحميل: متل شارة Google Play الرسمية */
-.bdg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.bdg a{direction:ltr;display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:7px 16px 7px 12px;min-width:200px;height:60px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .15s}
+/* شارات التحميل: متل شارة Google Play الرسمية، صغار وجنب بعض */
+.bdg{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap}
+.bdg a{direction:ltr;display:inline-flex;align-items:center;gap:7px;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:5px 12px 5px 9px;flex:0 1 172px;height:50px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .15s}
 .bdg a:active{transform:scale(.97)}
-.bdg svg{width:32px;height:32px;flex:none}
-.bdg span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-.bdg small{font-size:12px;font-weight:500;opacity:.95;direction:rtl}
-.bdg b{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:22px;font-weight:500;letter-spacing:-.3px}
-.bdg b.ar{font-family:inherit;font-size:20px;font-weight:700;direction:rtl}
+.bdg svg{width:24px;height:24px;flex:none}
+.bdg span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;white-space:nowrap}
+.bdg small{font-size:10px;font-weight:500;color:#fff;margin:0;direction:rtl}
+.bdg b{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;font-weight:500;letter-spacing:-.2px}
+.bdg b.ar{font-family:inherit;font-size:16px;font-weight:700;direction:rtl}
 .hx .bdg{margin:22px auto 0}
 .fin .bdg{margin-top:16px}

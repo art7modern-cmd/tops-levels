@@ -247,7 +247,7 @@ def main():
     shutil.copy(os.path.join(ROOT, "site/home.css"), os.path.join(DOCS, "home.css"))
     story_urls = home_new.story_pages(page, STORE)
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
-         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css">')
+         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=3">')
     # صفحة التحميل القصيرة topstobe.com/app: هادية ومختلفة عن الموقع، زرّين بس
     app_html = f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حمّل ألغاز Tops مجانًا</title><meta name="description" content="حمّل تطبيق ألغاز Tops المجاني من Google Play، أو العب على الآيفون من المتصفح.">
@@ -273,11 +273,10 @@ a.b:active{{transform:scale(.97)}}
 small{{display:block;color:#8a94c0;font-weight:500;font-size:13px;margin-top:-4px}}
 footer{{margin-top:44px}}footer a{{color:#6f79a8;font-weight:500;font-size:14px;text-decoration:none}}
 @keyframes in{{from{{opacity:0;transform:scale(.8)}}}}
-.bdg{{display:flex;flex-direction:column;gap:12px;align-items:center}}
-.bdg a{{direction:ltr;display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:1.5px solid #a6a6a6;border-radius:12px;padding:7px 16px 7px 12px;width:min(100%,280px);height:62px;text-decoration:none;box-shadow:0 8px 24px #0006}}
-.bdg svg{{width:32px;height:32px;flex:none}}.bdg span{{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}}
-.bdg small{{font-size:12px;font-weight:500;direction:rtl;color:#fff;margin:0}}.bdg b{{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:23px;font-weight:500}}.bdg b.ar{{font-family:inherit;font-size:21px;font-weight:800;direction:rtl}}
-
+.bdg{{display:flex;gap:10px;justify-content:center}}
+.bdg a{{direction:ltr;display:flex;align-items:center;gap:7px;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:10px;padding:5px 12px 5px 9px;flex:0 1 168px;height:50px;text-decoration:none;box-shadow:0 6px 18px #0005}}
+.bdg svg{{width:24px;height:24px;flex:none}}.bdg span{{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;white-space:nowrap}}
+.bdg small{{font-size:10px;font-weight:500;direction:rtl;color:#fff;margin:0}}.bdg b{{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;font-weight:500}}.bdg b.ar{{font-family:inherit;font-size:16px;font-weight:800;direction:rtl}}
 </style></head><body><main>
 <img class="ic" src="../img/icon.png" alt="ألغاز Tops">
 <h1>ألغاز Tops</h1>

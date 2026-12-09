@@ -108,18 +108,17 @@
  draw();setTimeout(draw,1500);
 })();
 
-/* رقعة ٩: نزّلنا التطبيق كله شوي من فوق لأن الكاميرا كانت فوق المحتوى (الشريط الكحلي فوق مكان الكاميرا)،
-   وخطوط النصوص صارت أنعم بستروك خفيف كتير من برّا الحرف بس */
+/* رقعة ٩: نزّلنا الأيقونات والمحتوى شوي من فوق لأن الكاميرا كانت فوقها (الخلفية بتضل متل ما هي لفوق)،
+   وخطوط النصوص صارت أنعم بستروك خفيف كتير من برّا الحرف بس.
+   عصاير تيتا وقضايا عيلتنا بينزلوا من جوّا لعبتهم (--sa بـ juice.js و .inapp بـ cases.js) */
 (function(){
- var old=document.getElementById("safeTopCss");if(old)old.remove(); // نسخة قديمة من الرقعة بنفس الجلسة
+ var old=document.getElementById("safeTopCss");if(old)old.remove();
  try{var vp=document.getElementById("vp");if(vp&&vp.content.indexOf("viewport-fit")<0)vp.content+=",viewport-fit=cover"}catch(e){}
  var st=document.createElement("style");st.id="safeTopCss";
  st.textContent=':root{--st:max(env(safe-area-inset-top,0px),32px)}'
- +'html{background:#0c1230}'
- +'body{position:relative;top:var(--st);height:calc(100% - var(--st))!important}'
+ +'.screen{padding-top:var(--st)!important}'
+ +'#home .top{top:calc(-1 * var(--st));margin-top:calc(-1 * var(--st));padding-top:calc(10px + var(--st))}'
  +'.back{top:calc(12px + var(--st))!important}'
- +'#jzWrap,#csWrap{background:#0c1230!important}'
- +'#jzWrap iframe,#csWrap iframe{margin-top:var(--st);height:calc(100% - var(--st))!important}'
  +'#app h1,#app h2,#app h3,#app h4,#app p,#app .chip,#app small,#app span,#app b,#app label,#app li,#xmod .big{-webkit-text-stroke:.25px currentColor;paint-order:stroke fill}';
  document.head.appendChild(st);
 })();

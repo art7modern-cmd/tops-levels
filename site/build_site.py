@@ -209,6 +209,10 @@ def main():
         ix = open(os.path.join(play, "index.html"), encoding="utf-8").read()
         if "manifest.webmanifest" not in ix:
             ix = ix.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ألغاز توبس"><meta name="theme-color" content="#2F8CF0">', 1)
+        # الكمبيوتر والتابلت: التطبيق بيكبر مع الشاشة (بس بنسخة الموقع)
+        dcss = open(os.path.join(ROOT, "site/play_desktop.css"), encoding="utf-8").read()
+        if "play_desktop" not in ix:
+            ix = ix.replace("</head>", '<style id="play_desktop">' + dcss + "</style></head>", 1)
         open(os.path.join(play, "index.html"), "w", encoding="utf-8").write(ix)
     cats, recs = load()
     cards = []

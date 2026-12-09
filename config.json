@@ -9,7 +9,7 @@
    "c": "#7fdcff,#2a83e6",
    "state": "open",
    "js": "modules/juice.js",
-   "v": 25
+   "v": 26
   },
   {
    "id": "cases",
@@ -19,7 +19,7 @@
    "c": "#c9a8ff,#5b33c4",
    "state": "open",
    "js": "modules/cases.js",
-   "v": 3
+   "v": 4
   },
   {
    "id": "cards",
@@ -29,7 +29,7 @@
    "c": "#ffd1e0,#ef4f78",
    "state": "open",
    "js": "modules/cards.js",
-   "v": 2
+   "v": 3
   },
   {
    "id": "quiz",

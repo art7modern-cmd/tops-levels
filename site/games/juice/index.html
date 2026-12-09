@@ -33,6 +33,7 @@ body{background:#0a1230}
 img{-webkit-user-drag:none;user-drag:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:14px}
+@media (min-width:760px){#stage{max-width:none}}
 </style></head><body>
 <div id="stage"><div id="sky"><div class="sun"></div></div>
 
@@ -357,7 +358,7 @@ function startLevel(L){setTheme(L);$("#restartBtn").classList.remove("pulse");
 function layout(){
   const W=stage.clientWidth,H=stage.clientHeight,sr=stage.getBoundingClientRect();
   const n=G.st.length,a=SHAPES[G.shape].a;
-  const two=n>5, top=two?Math.ceil(n/2):n, bot=two?n-top:0;
+  const two=n>5&&!(W>H*1.15&&n<=10), top=two?Math.ceil(n/2):n, bot=two?n-top:0;
   const y0=Math.max($("#hud").getBoundingClientRect().bottom,$(".rib").getBoundingClientRect().bottom)-sr.top+10, y1=$("#bar").getBoundingClientRect().top-sr.top-16;
   const avail=y1-y0, perRow=Math.max(top,bot);
   let h=two?avail/2.7:avail/1.5;

@@ -137,3 +137,17 @@ footer{background:var(--navy);color:#dfe6ff;padding:40px max(4vw,14px) 18px;marg
  .khero img{height:130px}.blk{margin-top:48px}
 }
 @media(max-width:480px){.fam{grid-template-columns:1fr 1fr;gap:10px}.mem{padding:12px 8px}.mem img{width:76px;height:76px}.grid{grid-template-columns:1fr 1fr;gap:10px}.rc b{font-size:15px}.brand img{height:42px}.top .pl{font-size:13px;padding:4px 12px}.game .ph{height:220px}.gal figure{flex-basis:180px}}
+/* الفوتر الجديد: مرتّب بالنص */
+footer.ft{background:#162048;color:#c9d2f2;padding:38px 16px 22px;margin-top:0;text-align:center}
+.ftw{max-width:720px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ftl img{height:64px;display:block}
+.ftd{margin:0;font-weight:600;font-size:16px}
+.fts{display:flex;gap:12px;justify-content:center}
+.fts a{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;transition:transform .15s}
+.fts a:hover{transform:translateY(-3px)}
+.fts svg{width:26px;height:26px}
+.ftn{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:4px}
+.ftn a{color:#dfe6ff!important;text-decoration:none;font-weight:700;font-size:15px;padding:4px 0!important;background:none!important}
+.ftn a:hover{color:#ffc928!important}
+.ftm{margin:4px 0 0;font-weight:600;font-size:14px;opacity:.8;direction:ltr}
+.ftc{margin:6px 0 0;padding-top:14px;border-top:1px solid #ffffff1f;width:100%;font-weight:700;font-size:14px;opacity:.7}

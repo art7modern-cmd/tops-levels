@@ -1,0 +1,116 @@
+# الصفحة الرئيسية الجديدة (ستايل كروت بيضا ناعمة) + صفحات «قصص توبس»
+import json, html
+from content import RIDDLES, FACTS, STORIES
+
+def e(x): return html.escape(str(x), quote=True)
+
+ICON = {
+ "play": '<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>',
+ "game": '<svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="15" rx="7.5" fill="#fff"/><path d="M10 13.5v6M7 16.5h6" stroke="#f28c18" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="15" r="1.9" fill="#f28c18"/><circle cx="24.5" cy="18.5" r="1.9" fill="#f28c18"/></svg>',
+ "yt": '<svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="5" fill="#fff"/><path d="M14 12.5v7l6-3.5z" fill="#ff1d3d"/></svg>',
+ "tt": '<svg viewBox="0 0 32 32"><path d="M18 5h4c.4 3 2.3 5 5 5.3v4c-1.9 0-3.6-.6-5-1.6V20a7 7 0 1 1-7-7c.4 0 .7 0 1 .1v4.1a3 3 0 1 0 2 2.8z" fill="#fff"/></svg>',
+ "ig": '<svg viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="16" cy="16" r="4.6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="21.6" cy="10.4" r="1.6" fill="#fff"/></svg>',
+ "fb": '<svg viewBox="0 0 32 32"><path d="M17.5 27V17h3.4l.5-4h-3.9v-2.5c0-1.2.4-2 2-2h2.1V5c-.4 0-1.6-.2-3-.2-3 0-5 1.8-5 5.1V13H10v4h3.6v10z" fill="#fff"/></svg>',
+ "mail": '<svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="16" rx="3.5" fill="#fff"/><path d="M6 10l10 7 10-7" fill="none" stroke="#7c5cc4" stroke-width="2.2"/></svg>',
+}
+
+def social_links(YT, IG, TT, FB):
+    return [("game", "#f7931e", "العب على موقعنا", "ألعاب بدون تحميل", "play/"),
+            ("yt", "#ff1d3d", "ألغاز توبس على يوتيوب", "فيديوهات ألغاز جديدة كل أسبوع", YT),
+            ("tt", "#111", "تابعنا على تيك توك", "مقاطع قصيرة وألغاز سريعة", TT),
+            ("ig", "linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)", "تابعنا على إنستغرام", "ألغاز وشورتات كل يوم", IG),
+            ("fb", "#1877f2", "صفحتنا على فيسبوك", "أخبار وألغاز جديدة", FB),
+            ("mail", "#7c5cc4", "راسلنا", "Topsworld.dev@gmail.com", "mailto:Topsworld.dev@gmail.com")]
+
+GAMES2 = [("cov_case", "ألغاز عيلتنا", "حرّك الأغراض واكبس الأزرار وحلّ ألغاز البيت", "app"),
+          ("cov_cases", "قضايا عيلتنا", "مين الفاعل؟ اقرأ الأدلة واكشفه", "games/cases/"),
+          ("cov_juice", "عصاير تيتا", "رتّب ألوان العصير بالقناني", "games/juice/"),
+          ("cov_g1", "خمّن البلد", "أعلام وعواصم وخرائط من كل العالم", "app"),
+          ("cov_quiz", "سؤال وجواب", "ديني، علوم، تاريخ… أربعة مستويات", "app"),
+          ("cov_kitchen", "مطبخ العيلة", "وصفات بيتية مجرّبة بمقادير دقيقة", "recipes/"),
+          ("cov_cards", "بطاقات بكلماتك", "اكتب جملتك وشاركها مع أحبابك", "games/cards/"),
+          ("cov_kids", "ركن الصغار", "الوضوء والصلاة وجلسة مع جدّو", "app")]
+
+def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
+    ql = "".join(f'<a class="card" href="{u}"><span class="ic" style="background:{c}">{ICON[k]}</span><span><b>{e(t)}</b><small>{e(s)}</small></span><span class="go">‹</span></a>'
+                 for k, c, t, s, u in social_links(YT, IG, TT, FB) if u)
+    gm = ""
+    for img, t, d, link in GAMES2:
+        web = link != "app"
+        href = link if web else "app/"
+        tag = "على الموقع" if link.startswith("games/") else ("وصفات" if link == "recipes/" else "بالتطبيق")
+        gm += f'<a class="card gm" href="{href}"><img src="img/new/{img}.webp" alt="{e(t)}" loading="lazy"><div><span class="tg{"" if web else " app"}">{tag}</span><b>{e(t)}</b><small>{e(d)}</small></div></a>'
+    st = "".join(f'<a class="card" href="stories/{s["id"]}.html"><img src="img/av/av_{s["who"]}.webp" alt="" loading="lazy"><span><b>{e(s["t"])}</b><small>{e(s["lesson"])}</small></span></a>' for s in STORIES)
+    fam = "".join(f'<div class="card fm"><img src="img/av/av_{k}.webp" alt="{e(n)}" loading="lazy"><b>{e(n)}</b><small>{e(d)}</small></div>' for k, n, d in FAMILY)
+    faq = "".join(f'<details class="card"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    data = json.dumps({"r": RIDDLES, "f": [t for _, t in FACTS]}, ensure_ascii=False).replace("</", "<\\/")
+    ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
+    return f"""<main class="h2">
+<section class="hx wrap">
+ <img class="pic" src="img/new/hero_family.webp" alt="عيلة توبس" width="1100" height="543">
+ <span class="pill">ألعاب ذكاء • قصص • معلومات</span>
+ <h1>العب وفكّر مع عيلة توبس</h1>
+ <p>ألغاز وألعاب وقصص ووصفات لكل العيلة، بالعربي ومجانًا.</p>
+ <div class="btns"><a class="b dk" href="{STORE}">{ICON["play"]} حمّل من Google Play</a><a class="b lt" href="play/">العب على الآيفون</a></div>
+ <span class="note">على الآيفون والكمبيوتر بتلعب من المتصفح، بدون تحميل</span>
+ <div class="chips"><div><i style="background:#ffe1e6">🎁</i>مجاني بالكامل</div><div><i style="background:#e4f1ff">🗣️</i>بالعربي</div><div><i style="background:#e6f8ea">🔒</i>بدون حساب</div><div><i style="background:#efe7ff">👨‍👩‍👧</i>لكل العيلة</div></div>
+</section>
+
+<section class="wrap"><div class="hd"><div><h2>روابط سريعة</h2></div></div><div class="ql">{ql}</div></section>
+
+<section class="wrap" id="games"><div class="hd"><div><h2>ألعابنا</h2><p class="sub">العب بعضها هنا مباشرة، والباقي بالتطبيق.</p></div></div>
+<div class="scr">{gm}</div><p class="hint">اسحب لترى المزيد ←</p></section>
+
+<section class="wrap" id="daily"><div class="hd"><div><h2>كل يوم شي جديد</h2><p class="sub">لغز تتحدّى فيه أهلك، ومعلومة تفاجئ فيها أصحابك.</p></div></div>
+<div class="duo">
+ <div class="card box r1"><img class="art" src="img/new/sec_riddle.webp" alt="" loading="lazy"><h3>لغز اليوم</h3><div class="q" id="rq"></div><div class="ans" id="ra"></div>
+  <div class="row"><button class="b y" id="rs">شوف الحل</button><button class="b lt" id="rn">لغز تاني</button></div></div>
+ <div class="card box r2"><img class="art" src="img/new/sec_facts.webp" alt="" loading="lazy"><h3>هل تعلم؟</h3><div class="q" id="fq"></div>
+  <div class="row"><button class="b lt" id="fp">→ السابقة</button><button class="b dk" id="fn">التالية ←</button></div><span class="cnt" id="fc"></span></div>
+</div></section>
+
+<section class="wrap" id="stories"><div class="hd"><div><h2>قصص توبس</h2><p class="sub">قصص قصيرة من بيت العيلة، وبآخر كل قصة عبرة.</p></div></div>
+<div class="card lead"><img src="img/new/sec_stories.webp" alt="" loading="lazy"><p><b>جدّو بيحكي…</b>اقرأها مع أولادك قبل النوم، أو خلّيهم يقرؤوها لحالهم.</p></div>
+<div class="st">{st}</div></section>
+
+<section class="wrap"><div class="hd"><div><h2>من مطبخ العيلة</h2><p class="sub">وصفات بيتية مجرّبة بمقادير دقيقة.</p></div><a class="more" href="recipes/">كل الوصفات ‹</a></div>
+<div class="scr">{recipes}</div></section>
+
+<section class="wrap" id="family"><div class="hd"><div><h2>تعرّف على العيلة</h2><p class="sub">كل لغز فيه قصة مع واحد منهم.</p></div></div>
+<div class="scr">{fam}</div></section>
+
+<section class="wrap"><div class="hd"><div><h2>فيديوهاتنا</h2></div></div>
+<div class="card vd"><img src="img/new/sec_videos.webp" alt="" loading="lazy"><div><b style="font-size:22px">ألغاز توبس على يوتيوب</b><p>مين الكذّاب؟ ألغاز البناية؟ تحدّيات للعيلة كلها، وفيديو جديد كل أسبوع.</p>
+<div class="row"><a class="b dk" href="{YT}">▶ اشترك بالقناة</a><a class="b lt" href="{TT}">تيك توك</a><a class="b lt" href="{IG}">إنستغرام</a></div></div></div></section>
+
+<section class="wrap fq" id="faq"><div class="hd"><div><h2>أسئلة شائعة</h2></div></div>{faq}</section>
+
+<section class="wrap"><div class="card fin"><h2>جاهز للتحدّي؟</h2><p class="sub">حمّل ألغاز توبس مجانًا، أو ابدأ اللعب الآن من المتصفح.</p>
+<div class="btns"><a class="b dk" href="{STORE}">{ICON["play"]} حمّل من Google Play</a><a class="b y" href="play/">العب من المتصفح</a></div></div></section>
+<script type="application/ld+json">{ld}</script>
+<script>
+{{const D={data};const $=i=>document.getElementById(i);
+const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+let ri=day%D.r.length,fi=day%D.f.length;
+function R(){{$("rq").textContent=D.r[ri][0];$("ra").textContent="الحل: "+D.r[ri][1];$("ra").classList.remove("on");$("rs").textContent="شوف الحل"}}
+function F(){{$("fq").textContent=D.f[fi];$("fc").textContent=(fi+1)+" من "+D.f.length}}
+$("rs").onclick=()=>{{const a=$("ra");a.classList.toggle("on");$("rs").textContent=a.classList.contains("on")?"خبّي الحل":"شوف الحل"}};
+$("rn").onclick=()=>{{ri=(ri+1)%D.r.length;R()}};
+$("fn").onclick=()=>{{fi=(fi+1)%D.f.length;F()}};$("fp").onclick=()=>{{fi=(fi-1+D.f.length)%D.f.length;F()}};
+R();F();}}
+</script>
+</main>"""
+
+def story_pages(page, STORE):
+    for i, s in enumerate(STORIES):
+        nxt = STORIES[(i + 1) % len(STORIES)]
+        paras = "".join(f"<p>{e(p)}</p>" for p in s["body"])
+        body = f"""<main class="h2"><div class="sp"><a class="back" href="../#stories">→ كل القصص</a>
+<div class="card"><div class="who"><img src="../img/av/av_{s['who']}.webp" alt=""><h1>{e(s['t'])}</h1></div>
+<article>{paras}</article><div class="moral"><span>العبرة</span>{e(s['lesson'])}</div></div>
+<div class="card lead" style="margin-top:14px"><img src="../img/av/av_{nxt['who']}.webp" alt="" style="width:70px;border-radius:50%"><p><b>القصة التالية</b><a href="{nxt['id']}.html" style="color:inherit">{e(nxt['t'])} ‹</a></p></div>
+<div class="card fin"><h2>عيلة توبس بتستناك!</h2><p class="sub">ألغاز وألعاب أكثر بالتطبيق، مجانًا.</p><div class="btns"><a class="b dk" href="{STORE}">حمّل من Google Play</a><a class="b y" href="../play/">العب من المتصفح</a></div></div>
+</div></main>"""
+        page(f"stories/{s['id']}.html", f"{s['t']} | قصص توبس", f"قصة قصيرة للأطفال من قصص عيلة توبس: {s['t']}. العبرة: {s['lesson']}", body, "../",
+             None, '<link rel="stylesheet" href="../home.css">')
+    return [f"stories/{s['id']}.html" for s in STORIES]

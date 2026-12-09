@@ -238,20 +238,44 @@ def main():
     body = home_body(latest)
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
          "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "")
-    # صفحة التحميل القصيرة topstobe.com/app (للبايو واليوتيوب ومشاركات التطبيق)
-    app_body = f"""<main class="home">
-<section class="hero"><div class="sky"><i></i><i></i><i></i></div>
- <div class="ht"><span class="pill">📱 مجاني • بالعربي • بدون حساب</span>
-  <h1>ألغاز <em>Tops</em><br><span>ألعاب ذكاء لكل العيلة</span></h1>
-  <p>ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. كلها بتطبيق واحد!</p>
-  <div class="hb"><a class="btn big" href="{STORE}"><span class="gp">▶</span> حمّل من Google Play</a><a class="btn big blue" href="../play/">🎮 العب من المتصفح</a></div>
-  <small>📱 أندرويد من Google Play • الآيفون والكمبيوتر من المتصفح</small></div>
- <div class="hv"><div class="phone p1"><img src="../img/shots/home.webp" alt="الشاشة الرئيسية في ألغاز Tops"></div><div class="phone p2"><img src="../img/shots/cases.webp" alt="قضايا عيلتنا"></div>
-  <img class="fl f1" src="../img/av/av_tops.webp" alt=""><img class="fl f2" src="../img/av/av_teta.webp" alt=""><img class="fl f3" src="../img/av/av_jiddo.webp" alt=""></div></section>
-<section class="trust"><span>✅ مجاني بالكامل</span><span>🗣️ بالعربي</span><span>👨‍👩‍👧 لكل الأعمار</span><span>🔒 بدون حساب</span><span>✨ ألغاز جديدة باستمرار</span></section>
-<section class="final"><h2>جاهز للتحدّي؟ 🧩</h2><p>اكتشف كل الألعاب والوصفات على موقعنا.</p><div class="hb"><a class="btn big" href="{STORE}">▶ حمّل من Google Play</a><a class="btn big blue" href="../">🏠 الموقع</a></div></section>
-</main>"""
-    page("app/index.html", "حمّل ألغاز Tops مجانًا | ألعاب ذكاء لكل العيلة", "حمّل تطبيق ألغاز Tops المجاني من Google Play: ألغاز وألعاب ذكاء ووصفات لكل العيلة، بالعربي وبدون حساب.", app_body, "../")
+    # صفحة التحميل القصيرة topstobe.com/app: هادية ومختلفة عن الموقع، زرّين بس
+    app_html = f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حمّل ألغاز Tops مجانًا</title><meta name="description" content="حمّل تطبيق ألغاز Tops المجاني من Google Play، أو العب على الآيفون من المتصفح.">
+<link rel="canonical" href="{SITE}app/"><meta property="og:title" content="ألغاز Tops"><meta property="og:description" content="ألعاب ذكاء لكل العيلة • مجاني"><meta property="og:image" content="{SITE}img/og.jpg">
+<meta name="theme-color" content="#121a3d"><link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<style>
+@font-face{{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-Medium.ttf);font-weight:500;font-display:swap}}
+@font-face{{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-ExtraBold.ttf);font-weight:800;font-display:swap}}
+*{{box-sizing:border-box;margin:0}}
+html,body{{height:100%}}
+body{{font-family:Baloo,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#22306a 0%,#121a3d 60%,#0d1330 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;min-height:100svh;text-align:center}}
+main{{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center}}
+.ic{{width:116px;height:116px;border-radius:28px;box-shadow:0 14px 40px #0008,0 0 0 1px #ffffff1a;animation:in .7s cubic-bezier(.2,.9,.3,1.2) both}}
+h1{{font-size:32px;font-weight:800;margin-top:20px;line-height:1.2}}
+p{{font-weight:500;color:#aab4dc;font-size:16px;margin-top:4px}}
+.btns{{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:34px}}
+a.b{{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:18px;text-decoration:none;font-weight:800;font-size:19px;transition:transform .15s,background .2s}}
+a.b:active{{transform:scale(.97)}}
+.dl{{background:#fff;color:#121a3d;box-shadow:0 8px 24px #0006}}
+.dl svg{{width:20px;height:20px}}
+.ip{{background:transparent;color:#fff;border:2px solid #ffffff40}}
+.ip:hover{{background:#ffffff12}}
+small{{display:block;color:#8a94c0;font-weight:500;font-size:13px;margin-top:-4px}}
+footer{{margin-top:44px}}footer a{{color:#6f79a8;font-weight:500;font-size:14px;text-decoration:none}}
+@keyframes in{{from{{opacity:0;transform:scale(.8)}}}}
+</style></head><body><main>
+<img class="ic" src="../img/icon.png" alt="ألغاز Tops">
+<h1>ألغاز Tops</h1>
+<p>ألعاب ذكاء لكل العيلة • مجاني</p>
+<div class="btns">
+ <a class="b dl" href="{STORE}"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l14-8.5z" fill="#121a3d"/></svg>حمّل من Google Play</a>
+ <a class="b ip" href="../play/">العب على الآيفون</a>
+ <small>من المتصفح، بدون تحميل</small>
+</div>
+<footer><a href="../">topstobe.com</a></footer>
+</main></body></html>"""
+    os.makedirs(os.path.join(DOCS, "app"), exist_ok=True)
+    open(os.path.join(DOCS, "app", "index.html"), "w", encoding="utf-8").write(app_html)
     # الخصوصية
     pv = open(os.path.join(ROOT, "privacy.html"), encoding="utf-8").read()
     m = re.search(r"<main>(.*)</main>", pv, re.S)

@@ -149,3 +149,12 @@ main.h2{max-width:none;width:100%;margin:0}
 [dir=ltr] .bdg small{direction:ltr;letter-spacing:.4px}
 [dir=ltr] .h2 .st small,[dir=ltr] .h2 .ql small{line-height:1.4}
 .chips div{line-height:1.25}
+/* رسالة «الترجمة قريبًا» بالمواقع الإنجليزي والألماني */
+#soon{position:fixed;inset:0;z-index:900;display:none;place-items:center;background:rgba(10,16,45,.6);padding:18px}
+#soon.on{display:grid}
+#soon .sb{background:#fff;border-radius:28px;max-width:380px;width:100%;padding:20px 22px 18px;text-align:center;color:#162048;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .4s both}
+#soon img{width:140px;margin:-56px auto 0;display:block}
+#soon h3{margin:6px 0 6px;font-size:23px}
+#soon p{margin:0 0 16px;color:#5d6890;font-weight:500;font-size:16px;line-height:1.55}
+#soon .b{width:100%;display:flex;align-items:center;justify-content:center;min-height:52px;font-family:inherit;font-weight:700;font-size:18px;border:0;border-radius:18px;background:#162048;color:#fff;box-shadow:0 5px 0 #0b1230;cursor:pointer}
+#soon a{display:block;margin-top:12px;color:#2F8CF0;font-weight:700;text-decoration:none;font-size:15px}

@@ -23,6 +23,7 @@ T = {
    title="Tops Puzzles: brain games, riddles and stories for the whole family",
    desc="Tops Puzzles: free family brain games, a riddle of the day, fun facts and short stories with a lesson. Play in your browser or get the app on Google Play.",
    allst="← All stories", lesson="The lesson", nexts="Next story", wait="The Tops family is waiting for you!", waits="More riddles and games in the app, for free.",
+   soon_t="Coming soon in English!", soon_p="Our games are in Arabic right now. We're busy translating them, and the English version is coming soon.", soon_go="Play in Arabic anyway", soon_ok="OK, I'll wait",
    stt="Tops stories", stdesc="A short story for children from the Tops family: {t}. The lesson: {l}", family_alt="The Tops family"),
  "de": dict(get="JETZT BEI", web="IM BROWSER SPIELEN", webb="auf dem iPhone", brand="Tops Rätsel",
    nav=["Spiele", "Rätsel des Tages", "Geschichten", "Familie", "Fragen"], fdesc="Rätsel, Spiele, Geschichten und Rezepte für die ganze Familie. Kostenlos.",
@@ -43,6 +44,7 @@ T = {
    title="Tops Rätsel: Denkspiele, Rätsel und Geschichten für die ganze Familie",
    desc="Tops Rätsel: kostenlose Denkspiele für die Familie, ein Rätsel des Tages, spannende Fakten und kurze Geschichten mit einer Lehre. Im Browser spielen oder die App bei Google Play holen.",
    allst="← Alle Geschichten", lesson="Die Lehre", nexts="Nächste Geschichte", wait="Die Familie Tops wartet auf dich!", waits="Mehr Rätsel und Spiele in der App, kostenlos.",
+   soon_t="Bald auch auf Deutsch!", soon_p="Unsere Spiele sind im Moment auf Arabisch. Wir arbeiten gerade an der Übersetzung, die deutsche Version kommt bald.", soon_go="Trotzdem auf Arabisch spielen", soon_ok="OK, ich warte",
    stt="Tops Geschichten", stdesc="Eine kurze Kindergeschichte von der Familie Tops: {t}. Die Lehre: {l}", family_alt="Die Familie Tops"),
 }
 LN = {"ar": ("العربية", ""), "en": ("English", "en/"), "de": ("Deutsch", "de/")}
@@ -67,7 +69,7 @@ def head(L, SITE, path, title, desc, up):
     return f"""<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{path.replace("index.html", "")}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
-<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=8"></head><body>
+<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=10"></head><body>
 <header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
 <nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}</nav>
 {langs(L, up, path.replace("index.html", ""))}</header>
@@ -79,7 +81,13 @@ def foot(L, up, YT, IG, TT, FB):
 <p class="ftd">{t['fdesc']}</p>
 <div class="fts"><a href="{YT}" aria-label="YouTube" style="background:#ff1d3d">{I["yt"]}</a><a href="{TT}" aria-label="TikTok" style="background:#111">{I["tt"]}</a><a href="{IG}" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">{I["ig"]}</a><a href="{FB}" aria-label="Facebook" style="background:#1877f2">{I["fb"]}</a></div>
 <nav class="ftn">{"".join(f'<a href="{u}">{n}</a>' for u, n in zip([f"{up}{L}/#games", f"{up}{L}/#stories", f"{up}{L}/#daily", f"{up}app/", f"{up}privacy.html"], t["fnav"]))}{"".join(f'<a href="{up}{LN[k][1]}" lang="{k}">{LN[k][0]}</a>' for k in ("ar", "en", "de") if k != L)}</nav>
-<p class="ftc">© 2026 {t['brand']} • Topstobe</p></div></footer></body></html>"""
+<p class="ftc">© 2026 {t['brand']} • Topstobe</p></div></footer>
+<div id="soon" role="dialog" aria-modal="true"><div class="sb"><img src="{up}img/new/sec_riddle.webp" alt=""><h3>{t['soon_t']}</h3><p>{t['soon_p']}</p>
+<button class="b dk" id="soonOk">{t['soon_ok']}</button><a id="soonGo" href="#">{t['soon_go']} ›</a></div></div>
+<script>{{const m=document.getElementById("soon"),go=document.getElementById("soonGo");
+document.querySelectorAll("a[href]").forEach(a=>{{const h=a.getAttribute("href");if(/(games[/]|play[/]|play[.]google[.]com|app[/]$)/.test(h)&&!a.closest("#soon"))a.addEventListener("click",ev=>{{ev.preventDefault();go.href=h;m.classList.add("on")}})}});
+document.getElementById("soonOk").onclick=()=>m.classList.remove("on");m.addEventListener("click",ev=>{{if(ev.target===m)m.classList.remove("on")}});}}</script>
+</body></html>"""
 
 LINKS = [("game", "#f7931e", "play/"), ("yt", "#ff1d3d", "YT"), ("tt", "#111", "TT"), ("mail", "#7c5cc4", "mailto:Topsworld.dev@gmail.com")]
 GAMES = [("cov_case", "app"), ("cov_cases", "games/cases/"), ("cov_juice", "games/juice/"), ("cov_g1", "app"), ("cov_quiz", "app"), ("cov_kitchen", "recipes/"), ("cov_cards", "games/cards/"), ("cov_kids", "app")]

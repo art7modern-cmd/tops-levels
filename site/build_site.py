@@ -248,7 +248,7 @@ def main():
     story_urls = home_new.story_pages(page, STORE)
     story_urls += home_en.build(DOCS, SITE, STORE, YT, IG, TT, FB)
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
-         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=8"><link rel="alternate" hreflang="ar" href="https://topstobe.com/"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/"><link rel="alternate" hreflang="x-default" href="https://topstobe.com/">')
+         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=10"><link rel="alternate" hreflang="ar" href="https://topstobe.com/"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/"><link rel="alternate" hreflang="x-default" href="https://topstobe.com/">')
     # صفحة التحميل القصيرة topstobe.com/app: هادية ومختلفة عن الموقع، زرّين بس
     app_html = f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حمّل ألغاز Tops مجانًا</title><meta name="description" content="حمّل تطبيق ألغاز Tops المجاني من Google Play، أو العب على الآيفون من المتصفح.">

@@ -77,7 +77,7 @@ FAMILY = [("tops", "Tops", "Der Rätsel-Held. Nie ohne seine blaue Brille und se
           ("uncle", "Onkel", "Der Spaßvogel der Familie… pass gut auf!"),
           ("neighbor", "Die Nachbarin", "Kennt alle Neuigkeiten der Straße vor allen anderen.")]
 
-FAQ = [("Ist es kostenlos?", "Ja. Tops Rätsel ist komplett kostenlos, und du kannst auch im Browser spielen."),
+FAQ = [("Ist es kostenlos?", "Ja. Tops Quiz ist komplett kostenlos, und du kannst auch im Browser spielen."),
        ("Gibt es die App auf Deutsch?", "Die App und die Spiele sind im Moment auf Arabisch. Weitere Sprachen sind geplant. Die Geschichten, Rätsel und Fakten auf dieser Seite sind auf Deutsch."),
        ("Funktioniert es auf dem iPhone?", "Die App gibt es bei Google Play für Android. Auf dem iPhone oder am Computer tippst du auf „Im Browser spielen“."),
        ("Brauche ich ein Konto?", "Nein. Gib deinen Namen ein, wähle ein Bild und spiel los."),

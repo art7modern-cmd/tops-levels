@@ -343,7 +343,9 @@ function makeLevel(L,salt=0){
 }
 
 /* ---------- state ---------- */
-let G=null,sel=-1,busy=false,moved=false,els=[],geo=null;
+let G=null,sel=-1,active=0,els=[],geo=null;const lock=new Set();
+// several pours can run at the same time (fast players): each pour locks only its two bottles
+Object.defineProperty(window,"busy",{get:()=>active>0,configurable:true});
 function coinsUI(){document.querySelectorAll(".cn").forEach(e=>e.textContent=S.coins)}
 const THEMES=[["#1d3170","#0a1230"],["#33236b","#110a2c"],["#103f4f","#051820"],["#4b2248","#1a0a1c"],["#1a4a3a","#06180f"]]; // dark, so the glass shows
 function setTheme(L){const t=THEMES[Math.floor((L-1)/10)%THEMES.length];stage.style.setProperty("--g1",t[0]);stage.style.setProperty("--g2",t[1])}
@@ -351,7 +353,7 @@ function startLevel(L){if(window.__gate&&window.__gate(L))return;setTheme(L);$("
   const lv=makeLevel(L);
   const hd0=lv.st.map(b=>b.map((_,k)=>lv.mys&&k<b.length-1));
   G={L,st:lv.st.map(b=>b.slice()),init:lv.st.map(b=>b.slice()),hd:hd0.map(b=>b.slice()),hd0,mys:lv.mys,ice:lv.ice?{...lv.ice,n0:lv.ice.n}:null,par:lv.par,shape:lv.shape,usedHint:0,added:false};
-  sel=-1;busy=false;
+  sel=-1;active=0;lock.clear();
   $("#lvLabel").textContent="المرحلة "+L;
   build();updBar();
   const bn=$("#banner");bn.textContent=G.mys?"مرحلة الألغاز ❓":G.ice?"مرحلة الثلج ❄️":"المرحلة "+L;bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
@@ -416,7 +418,7 @@ function canPourV(i,j){if(i===j||isFrozen(i)||isFrozen(j))return 0;const a=G.st[
 
 /* ---------- input ---------- */
 function tapBottle(i){
-  if(busy)return;ac();clearHint();hideSay();
+  if(lock.has(i))return;ac();clearHint();hideSay();
   const b=G.st[i];
   if(isFrozen(i)){const e=els[i];e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");SND.ice();say("think",TXT.frozen,2400);return}
   if(sel<0){if(!b.length||full(b)){els[i].classList.remove("shake");void els[i].offsetWidth;els[i].classList.add("shake");SND.bad();return}sel=i;els[i].classList.add("sel");SND.tap();return}
@@ -428,22 +430,29 @@ function tapBottle(i){
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function pour(i,j,n){
-  busy=true;moved=false;try{await pourAnim(i,j,n)}catch(e){if(!moved)for(let q=0;q<n;q++){G.st[j].push(G.st[i].pop());G.hd[i].pop();G.hd[j].push(false)}}
-  finally{fx.querySelectorAll(".stream").forEach(e=>e.remove());
-    let rev=-1;const hs=G.hd[i];if(hs.length&&hs[hs.length-1]){hs[hs.length-1]=false;rev=i}
-    if(full(G.st[j]))G.hd[j]=G.hd[j].map(()=>false);
-    els.forEach((d,k)=>{try{d.getAnimations().forEach(a=>a.cancel())}catch(e){}d.style.transition="";d.style.transform="";d.style.zIndex=2+k;d.classList.remove("sel","tilt");renderB(k,k===rev)});
+  // the moves happen straight away (so the next tap already sees them); the animation follows
+  const snap={c:G.st[i][G.st[i].length-1],sg:segs(G.st[i],G.hd[i]),dLen:G.st[j].length};
+  for(let q=0;q<n;q++){G.st[j].push(G.st[i].pop());G.hd[i].pop();G.hd[j].push(false)}
+  let rev=-1;const hs=G.hd[i];if(hs.length&&hs[hs.length-1]){hs[hs.length-1]=false;rev=i}
+  if(full(G.st[j]))G.hd[j]=G.hd[j].map(()=>false);
+  active++;lock.add(i);lock.add(j);
+  if(sel===i||sel===j)sel=-1;els[i].classList.remove("sel");
+  let st=null;
+  try{st=await pourAnim(i,j,n,snap)}catch(e){}
+  finally{if(st&&st.el)setTimeout(()=>st.el.remove(),80);
+    [i,j].forEach(k=>{const d=els[k];if(!d)return;try{d.getAnimations().forEach(a=>a.cancel())}catch(e){}d.style.transition="";d.style.transform="";d.style.zIndex=2+k;d.classList.remove("tilt");renderB(k,k===rev)});
     if(rev>=0)tone(740,0,.12,"triangle",.12,1100);
-    sel=-1;busy=false}
+    lock.delete(i);lock.delete(j);active--}
   updBar();
   if(G.ice&&G.ice.n>0){G.ice.n--;const bd=els[G.ice.i].querySelector(".icn span");if(bd){bd.textContent=G.ice.n;bd.parentNode.classList.remove("tick");void bd.offsetWidth;bd.parentNode.classList.add("tick")}
     els[G.ice.i].style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));if(!G.ice.n)thaw(G.ice.i)}
   if(full(G.st[j]))celebrate(j,G.st[j][0]);
+  if(active>0)return; // the last pour to finish checks win / lose
   if(solvedState(G.st)){setTimeout(win,650);return}
   if(!anyMove())setTimeout(lose,700);
 }
-async function pourAnim(i,j,n){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH();
-  const c=G.st[i][G.st[i].length-1],p=PAL[c];
+async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH();
+  const c=snap.c,p=PAL[c];
   const right=pos[j].x+w/2>=geo.W/2, ang=right?80:-80; // body lies toward the middle of the screen
   const EZ="cubic-bezier(.35,0,.25,1)",FLY=230,BACK=220;
   const tx=pos[j].x+w/2, ty=pos[j].y+h*0.03;
@@ -455,7 +464,7 @@ async function pourAnim(i,j,n){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH
   // and the bands get thinner because the bottle now lies on its side
   const k=Math.min(0.75,(w*0.8)/((FB-FT)*h)), floorX=2*w+(right?0.88:0.12)*w, floorY=FB*h;
   lv.style.transformOrigin=`${floorX}px ${floorY}px`;
-  const sg=segs(G.st[i],G.hd[i]);
+  const sg=snap.sg;
   const place=(kk,dropTop)=>{let y=botOff();lys.forEach((l,q)=>{const un=sg[q]?sg[q].n:0;let hh=un*u*kk;if(q===lys.length-1)hh-=dropTop*u*kk;const ext=q===0?h*0.5:0;l.style.bottom=(y-ext)+"px";l.style.height=Math.max(0,hh+ext)+"px";y+=un*u*kk})};
   lys.forEach(l=>l.style.transition=`height ${FLY}ms ${EZ},bottom ${FLY}ms ${EZ}`);
   const tr=`translate(${mx-sx}px,${my-sy}px) rotate(${ang}deg)`, lift=`translateY(${-h*0.1}px)`;
@@ -463,7 +472,7 @@ async function pourAnim(i,j,n){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH
   lv.style.transition=`transform ${FLY}ms ${EZ}`;void lv.offsetWidth;lv.style.transform=`rotate(${-ang}deg)`;place(k,0);
   await A1.finished;
   // stream
-  const surfY=pos[j].y+h-botOff()-G.st[j].length*u;
+  const surfY=pos[j].y+h-botOff()-snap.dLen*u;
   const st=makeStream(mx,my,tx,surfY,right?1:-1,c);
   SND.glug(n);
   await wait(60);
@@ -472,15 +481,14 @@ async function pourAnim(i,j,n){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH
   lys.forEach(l=>l.style.transition="");
   const topL=lys[lys.length-1];topL.style.transition=`height ${dur}ms linear`;place(k,n);
   const dlv=dst.querySelector(".lv"),dLys=dst.querySelectorAll(".ly");
-  const dy=botOff()+G.st[j].length*u;
+  const dy=botOff()+snap.dLen*u;
   if(dLys.length){dLys[dLys.length-1].classList.remove("top")}
-  dlv.insertAdjacentHTML("beforeend",lyHTML({c,n,h:false},dy,0,true,!G.st[j].length));
-  const nl=dlv.lastElementChild;const ext=!G.st[j].length?geo.h*0.5:0;
+  dlv.insertAdjacentHTML("beforeend",lyHTML({c,n,h:false},dy,0,true,!snap.dLen));
+  const nl=dlv.lastElementChild;const ext=!snap.dLen?geo.h*0.5:0;
   nl.style.transition=`height ${dur}ms linear`;void nl.offsetWidth;nl.style.height=(n*u+ext)+"px";
-  for(let q=0;q<n;q++){G.st[j].push(G.st[i].pop());G.hd[i].pop();G.hd[j].push(false)}moved=true;
   {const t0=performance.now(),y2=surfY-n*u;const step=()=>{const f=Math.min(1,(performance.now()-t0)/dur);st.to(surfY+(y2-surfY)*f);if(f<1&&st.el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
   await wait(dur);
-  const endY=pos[j].y+h-botOff()-G.st[j].length*u;
+  const endY=pos[j].y+h-botOff()-(snap.dLen+n)*u;
   st.end();
   lastDrop(tx,my+h*0.2,endY,c);
   await wait(50);
@@ -488,7 +496,7 @@ async function pourAnim(i,j,n){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH
   lys.forEach(l=>l.style.transition=`height ${BACK}ms ${EZ},bottom ${BACK}ms ${EZ}`);place(1,n);
   lv.style.transition=`transform ${BACK}ms ${EZ}`;lv.style.transform="rotate(0deg)";
   await A2.finished;
-  setTimeout(()=>st.el.remove(),80);
+  return st;
 }
 /* the pour: a curved, glossy stream that leaves the mouth sideways and falls into the target */
 function makeStream(x0,y0,x1,y1,dir,c){
@@ -638,7 +646,7 @@ addEventListener("resize",()=>{if(G&&!busy&&!$("#game").classList.contains("hide
 {const sky=$("#sky");for(let k=0;k<12;k++){const b=document.createElement("i");b.className="bb";const z=12+Math.random()*34;b.style.cssText=`left:${Math.random()*95}%;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*16}s;animation-delay:${-Math.random()*25}s`;sky.appendChild(b)}}
 {const sky=$("#sky");for(let k=0;k<40;k++){const b=document.createElement("i");const big=k<8,z=big?8+Math.random()*5:1.8+Math.random()*2.2;b.className="st"+(big?" x":"");
   b.style.cssText=`left:${3+Math.random()*94}%;top:${2+Math.random()*94}%;--z:${z}px;animation-duration:${2.6+Math.random()*3.4}s;animation-delay:${-Math.random()*6}s`;sky.appendChild(b)}}
-window.__juice={get G(){return G},solve,tap:tapBottle,get busy(){return busy},rebuild:()=>build(),get S(){return S},coinsUI:()=>coinsUI()};
+window.__juice={get G(){return G},solve,tap:tapBottle,get busy(){return busy},locked:i=>lock.has(i),active:()=>active,rebuild:()=>build(),get S(){return S},coinsUI:()=>coinsUI()};
 setSnd();toStart();
 }</script>
 <a href="../../" id="siteBack" style="position:fixed;z-index:999;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;background:#fff;color:#1e2a5a;border:2px solid #1e2a5a;border-radius:999px;padding:2px 10px;font:800 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:.92">🏠 الموقع</a>

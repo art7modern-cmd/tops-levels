@@ -55,9 +55,11 @@ def badges(L, STORE, playhref):
     return (f'<div class="bdg"><a href="{STORE}" aria-label="Google Play">{home_new.GP}<span><small>{t["get"]}</small><b>Google Play</b></span></a>'
             f'<a href="{playhref}" aria-label="{e(t["web"])}">{home_new.PH}<span><small>{t["web"]}</small><b>{t["webb"]}</b></span></a></div>')
 
+GLOBE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8"/></svg>'
 def langs(L, root, path):
-    # root: من صفحة اللغة لجذر الموقع، path: نفس الصفحة باللغات التانية
-    return "".join(f'<a href="{root}{LN[k][1]}{path}" class="lng" lang="{k}">{LN[k][0]}</a>' for k in ("ar", "en", "de") if k != L)
+    # قائمة لغات بتنزل لتحت: root من الصفحة لجذر الموقع، path نفس الصفحة باللغات التانية
+    items = "".join(f'<a href="{root}{LN[k][1]}{path}" lang="{k}"{" class=on" if k == L else ""}>{LN[k][0]}{" ✓" if k == L else ""}</a>' for k in ("ar", "en", "de"))
+    return f'<details class="lsel"><summary>{GLOBE}<span>{LN[L][0]}</span><i>▾</i></summary><div>{items}</div></details>'
 
 def head(L, SITE, path, title, desc, up):
     t = T[L]; url = SITE + L + "/" + path.replace("index.html", "")
@@ -65,7 +67,7 @@ def head(L, SITE, path, title, desc, up):
     return f"""<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{path.replace("index.html", "")}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
-<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css"><link rel="stylesheet" href="{up}home.css?v=7"></head><body>
+<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=8"></head><body>
 <header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
 <nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}</nav>
 {langs(L, up, path.replace("index.html", ""))}</header>

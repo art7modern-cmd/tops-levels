@@ -119,7 +119,7 @@ def story_pages(page, STORE):
 <div class="card fin"><h2>عيلة توبس بتستناك!</h2><p class="sub">ألغاز وألعاب أكثر بالتطبيق، مجانًا.</p>{badges(STORE, "../play/")}</div>
 </div></main>"""
         page(f"stories/{s['id']}.html", f"{s['t']} | قصص توبس", f"قصة قصيرة للأطفال من قصص عيلة توبس: {s['t']}. العبرة: {s['lesson']}", body, "../",
-             None, f'<link rel="stylesheet" href="../home.css?v=7"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/stories/{s["id"]}.html"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/stories/{s["id"]}.html">')
+             None, f'<link rel="stylesheet" href="../home.css?v=8"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/stories/{s["id"]}.html"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/stories/{s["id"]}.html">')
     return [f"stories/{s['id']}.html" for s in STORIES]
 
 

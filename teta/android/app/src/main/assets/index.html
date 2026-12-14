@@ -202,7 +202,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div id="board"></div>
   <div id="fx"></div>
   <div id="hud">
-    <button class="ib" id="homeBtn" aria-label="رجوع"><img src="img/btn_back.webp" alt=""></button>
+    <button class="ib" id="homeBtn" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button>
     <div class="hsp"></div><div class="rib"><span id="lvLabel">المرحلة 1</span></div>
     <div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">100</b></div>
     <button class="ib" id="sndBtn" aria-label="الصوت"><img src="img/btn_snd.webp" alt=""></button>
@@ -236,24 +236,53 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .pz .sw button.on{background:#3fd04a}.pz .sw button.on::after{right:28px}
 .adbox{width:100%;height:140px;border-radius:14px;background:rgba(0,20,60,.55);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}.adbox b{display:block;font-size:34px}
 .cf{position:absolute;width:38px;z-index:70;pointer-events:none}
+
+/* round 3: no tray, glossy counters, home button, smooth play button, picture settings */
+#bar{border-image:none!important;height:auto!important;padding:0!important;gap:26px!important;bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px))!important}
+#bar .tb{width:70px;height:70px}
+.pill{height:44px;min-width:112px;background:none;box-shadow:none;border:0 solid transparent;border-image:url(img/ui_bar0.webp) 0 61 fill/0 22px/0 stretch;border-radius:0;padding:0 16px 1px 0;justify-content:space-between;color:#fff;font-size:21px;text-shadow:var(--ol)}
+.pill img{width:46px;height:46px;margin:0 0 0 -12px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pill b{flex:1;text-align:center}
+.top .pill+.pill{margin-left:6px}
+.rib span{border-image:url(img/ui_reward.webp) 0 70 fill/0 29px/0 stretch!important;height:60px!important;min-width:150px!important;padding:0 34px 3px!important;font-size:23px}
+.rew{height:62px;min-width:62%;justify-content:center;gap:8px;color:#fff;text-shadow:var(--ol);background:none;box-shadow:none;border-radius:0;border:0 solid transparent;border-image:url(img/ui_reward.webp) 0 70 fill/0 30px/0 stretch;padding:0 26px 2px;font-size:28px}
+.rew img{width:46px;margin-left:-6px}
+#start .title{visibility:hidden}
+.play{background-image:url(img/ui_play.webp)!important;aspect-ratio:600/292!important;width:min(64vw,280px)!important}
+.play b{margin-top:-3%!important}
+.pz .x{top:9.5%;left:7%;width:40px;height:40px;z-index:2}
+#hud .pill{margin-left:12px}
+.pz .row .ib{width:56px;height:56px}
+.sg{display:flex;justify-content:center;gap:14px;width:100%}
+.sg button{display:flex;flex-direction:column;align-items:center;gap:4px;width:30%;max-width:84px;color:#fff;font-weight:800;font-size:15px;text-shadow:var(--ol);transition:transform .1s}
+.sg button img{width:100%;aspect-ratio:1;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.sg button:active{transform:scale(.92)}
+.sg button.off img{filter:grayscale(.55) brightness(.8)}
+.pz p.sm{font-size:15px;line-height:1.6}
+#lang .gb{width:86%}
 </style>
 <section id="win" class="scr ov hide">
   <div class="pz"><h2 id="winT">أحسنت!</h2><div class="bd2">
     <div class="stars"><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""></div>
     <p id="winMsg">العصير صار مرتّبًا</p><div class="rew"><img src="img/ui_coin.webp" alt=""><span id="winCoins">+10</span></div>
-    <div class="row"><button class="ib" id="winHome" aria-label="الرئيسية"><img src="img/btn_back.webp" alt=""></button><button class="gb" id="nextBtn">التالي</button></div></div></div>
+    <div class="row"><button class="ib" id="winHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb" id="nextBtn">التالي</button></div></div></div>
 </section>
 <section id="lose" class="scr ov hide" role="dialog" aria-label="انتهت الحركات">
   <div class="pz"><h2>انتهت الحركات</h2><div class="bd2"><p>لم تبقَ أي حركة.<br>جرّب خربطة جديدة مجانًا، أو أضف قارورة فارغة.</p>
   <button class="gb" id="loseRetry">خربطة جديدة</button>
-  <div class="row"><button class="ib" id="loseHome" aria-label="الرئيسية"><img src="img/btn_back.webp" alt=""></button><button class="gb y" id="loseAdd">قارورة زيادة</button></div></div></div>
+  <div class="row"><button class="ib" id="loseHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb y" id="loseAdd">قارورة زيادة</button></div></div></div>
 </section>
 <section id="offer" class="scr ov hide">
   <div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 id="ofT"></h2><div class="bd2"><p id="ofP"></p><button class="gb" id="ofAd">شاهد إعلانًا</button></div></div>
 </section>
 <section id="adv" class="scr ov hide"><div class="pz"><h2>إعلان</h2><div class="bd2"><div class="adbox"><div>هنا سيظهر إعلان قصير<br>(نسخة تجريبية)<b id="adN">3</b></div></div></div></div></section>
 <section id="sets" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>الإعدادات</h2><div class="bd2">
-  <div class="sw">الصوت<button id="tSnd" aria-label="الصوت"></button></div><div class="sw">الاهتزاز<button id="tVib" aria-label="الاهتزاز"></button></div></div></div></section>
+  <div class="sg"><button id="tMus"><img src="img/btn_mus.webp" alt=""><span>الموسيقى</span></button><button id="tSnd"><img src="img/btn_snd.webp" alt=""><span>الأصوات</span></button><button id="tVib"><img src="img/btn_vib.webp" alt=""><span>الاهتزاز</span></button></div>
+  <div class="sg"><button id="tLang"><img src="img/btn_lang.webp" alt=""><span>اللغة</span></button><button id="tPriv"><img src="img/btn_priv.webp" alt=""><span>الخصوصية</span></button></div></div></div></section>
+<section id="lang" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>اللغة</h2><div class="bd2">
+  <button class="gb" data-lang="ar">العربية ✓</button><button class="gb y" data-lang="en">English</button><button class="gb y" data-lang="de">Deutsch</button></div></div></section>
+<section id="priv" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>الخصوصية</h2><div class="bd2">
+  <p class="sm">لعبة «عصاير تيتا» لا تطلب منك أي معلومات شخصية.<br>تقدّمك في اللعبة محفوظ على جهازك فقط.<br>قد تعرض اللعبة إعلانات من Google AdMob، وهي تستخدم معرّف الإعلانات حسب سياسة Google.</p><button class="gb" data-close>تمام</button></div></div></section>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close>رائع</button></div></div></section>
 </div>
 <script>{
@@ -679,9 +708,15 @@ let ofK=null;
 function offer(k){ofK=k;$("#ofT").textContent=k=="hint"?"تلميح":k=="add"?"قارورة زيادة":"خربطة جديدة";$("#ofP").textContent="لا تكفي العملات. شاهد إعلانًا قصيرًا واحصل عليها مجانًا!";ov("offer")}
 $("#ofAd").addEventListener("click",()=>{cl("offer");ov("adv");let n=3;$("#adN").textContent=n;const iv=setInterval(()=>{n--;$("#adN").textContent=n;if(n<=0){clearInterval(iv);cl("adv");
   if(ofK=="hint")showHint(true);else if(ofK=="add"){window.__freeAdd=true;$("#addBtn").click()}else reshuffle(true)}},1000)});
-$("#setBtn").addEventListener("click",()=>{$("#tSnd").classList.toggle("on",!!S.snd);$("#tVib").classList.toggle("on",S.vib!==false);ov("sets")});
-$("#tSnd").addEventListener("click",e=>{S.snd=!S.snd;e.currentTarget.classList.toggle("on",S.snd);save();setSnd();ac();SND.tap()});
-$("#tVib").addEventListener("click",e=>{S.vib=S.vib===false;e.currentTarget.classList.toggle("on",S.vib);save();vib(30)});
+function setSets(){const t=(id,on,a,b)=>{const el=$(id);el.classList.toggle("off",!on);el.querySelector("img").src="img/"+(on?a:b)+".webp"};
+  t("#tMus",S.mus!==false,"btn_mus","btn_mus_off");t("#tSnd",!!S.snd,"btn_snd","btn_snd_off");t("#tVib",S.vib!==false,"btn_vib","btn_vib_off")}
+$("#setBtn").addEventListener("click",()=>{setSets();ov("sets")});
+$("#tMus").addEventListener("click",()=>{S.mus=S.mus===false;save();setSets();SND.tap()});
+$("#tSnd").addEventListener("click",()=>{S.snd=!S.snd;save();setSnd();setSets();ac();SND.tap()});
+$("#tVib").addEventListener("click",()=>{S.vib=S.vib===false;save();setSets();vib(30)});
+$("#tLang").addEventListener("click",()=>{SND.tap();ov("lang")});
+$("#tPriv").addEventListener("click",()=>{SND.tap();ov("priv")});
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{SND.tap();if(b.dataset.lang!=="ar"){b.textContent=(b.dataset.lang==="en"?"English":"Deutsch")+" (قريبًا)"}}));
 $("#dailyBtn").addEventListener("click",()=>{ac();SND.tap();if(S.daily==today()){$("#msT").textContent="تحدّي اليوم";$("#msP").textContent="أنهيت تحدّي اليوم. عُد غدًا لتحدٍّ جديد!";$("#msR").innerHTML="";ov("msg");return}
   showScr("game");startLevel(18+(+today()%7),true)});
 $("#giftBtn").addEventListener("click",()=>{ac();if(S.gift==today()){$("#msT").textContent="هدية يومية";$("#msP").textContent="فتحت هديتك اليوم. عُد غدًا!";$("#msR").innerHTML="";ov("msg");return}

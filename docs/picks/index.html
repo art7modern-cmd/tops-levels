@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اختيارات توبس للأهالي | Tops</title>
+<title>متجر توبس | Tops</title>
 <meta name="description" content="اختيارات ماما توبس للأهالي: ألعاب بتعلّم، قصص عربي وألماني، وأغراض رمضان من أمازون.">
 <link rel="icon" href="../img/icon.png">
 <style>
@@ -12,7 +12,7 @@
 @font-face{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
 :root{--navy:#162048;--ink:#3c4770;--muted:#6a7395;--blue:#2F8CF0;--yellow:#ffc928;--orange:#f26b1d;--pink:#e8436b;--green:#22a06b;--bg:#f3f8ff;--card:#fff;--line:#dfe8f6;--sh:0 10px 30px rgba(22,32,72,.10),0 2px 6px rgba(22,32,72,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font-family:Baloo,"Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg);line-height:1.65;overflow-x:clip}
+html{overflow-x:clip}body{margin:0;font-family:Baloo,"Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg);line-height:1.65;overflow-x:clip}
 a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,36 +29,29 @@ a{color:inherit}img{display:block;max-width:100%}
 @media(max-width:560px){.bar nav a:not(.home){display:none}}
 </style>
 <header class="bar"><div class="wrap">
-<a href="../" aria-label="توبس" class="brand"><img src="img/logo_shop.webp" alt="Tops"><span>اختيارات<br>توبس</span></a>
+<a href="../" aria-label="توبس" class="brand"><img src="img/logo_shop.webp" alt="Tops"><span>متجر<br>توبس</span></a>
 <nav><a href="#ramadan">رمضان</a><a href="#arabic">عربي للولاد</a><a href="#play">تعلّم ولعب</a><a class="home" href="../">الرئيسية</a></nav>
 </div></header>
 
 <style>
-.hero{background:#bfe2ff url(img/hero_bg.webp) center/cover no-repeat;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-block:40px 0}
-.kick{display:inline-block;background:#fff;color:var(--orange);font-weight:800;border-radius:99px;padding:4px 14px;box-shadow:var(--sh);margin-bottom:10px}
-.hero h1{font-size:clamp(34px,6.5vw,54px);line-height:1.08;margin:0 0 12px;font-weight:800}
-.hero p{font-size:18px;color:var(--ink);margin:0 0 20px;max-width:32em}
-.chips{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:36px}
-.chips a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 16px 10px 12px;text-decoration:none;font-weight:800;box-shadow:var(--sh);min-height:52px}
-.chips i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
-.mom{position:relative;align-self:end}
-.mom img{width:min(100%,380px);margin-inline:auto}.mom .big{width:min(100%,420px);height:auto;padding-bottom:24px;filter:drop-shadow(0 14px 24px rgba(22,32,72,.18))}
-.bub{position:absolute;top:8%;inset-inline-start:0;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 16px;font-weight:800;box-shadow:var(--sh);max-width:220px;line-height:1.35}
-@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;padding-top:26px}.mom{order:-1}.mom img,.mom .big{width:min(78vw,300px);padding-bottom:0}.bub{top:10px;font-size:15px}}
+.hero{background:#bfe2ff url(img/hero_bg.webp) center/cover no-repeat}
+.hero .wrap{padding-block:22px 18px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 4px;font-weight:800}
+.hero p{font-size:16px;color:var(--ink);margin:0 auto 14px;max-width:34em}
+.chips{display:flex;gap:8px;overflow-x:auto;justify-content:center;padding:2px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:6px 14px 6px 8px;text-decoration:none;font-weight:800;box-shadow:var(--sh);min-height:44px;font-size:15px}
+.chips i{width:26px;height:26px;border-radius:99px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+@media(max-width:560px){.chips{justify-content:flex-start}}
 </style>
 <section class="hero"><div class="wrap">
-<div>
-<span class="kick">للأهالي</span>
-<h1>ماما توبس بتختارلكن</h1>
-<p>ألعاب بتعلّم، وقصص بالعربي والألماني، وأغراض لرمضان. اخترنا منتجات معروفة عليها تقييمات كتير، منشان توفّروا وقت التدوير.</p>
+<h1>تسوّق مع توبس</h1>
+<p>منتجات مختارة للعيلة والولاد، بتشتروها من أمازون.</p>
 <div class="chips">
 <a href="#ramadan"><i style="background:var(--pink)">١</i>رمضان جاي</a>
 <a href="#arabic"><i style="background:var(--green)">٢</i>عربي للولاد</a>
 <a href="#play"><i style="background:var(--blue)">٣</i>تعلّم ولعب</a>
 </div>
-</div>
-<div class="mom"><img class="big" src="img/logo_big.webp" alt="Tops" width="707" height="760"></div>
 </div></section>
 
 <style>
@@ -86,6 +79,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .age{font-size:14px;color:var(--muted);font-weight:700}
 .buy{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:17px}
 .buy:hover{filter:brightness(1.07)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:16px}.body{padding:8px 10px 10px;gap:5px}.body h3{font-size:16px}.de,.body p,.tip{display:none}.buy{min-height:44px;font-size:15px;border-radius:10px}.tag{font-size:11px;padding:2px 8px;top:8px}.sec{padding-block:26px 4px}.banner{min-height:120px;aspect-ratio:auto;padding:14px 16px;margin-bottom:12px}.banner h2{font-size:24px}.banner p{font-size:14px}}
 .buy:focus-visible,.chips a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <main class="wrap">
@@ -126,7 +120,7 @@ const P=[
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=q=>'https://www.amazon.de/s?k='+encodeURIComponent(q)+'&tag='+T;
 for(const g of document.querySelectorAll('[data-g]')){
- g.innerHTML=P.filter(p=>p[0]===g.dataset.g).map(p=>`<article class="card"><div class="pic" style="background:linear-gradient(135deg,${C[p[0]]},${C[p[0]]}aa)"><b>${esc(p[2].charAt(0))}</b><img src="img/${p[1]}.webp" alt="${esc(p[2])}" loading="lazy" onerror="this.remove()">${p[7]?`<span class="tag">${esc(p[7])}</span>`:''}</div><div class="body"><h3>${esc(p[2])}</h3><span class="de">${esc(p[3])}</span><p>${esc(p[4])}</p><div class="tip"><strong>ماما بتقول:</strong> ${esc(p[5])}</div><div class="meta"><span class="age">${esc(p[6])}</span></div><a class="buy" href="${url(p[8])}" target="_blank" rel="sponsored nofollow noopener">شوفه على أمازون</a></div></article>`).join('');
+ g.innerHTML=P.filter(p=>p[0]===g.dataset.g).map(p=>`<article class="card"><div class="pic" style="background:linear-gradient(135deg,${C[p[0]]},${C[p[0]]}aa)"><b>${esc(p[2].charAt(0))}</b><img src="img/${p[1]}.webp" alt="${esc(p[2])}" loading="lazy" onerror="this.remove()">${p[7]?`<span class="tag">${esc(p[7])}</span>`:''}</div><div class="body"><h3>${esc(p[2])}</h3><span class="de">${esc(p[3])}</span><p>${esc(p[4])}</p><div class="tip"><strong>نصيحة:</strong> ${esc(p[5])}</div><div class="meta"><span class="age">${esc(p[6])}</span></div><a class="buy" href="${url(p[8])}" target="_blank" rel="sponsored nofollow noopener">شوفه على أمازون</a></div></article>`).join('');
 }
 }
 </script>

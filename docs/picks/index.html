@@ -22,14 +22,14 @@ a{color:inherit}img{display:block;max-width:100%}
 <style>
 .bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
-.bar img{height:40px;width:auto}
+.bar .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;line-height:1.1;font-size:15px;color:var(--navy)}.bar .brand img{height:58px;width:auto;margin-block:4px}
 .bar nav{display:flex;gap:6px;flex-wrap:wrap}
 .bar nav a{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
 .bar nav a:hover{background:var(--bg)}
 @media(max-width:560px){.bar nav a:not(.home){display:none}}
 </style>
 <header class="bar"><div class="wrap">
-<a href="../" aria-label="توبس"><img src="../img/logo_tops.webp" alt="Tops"></a>
+<a href="../" aria-label="توبس" class="brand"><img src="img/logo_shop.webp" alt="Tops"><span>اختيارات<br>توبس</span></a>
 <nav><a href="#ramadan">رمضان</a><a href="#arabic">عربي للولاد</a><a href="#play">تعلّم ولعب</a><a class="home" href="../">الرئيسية</a></nav>
 </div></header>
 

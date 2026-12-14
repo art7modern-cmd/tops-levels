@@ -4,103 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اختيارات توبس للأهالي | Tops</title>
-<meta name="claude:search" content="A small Arabic storefront page of recommended toys, learning games and Ramadan items for families, each with a button that opens the product on Amazon.de. Bright yellow and navy playful design with toy blocks. Like a link-in-bio shop or affiliate picks page.">
+<meta name="description" content="اختيارات ماما توبس للأهالي: ألعاب بتعلّم، قصص عربي وألماني، وأغراض رمضان من أمازون.">
 <link rel="icon" href="../img/icon.png">
 <style>
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(../fonts/BalooBhaijaan2-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(../fonts/BalooBhaijaan2-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Baloo Bhaijaan 2";src:url(../fonts/BalooBhaijaan2-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#121a3a);--ink:light-dark(#1b2a6b,#f4f1ff);--sun:#ffcc29;--navy:#1b2a6b;--pink:#e8436b;--card:light-dark(#fff,#1c2650);--mute:light-dark(#55608f,#b9bfe0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Baloo;src:url(../fonts/BalooBhaijaan2-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{--navy:#162048;--ink:#3c4770;--muted:#6a7395;--blue:#2F8CF0;--yellow:#ffc928;--orange:#f26b1d;--pink:#e8436b;--green:#22a06b;--bg:#f3f8ff;--card:#fff;--line:#dfe8f6;--sh:0 10px 30px rgba(22,32,72,.10),0 2px 6px rgba(22,32,72,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+body{margin:0;font-family:Baloo,"Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg);line-height:1.65;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{background:var(--sun);color:var(--navy)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:34px 26px}
-.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
-.hero p{margin:0 0 16px;max-width:30em;font-size:18px}
-.jump{display:flex;flex-wrap:wrap;gap:8px}
-.jump a{background:var(--navy);color:#fff;text-decoration:none;padding:9px 16px;border-radius:99px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.hero svg{width:100%;height:auto;max-height:300px}
-@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:200px;order:-1}}
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.bar img{height:40px;width:auto}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{background:var(--bg)}
+@media(max-width:560px){.bar nav a:not(.home){display:none}}
 </style>
-<header class="hero"><div class="wrap">
-<div>
-<a href="../" style="display:inline-block;margin-bottom:8px"><img src="../img/logo_tops.webp" alt="Tops" style="height:46px;width:auto"></a>
-<h1>اختيارات توبس<br>للأهالي والعيلة</h1>
-<p>ألعاب بتعلّم، وقصص بالعربي والألماني، وأغراض رمضان. منتجات مشهورة عليها تقييمات كتير، اخترناها إلكن.</p>
-<nav class="jump"><a href="#ramadan">رمضان جاي</a><a href="#arabic">عربي للولاد</a><a href="#play">تعلّم ولعب</a></nav>
-</div>
-<svg viewBox="0 0 320 240" role="img" aria-label="مكعبات ألعاب عليها حروف عربية">
-<rect x="20" y="150" width="80" height="80" rx="10" fill="#e8436b"/><text x="60" y="207" font-size="54" text-anchor="middle" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">أ</text>
-<rect x="110" y="150" width="80" height="80" rx="10" fill="#1b2a6b"/><text x="150" y="207" font-size="54" text-anchor="middle" fill="#ffcc29" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">ب</text>
-<rect x="200" y="150" width="80" height="80" rx="10" fill="#2bb673"/><text x="240" y="207" font-size="54" text-anchor="middle" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">ت</text>
-<rect x="65" y="66" width="80" height="80" rx="10" fill="#fff"/><text x="105" y="124" font-size="54" text-anchor="middle" fill="#1b2a6b" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">ث</text>
-<rect x="155" y="66" width="80" height="80" rx="10" fill="#ff8a1f"/><text x="195" y="124" font-size="54" text-anchor="middle" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">ج</text>
-<g transform="translate(150 8)"><path d="M0 50 L22 14 L44 50 Z" fill="#1b2a6b"/><rect x="6" y="50" width="32" height="10" rx="3" fill="#1b2a6b"/><circle cx="22" cy="12" r="5" fill="#e8436b"/></g>
-</svg>
+<header class="bar"><div class="wrap">
+<a href="../" aria-label="توبس"><img src="../img/logo_tops.webp" alt="Tops"></a>
+<nav><a href="#ramadan">رمضان</a><a href="#arabic">عربي للولاد</a><a href="#play">تعلّم ولعب</a><a class="home" href="../">الرئيسية</a></nav>
 </div></header>
 
 <style>
-.sec{padding-block:30px 6px}
-.sec h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 4px}
-.sec .sub{color:var(--mute);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 rgba(27,42,107,.12)}
-.top{padding:14px 16px;color:#fff;font-weight:800;font-size:20px;line-height:1.25}
-.top small{display:block;font-weight:500;font-size:14px;opacity:.9}
-.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.body p{margin:0;flex:1}
-.age{font-size:14px;color:var(--mute)}
-.buy{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800}
-:root[data-theme=dark] .buy{background:var(--sun);color:var(--navy)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .buy{background:var(--sun);color:var(--navy)}}
-.buy:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hero{background:linear-gradient(160deg,#dff0ff 0%,#fff6d6 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding-block:40px 0}
+.kick{display:inline-block;background:#fff;color:var(--orange);font-weight:800;border-radius:99px;padding:4px 14px;box-shadow:var(--sh);margin-bottom:10px}
+.hero h1{font-size:clamp(34px,6.5vw,54px);line-height:1.08;margin:0 0 12px;font-weight:800}
+.hero p{font-size:18px;color:var(--ink);margin:0 0 20px;max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:36px}
+.chips a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 16px 10px 12px;text-decoration:none;font-weight:800;box-shadow:var(--sh);min-height:52px}
+.chips i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.mom{position:relative;align-self:end}
+.mom img{width:min(100%,380px);margin-inline:auto}
+.bub{position:absolute;top:8%;inset-inline-start:0;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 16px;font-weight:800;box-shadow:var(--sh);max-width:220px;line-height:1.35}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;padding-top:26px}.mom{order:-1}.mom img{width:220px}.bub{top:10px;font-size:15px}}
+</style>
+<section class="hero"><div class="wrap">
+<div>
+<span class="kick">للأهالي</span>
+<h1>ماما توبس بتختارلكن</h1>
+<p>ألعاب بتعلّم، وقصص بالعربي والألماني، وأغراض لرمضان. اخترنا منتجات معروفة عليها تقييمات كتير، منشان توفّروا وقت التدوير.</p>
+<div class="chips">
+<a href="#ramadan"><i style="background:var(--pink)">١</i>رمضان جاي</a>
+<a href="#arabic"><i style="background:var(--green)">٢</i>عربي للولاد</a>
+<a href="#play"><i style="background:var(--blue)">٣</i>تعلّم ولعب</a>
+</div>
+</div>
+<div class="mom"><div class="bub">أهلين! هدول اختياراتي إلكن</div><img src="../img/mom_wave.webp" alt="ماما توبس"></div>
+</div></section>
+
+<style>
+.sec{padding-block:44px 8px}
+.banner{position:relative;border-radius:26px;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;padding:22px 24px;color:#fff;margin-bottom:22px;box-shadow:var(--sh)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,40,.55),rgba(10,16,40,0) 70%)}
+.banner div{position:relative;z-index:1}
+.banner h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0}
+.banner p{margin:4px 0 0;font-size:17px;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.pic{position:relative;aspect-ratio:4/3;display:grid;place-items:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic b{font-size:64px;color:#fff;opacity:.9}
+.tag{position:absolute;top:12px;inset-inline-start:12px;z-index:1;background:#fff;color:var(--navy);font-weight:800;font-size:13px;border-radius:99px;padding:3px 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:21px;line-height:1.25}
+.de{font-size:14px;color:var(--muted);direction:ltr;text-align:right}
+.body p{margin:0;color:var(--ink)}
+.tip{background:#fff6d6;border-radius:14px;padding:8px 12px;font-size:15px;flex:1}
+.tip strong{color:var(--orange)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.age{font-size:14px;color:var(--muted);font-weight:700}
+.buy{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.buy:hover{filter:brightness(1.07)}
+.buy:focus-visible,.chips a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <main class="wrap">
-<section class="sec" id="ramadan"><h2>رمضان جاي</h2><p class="sub">حضّروا البيت والولاد من هلّق.</p><div class="grid" data-g="ramadan"></div></section>
-<section class="sec" id="arabic"><h2>عربي للولاد</h2><p class="sub">منشان العربي يضل حاضر بالبيت.</p><div class="grid" data-g="arabic"></div></section>
-<section class="sec" id="play"><h2>تعلّم ولعب</h2><p class="sub">ألعاب مشهورة بألمانيا، والأهالي بيحبوها.</p><div class="grid" data-g="play"></div></section>
+<section class="sec" id="ramadan"><div class="banner" style="background:linear-gradient(135deg,#e8436b,#7a2d8c)"><img src="img/ramadan.webp" alt="" onerror="this.remove()"><div><h2>رمضان جاي</h2><p>حضّروا البيت والولاد من هلّق.</p></div></div><div class="grid" data-g="ramadan"></div></section>
+<section class="sec" id="arabic"><div class="banner" style="background:linear-gradient(135deg,#22a06b,#0f6b6b)"><img src="img/arabic.webp" alt="" onerror="this.remove()"><div><h2>عربي للولاد</h2><p>منشان العربي يضل حاضر بالبيت.</p></div></div><div class="grid" data-g="arabic"></div></section>
+<section class="sec" id="play"><div class="banner" style="background:linear-gradient(135deg,#2F8CF0,#162048)"><img src="img/play.webp" alt="" onerror="this.remove()"><div><h2>تعلّم ولعب</h2><p>ألعاب مشهورة بألمانيا، والأهالي بيحبوها.</p></div></div><div class="grid" data-g="play"></div></section>
 </main>
 
 <style>
-footer{margin-top:34px;background:var(--navy);color:#fff;padding-block:22px}
-footer p{margin:0 0 8px;font-size:15px}
-footer .de{direction:ltr;text-align:left;opacity:.85}
+footer{margin-top:50px;background:var(--navy);color:#fff;padding-block:28px}
+footer p{margin:0 0 8px;font-size:15px;opacity:.92}
+footer .dl{direction:ltr;text-align:left;opacity:.75}
+footer a{color:var(--yellow);font-weight:700}
 </style>
 <footer><div class="wrap">
-<p>الأزرار بتفتح المنتج على Amazon.de، وهونيك بتلاقي السعر والتوفّر والتقييمات.</p>
+<p>الأزرار بتفتح المنتج على Amazon.de، وهونيك بتلاقي السعر والتوفّر وتقييمات الناس.</p>
+<p>روابط إعلانية: إذا اشتريتوا عن طريقها، منّاخد عمولة صغيرة من أمازون، وإنتو ما بتدفعوا ولا سنت زيادة. هيك بتدعموا توبس.</p>
+<p class="dl">Werbung / Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
 <p><a href="../">← الرجوع لموقع توبس</a></p>
-<p>روابط إعلانية: إذا اشتريت عن طريقها، بناخد عمولة صغيرة من أمازون، وإنت ما بتدفع ولا سنت زيادة.</p>
-<p class="de">Werbung / Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
 </div></footer>
 
 <script>
 {
 const T='topsfamily-21';
-const C={ramadan:'#e8436b',arabic:'#2bb673',play:'#1b2a6b'};
+const C={ramadan:'#e8436b',arabic:'#22a06b',play:'#2F8CF0'};
 const P=[
-['ramadan','رزنامة رمضان للأطفال','Ramadan-Kalender','٣٠ جيبة أو باب، كل يوم بيفتحوا وحدة لحد العيد. الولاد بيستنّوا رمضان بفرحة.','كل الأعمار','Ramadan Kalender Kinder'],
-['ramadan','فوانيس وزينة رمضان','Ramadan Deko','فوانيس وأضواء وزينة للبيت، بتعطي جو رمضان من أول يوم.','للبيت','Ramadan Deko Laterne Lichterkette'],
-['arabic','بازل الحروف العربية من الخشب','Arabisches Alphabet Puzzle','لوح خشب فيه الحروف من أ لـ ي. الولد بيحط كل حرف بمكانه وبيحفظ شكله.','من ٣ سنين','Arabisches Alphabet Holzpuzzle Kinder'],
-['arabic','قصص بلغتين: عربي وألماني','Zweisprachige Kinderbücher','نفس القصة بالعربي والألماني على نفس الصفحة. منيحة للولاد اللي عم يكبروا بألمانيا.','من ٣ سنين','Kinderbuch Arabisch Deutsch zweisprachig'],
-['play','قلم tiptoi الناطق','Ravensburger tiptoi','الولد بيلمس صفحة الكتاب، والقلم بيحكي وبيسأل وبيلعب معه. تعليم بلا شاشة.','من ٤ سنين','tiptoi Starter Set'],
-['play','صندوق القصص Toniebox','Toniebox Starterset','سماعة طرية، بتحط الشخصية فوقها وبتبلّش القصة. الولد بيشغّلها لحاله.','من ٣ سنين','Toniebox Starterset'],
-['play','مكعبات ليغو دوبلو','LEGO DUPLO','مكعبات كبيرة ما بتنبلع، للصغار. بتنمّي الخيال وحركة الإيدين.','من سنة ونص','LEGO DUPLO Steinebox'],
-['play','مكعبات مغناطيسية','Magnetische Bausteine','قطع ملونة بتلزق ببعض، بيعمل فيها بيوت وأشكال. ساعات لعب بلا ملل.','من ٣ سنين','Magnetische Bausteine Kinder'],
-['play','بازل رافنسبرغر للأطفال','Ravensburger Kinderpuzzle','بازل بقطع كبيرة وصور حلوة. بيعلّم الصبر والتركيز.','من ٣ سنين','Ravensburger Kinderpuzzle'],
-['play','لعبة دوبل كيدز','Dobble Kids','لعبة ورق سريعة للعيلة كلها: مين بيلاقي الصورة المشتركة أول؟','من ٤ سنين','Dobble Kids']
+['ramadan','r1','رزنامة رمضان للأطفال','Ramadan-Kalender','٣٠ جيبة أو باب، كل يوم بيفتحوا وحدة لحد العيد.','الولاد بيصيروا يستنّوا الإفطار ليفتحوا الجيبة!','كل الأعمار','جديد لرمضان','Ramadan Kalender Kinder'],
+['ramadan','r2','فوانيس وزينة رمضان','Ramadan Deko','فوانيس وأضواء وزينة بتعطي البيت جو رمضان.','علّقوها مع الولاد، هي أحلى لحظة.','للبيت','جديد لرمضان','Ramadan Deko Laterne Lichterkette'],
+['arabic','a1','بازل الحروف العربية من الخشب','Arabisches Alphabet Puzzle','لوح خشب فيه الحروف من أ لـ ي، كل حرف بمكانه.','العبوا لعبة: مين بيلاقي حرف اسمه أول؟','من ٣ سنين','الأكتر طلباً','Arabisches Alphabet Holzpuzzle Kinder'],
+['arabic','a2','قصص بلغتين: عربي وألماني','Zweisprachige Kinderbücher','نفس القصة بالعربي والألماني على نفس الصفحة.','اقروها قبل النوم بالعربي، وخلّوه يقرأ الألماني.','من ٣ سنين','','Kinderbuch Arabisch Deutsch zweisprachig'],
+['play','p1','قلم tiptoi الناطق','Ravensburger tiptoi','الولد بيلمس الكتاب، والقلم بيحكي وبيسأل وبيلعب معه.','تعليم بلا شاشة، وبيلعب لحاله ساعة.','من ٤ سنين','الأكتر طلباً','tiptoi Starter Set'],
+['play','p2','صندوق القصص Toniebox','Toniebox Starterset','سماعة طرية، بتحط الشخصية فوقها وبتبلّش القصة.','بديل حلو عن التلفون وقت النوم.','من ٣ سنين','الأكتر طلباً','Toniebox Starterset'],
+['play','p3','مكعبات ليغو دوبلو','LEGO DUPLO','مكعبات كبيرة وآمنة للصغار، بتنمّي الخيال.','ابنوا مع بعض بيت العيلة!','من سنة ونص','','LEGO DUPLO Steinebox'],
+['play','p4','مكعبات مغناطيسية','Magnetische Bausteine','قطع ملونة بتلزق ببعض، بيعمل فيها بيوت وأشكال.','بتنفع للكبار والصغار سوا.','من ٣ سنين','','Magnetische Bausteine Kinder'],
+['play','p5','بازل للأطفال','Ravensburger Kinderpuzzle','قطع كبيرة وصور حلوة، بتعلّم الصبر والتركيز.','بلّشوا بـ٢٤ قطعة، وزيدوا شوي شوي.','من ٣ سنين','','Ravensburger Kinderpuzzle'],
+['play','p6','لعبة دوبل كيدز','Dobble Kids','لعبة ورق سريعة: مين بيلاقي الصورة المشتركة أول؟','لعبة سهرة العيلة، والصغار بيغلبوا الكبار!','من ٤ سنين','','Dobble Kids']
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=q=>'https://www.amazon.de/s?k='+encodeURIComponent(q)+'&tag='+T;
 for(const g of document.querySelectorAll('[data-g]')){
- g.innerHTML=P.filter(p=>p[0]===g.dataset.g).map(p=>`<article class="card"><div class="top" style="background:${C[p[0]]}">${esc(p[1])}<small dir="ltr">${esc(p[2])}</small></div><div class="body"><p>${esc(p[3])}</p><span class="age">${esc(p[4])}</span><a class="buy" href="${url(p[5])}" target="_blank" rel="sponsored nofollow noopener">شوفه على أمازون</a></div></article>`).join('');
+ g.innerHTML=P.filter(p=>p[0]===g.dataset.g).map(p=>`<article class="card"><div class="pic" style="background:linear-gradient(135deg,${C[p[0]]},${C[p[0]]}aa)"><b>${esc(p[2].charAt(0))}</b><img src="img/${p[1]}.webp" alt="${esc(p[2])}" loading="lazy" onerror="this.remove()">${p[7]?`<span class="tag">${esc(p[7])}</span>`:''}</div><div class="body"><h3>${esc(p[2])}</h3><span class="de">${esc(p[3])}</span><p>${esc(p[4])}</p><div class="tip"><strong>ماما بتقول:</strong> ${esc(p[5])}</div><div class="meta"><span class="age">${esc(p[6])}</span></div><a class="buy" href="${url(p[8])}" target="_blank" rel="sponsored nofollow noopener">شوفه على أمازون</a></div></article>`).join('');
 }
 }
 </script>

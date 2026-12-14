@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.art7.tetajuice'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.art7.tetajuice'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        test {
+            storeFile file('../../../android/keys/test.keystore')
+            storePassword 'topstest'
+            keyAlias 'test'
+            keyPassword 'topstest'
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.test'
+            resValue 'string', 'app_name', 'عصاير تيتا (تجربة)'
+            signingConfig signingConfigs.test
+        }
+        release {
+            minifyEnabled false
+            resValue 'string', 'app_name', 'عصاير تيتا'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress += ['mp3', 'webp', 'html', 'ttf'] }
+}
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.core:core:1.16.0'
+}

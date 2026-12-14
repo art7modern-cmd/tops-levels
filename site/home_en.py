@@ -69,15 +69,15 @@ def head(L, SITE, path, title, desc, up):
     return f"""<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{path.replace("index.html", "")}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
-<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=11"></head><body>
-<header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
-<nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}</nav>
+<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=12"></head><body>
+<header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo_tops.webp" alt="{t['brand']}"></a>
+<nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}<a href="{up}{L}/alghaz/">{__import__("riddles_intl").UI[L]["nav"]}</a></nav>
 {langs(L, up, path.replace("index.html", ""))}</header>
 """
 
 def foot(L, up, YT, IG, TT, FB):
     t = T[L]
-    return f"""<footer class="ft"><div class="ftw"><a href="{up}{L}/" class="ftl"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
+    return f"""<footer class="ft"><div class="ftw"><a href="{up}{L}/" class="ftl"><img src="{up}img/logo_tops.webp" alt="{t['brand']}"></a>
 <p class="ftd">{t['fdesc']}</p>
 <div class="fts"><a href="{YT}" aria-label="YouTube" style="background:#ff1d3d">{I["yt"]}</a><a href="{TT}" aria-label="TikTok" style="background:#111">{I["tt"]}</a><a href="{IG}" aria-label="Instagram" style="background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)">{I["ig"]}</a><a href="{FB}" aria-label="Facebook" style="background:#1877f2">{I["fb"]}</a></div>
 <nav class="ftn">{"".join(f'<a href="{u}">{n}</a>' for u, n in zip([f"{up}{L}/#games", f"{up}{L}/#stories", f"{up}{L}/#daily", f"{up}app/", f"{up}privacy.html"], t["fnav"]))}{"".join(f'<a href="{up}{LN[k][1]}" lang="{k}">{LN[k][0]}</a>' for k in ("ar", "en", "de") if k != L)}</nav>
@@ -100,6 +100,7 @@ def build(DOCS, SITE, STORE, YT, IG, TT, FB):
 
 def build_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB):
     t, c, up = T[L], C[L], "../"
+    r_urls, r_sec = riddle_pages_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB)
     real = {"YT": YT, "TT": TT}
     ql = "".join(f'<a class="card" href="{up + u if u == "play/" else real.get(u, u)}"><span class="ic" style="background:{col}">{I[k]}</span><span><b>{e(a)}</b><small>{e(b)}</small></span><span class="go">›</span></a>'
                  for (k, col, u), (a, b) in zip(LINKS, t["ql"]))
@@ -115,7 +116,7 @@ def build_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB):
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c.FAQ]}, ensure_ascii=False)
     chips = "".join(f'<div><i style="background:{bg}">{em}</i>{e(x)}</div>' for (bg, em), x in zip([("#ffe1e6", "🎁"), ("#e4f1ff", "🧠"), ("#e6f8ea", "🔒"), ("#efe7ff", "👨‍👩‍👧")], t["chips"]))
     body = f"""<main class="h2">
-<div id="spl" aria-hidden="true"><div class="lg"><img src="{up}img/logo.webp" alt=""><i></i><span class="sh"></span></div></div>
+<div id="spl" aria-hidden="true"><div class="lg"><img src="{up}img/logo_tops.webp" alt=""><i></i><span class="sh"></span></div></div>
 <script>try{{if(sessionStorage.getItem("spl"))document.getElementById("spl").remove();else sessionStorage.setItem("spl","1")}}catch(e){{}}
 (function(){{var s=document.getElementById("spl");if(!s)return;var t0=Date.now();function go(){{setTimeout(function(){{s.classList.add("out");setTimeout(function(){{s.remove()}},500)}},Math.max(0,1900-(Date.now()-t0)))}}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(function(){{s.classList.add("out")}},3500)}})();</script>
 <section class="hx wrap">
@@ -140,6 +141,8 @@ def build_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB):
  <div class="card box r2"><img class="art" src="{up}img/new/sec_facts.webp" alt="" loading="lazy"><h3>{t['dyk']}</h3><div class="q" id="fq"></div>
   <div class="row"><button class="b lt" id="fp">{t['prev']}</button><button class="b dk" id="fn">{t['nxt']}</button></div><span class="cnt" id="fc"></span></div>
 </div></section>
+
+{r_sec}
 
 <section class="wrap" id="stories"><div class="hd"><div><h2>{t['hs']}</h2><p class="sub">{t['ss']}</p></div></div>
 <div class="card lead"><img src="{up}img/new/sec_stories.webp" alt="" loading="lazy"><p><b>{t['lead2b']}</b>{t['lead2']}</p></div>
@@ -172,7 +175,7 @@ R();F();}}
     os.makedirs(os.path.join(DOCS, L, "stories"), exist_ok=True)
     out = head(L, SITE, "index.html", t["title"], t["desc"], up) + body + foot(L, up, YT, IG, TT, FB)
     open(os.path.join(DOCS, L, "index.html"), "w", encoding="utf-8").write(out)
-    urls = [f"{L}/"]
+    urls = [f"{L}/"] + r_urls
     up2 = "../../"
     for i, s in enumerate(c.STORIES):
         nxt = c.STORIES[(i + 1) % len(c.STORIES)]
@@ -188,3 +191,32 @@ R();F();}}
         open(os.path.join(DOCS, L, "stories", f"{s['id']}.html"), "w", encoding="utf-8").write(pg + b + foot(L, up2, YT, IG, TT, FB))
         urls.append(f"{L}/{path}")
     return urls
+
+
+# ===== Bilderrätsel / Picture riddles: /en/alghaz/ و /de/alghaz/ =====
+def riddle_pages_lang(L, DOCS, SITE, STORE, YT, IG, TT, FB):
+    import riddles_intl as RI
+    from riddles_img import RIDDLES
+    u = RI.UI[L]; up = "../../"
+    rs = [dict(r, **RI.R[r["id"]][L]) for r in RIDDLES if r["id"] in RI.R and os.path.exists(os.path.join(DOCS, "img/riddles", r["img"]))]
+    def img(r): return (r["img"].replace(".webp", f"-{L}.webp") if r["id"] in RI.IMG_LANG else r["img"])
+    def tags(r): return f'<span class="rc">{e(r["cat"])}</span><span class="rl l{r["lvl"]}">{RI.LVL[L][r["lvl"]]}</span>'
+    os.makedirs(os.path.join(DOCS, L, "alghaz"), exist_ok=True)
+    cards = "".join(f'<a class="card rd" href="{r["id"]}.html"><img src="{up}img/riddles/{img(r)}" alt="{e(r["t"])}" loading="lazy"><div>{tags(r)}<b>{e(r["t"])}</b></div></a>' for r in rs)
+    idx = f"""<main class="h2"><div class="wrap"><div class="hd"><div><h1 style="font-size:clamp(28px,5vw,40px);margin:26px 0 0;color:var(--n)">{u['h']}</h1><p class="sub">{u['sub']}</p></div></div>
+<div class="rgrid">{cards}</div><div class="card fin"><h2>{u['more']}</h2><p class="sub">{u['mores']}</p>{badges(L, STORE, up + "play/")}</div></div></main>"""
+    open(os.path.join(DOCS, L, "alghaz", "index.html"), "w", encoding="utf-8").write(head(L, SITE, "alghaz/index.html", u["title"], u["desc"], up) + idx + foot(L, up, YT, IG, TT, FB))
+    urls = [f"{L}/alghaz/"]
+    for i, r in enumerate(rs):
+        nx = rs[(i + 1) % len(rs)]; pv = rs[i - 1]
+        b = f"""<main class="h2"><div class="sp rp2"><a class="back" href="./">{u['back']}</a>
+<div class="card"><div class="tags">{tags(r)}</div><h1>{e(r["t"])}</h1><img class="rimg" src="{up}img/riddles/{img(r)}" alt="{e(r["t"])}"><p class="rq">{e(r["q"])}</p>
+<button class="b y" id="show" onclick="document.getElementById('ans').classList.add('on');this.remove()">{u['show']}</button>
+<div class="ansb" id="ans"><b>{u['ans']}{e(r["a"])}</b><p>{e(r["e"])}</p></div></div>
+<div class="rnav"><a class="card" href="{pv["id"]}.html">{u['prev']}</a><a class="card" href="{nx["id"]}.html">{u['next']}</a></div>
+<div class="card fin"><h2>{u['solved']}</h2><p class="sub">{u['solveds']}</p>{badges(L, STORE, up + "play/")}</div></div></main>"""
+        open(os.path.join(DOCS, L, "alghaz", f"{r['id']}.html"), "w", encoding="utf-8").write(head(L, SITE, f"alghaz/{r['id']}.html", f"{r['t']} | {u['h']} | Tops Quiz", r["q"][:150], up) + b + foot(L, up, YT, IG, TT, FB))
+        urls.append(f"{L}/alghaz/{r['id']}.html")
+    home_sec = (f'<section class="wrap" id="pics"><div class="hd"><div><h2>{u["h"]}</h2><p class="sub">{u["homesub"]}</p></div><a class="more" href="alghaz/">{u["all"]} ›</a></div><div class="scr">'
+                + "".join(f'<a class="card rd" href="alghaz/{r["id"]}.html"><img src="../img/riddles/{img(r)}" alt="{e(r["t"])}" loading="lazy"><div>{tags(r)}<b>{e(r["t"])}</b></div></a>' for r in rs[:8]) + '</div></section>') if rs else ""
+    return urls, home_sec

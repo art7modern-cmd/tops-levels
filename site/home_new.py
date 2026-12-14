@@ -36,7 +36,7 @@ GAMES2 = [("cov_case", "ألغاز عيلتنا", "حرّك الأغراض وا�
           ("cov_cards", "بطاقات بكلماتك", "اكتب جملتك وشاركها مع أحبابك", "games/cards/"),
           ("cov_kids", "ركن الصغار", "الوضوء والصلاة وجلسة مع جدّو", "app")]
 
-def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
+def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes, rids=()):
     ql = "".join(f'<a class="card" href="{u}"><span class="ic" style="background:{c}">{ICON[k]}</span><span><b>{e(t)}</b><small>{e(s)}</small></span><span class="go">‹</span></a>'
                  for k, c, t, s, u in social_links(YT, IG, TT, FB) if u)
     gm = ""
@@ -75,6 +75,8 @@ def home(STORE, YT, IG, TT, FB, FAMILY, FAQ, recipes):
  <div class="card box r2"><img class="art" src="img/new/sec_facts.webp" alt="" loading="lazy"><h3>هل تعلم؟</h3><div class="q" id="fq"></div>
   <div class="row"><button class="b lt" id="fp">→ السابقة</button><button class="b dk" id="fn">التالية ←</button></div><span class="cnt" id="fc"></span></div>
 </div></section>
+
+{('<section class="wrap" id="pics"><div class="hd"><div><h2>ألغاز بالصور</h2><p class="sub">شوف الصورة وفكّر… وبعدين اكشف الحل.</p></div><a class="more" href="alghaz/">كل الألغاز ‹</a></div><div class="scr">' + "".join(f'<a class="card rd" href="alghaz/{r["id"]}.html"><img src="img/riddles/{r["img"]}" alt="{e(r["t"])}" loading="lazy"><div><span class="rc">{e(r["cat"])}</span><span class="rl l{r["lvl"]}">{LVL[r["lvl"]]}</span><b>{e(r["t"])}</b></div></a>' for r in rids[:8]) + '</div></section>') if rids else ''}
 
 <section class="wrap" id="stories"><div class="hd"><div><h2>قصص توبس</h2><p class="sub">قصص قصيرة من بيت العيلة، وبآخر كل قصة عبرة.</p></div></div>
 <div class="card lead"><img src="img/new/sec_stories.webp" alt="" loading="lazy"><p><b>جدّو بيحكي…</b>اقرأها مع أولادك قبل النوم، أو خلّيهم يقرؤوها لحالهم.</p></div>
@@ -119,7 +121,7 @@ def story_pages(page, STORE):
 <div class="card fin"><h2>عيلة توبس بتستناك!</h2><p class="sub">ألغاز وألعاب أكثر بالتطبيق، مجانًا.</p>{badges(STORE, "../play/")}</div>
 </div></main>"""
         page(f"stories/{s['id']}.html", f"{s['t']} | قصص توبس", f"قصة قصيرة للأطفال من قصص عيلة توبس: {s['t']}. العبرة: {s['lesson']}", body, "../",
-             None, f'<link rel="stylesheet" href="../home.css?v=10"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/stories/{s["id"]}.html"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/stories/{s["id"]}.html">')
+             None, f'<link rel="stylesheet" href="../home.css?v=11"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/stories/{s["id"]}.html"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/stories/{s["id"]}.html">')
     return [f"stories/{s['id']}.html" for s in STORIES]
 
 
@@ -148,3 +150,39 @@ def gate_games(DOCS, STORE):
         s = s.replace("<head>", "<head>" + js, 1) if "<head>" in s else js + s
         s = s.replace("</body>", box + "</body>", 1) if "</body>" in s else s + box
         open(f, "w", encoding="utf-8").write(s)
+
+
+# ===== ألغاز بالصور: topstobe.com/alghaz/ =====
+def riddles_available(ROOT):
+    import os
+    from riddles_img import RIDDLES
+    return [r for r in RIDDLES if os.path.exists(os.path.join(ROOT, "site/riddles", r["img"]))]
+
+LVL = {1: "سهل", 2: "متوسط", 3: "للعباقرة"}
+
+def riddle_pages(page, STORE, ROOT, DOCS):
+    import os, shutil
+    rs = riddles_available(ROOT)
+    os.makedirs(os.path.join(DOCS, "img/riddles"), exist_ok=True)
+    for r in rs: shutil.copy(os.path.join(ROOT, "site/riddles", r["img"]), os.path.join(DOCS, "img/riddles", r["img"]))
+    css = '<link rel="stylesheet" href="../home.css?v=11">'
+    cards = "".join(f'<a class="card rd" href="{r["id"]}.html"><img src="../img/riddles/{r["img"]}" alt="{e(r["t"])}" loading="lazy"><div><span class="rc">{e(r["cat"])}</span><span class="rl l{r["lvl"]}">{LVL[r["lvl"]]}</span><b>{e(r["t"])}</b></div></a>' for r in rs)
+    idx = f"""<main class="h2"><div class="wrap"><div class="hd"><div><h1 style="font-size:clamp(28px,5vw,40px);margin:26px 0 0;color:var(--n)">ألغاز بالصور</h1>
+<p class="sub">شوف الصورة، فكّر منيح، وبعدين اكشف الحل. في ألغاز سهلة، وفي ألغاز للعباقرة بس!</p></div></div>
+<div class="rgrid">{cards}</div>
+<div class="card fin"><h2>بدك ألغاز أكتر؟</h2><p class="sub">مئات الألغاز بتطبيق ألغاز توبس، مجانًا.</p>{badges(STORE, "../play/")}</div></div></main>"""
+    page("alghaz/index.html", "ألغاز بالصور مع الحل | ألغاز توبس", "ألغاز ذكاء بالصور مع الحل: ألغاز منطق ورياضيات وعلوم ومين الفاعل، من السهلة إلى ألغاز العباقرة.", idx, "../", None, css)
+    urls = ["alghaz/"]
+    for i, r in enumerate(rs):
+        nx = rs[(i + 1) % len(rs)]; pv = rs[i - 1]
+        body = f"""<main class="h2"><div class="sp rp2"><a class="back" href="./">→ كل الألغاز</a>
+<div class="card"><div class="tags"><span class="rc">{e(r["cat"])}</span><span class="rl l{r["lvl"]}">{LVL[r["lvl"]]}</span></div>
+<h1>{e(r["t"])}</h1><img class="rimg" src="../img/riddles/{r["img"]}" alt="{e(r["t"])}"><p class="rq">{e(r["q"])}</p>
+<button class="b y" id="show" onclick="document.getElementById('ans').classList.add('on');this.remove()">اكشف الحل</button>
+<div class="ansb" id="ans"><b>الحل: {e(r["a"])}</b><p>{e(r["e"])}</p></div></div>
+<div class="rnav"><a class="card" href="{pv["id"]}.html">→ اللغز السابق</a><a class="card" href="{nx["id"]}.html">اللغز التالي ←</a></div>
+<div class="card fin"><h2>حليته؟ 😎</h2><p class="sub">تحدّى حالك بمئات الألغاز بتطبيق ألغاز توبس.</p>{badges(STORE, "../play/")}</div>
+</div></main>"""
+        page(f"alghaz/{r['id']}.html", f"{r['t']} لغز بالصور مع الحل | ألغاز توبس", f"لغز {r['cat']}: {r['q'][:120]}", body, "../", None, css)
+        urls.append(f"alghaz/{r['id']}.html")
+    return urls, rs

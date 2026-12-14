@@ -54,7 +54,7 @@ HEAD = """<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><
 <link rel="icon" href="{root}img/icon.png"><link rel="apple-touch-icon" href="{root}img/icon.png">
 <link rel="stylesheet" href="{root}site.css?v=8">{extra}</head><body>
 <header class="top"><a href="{root}" class="brand"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a>
-<nav><a href="{root}#games">الألعاب</a><a href="{root}#family">العيلة</a><a href="{root}recipes/">المطبخ</a><a href="{root}games/cards/">البطاقات</a><a href="{root}#stories">القصص</a><a href="{root}#daily">لغز اليوم</a></nav>
+<nav><a href="{root}#games">الألعاب</a><a href="{root}#family">العيلة</a><a href="{root}recipes/">المطبخ</a><a href="{root}games/cards/">البطاقات</a><a href="{root}alghaz/">ألغاز بالصور</a><a href="{root}#stories">القصص</a><a href="{root}#daily">لغز اليوم</a></nav>
 <details class="lsel"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.8"/></svg><span>العربية</span><i>▾</i></summary><div><a href="{root}" lang="ar" class="on">العربية ✓</a><a href="{root}en/" lang="en">English</a><a href="{root}de/" lang="de">Deutsch</a></div></details></header>
 """
 FOOT = """<footer class="ft"><div class="ftw"><a href="{root}" class="ftl"><img src="{root}img/logo.webp" alt="ألغاز توبس"></a>
@@ -241,14 +241,16 @@ def main():
     # الرئيسية
     latest = "".join(card(r, img, "") for r, img in (cards[::-1][:8]))
     rps = "".join(f'<a class="card rp" href="recipes/{r["id"]}.html">' + (f'<img src="{img}" alt="" loading="lazy">' if img else f'<span class="emo">{r.get("e","🍽️")}</span>') + f'<b>{e(r["n"])}</b><small>{e(r["o"])} • {ttime(r["t"])}</small></a>' for r, img in cards[::-1][:10])
-    body = home_new.home(STORE, YT, IG, TT, FB, FAMILY, FAQ, rps)
+    riddle_urls, rids = home_new.riddle_pages(page, STORE, ROOT, DOCS)
+    body = home_new.home(STORE, YT, IG, TT, FB, FAMILY, FAQ, rps, rids)
     for f in os.listdir(os.path.join(ROOT, "site/new")):
         os.makedirs(os.path.join(DOCS, "img/new"), exist_ok=True); shutil.copy(os.path.join(ROOT, "site/new", f), os.path.join(DOCS, "img/new", f))
     shutil.copy(os.path.join(ROOT, "site/home.css"), os.path.join(DOCS, "home.css"))
     story_urls = home_new.story_pages(page, STORE)
     story_urls += home_en.build(DOCS, SITE, STORE, YT, IG, TT, FB)
+    story_urls += riddle_urls
     page("index.html", "ألغاز Tops: ألغاز وألعاب ذكاء ووصفات لكل العيلة",
-         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=10"><link rel="alternate" hreflang="ar" href="https://topstobe.com/"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/"><link rel="alternate" hreflang="x-default" href="https://topstobe.com/">')
+         "تطبيق ألغاز Tops المجاني بالعربي: ألغاز عيلتنا، قضايا عيلتنا، عصاير تيتا، خمّن البلد، سؤال وجواب، ركن الصغار، ومطبخ العيلة بوصفات مجرّبة. العب من المتصفح أو حمّله من Google Play.", body, "", None, '<link rel="stylesheet" href="home.css?v=11"><link rel="alternate" hreflang="ar" href="https://topstobe.com/"><link rel="alternate" hreflang="en" href="https://topstobe.com/en/"><link rel="alternate" hreflang="de" href="https://topstobe.com/de/"><link rel="alternate" hreflang="x-default" href="https://topstobe.com/">')
     # صفحة التحميل القصيرة topstobe.com/app: هادية ومختلفة عن الموقع، زرّين بس
     app_html = f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حمّل ألغاز Tops مجانًا</title><meta name="description" content="حمّل تطبيق ألغاز Tops المجاني من Google Play، أو العب على الآيفون من المتصفح.">

@@ -69,7 +69,7 @@ def head(L, SITE, path, title, desc, up):
     return f"""<!DOCTYPE html><html lang="{L}" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{alts}<link rel="alternate" hreflang="x-default" href="{SITE}{path.replace("index.html", "")}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}img/og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#2F8CF0">
-<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=10"></head><body>
+<link rel="icon" href="{up}img/icon.png"><link rel="stylesheet" href="{up}site.css?v=8"><link rel="stylesheet" href="{up}home.css?v=11"></head><body>
 <header class="top"><a href="{up}{L}/" class="brand"><img src="{up}img/logo.webp" alt="{t['brand']}"></a>
 <nav>{"".join(f'<a href="{up}{L}/#{h}">{n}</a>' for h, n in zip(["games", "daily", "stories", "family", "faq"], t["nav"]))}</nav>
 {langs(L, up, path.replace("index.html", ""))}</header>

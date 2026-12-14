@@ -103,10 +103,10 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="top"><button class="ib" id="setBtn" aria-label="الإعدادات"><img src="img/btn_gear.webp" alt=""></button><span class="sp"></span>
   <div class="pill st"><img src="img/star_y.webp" alt=""><b class="sn">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">100</b></div></div>
   <div class="title"><b class="nm"></b><i class="sub"></i></div>
-  <button class="play" id="playBtn"><b>العب</b><small id="startLv">المرحلة 1</small></button>
+  <button class="play" id="playBtn"><b data-t="play">العب</b><small id="startLv">المرحلة 1</small></button>
   <div class="cards">
-    <button class="card2" id="dailyBtn">تحدّي اليوم<small>+50</small><span class="ok" id="dailyOk" hidden>تم ✓</span></button>
-    <button class="card2" id="giftBtn">هدية اليوم<small id="giftTxt">افتحها</small></button>
+    <button class="card2" id="dailyBtn"><span data-t="daily">تحدّي اليوم</span><small>+50</small><span class="ok" id="dailyOk" data-t="done" hidden>تم ✓</span></button>
+    <button class="card2" id="giftBtn"><span data-t="gift">هدية اليوم</span><small id="giftTxt">افتحها</small></button>
   </div>
 </section>
 <!-- ============ GAME SCREEN ============ -->
@@ -208,9 +208,9 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
     <button class="ib" id="sndBtn" aria-label="الصوت"><img src="img/btn_snd.webp" alt=""></button>
   </div>
   <div id="bar">
-    <button class="tb" id="restartBtn" aria-label="خربطة جديدة"><img src="img/btn_shuffle.webp" alt=""><span class="bd"><img src="img/ui_coin.webp" alt="">10</span></button>
-    <button class="tb" id="hintBtn" aria-label="تلميح"><img src="img/btn_hint.webp" alt=""><span class="bd"><img src="img/ui_coin.webp" alt="">15</span></button>
-    <button class="tb" id="addBtn" aria-label="قارورة زيادة"><img src="img/btn_add.webp" alt=""><span class="bd"><img src="img/ui_coin.webp" alt="">30</span></button>
+    <button class="tb" id="restartBtn" aria-label="خربطة جديدة"><img src="img/btn_shuffle.webp" alt=""><span class="bd" data-cost="10">0</span></button>
+    <button class="tb" id="hintBtn" aria-label="تلميح"><img src="img/btn_hint.webp" alt=""><span class="bd" data-cost="15">0</span></button>
+    <button class="tb" id="addBtn" aria-label="قارورة زيادة"><img src="img/btn_add.webp" alt=""><span class="bd" data-cost="30">0</span></button>
   </div>
   <div id="tip"></div>
   <div id="banner"></div>
@@ -260,30 +260,43 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .sg button.off img{filter:grayscale(.55) brightness(.8)}
 .pz p.sm{font-size:15px;line-height:1.6}
 #lang .gb{width:86%}
+
+/* round 4 */
+#load .title{visibility:hidden}
+#sndBtn{display:none!important}
+.rib span{border-image:none!important;background:none!important;height:auto!important;min-width:0!important;padding:0!important;font-size:32px!important;text-shadow:var(--ol2)!important;filter:none!important}
+#bar .tb .bd{font-size:16px;font-weight:800;direction:ltr}
+#bar .tb .bd.pl{font-size:22px;line-height:1}
+.cc{font-style:normal;display:inline-flex;align-items:center;gap:2px;direction:ltr;margin-inline-start:8px;font-size:18px}.cc img{width:24px;height:24px}
+#loseFree.wait{filter:grayscale(.55) brightness(.85)}
+#loseFree{white-space:nowrap;font-size:18px!important}#loseFree .tm{display:inline-block;min-width:4.2ch;direction:ltr;margin-inline-start:6px}
+#lose .gb{width:92%}#lose .row .gb{flex:1;width:auto}
+#lang .bd2{justify-content:center;gap:10px}#lang .gb{height:50px!important;font-size:19px}
 </style>
 <section id="win" class="scr ov hide">
   <div class="pz"><h2 id="winT">أحسنت!</h2><div class="bd2">
     <div class="stars"><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""></div>
     <p id="winMsg">العصير صار مرتّبًا</p><div class="rew"><img src="img/ui_coin.webp" alt=""><span id="winCoins">+10</span></div>
-    <div class="row"><button class="ib" id="winHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb" id="nextBtn">التالي</button></div></div></div>
+    <div class="row"><button class="ib" id="winHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb" id="nextBtn" data-t="next">التالي</button></div></div></div>
 </section>
-<section id="lose" class="scr ov hide" role="dialog" aria-label="انتهت الحركات">
-  <div class="pz"><h2>انتهت الحركات</h2><div class="bd2"><p>لم تبقَ أي حركة.<br>جرّب خربطة جديدة مجانًا، أو أضف قارورة فارغة.</p>
-  <button class="gb" id="loseRetry">خربطة جديدة</button>
-  <div class="row"><button class="ib" id="loseHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb y" id="loseAdd">قارورة زيادة</button></div></div></div>
+<section id="lose" class="scr ov hide" role="dialog">
+  <div class="pz"><h2 data-t="outTitle">انتهت الحركات</h2><div class="bd2"><p class="sm" data-t="outText"></p>
+  <button class="gb" id="loseFree"></button>
+  <button class="gb y" id="loseRetry"><span data-t="now">خربط الآن</span><i class="cc"><img src="img/ui_coin.webp" alt="">10</i></button>
+  <div class="row"><button class="ib" id="loseHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><button class="gb y" id="loseAdd"><span data-t="add">قارورة زيادة</span><i class="cc"><img src="img/ui_coin.webp" alt="">30</i></button></div></div></div>
 </section>
 <section id="offer" class="scr ov hide">
-  <div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 id="ofT"></h2><div class="bd2"><p id="ofP"></p><button class="gb" id="ofAd">شاهد إعلانًا</button></div></div>
+  <div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 id="ofT"></h2><div class="bd2"><p id="ofP"></p><button class="gb" id="ofAd" data-t="watch">شاهد إعلانًا</button></div></div>
 </section>
-<section id="adv" class="scr ov hide"><div class="pz"><h2>إعلان</h2><div class="bd2"><div class="adbox"><div>هنا سيظهر إعلان قصير<br>(نسخة تجريبية)<b id="adN">3</b></div></div></div></div></section>
-<section id="sets" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>الإعدادات</h2><div class="bd2">
-  <div class="sg"><button id="tMus"><img src="img/btn_mus.webp" alt=""><span>الموسيقى</span></button><button id="tSnd"><img src="img/btn_snd.webp" alt=""><span>الأصوات</span></button><button id="tVib"><img src="img/btn_vib.webp" alt=""><span>الاهتزاز</span></button></div>
-  <div class="sg"><button id="tLang"><img src="img/btn_lang.webp" alt=""><span>اللغة</span></button><button id="tPriv"><img src="img/btn_priv.webp" alt=""><span>الخصوصية</span></button></div></div></div></section>
-<section id="lang" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>اللغة</h2><div class="bd2">
-  <button class="gb" data-lang="ar">العربية ✓</button><button class="gb y" data-lang="en">English</button><button class="gb y" data-lang="de">Deutsch</button></div></div></section>
-<section id="priv" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2>الخصوصية</h2><div class="bd2">
-  <p class="sm">لعبة «عصاير تيتا» لا تطلب منك أي معلومات شخصية.<br>تقدّمك في اللعبة محفوظ على جهازك فقط.<br>قد تعرض اللعبة إعلانات من Google AdMob، وهي تستخدم معرّف الإعلانات حسب سياسة Google.</p><button class="gb" data-close>تمام</button></div></div></section>
-<section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close>رائع</button></div></div></section>
+<section id="adv" class="scr ov hide"><div class="pz"><h2 data-t="ad">إعلان</h2><div class="bd2"><div class="adbox"><div><span data-th="adText"></span><b id="adN">3</b></div></div></div></div></section>
+<section id="sets" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="settings">الإعدادات</h2><div class="bd2">
+  <div class="sg"><button id="tMus"><img src="img/btn_mus.webp" alt=""><span data-t="music">الموسيقى</span></button><button id="tSnd"><img src="img/btn_snd.webp" alt=""><span data-t="sounds">الأصوات</span></button><button id="tVib"><img src="img/btn_vib.webp" alt=""><span data-t="vib">الاهتزاز</span></button></div>
+  <div class="sg"><button id="tLang"><img src="img/btn_lang.webp" alt=""><span data-t="lang">اللغة</span></button><button id="tPriv"><img src="img/btn_priv.webp" alt=""><span data-t="priv">الخصوصية</span></button></div></div></div></section>
+<section id="lang" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="lang">اللغة</h2><div class="bd2">
+  <button class="gb y" data-lang="ar">العربية</button><button class="gb y" data-lang="en">English</button><button class="gb y" data-lang="de">Deutsch</button><button class="gb y" data-lang="tr">Türkçe</button><button class="gb y" data-lang="fr">Français</button></div></div></section>
+<section id="priv" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="priv">الخصوصية</h2><div class="bd2">
+  <p class="sm" data-th="privText"></p><button class="gb" data-close data-t="ok">تمام</button></div></div></section>
+<section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
 <script>{
 "use strict";
@@ -297,8 +310,9 @@ const PAL=[["strawberry","#ff3a55","#d01a36"],["orange","#ff9b22","#e56d00"],["l
 const KS=[2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10];
 const $=s=>document.querySelector(s);
 const stage=$("#stage"),board=$("#board"),fx=$("#fx");
-const GAME_NAME="عصاير تيتا",GAME_SUB="رتّب العصير";
-const TXT={start:["رتّب العصير: كل قارورة بلون واحد!","العصير اختلط! هيا نرتّبه","صُبّ كل لون في قارورة وحده","أنت قدّها، هيا نبدأ!"],
+const I18N={"name": {"ar": "عصاير تيتا", "en": "Teta's Juice", "de": "Tetas Saft", "tr": "Teta'nın Meyve Suyu", "fr": "Les Jus de Teta"}, "settings": {"ar": "الإعدادات", "en": "Settings", "de": "Einstellungen", "tr": "Ayarlar", "fr": "Paramètres"}, "play": {"ar": "العب", "en": "Play", "de": "Spielen", "tr": "Oyna", "fr": "Jouer"}, "level": {"ar": "المرحلة {n}", "en": "Level {n}", "de": "Level {n}", "tr": "Seviye {n}", "fr": "Niveau {n}"}, "daily": {"ar": "تحدّي اليوم", "en": "Daily Challenge", "de": "Tages-Challenge", "tr": "Günün Görevi", "fr": "Défi du jour"}, "done": {"ar": "تم ✓", "en": "Done ✓", "de": "Fertig ✓", "tr": "Tamam ✓", "fr": "Fait ✓"}, "gift": {"ar": "هدية اليوم", "en": "Daily Gift", "de": "Tagesgeschenk", "tr": "Günün Hediyesi", "fr": "Cadeau du jour"}, "open": {"ar": "افتحها", "en": "Open", "de": "Öffnen", "tr": "Aç", "fr": "Ouvrir"}, "tomorrow": {"ar": "عُد غدًا", "en": "Come back tomorrow", "de": "Komm morgen wieder", "tr": "Yarın gel", "fr": "Reviens demain"}, "shuffle": {"ar": "خربطة جديدة", "en": "New Shuffle", "de": "Neu mischen", "tr": "Yeniden Karıştır", "fr": "Mélanger"}, "hint": {"ar": "تلميح", "en": "Hint", "de": "Tipp", "tr": "İpucu", "fr": "Indice"}, "add": {"ar": "قارورة زيادة", "en": "Extra Bottle", "de": "Extra-Flasche", "tr": "Ekstra Şişe", "fr": "Bouteille en plus"}, "w1": {"ar": "جيد!", "en": "Good!", "de": "Gut!", "tr": "İyi!", "fr": "Bien !"}, "w2": {"ar": "رائع!", "en": "Great!", "de": "Super!", "tr": "Harika!", "fr": "Super !"}, "w3": {"ar": "مذهل!", "en": "Amazing!", "de": "Fantastisch!", "tr": "Muhteşem!", "fr": "Génial !"}, "next": {"ar": "التالي", "en": "Next", "de": "Weiter", "tr": "Devam", "fr": "Suivant"}, "outTitle": {"ar": "انتهت الحركات", "en": "No Moves Left", "de": "Keine Züge mehr", "tr": "Hamle Kalmadı", "fr": "Plus de coups"}, "outText": {"ar": "لم تبقَ أي حركة. انتظر الخربطة المجانية، أو خربط الآن بالعملات.", "en": "No moves left. Wait for a free shuffle, or shuffle now with coins.", "de": "Keine Züge mehr. Warte auf kostenloses Mischen oder mische jetzt mit Münzen.", "tr": "Hiç hamle kalmadı. Ücretsiz karıştırmayı bekle ya da şimdi jetonla karıştır.", "fr": "Plus aucun coup. Attends le mélange gratuit ou mélange maintenant avec des pièces."}, "freeIn": {"ar": "خربطة مجانية بعد", "en": "Free shuffle in", "de": "Gratis mischen in", "tr": "Ücretsiz karıştırma", "fr": "Mélange gratuit dans"}, "freeNow": {"ar": "خربطة مجانية", "en": "Free Shuffle", "de": "Gratis mischen", "tr": "Ücretsiz Karıştır", "fr": "Mélange gratuit"}, "now": {"ar": "خربط الآن", "en": "Shuffle Now", "de": "Jetzt mischen", "tr": "Şimdi Karıştır", "fr": "Mélanger"}, "watch": {"ar": "شاهد إعلانًا", "en": "Watch an Ad", "de": "Werbung ansehen", "tr": "Reklam İzle", "fr": "Regarder une pub"}, "ad": {"ar": "إعلان", "en": "Ad", "de": "Werbung", "tr": "Reklam", "fr": "Pub"}, "adText": {"ar": "هنا سيظهر إعلان قصير<br>(نسخة تجريبية)", "en": "A short ad will show here<br>(test version)", "de": "Hier erscheint kurze Werbung<br>(Testversion)", "tr": "Burada kısa bir reklam çıkacak<br>(deneme sürümü)", "fr": "Une courte pub s'affichera ici<br>(version test)"}, "music": {"ar": "الموسيقى", "en": "Music", "de": "Musik", "tr": "Müzik", "fr": "Musique"}, "sounds": {"ar": "الأصوات", "en": "Sounds", "de": "Töne", "tr": "Sesler", "fr": "Sons"}, "vib": {"ar": "الاهتزاز", "en": "Vibration", "de": "Vibration", "tr": "Titreşim", "fr": "Vibration"}, "lang": {"ar": "اللغة", "en": "Language", "de": "Sprache", "tr": "Dil", "fr": "Langue"}, "priv": {"ar": "الخصوصية", "en": "Privacy", "de": "Datenschutz", "tr": "Gizlilik", "fr": "Confidentialité"}, "privText": {"ar": "لعبة «عصاير تيتا» لا تطلب منك أي معلومات شخصية.<br>تقدّمك في اللعبة محفوظ على جهازك فقط.<br>قد تعرض اللعبة إعلانات من Google AdMob، وهي تستخدم معرّف الإعلانات حسب سياسة Google.", "en": "Teta's Juice does not ask you for any personal information.<br>Your game progress is saved on your device only.<br>The game may show ads from Google AdMob, which uses the advertising ID according to Google's policy.", "de": "Tetas Saft fragt dich nach keinen persönlichen Daten.<br>Dein Spielstand wird nur auf deinem Gerät gespeichert.<br>Das Spiel kann Werbung von Google AdMob zeigen, die die Werbe-ID gemäß den Richtlinien von Google nutzt.", "tr": "Teta'nın Meyve Suyu senden hiçbir kişisel bilgi istemez.<br>Oyun ilerlemen yalnızca cihazında kaydedilir.<br>Oyun, Google'ın politikasına göre reklam kimliğini kullanan Google AdMob reklamları gösterebilir.", "fr": "Les Jus de Teta ne te demande aucune information personnelle.<br>Ta progression est enregistrée uniquement sur ton appareil.<br>Le jeu peut afficher des pubs Google AdMob, qui utilisent l'identifiant publicitaire selon la politique de Google."}, "ok": {"ar": "تمام", "en": "OK", "de": "OK", "tr": "Tamam", "fr": "OK"}, "great": {"ar": "رائع", "en": "Great", "de": "Super", "tr": "Harika", "fr": "Super"}, "iceL": {"ar": "مرحلة الثلج", "en": "Ice Level", "de": "Eis-Level", "tr": "Buz Seviyesi", "fr": "Niveau glacé"}, "mysL": {"ar": "ألوان مخفية", "en": "Hidden Colors", "de": "Versteckte Farben", "tr": "Gizli Renkler", "fr": "Couleurs cachées"}, "offerP": {"ar": "لا تكفي العملات. شاهد إعلانًا قصيرًا واحصل عليها مجانًا!", "en": "Not enough coins. Watch a short ad and get it for free!", "de": "Nicht genug Münzen. Sieh kurz Werbung und bekomm es gratis!", "tr": "Yeterli jeton yok. Kısa bir reklam izle, ücretsiz al!", "fr": "Pas assez de pièces. Regarde une courte pub et obtiens-le gratuitement !"}, "dailyDone": {"ar": "أنهيت تحدّي اليوم!", "en": "Daily challenge done!", "de": "Tages-Challenge geschafft!", "tr": "Günün görevi tamam!", "fr": "Défi du jour réussi !"}, "dailyAgain": {"ar": "أنهيت تحدّي اليوم. عُد غدًا لتحدٍّ جديد!", "en": "You finished today's challenge. Come back tomorrow for a new one!", "de": "Du hast die heutige Challenge geschafft. Komm morgen für eine neue wieder!", "tr": "Bugünün görevini bitirdin. Yeni görev için yarın gel!", "fr": "Tu as fini le défi du jour. Reviens demain pour un nouveau !"}, "giftDone": {"ar": "فتحت هديتك اليوم. عُد غدًا!", "en": "You opened today's gift. Come back tomorrow!", "de": "Du hast dein heutiges Geschenk geöffnet. Komm morgen wieder!", "tr": "Bugünün hediyesini açtın. Yarın gel!", "fr": "Tu as ouvert le cadeau du jour. Reviens demain !"}, "giftGot": {"ar": "حصلت على هدية اليوم!", "en": "You got today's gift!", "de": "Du hast dein Tagesgeschenk!", "tr": "Günün hediyesini aldın!", "fr": "Tu as reçu le cadeau du jour !"}};
+const TXTS={"en": {"start": ["Sort the juice: one color per bottle!", "The juice got mixed! Let's sort it", "Pour each color into its own bottle", "You've got this, let's go!"], "tut": "Tap a bottle, then another bottle to pour into it. You can only pour onto the same color, if there is room.", "stuck": "No moves! Shuffle again, or take an extra bottle 🤔", "hint": "Pour from the glowing yellow bottle into the green one 💡", "nohint": "No solution from here! Shuffle again and try another way 💪", "poor": "You need more coins. Finish levels to collect coins 🪙", "added": "Here you go, an extra empty bottle! 🫙", "ice": "Frozen bottle ❄️ You can't use it until the ice melts. Every move melts it a little, and the number shows how much is left.", "frozen": "This bottle is still frozen ❄️ Play other moves until it melts!", "mys": "Mystery level! Some colors are hidden under a ❓, and a color shows when it reaches the top.", "win": ["The juice is sorted, well done!", "Amazing work!", "That's how it's done!", "Great! One color per bottle"]}, "de": {"start": ["Sortiere den Saft: eine Farbe pro Flasche!", "Der Saft ist gemischt! Lass ihn uns sortieren", "Gieß jede Farbe in ihre eigene Flasche", "Du schaffst das, los geht's!"], "tut": "Tippe auf eine Flasche und dann auf eine andere, um hineinzugießen. Du kannst nur auf dieselbe Farbe gießen, wenn Platz ist.", "stuck": "Keine Züge! Misch neu oder nimm eine Extra-Flasche 🤔", "hint": "Gieß aus der leuchtend gelben Flasche in die grüne 💡", "nohint": "Von hier gibt es keine Lösung! Misch neu und versuch es anders 💪", "poor": "Du brauchst mehr Münzen. Schaffe Level, um Münzen zu sammeln 🪙", "added": "Bitte schön, eine extra leere Flasche! 🫙", "ice": "Gefrorene Flasche ❄️ Du kannst sie erst benutzen, wenn das Eis schmilzt. Jeder Zug taut es ein bisschen, die Zahl zeigt, wie viel noch fehlt.", "frozen": "Diese Flasche ist noch gefroren ❄️ Mach andere Züge, bis sie taut!", "mys": "Rätsel-Level! Manche Farben sind unter einem ❓ versteckt und zeigen sich, wenn sie oben liegen.", "win": ["Der Saft ist sortiert, gut gemacht!", "Wow, klasse!", "So geht das!", "Super! Eine Farbe pro Flasche"]}, "tr": {"start": ["Suları sırala: her şişede tek renk!", "Meyve suları karıştı! Hadi sıralayalım", "Her rengi kendi şişesine dök", "Sen yaparsın, hadi başlayalım!"], "tut": "Bir şişeye, sonra döküleceği diğer şişeye dokun. Sadece aynı rengin üstüne, yer varsa dökebilirsin.", "stuck": "Hamle yok! Yeniden karıştır ya da ekstra şişe al 🤔", "hint": "Parlayan sarı şişeden yeşil olana dök 💡", "nohint": "Buradan çözüm yok! Yeniden karıştır ve başka yol dene 💪", "poor": "Daha fazla jeton lazım. Jeton toplamak için seviyeleri bitir 🪙", "added": "Al bakalım, ekstra boş bir şişe! 🫙", "ice": "Donmuş şişe ❄️ Buz erimeden kullanamazsın. Her hamle onu biraz eritir, sayı ne kadar kaldığını gösterir.", "frozen": "Bu şişe hâlâ donmuş ❄️ Eriyene kadar başka hamleler yap!", "mys": "Gizem seviyesi! Bazı renkler ❓ altında gizli, renk en üste gelince görünür.", "win": ["Sular sıralandı, eline sağlık!", "Maşallah, harikasın!", "İşte böyle!", "Harika! Her şişede tek renk"]}, "fr": {"start": ["Trie les jus : une couleur par bouteille !", "Les jus sont mélangés ! Trions-les", "Verse chaque couleur dans sa propre bouteille", "Tu vas y arriver, c'est parti !"], "tut": "Touche une bouteille, puis une autre pour verser dedans. Tu ne peux verser que sur la même couleur, s'il reste de la place.", "stuck": "Plus de coups ! Mélange à nouveau ou prends une bouteille en plus 🤔", "hint": "Verse de la bouteille jaune lumineuse dans la verte 💡", "nohint": "Pas de solution d'ici ! Mélange à nouveau et essaie autrement 💪", "poor": "Il te faut plus de pièces. Termine des niveaux pour en gagner 🪙", "added": "Et voilà, une bouteille vide en plus ! 🫙", "ice": "Bouteille gelée ❄️ Tu ne peux pas l'utiliser avant que la glace fonde. Chaque coup la fait fondre un peu, et le chiffre indique ce qu'il reste.", "frozen": "Cette bouteille est encore gelée ❄️ Joue d'autres coups jusqu'à ce qu'elle fonde !", "mys": "Niveau mystère ! Certaines couleurs sont cachées sous un ❓ et apparaissent quand elles arrivent en haut.", "win": ["Les jus sont triés, bravo !", "Quel talent !", "C'est comme ça qu'on fait !", "Super ! Une couleur par bouteille"]}};
+TXTS.ar={start:["رتّب العصير: كل قارورة بلون واحد!","العصير اختلط! هيا نرتّبه","صُبّ كل لون في قارورة وحده","أنت قدّها، هيا نبدأ!"],
  tut:"اضغط على قارورة، ثم على قارورة أخرى لتصبّ فيها. يمكنك أن تصبّ فوق نفس اللون فقط، إذا كان فيها مكان.",
  stuck:"لا توجد حركات! أعد المرحلة من البداية، أو خذ قارورة زيادة 🤔",
  hint:"صُبّ من القارورة الصفراء المضيئة إلى الخضراء 💡",
@@ -309,6 +323,16 @@ const TXT={start:["رتّب العصير: كل قارورة بلون واحد!",
  frozen:"هذه القارورة ما زالت مجمّدة ❄️ العب حركات أخرى حتى تذوب!",
  mys:"مرحلة الألغاز! بعض الألوان مخبّأة تحت علامة ❓، ويظهر اللون عندما يصير في الأعلى.",
  win:["العصير صار مرتّبًا، تسلم إيدك!","ما شاء الله عليك!","هكذا الشطارة!","رائع! كل قارورة بلون واحد"]};
+const LANGS=["ar","en","de","tr","fr"];
+let LANG=(()=>{const l=String(navigator.language||"en").slice(0,2).toLowerCase();return LANGS.includes(l)?l:"en"})();
+function t(k,n){const d=I18N[k];let v=d?(d[LANG]||d.en):k;return n!=null?v.replace("{n}",n):v}
+let TXT=TXTS[LANG],GAME_NAME=t("name"),GAME_SUB="";
+function applyLang(){TXT=TXTS[LANG];GAME_NAME=t("name");const de=document.documentElement;de.lang=LANG;de.dir=LANG==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-th]").forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll(".nm").forEach(e=>e.textContent=GAME_NAME);document.title=GAME_NAME;
+  document.querySelectorAll("[data-lang]").forEach(b=>{const on=b.dataset.lang===LANG;b.classList.toggle("y",!on);b.textContent=b.textContent.replace(/ ✓$/,"")+(on?" ✓":"")});
+  if(typeof G!=="undefined"&&G)$("#lvLabel").textContent=G.daily?t("daily"):t("level",G.L);if(typeof toStart==="function"&&!$("#start").classList.contains("hide"))toStart()}
+
 
 /* ---------- save ---------- */
 /* inside the Tops app (iframe) the game uses the player's coins, level, points and the app's sound setting */
@@ -399,7 +423,7 @@ function makeLevel(L,salt=0){
 let G=null,sel=-1,active=0,els=[],geo=null;const lock=new Set();
 // several pours can run at the same time (fast players): each pour locks only its two bottles
 Object.defineProperty(window,"busy",{get:()=>active>0,configurable:true});
-function coinsUI(){document.querySelectorAll(".cn").forEach(e=>e.textContent=S.coins);document.querySelectorAll(".sn").forEach(e=>e.textContent=S.stars||0)}
+function coinsUI(){if(typeof updBar==="function")try{updBar()}catch(e){}document.querySelectorAll(".cn").forEach(e=>e.textContent=S.coins);document.querySelectorAll(".sn").forEach(e=>e.textContent=S.stars||0)}
 const THEMES=[["#1d3170","#0a1230"],["#33236b","#110a2c"],["#103f4f","#051820"],["#4b2248","#1a0a1c"],["#1a4a3a","#06180f"]]; // dark, so the glass shows
 function setTheme(L,ice){const t=ice?["#1f5f96","#08243f"]:THEMES[Math.floor((L-1)/10)%THEMES.length];stage.style.setProperty("--g1",t[0]);stage.style.setProperty("--g2",t[1])}
 function startLevel(L,daily){$("#restartBtn").classList.remove("pulse");
@@ -407,9 +431,9 @@ function startLevel(L,daily){$("#restartBtn").classList.remove("pulse");
   const hd0=lv.st.map(b=>b.map((_,k)=>lv.mys&&k<b.length-1));
   G={L,daily:!!daily,st:lv.st.map(b=>b.slice()),init:lv.st.map(b=>b.slice()),hd:hd0.map(b=>b.slice()),hd0,mys:lv.mys,ice:lv.ice?{...lv.ice,n0:lv.ice.n}:null,par:lv.par,shape:lv.shape,usedHint:0,added:false};
   sel=-1;active=0;lock.clear();
-  $("#lvLabel").textContent=daily?"تحدّي اليوم":"المرحلة "+L;
+  $("#lvLabel").textContent=daily?t("daily"):t("level",L);
   build();updBar();
-  const bn=$("#banner");bn.textContent=G.mys?"ألوان مخفية":G.ice?"مرحلة الثلج":daily?"تحدّي اليوم":"المرحلة "+L;bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
+  const bn=$("#banner");bn.textContent=G.mys?t("mysL"):G.ice?t("iceL"):daily?t("daily"):t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
   setTimeout(()=>{say(G.mys||G.ice?"think":"jug",L===1?TXT.tut:G.mys?TXT.mys:G.ice?TXT.ice:TXT.start[L%TXT.start.length],L===1||G.mys||G.ice?6000:3200);if(L===1)setTimeout(()=>showHint(true),900)},900);
 }
 
@@ -423,7 +447,7 @@ function layout(){
   let h=two?avail/2.7:avail/1.5;
   h=Math.min(h,(W*0.94)/(perRow*a*1.28),300);
   const w=a*h, gapR=h*0.4, pad=h*0.26, block=two?2*h+gapR:h;
-  const by=y0+pad+Math.max(0,(avail-pad-block)/2);
+  const by=y0+pad+Math.max(0,(avail-pad-block)*0.3);
   const rows=two?[{k:top,y:by},{k:bot,y:by+h+gapR}]:[{k:n,y:by}];
   const pos=[];
   rows.forEach(r=>{const gap=(W-r.k*w)/(r.k+1);for(let i=0;i<r.k;i++)pos.push({x:gap+i*(w+gap),y:r.y})});
@@ -646,7 +670,8 @@ function showHint(free){
 
 /* ---------- buttons ---------- */
 function updBar(){
-  $("#addBtn").disabled=G.added;
+  document.querySelectorAll("#bar .bd").forEach(b=>{const n=Math.floor(S.coins/+b.dataset.cost);b.textContent=n>99?"99+":n>0?n:"+";b.classList.toggle("pl",n<=0)});
+  if(G)$("#addBtn").disabled=G.added;
 }
 // shuffle (restart button): a fresh layout of the same level; it costs 10 coins, but it is free from the "no more moves" panel
 function reshuffle(free){if(busy)return;ac();
@@ -668,26 +693,33 @@ function setSnd(){$("#sndBtn").classList.toggle("off",!S.snd);const im=$("#sndBt
 if(HOST){$("#sndBtn").style.display="none";const cb=$("#closeBtn");cb.hidden=false;cb.addEventListener("click",()=>{try{HOST.close()}catch(e){}})}
 $("#sndBtn").addEventListener("click",()=>{S.snd=!S.snd;save();setSnd();ac();SND.tap()});
 /* no move left at all: show the lose panel straight away */
+let loseT=0;
 function lose(){if(busy||anyMove()||solvedState(G.st))return;hideSay();clearHint();
-  const a=$("#loseAdd");a.style.display=G.added?"none":"";
+  $("#loseAdd").style.display=G.added?"none":"";
+  const sec=Math.min(300,60+15*Math.floor((G.L-1)/10)),end=Date.now()+sec*1000,fb=$("#loseFree");
+  const tick=()=>{const r=Math.ceil((end-Date.now())/1000);
+    if(r>0){fb.classList.add("wait");fb.innerHTML=t("freeNow")+' <b class="tm">⏳'+Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+"</b>"}
+    else{clearInterval(loseT);fb.classList.remove("wait");fb.textContent=t("freeNow");fb.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:500})}};
+  clearInterval(loseT);tick();loseT=setInterval(tick,250);
   $("#lose").classList.remove("hide");vib([40,60,40]);tone(392,0,.22,"triangle",.14);tone(311,.2,.3,"triangle",.14);tone(262,.45,.45,"triangle",.13)}
-function hideLose(){$("#lose").classList.add("hide")}
-$("#loseRetry").addEventListener("click",()=>{hideLose();reshuffle(true)});
-$("#loseAdd").addEventListener("click",()=>{hideLose();$("#addBtn").click()});
+function hideLose(){clearInterval(loseT);$("#lose").classList.add("hide")}
+$("#loseFree").addEventListener("click",e=>{if(e.currentTarget.classList.contains("wait")){SND.bad();return}hideLose();reshuffle(true)});
+$("#loseRetry").addEventListener("click",()=>{if(S.coins<10){offer("shuffle");return}hideLose();reshuffle(false)});
+$("#loseAdd").addEventListener("click",()=>{if(S.coins<30){offer("add");return}hideLose();$("#addBtn").click()});
 $("#loseHome").addEventListener("click",()=>{hideLose();toStart()});
 function showScr(id){["start","game","win"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id&&!(id==="win"&&s==="game")))}
 $("#playBtn").addEventListener("click",()=>{ac();SND.tap();showScr("game");startLevel(S.lvl)});
 $("#homeBtn").addEventListener("click",()=>{if(busy)return;hideSay();toStart()});
 $("#winHome").addEventListener("click",()=>{toStart()});
 $("#nextBtn").addEventListener("click",()=>{SND.tap();showScr("game");startLevel(S.lvl)});
-function toStart(){$("#startLv").textContent="المرحلة "+S.lvl;coinsUI();$("#dailyOk").hidden=S.daily!=today();$("#giftTxt").textContent=S.gift==today()?"عُد غدًا":"افتحها";showScr("start")}
+function toStart(){$("#startLv").textContent=t("level",S.lvl);coinsUI();$("#dailyOk").hidden=S.daily!=today();$("#giftTxt").textContent=S.gift==today()?t("tomorrow"):t("open");showScr("start")}
 
 /* ---------- win ---------- */
 function win(){
   const used=(G.usedHint?1:0)+(G.added?1:0);
   const stars=used===0?3:used===1?2:1, rew=stars===3?15:10;
   const dl=G.daily;S.coins+=rew+(dl?50:0);if(dl)S.daily=today();else{S.lvl=G.L+1;S.stars=(S.stars||0)+stars}save();addPoints(stars*10);vib([30,60,30,60,60]);
-  $("#winCoins").textContent="+"+(rew+(dl?50:0));$("#winMsg").textContent=dl?"أنهيت تحدّي اليوم!":TXT.win[G.L%TXT.win.length];$("#winT").textContent=["","جيد!","رائع!","مذهل!"][stars];$("#nextBtn").style.display=dl?"none":"";
+  $("#winCoins").textContent="+"+(rew+(dl?50:0));$("#winMsg").textContent=dl?t("dailyDone"):TXT.win[G.L%TXT.win.length];$("#winT").textContent=["",t("w1"),t("w2"),t("w3")][stars];$("#nextBtn").style.display=dl?"none":"";
   const ss=document.querySelectorAll("#win .sx");ss.forEach(im=>im.classList.remove("in"));
   showScr("win");SND.win();confetti();
   ss.forEach((im,k)=>{if(k<stars)setTimeout(()=>{im.classList.add("in");tone(880+k*220,0,.15,"triangle",.15)},450+k*300)});
@@ -705,8 +737,8 @@ document.querySelectorAll(".nm").forEach(e=>e.textContent=GAME_NAME);document.qu
 const ov=id=>$("#"+id).classList.remove("hide"),cl=id=>$("#"+id).classList.add("hide");
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".ov").classList.add("hide")));
 let ofK=null;
-function offer(k){ofK=k;$("#ofT").textContent=k=="hint"?"تلميح":k=="add"?"قارورة زيادة":"خربطة جديدة";$("#ofP").textContent="لا تكفي العملات. شاهد إعلانًا قصيرًا واحصل عليها مجانًا!";ov("offer")}
-$("#ofAd").addEventListener("click",()=>{cl("offer");ov("adv");let n=3;$("#adN").textContent=n;const iv=setInterval(()=>{n--;$("#adN").textContent=n;if(n<=0){clearInterval(iv);cl("adv");
+function offer(k){ofK=k;$("#ofT").textContent=t(k=="hint"?"hint":k=="add"?"add":"shuffle");$("#ofP").textContent=t("offerP");ov("offer")}
+$("#ofAd").addEventListener("click",()=>{cl("offer");ov("adv");let n=3;$("#adN").textContent=n;const iv=setInterval(()=>{n--;$("#adN").textContent=n;if(n<=0){clearInterval(iv);cl("adv");hideLose();
   if(ofK=="hint")showHint(true);else if(ofK=="add"){window.__freeAdd=true;$("#addBtn").click()}else reshuffle(true)}},1000)});
 function setSets(){const t=(id,on,a,b)=>{const el=$(id);el.classList.toggle("off",!on);el.querySelector("img").src="img/"+(on?a:b)+".webp"};
   t("#tMus",S.mus!==false,"btn_mus","btn_mus_off");t("#tSnd",!!S.snd,"btn_snd","btn_snd_off");t("#tVib",S.vib!==false,"btn_vib","btn_vib_off")}
@@ -716,17 +748,17 @@ $("#tSnd").addEventListener("click",()=>{S.snd=!S.snd;save();setSnd();setSets();
 $("#tVib").addEventListener("click",()=>{S.vib=S.vib===false;save();setSets();vib(30)});
 $("#tLang").addEventListener("click",()=>{SND.tap();ov("lang")});
 $("#tPriv").addEventListener("click",()=>{SND.tap();ov("priv")});
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{SND.tap();if(b.dataset.lang!=="ar"){b.textContent=(b.dataset.lang==="en"?"English":"Deutsch")+" (قريبًا)"}}));
-$("#dailyBtn").addEventListener("click",()=>{ac();SND.tap();if(S.daily==today()){$("#msT").textContent="تحدّي اليوم";$("#msP").textContent="أنهيت تحدّي اليوم. عُد غدًا لتحدٍّ جديد!";$("#msR").innerHTML="";ov("msg");return}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{SND.tap();LANG=b.dataset.lang;S.lang=LANG;save();applyLang();cl("lang")}));
+$("#dailyBtn").addEventListener("click",()=>{ac();SND.tap();if(S.daily==today()){$("#msT").textContent=t("daily");$("#msP").textContent=t("dailyAgain");$("#msR").innerHTML="";ov("msg");return}
   showScr("game");startLevel(18+(+today()%7),true)});
-$("#giftBtn").addEventListener("click",()=>{ac();if(S.gift==today()){$("#msT").textContent="هدية يومية";$("#msP").textContent="فتحت هديتك اليوم. عُد غدًا!";$("#msR").innerHTML="";ov("msg");return}
-  S.gift=today();S.coins+=25;save();SND.win();confetti();$("#msT").textContent="هدية يومية";$("#msP").textContent="حصلت على هدية اليوم!";$("#msR").innerHTML='<img src="img/ui_coin.webp" alt="">+25';ov("msg");toStart()});
+$("#giftBtn").addEventListener("click",()=>{ac();if(S.gift==today()){$("#msT").textContent=t("gift");$("#msP").textContent=t("giftDone");$("#msR").innerHTML="";ov("msg");return}
+  S.gift=today();S.coins+=25;save();SND.win();confetti();$("#msT").textContent=t("gift");$("#msP").textContent=t("giftGot");$("#msR").innerHTML='<img src="img/ui_coin.webp" alt="">+25';ov("msg");toStart()});
 const PRE=["teta_bg","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
 function play(n,v){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.connect(g).connect(a.destination);b.start()}catch(e){return false}return true}
 ["click","cash","done"].forEach(n=>fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{}));
 {const t=SND.tap,c=SND.coin,d=SND.done;SND.tap=()=>{if(!play("click",.9))t()};SND.coin=()=>{if(!play("cash",.8))c()};SND.done=()=>{if(!play("done",.8))d()}}
-setSnd();
+setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
 setTimeout(()=>{$("#splash").style.opacity=0;setTimeout(()=>$("#splash").remove(),400)},1500);
 {let d=0;const t0=Date.now();Promise.all(PRE.map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{d++;const p=Math.round(d/PRE.length*100);$("#lb").style.width=p+"%";$("#lp").textContent=p+"%";r()};i.src="img/"+n+".webp"}))).then(()=>{
   setTimeout(()=>{toStart();$("#load").style.opacity=0;setTimeout(()=>$("#load").remove(),400)},Math.max(0,3200-(Date.now()-t0)))})}

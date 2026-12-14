@@ -44,13 +44,14 @@ a{color:inherit}img{display:block;max-width:100%}
 .chips a{flex:none;display:flex;align-items:center;gap:8px;background:linear-gradient(#fff,#eaf3ff);border:2px solid #fff;border-bottom:4px solid #b9cdee;border-radius:18px;padding:5px 16px 5px 8px;text-decoration:none;font-weight:800;box-shadow:0 6px 14px rgba(22,32,72,.14);min-height:52px;font-size:16px;transition:transform .12s}
 .chips a:active{transform:translateY(2px);border-bottom-width:2px}
 .chips img{width:38px;height:38px;mix-blend-mode:multiply}
-@media(max-width:560px){.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.chips a{flex-direction:column;justify-content:center;gap:2px;padding:8px 4px 6px;font-size:14px;line-height:1.2;text-align:center;min-height:84px}.chips img{width:42px;height:42px}}
+@media(max-width:560px){.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chips a{flex-direction:column;justify-content:center;gap:2px;padding:8px 4px 6px;font-size:14px;line-height:1.2;text-align:center;min-height:84px}.chips img{width:42px;height:42px}}
 </style>
 <section class="hero"><div class="wrap">
 <img class="big" src="img/logo_big.webp" alt="Tops" width="595" height="640">
 <h1>تسوّق مع توبس</h1>
 <p>منتجات مختارة للعيلة والولاد، بتشتروها من أمازون.</p>
 <div class="chips">
+<a href="#trend"><img src="img/ic_trend.webp" alt="" onerror="this.style.visibility='hidden'">الترند هلّق</a>
 <a href="#ramadan"><img src="img/ic_ramadan.webp" alt="">رمضان جاي</a>
 <a href="#arabic"><img src="img/ic_arabic.webp" alt="">عربي للولاد</a>
 <a href="#play"><img src="img/ic_play.webp" alt="">تعلّم ولعب</a>
@@ -86,6 +87,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .buy:focus-visible,.chips a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <main class="wrap">
+<section class="sec" id="trend"><div class="banner" style="background:linear-gradient(135deg,#ff8a1f,#e8436b)"><img src="img/trend.webp" alt="" onerror="this.remove()"><div><h2>الترند هلّق</h2><p>الألعاب اللي عليها ضجة هالسنة.</p></div></div><div class="grid" data-g="trend"></div></section>
 <section class="sec" id="ramadan"><div class="banner" style="background:linear-gradient(135deg,#e8436b,#7a2d8c)"><img src="img/ramadan.webp" alt="" onerror="this.remove()"><div><h2>رمضان جاي</h2><p>حضّروا البيت والولاد من هلّق.</p></div></div><div class="grid" data-g="ramadan"></div></section>
 <section class="sec" id="arabic"><div class="banner" style="background:linear-gradient(135deg,#22a06b,#0f6b6b)"><img src="img/arabic.webp" alt="" onerror="this.remove()"><div><h2>عربي للولاد</h2><p>منشان العربي يضل حاضر بالبيت.</p></div></div><div class="grid" data-g="arabic"></div></section>
 <section class="sec" id="play"><div class="banner" style="background:linear-gradient(135deg,#2F8CF0,#162048)"><img src="img/play.webp" alt="" onerror="this.remove()"><div><h2>تعلّم ولعب</h2><p>ألعاب مشهورة بألمانيا، والأهالي بيحبوها.</p></div></div><div class="grid" data-g="play"></div></section>
@@ -107,8 +109,14 @@ footer a{color:var(--yellow);font-weight:700}
 <script>
 {
 const T='topsfamily-21';
-const C={ramadan:'#e8436b',arabic:'#22a06b',play:'#2F8CF0'};
+const C={trend:'#ff8a1f',ramadan:'#e8436b',arabic:'#22a06b',play:'#2F8CF0'};
 const P=[
+['trend','t1','ألغاز GiiKer الذكية','GiiKer Denkspiele','ألغاز إلكترونية بتنحمل باليد، فيها مستويات من السهل للصعب.','لعبة ذكاء للطريق والسفر بدل التلفون.','من ٦ سنين','ترند','GiiKer Denkspiel'],
+['trend','t2','مطبخ Play-Doh','Play-Doh Brutzelspaß-Küche','مطبخ صغير بيطبخوا فيه أكلات من المعجون.','من أفضل ١٠ ألعاب بألمانيا ٢٠٢٦.','من ٣ سنين','ترند','Play-Doh Brutzelspaß Küche'],
+['trend','t3','Woofy الكلب الذكي','Clementoni Woofy','كلب لعبة بيحكي وبيتفاعل مع الولد.','من أفضل ١٠ ألعاب بألمانيا ٢٠٢٦.','للأطفال','ترند','Clementoni Woofy'],
+['trend','t4','طاولة الـ DJ للصغار','Fisher-Price DJ-Tisch','أصوات وأضواء وألعاب تعليمية، وفيها بروجكتر ولوح طبشور.','الأهالي عم ينشروا فيديوهات ولادهن عليها.','من ٣ سنين','ترند','Fisher-Price DJ Tisch'],
+['trend','t5','لعبة Temple Twist للعيلة','Kosmos Temple Twist','لعبة جماعية، الكل بيتعاون ليوصلوا للكنز.','ربحت جائزة معرض الألعاب ٢٠٢٦.','من ٦ سنين','ترند','Kosmos Temple Twist'],
+['trend','t6','ألعاب سكويشي الطرية','Squishy Slow Rising','ألعاب طرية بتنعصر وبترجع لشكلها على مهل.','رخيصة وهدية حلوة لأي مناسبة.','من ٤ سنين','ترند','Squishy Slow Rising Kinder'],
 ['ramadan','r1','رزنامة رمضان للأطفال','Ramadan-Kalender','٣٠ جيبة أو باب، كل يوم بيفتحوا وحدة لحد العيد.','الولاد بيصيروا يستنّوا الإفطار ليفتحوا الجيبة!','كل الأعمار','جديد لرمضان','Ramadan Kalender Kinder'],
 ['ramadan','r2','فوانيس وزينة رمضان','Ramadan Deko','فوانيس وأضواء وزينة بتعطي البيت جو رمضان.','علّقوها مع الولاد، هي أحلى لحظة.','للبيت','جديد لرمضان','Ramadan Deko Laterne Lichterkette'],
 ['arabic','a1','بازل الحروف العربية من الخشب','Arabisches Alphabet Puzzle','لوح خشب فيه الحروف من أ لـ ي، كل حرف بمكانه.','العبوا لعبة: مين بيلاقي حرف اسمه أول؟','من ٣ سنين','الأكتر طلباً','Arabisches Alphabet Holzpuzzle Kinder'],

@@ -262,6 +262,13 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #lang .gb{width:86%}
 
 /* round 4 */
+
+.froth{position:absolute;height:12px;pointer-events:none;z-index:30}
+.froth b{position:absolute;left:0;right:0;top:3px;height:7px;border-radius:50%;opacity:.75;animation:fwob .32s ease-in-out infinite alternate}
+.froth i{position:absolute;bottom:4px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset -1px -1px 0 rgba(0,0,0,.08);animation:fbub .6s ease-out infinite}
+@keyframes fwob{from{transform:scaleY(.7) translateY(1px)}to{transform:scaleY(1.25) translateY(-1px)}}
+@keyframes fbub{0%{transform:translateY(2px) scale(.3);opacity:0}30%{opacity:1}100%{transform:translateY(-9px) scale(1);opacity:0}}
+
 #bar .tb.nudge{animation:nudge 1.5s ease-in-out infinite}
 @keyframes nudge{0%,55%,100%{transform:none}8%{transform:rotate(-11deg) scale(1.1)}16%{transform:rotate(10deg) scale(1.1)}24%{transform:rotate(-7deg) scale(1.06)}32%{transform:rotate(5deg)}40%{transform:rotate(-2deg)}}
 #bar #addBtn.nudge{animation-delay:.2s}
@@ -544,7 +551,7 @@ function unNudge(){clearTimeout(deadT);document.querySelectorAll("#bar .nudge").
 async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH();
   const c=snap.c,p=PAL[c];
   const right=pos[j].x+w/2>=geo.W/2, ang=right?80:-80; // body lies toward the middle of the screen
-  const EZ="cubic-bezier(.35,0,.25,1)",FLY=230,BACK=220;
+  const EZ="cubic-bezier(.4,0,.2,1)",FLY=380,BACK=340;
   const tx=pos[j].x+w/2, ty=pos[j].y+h*0.03;
   const mx=tx+(right?-1:1)*w*0.1, my=ty-h*0.1;
   const sx=pos[i].x+w/2, sy=pos[i].y+h*0.03;
@@ -558,16 +565,18 @@ async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=
   const place=(kk,dropTop)=>{let y=botOff();lys.forEach((l,q)=>{const un=sg[q]?sg[q].n:0;let hh=un*u*kk;if(q===lys.length-1)hh-=dropTop*u*kk;const ext=q===0?h*0.5:0;l.style.bottom=(y-ext)+"px";l.style.height=Math.max(0,hh+ext)+"px";y+=un*u*kk})};
   lys.forEach(l=>l.style.transition=`height ${FLY}ms ${EZ},bottom ${FLY}ms ${EZ}`);
   const tr=`translate(${mx-sx}px,${my-sy}px) rotate(${ang}deg)`, lift=`translateY(${-h*0.1}px)`;
-  const A1=src.animate([{transform:lift},{transform:tr}],{duration:FLY,easing:EZ,fill:"forwards"});
-  lv.style.transition=`transform ${FLY}ms ${EZ}`;void lv.offsetWidth;lv.style.transform=`rotate(${-ang}deg)`;place(k,0);
-  await A1.finished;
+  const ax=(mx-sx)*0.55,ay=Math.min(my-sy,0)*0.55-h*0.16;
+  const A1=src.animate([{transform:lift,offset:0},{transform:`translate(${ax}px,${ay}px) rotate(${ang*0.22}deg)`,offset:0.5},{transform:tr,offset:1}],{duration:FLY,easing:EZ,fill:"forwards"});
+  const L1=lv.animate([{transform:"rotate(0deg)",offset:0},{transform:`rotate(${-ang*0.22}deg)`,offset:0.5},{transform:`rotate(${-ang}deg)`,offset:1}],{duration:FLY,easing:EZ,fill:"forwards"});
+  lv.style.transition="none";place(k,0);
+  await A1.finished;lv.style.transform=`rotate(${-ang}deg)`;L1.cancel();
   // stream
   const surfY=pos[j].y+h-botOff()-snap.dLen*u;
   const st=makeStream(mx,my,tx,surfY,right?1:-1,c);
   SND.glug(n);
   await wait(60);
   splash(tx,surfY,c,6);
-  const dur=105*n+80;
+  const dur=150*n+120;const fr=froth(tx,surfY,c);
   lys.forEach(l=>l.style.transition="");
   const topL=lys[lys.length-1];topL.style.transition=`height ${dur}ms linear`;place(k,n);
   const dlv=dst.querySelector(".lv"),dLys=dst.querySelectorAll(".ly");
@@ -576,21 +585,27 @@ async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=
   dlv.insertAdjacentHTML("beforeend",lyHTML({c,n,h:false},dy,0,true,!snap.dLen));
   const nl=dlv.lastElementChild;const ext=!snap.dLen?geo.h*0.5:0;
   nl.style.transition=`height ${dur}ms linear`;void nl.offsetWidth;nl.style.height=(n*u+ext)+"px";
-  {const t0=performance.now(),y2=surfY-n*u;const step=()=>{const f=Math.min(1,(performance.now()-t0)/dur);st.to(surfY+(y2-surfY)*f);if(f<1&&st.el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  {const t0=performance.now(),y2=surfY-n*u;const step=()=>{const f=Math.min(1,(performance.now()-t0)/dur);st.to(surfY+(y2-surfY)*f);fr.to(surfY+(y2-surfY)*f);if(f<1&&st.el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
   await wait(dur);
   const endY=pos[j].y+h-botOff()-(snap.dLen+n)*u;
-  st.end();
-  lastDrop(tx,my+h*0.2,endY,c);
+  st.end();fr.end();
+  lastDrop(tx,my+h*0.2,endY,c);slosh(j);
   await wait(50);
-  const A2=src.animate([{transform:tr},{transform:"translate(0,0) rotate(0deg)"}],{duration:BACK,easing:EZ,fill:"forwards"});
+  const A2=src.animate([{transform:tr,offset:0},{transform:`translate(0,${-h*0.05}px) rotate(${-ang*0.04}deg)`,offset:0.8},{transform:"translate(0,0) rotate(0deg)",offset:1}],{duration:BACK,easing:EZ,fill:"forwards"});
   lys.forEach(l=>l.style.transition=`height ${BACK}ms ${EZ},bottom ${BACK}ms ${EZ}`);place(1,n);
-  lv.style.transition=`transform ${BACK}ms ${EZ}`;lv.style.transform="rotate(0deg)";
-  await A2.finished;
+  const L2=lv.animate([{transform:`rotate(${-ang}deg)`,offset:0},{transform:`rotate(${ang*0.04}deg)`,offset:0.8},{transform:"rotate(0deg)",offset:1}],{duration:BACK,easing:EZ,fill:"forwards"});
+  await A2.finished;lv.style.transform="rotate(0deg)";L2.cancel();slosh(i);
   return st;
 }
+/* foam and small bubbles on the surface that is filling up */
+function froth(x,y,c){const p=PAL[c],fw=geo.w*0.6,d=document.createElement("div");d.className="froth";
+  d.style.cssText=`left:${x-fw/2}px;top:${y-5}px;width:${fw}px`;
+  let b="";for(let k=0;k<9;k++){const z=3+Math.random()*5;b+=`<i style="left:${4+Math.random()*(fw-12)}px;width:${z}px;height:${z}px;animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(.45+Math.random()*.4).toFixed(2)}s"></i>`}
+  d.innerHTML=`<b style="background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.95),${p[1]} 75%)"></b>`+b;fx.appendChild(d);
+  return{to(yy){d.style.top=(yy-5)+"px"},end(){d.animate([{opacity:1},{opacity:0}],{duration:420,fill:"forwards"}).finished.then(()=>d.remove())}}}
 /* the pour: a curved, glossy stream that leaves the mouth sideways and falls into the target */
 function makeStream(x0,y0,x1,y1,dir,c){
-  const p=PAL[c],sw=Math.max(5,geo.w*0.075),ns="http://www.w3.org/2000/svg",sv=document.createElementNS(ns,"svg");
+  const p=PAL[c],sw=Math.max(3.5,geo.w*0.05),ns="http://www.w3.org/2000/svg",sv=document.createElementNS(ns,"svg");
   sv.setAttribute("class","stream");
   const bend=Math.min(geo.h*0.24,(y1-y0)*0.5);
   const D=y=>`M${x0} ${y0} C${x0+dir*geo.w*0.16} ${y0} ${x1} ${y0+bend*0.35} ${x1} ${y0+bend} L${x1} ${Math.max(y0+bend,y-sw*0.5)}`;

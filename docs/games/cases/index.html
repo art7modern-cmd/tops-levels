@@ -553,7 +553,7 @@ const SND={pick:()=>tone(660,0,.08,"triangle"),drop:()=>{tone(520,0,.07,"triangl
 /* ---------- start ---------- */
 function start(L){if(!WMODE&&window.__gate&&window.__gate(L))return;
  document.querySelectorAll(".ov.on").forEach(o=>o.classList.remove("on"));CHECK.style.display="none";$("#app").appendChild(CHECK);
- G=WMODE?makeWeek():makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
+ CH[3].n=WMODE?"أم سامي":"ماما";G=WMODE?makeWeek():makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
  const LT2=WMODE?"⭐ قضية الأسبوع":`المرحلة ${L}`;$("#lvl").innerHTML=`${LT2}<small>${G.title}</small>`;
  $("#app").dataset.kind=G.kind;$("#app").dataset.type=G.type||G.kind;
  hearts();

@@ -138,6 +138,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Baloo,system-ui,sans-
 <div class="ov" id="listOv"><div class="card"><h2>📜 كلام الجميع</h2><div class="clues" id="clueList"></div><button class="btn" id="listClose">حسنًا</button></div></div>
 <div class="ov" id="introOv"><div class="card"><div class="big">🔍</div><h2 id="iTitle"></h2><p id="iTxt"></p><button class="btn g" id="introGo">ابدأ 🔍</button></div></div>
 <div class="ov" id="qOv"><div class="card"><h2 id="qTxt"></h2><div class="qfaces" id="qFaces"></div></div></div>
+<div class="ov" id="weekOv"><div class="card"><div class="big">⭐</div><h2>قضية الأسبوع</h2><p>مزهرية تيتا انكسرت! 🏺<br>القضية من فيديو توبس الجديد… هل تقدر تحلّها؟</p><button class="btn g" id="wkGo">حلّ القضية 🕵️</button><br><button class="btn" id="wkSkip">متابعة المراحل ◀</button></div></div>
 <div id="fx"></div>
 <script>
 "use strict";
@@ -146,6 +147,10 @@ const $=s=>document.querySelector(s);
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const shuf=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,R)=>a[Math.floor(R()*a.length)];
+/* ---------- weekly case (matches the week's Instagram reel) ---------- */
+const WEEK={id:"w1",L:14,salt:0,story:{room:"salon",owner:2,title:"مزهرية تيتا 🏺",intro:"انكسرت مزهرية تيتا المفضّلة في الصالون! 😱🏺 كل واحد يقول أين كان. ضع كل شخص في غرفته، ثم اكتشف الفاعل.",q:"من كسر مزهرية تيتا؟ 🏺"}};
+let FORCE=null,WMODE=false;
+function makeWeek(){FORCE=WEEK.story;let lv=null;for(let s=WEEK.salt;s<WEEK.salt+40&&!lv;s++)lv=makeLevel(WEEK.L,s);FORCE=null;if(lv)lv.week=1;return lv}
 /* ---------- scenes (1000x1000 units) ---------- */
 const NV="#1e2a5a",SW='stroke="#26315f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 /* soft shading: every flat colour becomes a gentle top-light → bottom-shade gradient */
@@ -425,7 +430,7 @@ function makePlace(L,sp,R){
  if(sp.type==="seat")S=buildSeatScene(sp,R);
  else if(sp.type==="queue"){S=sceneQueue(sp.n);S.title="دور الحمّام 🚿"}
  else if(sp.type==="building"){S=sceneBuilding(sp.n,R);const k=Math.floor(R()*sp.n);story={floor:k,title:"عمارة الجيران 🏢",q:`عامل التوصيل يحمل بيتزا للطابق ${FLOOR(k)} 🍕<br>لمن البيتزا؟`,intro:"عامل التوصيل لا يعرف من يسكن في كل طابق! 🍕 ساعده: ضع كل جار في طابقه حسب كلامه."}}
- else if(sp.type==="house"){story=pick(HOUSE,R);S=sceneHouse(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room)){S.seats[0]=null;S=null}}
+ else if(sp.type==="house"){story=FORCE||pick(HOUSE,R);S=sceneHouse(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room)){S.seats[0]=null;S=null}}
  else {story=pick(GARDEN,R);S=sceneGarden(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room))S=null}
  if(!S)return null;
  if(story)S.title=story.title;
@@ -537,23 +542,23 @@ function makeLevel(L,salt=0){
 const store={get(){try{return JSON.parse(localStorage.getItem("family_v2"))||{}}catch(e){return{}}},set(v){try{localStorage.setItem("family_v2",JSON.stringify(v))}catch(e){}}};
 const HOST=(()=>{try{const P=window.parent;if(P&&P!==window&&P.CShost&&P.CShost.player())return P.CShost}catch(e){}return null})();
 const PL=HOST?HOST.player():null;
-const ST=HOST?{lvl:PL.casesLvl||1,coins:PL.coins||0}:Object.assign({lvl:1,coins:100},store.get());
+const ST=HOST?{lvl:PL.casesLvl||1,coins:PL.coins||0,wk:PL.casesWk||""}:Object.assign({lvl:1,coins:100,wk:""},store.get());
 const MUTE=HOST?!HOST.sound():false;
 if(HOST)document.body.classList.add("inapp"); // inside the app: keep the top clear of the camera
 let G=null,sel=null,salt=0;
 const scene=$("#scene"),tray=$("#tray"),CHECK=$("#checkBtn");
-function saveST(){$("#coins").textContent=ST.coins;if(HOST){try{PL.casesLvl=ST.lvl;PL.coins=ST.coins;HOST.save()}catch(e){}return}store.set(ST)}
+function saveST(){$("#coins").textContent=ST.coins;if(HOST){try{PL.casesLvl=ST.lvl;PL.coins=ST.coins;PL.casesWk=ST.wk;HOST.save()}catch(e){}return}store.set(ST)}
 let AC=null;function tone(f,t,d,type="sine",v=.15){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(v,AC.currentTime+t);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(gn).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.02)}catch(e){}}
 const SND={pick:()=>tone(660,0,.08,"triangle"),drop:()=>{tone(520,0,.07,"triangle");tone(780,.05,.09,"triangle")},bad:()=>{tone(220,0,.18,"square",.08);tone(180,.15,.25,"square",.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.25,"triangle",.18)),siren:()=>{for(let i=0;i<4;i++){tone(880,i*.3,.15,"sawtooth",.05);tone(660,i*.3+.15,.15,"sawtooth",.05)}}};
 /* ---------- start ---------- */
-function start(L){if(window.__gate&&window.__gate(L))return;
+function start(L){if(!WMODE&&window.__gate&&window.__gate(L))return;
  document.querySelectorAll(".ov.on").forEach(o=>o.classList.remove("on"));CHECK.style.display="none";$("#app").appendChild(CHECK);
- G=makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
- $("#lvl").innerHTML=`المرحلة ${L}<small>${G.title}</small>`;
+ G=WMODE?makeWeek():makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
+ const LT2=WMODE?"⭐ قضية الأسبوع":`المرحلة ${L}`;$("#lvl").innerHTML=`${LT2}<small>${G.title}</small>`;
  $("#app").dataset.kind=G.kind;$("#app").dataset.type=G.type||G.kind;
  hearts();
  if(G.kind==="lineup")startLineup();else if(G.kind==="liar")startLiar();else startPlace();
- const b=$("#banner");b.innerHTML=`المرحلة ${L}<small>${G.title}</small>`;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+ const b=$("#banner");b.innerHTML=`${LT2}<small>${G.title}</small>`;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
  if(G.story||G.kind!=="place"||G.type==="queue")setTimeout(()=>showIntro(),900);
 }
 function showIntro(){$("#iTitle").innerHTML=G.title;$("#iTxt").innerHTML=G.intro;$("#introOv").classList.add("on")}
@@ -663,12 +668,12 @@ function win(){
  G.done=true;check();SND.win();
  Object.values(G.toks).forEach((t,i)=>setTimeout(()=>{t.classList.remove("ok");void t.offsetWidth;t.classList.add("ok")},i*90));
  confetti();
- const stars=G.hearts,gain=10+stars*5;ST.coins+=gain;ST.lvl=G.L+1;saveST();if(HOST)try{HOST.points(gain)}catch(e){}
+ const stars=G.hearts,gain=10+stars*5;ST.coins+=gain;if(G.week)ST.wk=WEEK.id;else ST.lvl=G.L+1;saveST();if(HOST)try{HOST.points(gain)}catch(e){}
  setTimeout(()=>{$("#wStars").innerHTML=[1,2,3].map(i=>`<img src="img/${i<=stars?"star_on":"star_off"}.webp" alt="">`).join("");
-  $("#wTxt").innerHTML=`${G.kind!=="place"||G.story?"حُلّت القضية! 🕵️":"الجميع سعيد بمكانه! 😄"}<br>+${gain} 🪙`;$("#winOv").classList.add("on")},1100)}
+  $("#wTxt").innerHTML=`${G.kind!=="place"||G.story?"حُلّت القضية! 🕵️":"الجميع سعيد بمكانه! 😄"}${G.week?"<br>⭐ برافو! حلّيت قضية الأسبوع":""}<br>+${gain} 🪙`;$("#winOv").classList.add("on")},1100)}
 function confetti(){const fx=$("#fx"),cols=["#ff5a5a","#ffd23f","#4cd07d","#4aa3ff","#c86bff"];for(let i=0;i<60;i++){const p=document.createElement("i");p.className="cf";p.style.background=cols[i%5];p.style.left=Math.random()*100+"%";p.style.top="-20px";fx.appendChild(p);
  p.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1200,delay:Math.random()*400,easing:"cubic-bezier(.3,.2,.6,1)"}).onfinish=()=>p.remove()}}
-$("#nextBtn").onclick=()=>{$("#winOv").classList.remove("on");salt=0;start(ST.lvl)};
+$("#nextBtn").onclick=()=>{$("#winOv").classList.remove("on");salt=0;WMODE=false;start(ST.lvl)};
 $("#retryBtn").onclick=()=>{$("#loseOv").classList.remove("on");start(G.L)};
 $("#hintBtn").onclick=()=>{
  if(G.done)return;
@@ -685,8 +690,10 @@ $("#listBtn").onclick=()=>{
 $("#listClose").onclick=()=>$("#listOv").classList.remove("on");
 $("#homeBtn").onclick=()=>{if(HOST)try{HOST.close()}catch(e){}};
 if(!HOST)$("#homeBtn").style.visibility="hidden";
-saveST();start(ST.lvl);
-window.__fam={get G(){return G},makeLevel,start,ST,levelSpec};
+$("#wkGo").onclick=()=>{$("#weekOv").classList.remove("on");WMODE=true;start(WEEK.L)};
+$("#wkSkip").onclick=()=>{$("#weekOv").classList.remove("on");WMODE=false;start(ST.lvl)};
+saveST();if(ST.wk!==WEEK.id)$("#weekOv").classList.add("on");else start(ST.lvl);
+window.__fam={get G(){return G},makeLevel,start,ST,levelSpec,makeWeek,WEEK};
 
 </script>
 <a href="../../" id="siteBack" style="position:fixed;z-index:999;left:10px;bottom:34px;display:flex;align-items:center;gap:4px;background:#fff;color:#1e2a5a;border:2px solid #1e2a5a;border-radius:999px;padding:2px 10px;font:800 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:.92">🏠 الموقع</a>

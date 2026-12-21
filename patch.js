@@ -18,7 +18,7 @@
 /* رقعة ٣: بانر «عصاير تيتا» الجديد فوق الألعاب بالرئيسية (بيفتح القسم الأونلاين juice) */
 (function(){
  if(window.__jzBan)return;window.__jzBan=1;
- var B=LV_BASE+"modules/juice/img/";
+ var B=LV_BASE+"modules/juice/img/",T=window.tL||String; /* tL = ترجمة التطبيق (النسخ القديمة بلاها) */
  var st=document.createElement("style");st.id="jzBanCss";
  st.textContent='#soonBox .sc[onclick*="\'juice\'"]{display:none}'
  +'.game.jzb{min-height:122px;margin-top:26px;overflow:visible;padding:12px 16px 12px min(150px,38vw);border-width:3px;background:radial-gradient(120% 140% at 20% 30%,#8fe2ff,#2f8cf0 60%,#1f6fd1);box-shadow:0 5px 0 var(--navy),0 0 0 4px #ffd23c,0 8px 22px #1f6fd166}'
@@ -31,7 +31,7 @@
  document.head.appendChild(st);
  function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("jzBan"))return;
   var d=document.createElement("div");d.id="jzBan";d.className="game jzb";d.onclick=function(){if(window.soonTap)soonTap("juice")};
-  d.innerHTML='<div class="jzl"><img src="'+B+'logo_badge.webp" alt=""><b>عصاير تيتا</b></div><div style="flex:1;position:relative"><h3>عصاير تيتا</h3><p>رتّب العصير بالقزايز! 🧃</p></div><span class="jzn">جديد!</span>';
+  d.innerHTML='<div class="jzl"><img src="'+B+'logo_badge.webp" alt=""><b>'+T("عصاير تيتا")+'</b></div><div style="flex:1;position:relative"><h3>'+T("عصاير تيتا")+'</h3><p>'+T("رتّب العصير بالقزايز! 🧃")+'</p></div><span class="jzn">'+T("جديد!")+'</span>';
   g.insertBefore(d,g.firstChild)}
  draw();
 })();
@@ -80,9 +80,9 @@
  +'.cdr i{position:absolute;top:-10px;right:-10px;background:linear-gradient(#ff6b5a,#e0352a);color:#fff;font-style:normal;font-weight:900;font-size:10px;line-height:1;border:1.5px solid var(--navy);border-radius:8px;padding:2px 4px;transform:rotate(8deg)}';
  document.head.appendChild(st);
  function add(){var g=document.querySelector("#home .greet");if(!g||g.querySelector(".cdr"))return;
-  var b=document.createElement("button");b.className="mailb cdr";b.setAttribute("aria-label","بطاقاتي");
+  var b=document.createElement("button");b.className="mailb cdr";b.setAttribute("aria-label",(window.tL||String)("بطاقاتي"));
   var seen=false;try{seen=!!localStorage.getItem("tops_cd_seen")}catch(e){}
-  b.innerHTML='<b>✍️</b>بطاقاتي'+(seen?'':'<i>جديد</i>');
+  b.innerHTML='<b>✍️</b>'+(window.tL||String)("بطاقاتي")+(seen?'':'<i>'+(window.tL||String)("جديد")+'</i>');
   b.onclick=function(){if(typeof soonTap==="function")soonTap("cards")};g.appendChild(b)}
  add();setTimeout(add,1500);
 })();
@@ -103,7 +103,7 @@
  document.head.appendChild(st);
  function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("csBan"))return;
   var d=document.createElement("div");d.id="csBan";d.className="game csb";d.onclick=function(){if(window.soonTap)soonTap("cases")};
-  d.innerHTML='<div class="csl"><img src="'+B+'av_tops.webp" alt=""><b>🔍</b></div><div style="flex:1;position:relative"><h3>قضايا عيلتنا</h3><p>مين أكل الكنافة؟ اكتشف الفاعل! 🕵️</p></div><span class="csn">🧪 تجريبي</span>';
+  d.innerHTML='<div class="csl"><img src="'+B+'av_tops.webp" alt=""><b>🔍</b></div><div style="flex:1;position:relative"><h3>'+(window.tL||String)("قضايا عيلتنا")+'</h3><p>'+(window.tL||String)("مين أكل الكنافة؟ اكتشف الفاعل! 🕵️")+'</p></div><span class="csn">'+(window.tL||String)("🧪 تجريبي")+'</span>';
   var j=document.getElementById("jzBan");if(j&&j.nextSibling)g.insertBefore(d,j.nextSibling);else if(j)g.appendChild(d);else g.insertBefore(d,g.firstChild)}
  draw();setTimeout(draw,1500);
 })();

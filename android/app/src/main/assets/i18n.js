@@ -920,7 +920,14 @@ const I18N={
 "د.م":{"en":"MAD","de":"MAD"},
 "د.ع":{"en":"IQD","de":"IQD"},
 "د.ك":{"en":"KWD","de":"KWD"},
-"ر.ق":{"en":"QAR","de":"QAR"}};
+"ر.ق":{"en":"QAR","de":"QAR"},
+"عصاير تيتا":{"en":"Teta’s Juices","de":"Tetas Säfte"},
+"رتّب العصير بالقزايز! 🧃":{"en":"Sort the juice in the bottles! 🧃","de":"Sortiere den Saft in den Flaschen! 🧃"},
+"قضايا عيلتنا":{"en":"Family Cases","de":"Familienfälle"},
+"مين أكل الكنافة؟ اكتشف الفاعل! 🕵️":{"en":"Who ate the kunafa? Find out! 🕵️","de":"Wer hat die Kunafa gegessen? 🕵️"},
+"🧪 تجريبي":{"en":"🧪 Beta","de":"🧪 Beta"},
+"بطاقاتي":{"en":"My Cards","de":"Karten"},
+"جديد":{"en":"New","de":"Neu"}};
 /* ===== لغات التطبيق: العربي هو الأساس، والترجمات هنا =====
    المفتاح هو النص العربي نفسه؛ بالعربي ترجع tL النص كما هو. {0} {1} = قيم متغيّرة */
 const LANGS=["ar","en","de"];

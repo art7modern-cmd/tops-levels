@@ -6,10 +6,12 @@
    "e": "🧃",
    "t": "عصاير تيتا",
    "d": "رتّب العصير بالقزايز",
+   "en": {"t": "Teta’s Juices", "d": "Sort the juice in the bottles"},
+   "de": {"t": "Tetas Säfte", "d": "Sortiere den Saft in den Flaschen"},
    "c": "#7fdcff,#2a83e6",
    "state": "open",
    "js": "modules/juice.js",
-   "v": 30
+   "v": 31
   },
   {
    "id": "cases",
@@ -79,7 +81,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 18,
+ "patchV": 19,
  "msg": null,
  "hero": []
 }

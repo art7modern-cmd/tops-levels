@@ -497,7 +497,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
     <div class="panel"><div class="spb">
       <div class="load" id="spload"><div class="lb"><i id="spbar"></i></div><span>جارٍ التحميل…</span></div>
       <button class="btn green" id="spgo" onclick="tap();go(players.length?'who':'new')">ابدأ اللعب ◀</button>
-    </div><div class="ver">النسخة 11.0</div></div>
+    </div><div class="ver">النسخة 12.0</div></div>
   </section>
 
   <!-- 2. who plays -->
@@ -848,7 +848,7 @@ const C3=[["🇹🇷",tL("تركيا"),tL("أنقرة"),[tL("إسطنبول"),tL
 const STG=[["🚩",tL("أعلام سهلة"),tL("اعرف البلد من علمه"),12],["🔍",tL("أعلام متشابهة"),tL("انتبه للتفاصيل!"),12],["🏛️",tL("العواصم"),tL("ما عاصمة هذا البلد؟"),14],["🗺️",tL("الخرائط"),tL("اعرف البلد من شكله"),0]];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== بيانات «سؤال وجواب» ===== [موضوع، صعوبة، سؤال، جواب، [خيارات خاطئة]، معلومة] */
-const CATS={din:["🕌",tL("ديني")],sci:["🔬",tL("علوم")],geo:["🌍",tL("جغرافيا")],his:["📜",tL("تاريخ")],spo:["⚽",tL("رياضة")],ani:["🐾",tL("حيوانات")],math:["🧮",tL("رياضيات وألغاز")],gen:["💡",tL("ثقافة عامة")]};
+const CATS={din:[LANG==="ar"?"🕌":"🎎",tL("ديني")],sci:["🔬",tL("علوم")],geo:["🌍",tL("جغرافيا")],his:["📜",tL("تاريخ")],spo:["⚽",tL("رياضة")],ani:["🐾",tL("حيوانات")],math:["🧮",tL("رياضيات وألغاز")],gen:["💡",tL("ثقافة عامة")]};
 const Q2=LD("Q2",[
 ["din",1,"كم عدد أركان الإسلام؟","5",["4","6","3"],"الشهادتان، والصلاة، والزكاة، وصوم رمضان، والحج."],
 ["din",1,"ما أول سورة في القرآن الكريم؟","الفاتحة",["البقرة","الإخلاص","الناس"],"تُسمّى أيضًا «أم الكتاب»."],
@@ -1130,7 +1130,7 @@ function g3Make(s){const p=players[cur],seen=p.seen3||[];let pool=[];
  return pool.map(({k,r,id},n)=>{let ty=types[n];if(ty==="w"&&!fitsW(r[2]))ty="c";const base={id3:id,big:r[1],emo:1,a:r[2],t:r[4]||"",ty,T:TY2[ty]+(r[2].length>14?5:0),q:E3[k][2]};
   if(ty==="c")return{...base,o:shuf([r[2],...r[3]])};
   if(ty==="t"){const yes=Math.random()<.5,shown=yes?r[2]:shuf(r[3])[0];return{...base,q:`${tL("هل الجواب «{0}»؟",shown)}`,a:yes?"صح":"خطأ",o:["صح","خطأ"],why:`${tL("الجواب الصحيح: {0}",r[2])}`}}
-  return{...base,q:E3[k][2].replace(tL("ما "),tL("اكتب اسم ")).replace("؟",""),a:UP(r[2]),tiles:mkTiles(UP(r[2]))}})}
+  return{...base,q:LANG!=="ar"?tL("اكتب الجواب بالحروف"):E3[k][2].replace("ما ","اكتب اسم ").replace("؟",""),a:UP(r[2]),tiles:mkTiles(UP(r[2]))}})}
 /* ===== لعبة 4: ألغاز عيلتنا ===== */
 const CASES=[
  {id:"glasses",par:60,t:tL("جدو ضيّع نظارته"),e:"👓",lv:tL("سهل"),who:"jiddo",bg:"f1_bg.webp",top:"rgb(229,204,173)",bot:"rgb(200,137,86)"},

@@ -189,7 +189,7 @@ body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!im
 [dir=ltr] .xbtn:not(.x),[dir=ltr] .back,[dir=ltr] .playb{scale:-1 1}
 [dir=ltr] .pl .del{left:auto;right:8px}
 [dir=ltr] .bubble:after{right:auto;left:-13px;border-left-color:transparent;border-right-color:var(--navy)}
-[dir=ltr] .game .tag{left:auto;right:10px;top:-9px}
+[dir=ltr] .game .tag{left:auto;right:8px;top:6px;font-size:11px;padding:0 7px}
 [dir=ltr] .game.g4{padding-left:16px;padding-right:178px}
 [dir=ltr] .g4 .grp{left:auto;right:2px}
 [dir=ltr] .hero .grp{left:auto;right:-2px}

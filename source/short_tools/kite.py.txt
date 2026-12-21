@@ -1,0 +1,231 @@
+# Story Short: «الطيارة الورقية» (Gaza camp, flood -> kite -> hope). 9 painted scenes, Ken Burns, rain, dust, subtitles, our logo.
+import sys, math, subprocess, wave
+import numpy as np, cv2
+from PIL import Image, ImageDraw
+import scipy.signal as sg
+sys.path.insert(0, "/home/claude/museum")
+import museum1 as A
+import sfx
+W, H, FPS, SR = 1080, 1920, 30, 44100
+A.W, A.H = W, H
+from museum1 import cl, ss, fio, with_shadow, txt, fancy, npa, sprite, blit, K, WHITE
+P = "/home/claude/kite/"
+TEMPO = 0.93
+LINES = [(0, 5.44), (5.94, 9.68), (10.08, 13.56), (13.89, 17.00), (17.45, 21.36), (21.69, 24.15), (24.58, 28.68), (29.05, 32.95), (33.33, 36.55), (36.84, 39.44)]
+SPLIT = [2.2, 0.85, 1.7, 1.66, 0.65, 0.8, 2.6, 2.6, 0.97, 1.65]   # where the "…" pause is inside each line (orig sec)
+TXT = ["في ليلةٍ ماطرةٍ باردة…|غرقَتِ الخيام، وغرقَ معها كلُّ شيء.", "وفي الصباح…|جلسَ يوسفُ وحيداً بينَ الوحلِ والماء.",
+       "كانتِ السماءُ رماديّة…|ولم يعُدْ أحدٌ يضحك.", "فجمعَ أكياساً ممزّقة…|وعيدانَيْنِ صغيرين.", "وفي الليل…|صنعَ بيديهِ الصغيرتين طائرةً ورقيّة.",
+       "وفي الصباح…|ركضَ بها بينَ الخيام.", "فارتفعَتْ… وخرجَ الأطفالُ من خيامِهم|ينظرونَ إلى السماء.", "ولأوّلِ مرّةٍ منذُ زمنٍ طويل…|ضحكَ الجميع.",
+       "وفي اليومِ التالي…|امتلأتِ السماءُ بالطائرات.", "قد يُهدَمُ كلُّ شيء…|إلّا الأمل."]
+GAP = [0.9] * 8 + [1.4]
+S = [0.7]                                         # line start times in the video
+for i in range(9): S.append(S[-1] + (LINES[i][1] - LINES[i][0]) / TEMPO + GAP[i])
+E = [S[i] + (LINES[i][1] - LINES[i][0]) / TEMPO for i in range(10)]
+F0 = E[9] + 1.9; END = F0 + 6.0
+SC = [S[i] - 0.5 if i else 0 for i in range(10)]   # scene starts (crossfade 0.5 s)
+
+# ---------------- images ----------------
+def prep(n):
+    im = cv2.cvtColor(cv2.imread(P + f"in/s{n}.jpg"), cv2.COLOR_BGR2RGB)
+    k = 2240 / im.shape[0] if n != 9 else 2000 / im.shape[0]
+    im = cv2.resize(im, (int(im.shape[1] * k), int(im.shape[0] * k)), interpolation=cv2.INTER_CUBIC)
+    bl = cv2.GaussianBlur(im, (0, 0), 1.6); return cv2.addWeighted(im, 1.5, bl, -0.5, 0)
+IMG = {n: prep(n) for n in range(1, 10)}
+def cam(im, z, cx, cy):
+    """z: zoom vs. 'cover' fit, cx/cy: normalized centre"""
+    h, w = im.shape[:2]; k = max(W / w, H / h) * z
+    vw, vh = W / k, H / k; cx = min(max(cx * w, vw / 2), w - vw / 2); cy = min(max(cy * h, vh / 2), h - vh / 2)
+    M = np.float32([[k, 0, -(cx - vw / 2) * k], [0, k, -(cy - vh / 2) * k]])
+    return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+def lerp(a, b, u): return a + (b - a) * u
+MOVES = {  # scene: (z0, z1, cx0, cx1, cy0, cy1)
+    1: (1.03, 1.14, 0.50, 0.47, 0.55, 0.66), 2: (1.04, 1.16, 0.50, 0.40, 0.40, 0.68), 3: (1.02, 1.11, 0.5, 0.5, 0.45, 0.38),
+    4: (1.14, 1.03, 0.47, 0.5, 0.55, 0.55), 5: (1.03, 1.13, 0.5, 0.48, 0.58, 0.62), 6: (1.16, 1.16, 0.40, 0.58, 0.50, 0.46),
+    7: (1.13, 1.13, 0.5, 0.5, 0.62, 0.36), 8: (1.04, 1.13, 0.5, 0.48, 0.48, 0.42)}
+def scene_img(i, t):
+    """i: line index 0..9"""
+    n = min(i + 1, 9); a = SC[i]; b = SC[i + 1] + 0.5 if i < 9 else END
+    if n == 9:   # wide sunset, pans across both last lines
+        a = SC[8]; u = ss((t - a) / (END - a))
+        return cam(IMG[9], lerp(1.0, 1.1, u), lerp(0.27, 0.5, ss((t - a) / (E[8] + 1.0 - a))), lerp(0.5, 0.42, u))
+    z0, z1, x0, x1, y0, y1 = MOVES[n]; u = ss((t - a) / (b - a)) if n != 6 else (t - a) / (b - a)
+    fr = cam(IMG[n], lerp(z0, z1, u), lerp(x0, x1, u), lerp(y0, y1, u) + (0.004 * abs(math.sin(t * 9)) if n == 6 else 0))
+    return fr
+
+# ---------------- overlays ----------------
+rng = np.random.default_rng(3)
+def rain_layer(n, l0, l1, th, seed):
+    r = np.random.default_rng(seed); im = np.zeros((H * 2, W, 3), np.uint8)
+    for _ in range(n):
+        x, y = r.integers(-200, W), r.integers(0, H * 2); l = r.integers(l0, l1); c = int(r.integers(120, 230))
+        cv2.line(im, (int(x), int(y)), (int(x + l * 0.18), int(y + l)), (c, c, min(255, c + 20)), th, cv2.LINE_AA)
+    return im
+RAIN = [rain_layer(900, 40, 90, 2, 1), rain_layer(260, 110, 200, 3, 2)]
+def rain(fr, t, a=1.0):
+    for j, (L, sp) in enumerate(zip(RAIN, (2300, 3400))):
+        o = int(t * sp) % H; sl = L[H - o:2 * H - o]
+        fr[:] = cv2.addWeighted(fr, 1, sl, 0.33 * a if j == 0 else 0.42 * a, 0)
+def flash(fr, t, t0, s=0.55):
+    k = 0
+    for d, g in ((0, 1), (0.16, 0.6)):
+        u = t - t0 - d
+        if 0 <= u < 0.5: k = max(k, g * math.exp(-u * 9))
+    if k > 0.01: fr[:] = cv2.addWeighted(fr, 1, np.full_like(fr, (200, 215, 255)), s * k, 0)
+DUST = rng.random((70, 4))
+def dust(fr, t, a=1.0, col=(255, 220, 150)):
+    ov = np.zeros_like(fr)
+    for j, (x, y, s, ph) in enumerate(DUST):
+        xx = (x * W + 25 * math.sin(t * 0.6 + ph * 6)) % W; yy = (y * H - t * (20 + 40 * s)) % H
+        r = 2 + int(5 * s); b = 0.4 + 0.6 * abs(math.sin(t * 1.3 + ph * 9))
+        cv2.circle(ov, (int(xx), int(yy)), r, tuple(int(c * b) for c in col), -1, cv2.LINE_AA)
+    ov = cv2.GaussianBlur(ov, (0, 0), 1.5); fr[:] = cv2.add(fr, (ov * (0.7 * a)).astype(np.uint8))
+def glow(cx, cy, R, col):
+    yy, xx = np.mgrid[0:H:4, 0:W:4]; d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / R
+    g = np.clip(1 - d, 0, 1) ** 2; g = cv2.resize(g.astype(np.float32), (W, H))
+    return (g[..., None] * np.array(col, np.float32)).astype(np.uint8)
+LAMP = glow(330, 1450, 700, (255, 170, 70))
+GRAD = np.ones((H, W, 3), np.float32); yy = np.arange(H)[:, None]
+GRAD[:] = (1 - 0.62 * np.clip((yy - 1250) / 520, 0, 1) ** 1.3)[..., None]
+GRAD = (GRAD * 255).astype(np.uint8)
+VIG = glow(W / 2, H / 2, 1250, (255, 255, 255)); VIG = cv2.add((VIG * 0.45).astype(np.uint8), np.full_like(VIG, 140))
+
+def key_kite():
+    im = cv2.imread(P + "in/s10.jpg"); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)
+    g = (np.abs(hsv[..., 0] - 60) < 22) & (hsv[..., 1] > 90) & (hsv[..., 2] > 70)
+    a = np.where(g, 0, 255).astype(np.uint8); a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 1.0)
+    rgb = cv2.cvtColor(im, cv2.COLOR_BGR2RGB).astype(np.int16)
+    rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) + 10)       # despill
+    out = np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), a]); ys, xs = np.where(a > 20)
+    return Image.fromarray(out[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+_k = key_kite(); KITE = npa(with_shadow(_k.resize((520, int(520 * _k.height / _k.width)), Image.LANCZOS), 10, 14, 0.35, 22))
+def _lg(f, w):
+    im = Image.open(P + f).convert("RGBA"); im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox())
+    return npa(with_shadow(im.resize((w, int(im.height * w / im.width)), Image.LANCZOS), 5, 7, 0.45, 14))
+LOGO = _lg("in/logo_white.png", 230); BIGLOGO = _lg("in/logo_col.png", 560)
+DARK = (28, 20, 16, 255)
+def _fam():
+    im = cv2.cvtColor(cv2.imread(P + "in/s11.jpg"), cv2.COLOR_BGR2RGB)
+    bg = cam(im, 1.0, 0.62, 0.5); bg = cv2.GaussianBlur(cv2.resize(bg, (W // 4, H // 4)), (0, 0), 6); bg = cv2.resize(bg, (W, H))
+    bg = (bg * 0.62).astype(np.uint8); im = im[:, 470:]
+    fg = Image.fromarray(cv2.resize(im, (W - 40, int(im.shape[0] * (W - 40) / im.shape[1])), interpolation=cv2.INTER_CUBIC)).convert("RGBA")
+    m = Image.new("L", fg.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, fg.width - 1, fg.height - 1), 34, fill=255); fg.putalpha(m)
+    return bg, npa(with_shadow(fg, 0, 12, 0.5, 30))
+FBG, FFG = _fam()
+HEART = None
+def sub_pill():
+    S2 = 2; w, h = 480, 150; im = Image.new("RGBA", (w * S2, h * S2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w * S2 - 1, h * S2 - 1), radius=h * S2 // 2, fill=(230, 30, 40, 255)); im = im.resize((w, h), Image.LANCZOS)
+    t = txt("اشترك", 86, WHITE, stroke=0, shadow=False); im.alpha_composite(t, (w - t.width - 46, (h - t.height) // 2 + 2))
+    b = Image.open(K + "short23/cut/ic_bell.png").convert("RGBA"); b = b.resize((int(b.width * 110 / b.height), 110), Image.LANCZOS); im.alpha_composite(b, (34, 20))
+    return with_shadow(im, 6, 8, 0.4, 18)
+SUB = sprite("subp", sub_pill())
+def row(i, j):
+    s = TXT[i].split("|")[j]
+    def mk():
+        im = fancy(s, 150) if (i == 9 and j == 1) else txt(s, 92 if i == 9 else 76, WHITE, sfill=DARK)
+        return im.resize((1020, int(im.height * 1020 / im.width)), Image.LANCZOS) if im.width > 1020 else im
+    return sprite(("r", i, j), mk)
+def subtitle(fr, t):
+    for i in range(10):
+        a, b = S[i] - 0.1, (S[i + 1] - 0.35 if i < 9 else END)
+        if not (a <= t < b): continue
+        t2 = S[i] + SPLIT[i] / TEMPO - 0.1
+        if i < 9:
+            al = fio(t, a, b, 0.25)
+            blit(fr, row(i, 0), W / 2, 1580 + 14 * (1 - ss((t - a) / 0.4)), 1, al)
+            if t >= t2: blit(fr, row(i, 1), W / 2, 1690 + 14 * (1 - ss((t - t2) / 0.4)), 1, al * cl((t - t2) / 0.25))
+        else:
+            al = cl((t - a) / 0.4) * (1 - cl((t - (E[9] + 1.6)) / 0.5))
+            blit(fr, row(9, 0), W / 2, 760 + 14 * (1 - ss((t - a) / 0.4)), 1, al)
+            if t >= t2: u = cl((t - t2) / 0.45); blit(fr, row(9, 1), W / 2, 920, 0.6 + 0.4 * (1 - (1 - u) ** 3) + 0.02 * math.sin(t * 3), al * cl((t - t2) / 0.2))
+
+def frame(t):
+    i = max(j for j in range(10) if SC[j] <= t)
+    fr = scene_img(i, t)
+    if i > 0 and i != 9 and t < SC[i] + 0.5:
+        fr = cv2.addWeighted(scene_img(i - 1, t), 1 - ss((t - SC[i]) / 0.5), fr, ss((t - SC[i]) / 0.5), 0)
+    n = min(i + 1, 9)
+    # scene effects
+    if n == 1 or (n == 2 and t < SC[1] + 0.5):
+        rain(fr, t, 1 if n == 1 else 1 - ss((t - SC[1]) / 0.5)); flash(fr, t, 0.25); flash(fr, t, 3.4, 0.4)
+    if n == 2: rain(fr, t, 0.25 * (1 - cl((t - SC[1] - 0.5) / 2.5)))
+    if n == 5:
+        f = 0.55 + 0.12 * math.sin(t * 17) + 0.08 * math.sin(t * 29 + 1)
+        fr[:] = cv2.addWeighted(fr, 1, LAMP, 0.32 * f * cl((t - SC[4]) / 0.5), 0)
+    if n in (6, 7): dust(fr, t, 0.55 * cl((t - SC[n - 1]) / 0.5))
+    if n in (8, 9): dust(fr, t, 0.8 * cl((t - SC[n - 1]) / 0.5))
+    if t < 0.6: fr[:] = (fr * ss(t / 0.6)).astype(np.uint8) if t > 0.02 else fr * 0
+    fr[:] = cv2.multiply(fr, VIG, scale=1 / 255)
+    if t < S[9] - 0.3: fr[:] = cv2.multiply(fr, GRAD, scale=1 / 255)
+    if t >= S[9] - 0.5: fr[:] = cv2.addWeighted(fr, 1 - 0.3 * cl((t - S[9] + 0.5) / 0.8), np.zeros_like(fr), 0, 0)
+    # kite rises on the last line
+    if t >= S[9] - 0.3:
+        u = cl((t - S[9] + 0.3) / 3.6); x = W / 2 - 120 + 330 * u + 50 * math.sin(t * 0.9); y = 1950 - 1560 * (1 - (1 - u) ** 2)
+        blit(fr, KITE, x, y, 0.75 - 0.15 * u, cl((t - S[9] + 0.3) / 0.4) * (1 - cl((t - F0) / 0.6)), rot=8 * math.sin(t * 1.7))
+    subtitle(fr, t)
+    if t >= F0:
+        u = cl((t - F0) / 0.7); k = (t - F0) / (END - F0); f2 = FBG.copy()
+        blit(f2, FFG, W / 2, 1010, 1.0 + 0.035 * k, 1)
+        dust(f2, t, 0.6)
+        if t >= F0 + 0.7: v_ = cl((t - F0 - 0.7) / 0.45); blit(f2, sprite("heart", lambda: fancy("قلوبُنا معكم", 150)), W / 2, 520, 0.6 + 0.4 * (1 - (1 - v_) ** 3) + 0.015 * math.sin(t * 3), v_)
+        if t >= F0 + 1.6: v_ = cl((t - F0 - 1.6) / 0.45); blit(f2, BIGLOGO, W / 2, 1560, (0.6 + 0.4 * (1 - (1 - v_) ** 3)) * 0.85, v_)
+        fr = cv2.addWeighted(fr, 1 - ss(u), f2, ss(u), 0)
+    # our logo in the corner
+    if t < F0 + 0.7: blit(fr, LOGO, W - 150, 115, 1, 0.92 * cl((t - 0.3) / 0.5) * (1 - cl((t - F0) / 0.6)))
+    if t >= END - 0.35: fr[:] = (fr * (1 - cl((t - END + 0.35) / 0.35))).astype(np.uint8)
+    return fr
+
+# ---------------- audio ----------------
+def noise(n, seed): return np.random.default_rng(seed).standard_normal(n)
+def env_seg(n, a, b, att=0.5, rel=0.8):
+    e = np.zeros(n); i0, i1 = int(a * SR), int(b * SR); i1 = min(i1, n)
+    e[i0:i1] = 1; ka = np.convolve(e, np.ones(int(att * SR)) / int(att * SR), "same"); return np.clip(ka, 0, 1)
+def build_audio():
+    N = int(END * SR)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", P + "in/voice.mp3", "-af", f"atempo={TEMPO}", "-ar", str(SR), "-ac", "1", "-f", "s16le", P + "v.raw"], check=True)
+    vo = np.fromfile(P + "v.raw", np.int16).astype(np.float32) / 32768; voice = np.zeros(N)
+    for i, (a, b) in enumerate(LINES):
+        a2, b2 = max(0, a / TEMPO - 0.08), b / TEMPO + 0.12; seg = vo[int(a2 * SR):int(b2 * SR)]
+        j = int((S[i] - 0.08) * SR); voice[j:j + len(seg)] += seg[:N - j]
+    # rain + thunder + wind
+    bl, al = sg.butter(2, 4000 / (SR / 2)); rn = sg.lfilter(bl, al, noise(N, 1)) * 0.10
+    rain_env = env_seg(N, 0, SC[1] + 0.6, 0.4) + 0.35 * env_seg(N, SC[1] + 0.6, SC[1] + 3.5, 1.5)
+    bw, aw = sg.butter(2, [200 / (SR / 2), 900 / (SR / 2)], "band"); wind = sg.lfilter(bw, aw, noise(N, 2))
+    tt = np.arange(N) / SR; wind *= (0.5 + 0.5 * np.sin(tt * 0.7) * np.sin(tt * 0.31 + 1)) * 0.22
+    wind_env = env_seg(N, SC[1], SC[4], 1.5) + 0.6 * env_seg(N, SC[5], SC[7], 1.0)
+    amb = rn * rain_env + wind * wind_env
+    # soft sad pad (Am F C G) -> brighter after the kite flies
+    mus = np.zeros(N); CH = [[220, 261.6, 329.6], [174.6, 220, 261.6], [130.8, 196, 261.6], [196, 246.9, 293.7]]
+    bar = 4.0
+    for k in range(int(END / bar) + 1):
+        ch = CH[k % 4]; i0 = int(k * bar * SR); n = int(bar * 1.4 * SR); x = np.arange(n) / SR
+        e = np.minimum(1, x / 1.2) * np.exp(-np.maximum(0, x - bar) * 2.2)
+        sig = sum(np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 2.003 * x) + 0.5 * np.sin(2 * np.pi * f * 0.5 * x) for f in ch) / 3
+        mus[i0:i0 + n] += (sig * e)[:N - i0] if i0 < N else 0
+        # piano-ish notes
+        bright = k * bar > S[5]
+        for m, f in enumerate([ch[2] * 2, ch[1] * 2, ch[0] * 2, ch[1] * 2] if bright else [ch[2] * 2, ch[0] * 2]):
+            j0 = i0 + int(m * (bar / (4 if bright else 2)) * SR); nn = int(2.5 * SR); xx = np.arange(nn) / SR
+            p = (np.sin(2 * np.pi * f * xx) + 0.3 * np.sin(4 * np.pi * f * xx)) * np.exp(-xx * 2.4) * np.minimum(1, xx * 200)
+            if j0 < N: mus[j0:j0 + nn] += 0.5 * p[:N - j0]
+    mus *= 0.11 * (0.55 + 0.45 * np.clip((tt - S[5]) / 3, 0, 1)) * np.clip(tt / 1.5, 0, 1) * np.clip((END - tt) / 1.0, 0, 1)
+    ev = [(0.25, "rumble", .9), (3.4, "rumble", .7), (S[5] + 0.2, "whooshS", .6), (S[6], "whoosh", .6), (S[8], "rise", .5),
+          (S[9] + SPLIT[9] / TEMPO, "ding", .5), (F0, "whooshS", .5), (F0 + 0.7, "ding", .45), (F0 + 1.6, "popS", .5)]
+    fx = sfx.build(ev, END, P + "sfx.wav")
+    out = voice * 1.0 + amb + mus + fx[:N] * 0.7
+    out = out / max(1, np.abs(out).max() / 0.97)
+    with wave.open(P + "mix.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        for a in sys.argv[1:]:
+            t = float(a); cv2.imwrite(f"/tmp/kt_{a}.jpg", cv2.cvtColor(frame(t), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        sys.exit()
+    build_audio()
+    import os; os.makedirs(P + "out", exist_ok=True); o = P + "out/Story_Kite.mp4"
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", P + "mix.wav",
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", o], stdin=subprocess.PIPE)
+    import time; t0 = time.time()
+    for k in range(int(END * FPS)): p.stdin.write(frame(k / FPS).tobytes())
+    p.stdin.close(); p.wait(); print("Done", o, round(time.time() - t0, 1), round(END, 2))

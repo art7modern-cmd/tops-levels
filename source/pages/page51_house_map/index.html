@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة البيت الجديدة (للتطبيق والريلز)</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#eef3ff;color:#14234a}
+  main{max-width:660px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:22px;margin:0 0 8px}
+  p,li{font-size:16px;line-height:1.75}
+  p{margin:0 0 14px}
+  h2{font-size:17px;margin:0 0 10px;color:#3478e6}
+  .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(20,35,74,.1);margin-bottom:16px}
+  pre{white-space:pre-wrap;font-family:inherit;font-size:16px;line-height:1.75;margin:0}
+  pre.en{direction:ltr;text-align:left}
+  pre.ar{direction:rtl;text-align:right;font-size:19px;line-height:1.95}
+  button{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:700;background:#3478e6;color:#fff;cursor:pointer}
+  button.ok{background:#26a65b}
+  ul{margin:0;padding-inline-start:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>خريطة البيت الجديدة 🏠</h1>
+<div class="card"><h2>كيف</h2><ul><li>جمعت كل يلي نجح ببيوتك: البيت من فوق بخطوط كحلية، و<b>الحديقة مع ملعب الكورة</b> ⚽، والطين، والسياج.</li><li>ولّدها <b>مربعة 1:1</b>. ما في داعي يكون ترتيب الغرف محدد، أنا بقيس الغرف من الصورة وبركّب اللعبة عليها.</li><li>المهم: <b>كل غرفة واضحة ونصها فاضي</b>.</li></ul></div>
+<div class="card"><h3>🏠 1. خريطة البيت (للتطبيق والريل)</h3><pre class="en">Top-down cutaway view of a cozy Arab family house with its garden, seen from above at a slight angle with the roof removed, like a colourful game map. Square image 1:1. Inside the house, 5 clearly separated rooms with thick dark-navy walls and open doorways: a kitchen with tiled floor and a round wooden table with chairs, a bathroom with bathtub, sink and toilet on blue tiles, a living room (salon) with a big red sofa, a TV and a small decorative vase on a low table, a kids&#x27; room with two small beds, toys and a football, and a parents&#x27; bedroom with a big double bed and a wardrobe. A front door opens to the garden. Outside: a green garden with a small football pitch with two little goals and white lines, a muddy puddle, trees, flower beds, bushes and a wooden fence around everything. Keep the CENTRE of every room and of the pitch as clear empty floor (furniture along the walls only), so game pieces can stand there. Each room is big and easy to read.
+
+Style: funny professional 2D cartoon like a comedy animated sitcom, bold dark-navy outlines, bright warm cheerful colours, wooden floors, flat soft shading, cute detailed furniture, playful little details, clean readable shapes. No people, no animals, no text, no letters, no numbers, no labels, no watermark.</pre><button>📋 انسخ</button></div>
+<div class="card"><h3>🏺 2. نفس البيت والمزهرية مكسورة (للريل) — ولّدها بعد الأولى وحطها مرجع</h3><pre class="en">Same house and garden, exactly the same layout and style, but the small vase in the living room is lying broken on the floor next to the low table, with a few pieces scattered and a little water spill (funny cartoon, no people).
+
+Style: funny professional 2D cartoon like a comedy animated sitcom, bold dark-navy outlines, bright warm cheerful colours, wooden floors, flat soft shading, cute detailed furniture, playful little details, clean readable shapes. No people, no animals, no text, no letters, no numbers, no labels, no watermark.</pre><button>📋 انسخ</button></div>
+</main>
+
+<script>
+document.querySelectorAll('button').forEach(b=>{const l=b.textContent;b.onclick=async()=>{const s=b.parentElement.querySelector('pre').innerText;
+try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+b.textContent='✓ انتسخ';b.classList.add('ok');setTimeout(()=>{b.textContent=l;b.classList.remove('ok')},1600)}});
+</script>
+</body>
+</html>

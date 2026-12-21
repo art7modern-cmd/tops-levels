@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>رحلة أبو سامي — تجربة</title>
+<style>
+@font-face{font-family:Baloo;src:url(baloo.ttf)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#1b1430;font-family:Baloo,system-ui,sans-serif;color:#fff;overflow:hidden}
+#app{position:relative;max-width:460px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:#5a8fd0}
+#hud{padding:10px 12px 0;display:flex;align-items:center;gap:8px}
+.pill{background:#2a2238;border:3px solid #120e1c;border-radius:12px;padding:3px 8px;display:flex;align-items:center;gap:5px;box-shadow:0 3px 0 #0008}
+#hearts{color:#ff4d4d;font-size:17px;letter-spacing:1px}
+.bar{flex:1;height:22px;position:relative;padding:3px 6px 3px 28px}
+.bar i{display:block;height:100%;border-radius:8px;transition:width .6s}
+.bar b{position:absolute;right:7px;top:0;font-size:15px}
+#water i{background:linear-gradient(#5fd0ff,#2a8fe0)} #food i{background:linear-gradient(#ffc65a,#f08c1c)}
+#row2{display:flex;justify-content:center;gap:10px;margin-top:8px}
+#money{font-size:18px} #clock{font-size:18px;padding:3px 14px}
+#place{align-self:center;margin-top:8px;font-size:17px;padding:2px 14px;background:#141018}
+#msg{margin:8px 18px 0;min-height:66px;background:#2c2734;border:3px solid #120e1c;border-radius:6px 14px 8px 12px;padding:8px 12px;font-size:18px;line-height:1.5;text-align:center;box-shadow:0 4px 0 #0008;transform:rotate(-.6deg)}
+#cv{width:100%;height:auto;image-rendering:pixelated;display:block;margin-top:auto}
+#ground{background:linear-gradient(#7a5233,#5e3d24);flex:0 0 auto;padding:14px 18px 12px;border-top:4px solid #3c2615}
+.btn{width:100%;border:4px solid #120e1c;border-radius:30px 16px 30px 16px;font:inherit;font-size:22px;color:#fff;padding:9px 0;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 5px 0 #0009,inset 0 3px 0 #fff3;cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0009}
+.btn .ar{position:absolute;font-size:24px;opacity:.9}
+#bA{background:linear-gradient(#2f8b8a,#1f6a6b)} #bA .ar{left:18px}
+#bB{background:linear-gradient(#c24a2a,#952f17);margin-top:12px} #bB .ar{right:18px}
+.btn:disabled{filter:grayscale(.6) brightness(.8)}
+#inv{margin-top:14px;display:flex;align-items:center;background:#20453f;border:4px solid #120e1c;border-radius:14px;padding:4px 6px;gap:4px;box-shadow:0 4px 0 #0008}
+.slot{flex:1;text-align:center;font-size:12px;line-height:1.2;padding:3px 0;border-radius:8px;background:#ffffff10}
+.slot span{display:block;font-size:20px}
+#bag{width:58px;height:58px;border-radius:50%;background:radial-gradient(#3e6b4d,#1d3a2b);border:4px solid #b98b3e;display:grid;place-items:center;font-size:28px;margin:-12px 4px}
+#toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#000c;border:3px solid #ffd34d;border-radius:14px;padding:8px 16px;font-size:22px;transition:.25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#over{position:absolute;inset:0;background:#0b0912e6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px;z-index:5}
+#over.on{display:flex}
+#over h1{margin:0;font-size:40px;color:#ffd34d}
+#over p{margin:0;font-size:19px;opacity:.9}
+#over .btn{max-width:280px}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="hud">
+  <div class="pill" id="hearts">❤❤❤❤❤</div>
+  <div class="pill bar" id="water"><b>💧</b><i style="width:80%"></i></div>
+  <div class="pill bar" id="food"><b>🍞</b><i style="width:70%"></i></div>
+ </div>
+ <div id="row2"><div class="pill" id="money">💵 <span>50</span></div><div class="pill" id="clock">اليوم 1 · 7:00</div></div>
+ <div class="pill" id="place">الطريق</div>
+ <div id="msg">…</div>
+ <canvas id="cv" width="144" height="128"></canvas>
+ <div id="ground">
+  <button class="btn" id="bA"><span class="ar">▶▶</span><span class="t">ابدأ</span></button>
+  <button class="btn" id="bB"><span class="ar">◀◀</span><span class="t">—</span></button>
+  <div id="inv">
+   <div class="slot" id="sFood"><span>🥫</span>طعام ×<b>1</b></div>
+   <div class="slot" id="sWater"><span>🧴</span>ماء ×<b>1</b></div>
+   <div id="bag">🎒</div>
+   <div class="slot" id="sBand"><span>🩹</span>ضمادة ×<b>1</b></div>
+   <div class="slot" id="sMed"><span>💊</span>أدوية ×<b>0</b></div>
+  </div>
+ </div>
+ <div id="toast"></div>
+ <div id="over"><h1 id="oT"></h1><p id="oP"></p><button class="btn" id="oB" style="background:linear-gradient(#2f8b8a,#1f6a6b)">العب من جديد</button></div>
+</div>
+<script>
+/* ---------- pixel art (code-drawn placeholders, to be replaced by real art) ---------- */
+const cv=document.getElementById('cv'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+const W=144,H=128,GY=106;
+const PAL={'.':null,'k':'#1b1424','s':'#e3ad86','S':'#c98d66','h':'#22191c','m':'#1a1213','w':'#f4f1e8','W':'#cfc8b8','v':'#27396b','V':'#1c2a52','p':'#3a3340','P':'#2a2430','b':'#6b4426','g':'#5d6b3a','G':'#46532a','r':'#c4302b','e':'#ffffff'};
+const SAMI=[ // Abu Sami: chubby, black hair & moustache, white shirt, open navy vest, backpack
+"......kkkkk.....",
+".....khhhhhk....",
+"....khhhhhhhk...",
+"....khsssssk....",
+"...gksseskesk...",
+"..gGksssssssk...",
+"..gGkmmmmmmsk...",
+"..gGkksmmmskk...",
+"..gGGkkssskk....",
+"..gGkvwwwwvk....",
+".kgGkvwwwwwvk...",
+".kgGvvwwwwwvvk..",
+".kgGvvwwwwwvvsk.",
+".kgGvvwwwwwvvsk.",
+".kgGvvwwwwwvvk..",
+"..kkvvWWWWWvvk..",
+"...kvvWWWWWvk...",
+"....kppppppk....",
+"....kpppPppk....",
+"....kppkkppk....",
+"....kppk.kppk...",
+"....kppk..kpk...",
+"...kbbbk..kbbk..",
+"...kkkk...kkkk.."];
+const SAMI2=SAMI.slice(0,19).concat(["....kpppppk.....","....kppkppk.....","...kppk.kppk....","...kbbk.kbbbk...","...kkkk..kkkk..."]);
+function spr(rows,x,y,flip){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const col=PAL[r[flip?r.length-1-i:i]];if(col){c.fillStyle=col;c.fillRect(x+i,y+j,1,1)}}})}
+function R(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+let scroll=0,walking=0,tick=0,obj=null,storm=0;
+const far=[],mid=[];(()=>{let x=0;while(x<600){far.push({x,w:14+Math.random()*22,h:18+Math.random()*30});x+=18+Math.random()*16}x=0;while(x<600){mid.push({x,w:20+Math.random()*26,h:14+Math.random()*26,br:Math.random()<.6});x+=30+Math.random()*30}})();
+const clouds=[[20,14,26],[90,22,34],[150,10,22]];
+function drawBg(){
+ const sky=['#5a8fd0','#6ea0da','#84b2e2','#9cc5ea'];sky.forEach((s,i)=>R(0,i*12,W,12,s));R(0,48,W,GY-48,'#b6d6ee');
+ clouds.forEach(cl=>{const x=((cl[0]-scroll*.1)%(W+40)+W+40)%(W+40)-30;R(x,cl[1],cl[2],5,'#fff');R(x+4,cl[1]-3,cl[2]-10,4,'#fff');R(x+2,cl[1]+5,cl[2]-4,2,'#dbe9f4')});
+ far.forEach(b=>{const x=((b.x-scroll*.25)%600+600)%600-20;if(x<W){R(x,GY-b.h-6,b.w,b.h+6,'#7f93ad');for(let k=3;k<b.h-4;k+=7)for(let q=3;q<b.w-3;q+=6)R(x+q,GY-b.h-6+k,2,3,'#6b7f99')}});
+ mid.forEach(b=>{const x=((b.x-scroll*.55)%600+600)%600-30;if(x<W){R(x,GY-b.h,b.w,b.h,'#a58a6a');R(x,GY-b.h,b.w,2,'#8a6f52');if(b.br){R(x+b.w-6,GY-b.h,6,5,'#b6d6ee');R(x+b.w-3,GY-b.h+5,3,3,'#b6d6ee')}for(let k=4;k<b.h-3;k+=8)for(let q=3;q<b.w-4;q+=8)R(x+q,GY-b.h+k,3,4,'#5b4636')}});
+ R(0,GY,W,H-GY,'#8b6a45');R(0,GY,W,2,'#a8845a');R(0,GY+10,W,3,'#6f5236');
+ for(let i=0;i<14;i++){const x=((i*29-scroll)%(W+20)+W+20)%(W+20)-10;R(x,GY+5,7,1,'#e8d9a8')}
+ for(let i=0;i<9;i++){const x=((i*41+7-scroll*1.0)%(W+30)+W+30)%(W+30)-15;R(x,GY+16+(i%3)*4,3,2,'#5e4630');R(x+3,GY+17+(i%3)*4,2,1,'#5e4630')}
+}
+const OBJ={
+ car(x){R(x,GY-15,44,11,'#6e5a44');R(x+8,GY-24,24,10,'#6e5a44');R(x+10,GY-22,9,7,'#2e3a44');R(x+21,GY-22,9,7,'#2e3a44');R(x+2,GY-12,8,2,'#4a3c2e');R(x+30,GY-13,2,6,'#3a2e22');R(x+20,GY-21,1,6,'#b04a2a');R(x+6,GY-6,9,7,'#1b1424');R(x+29,GY-6,9,7,'#1b1424');R(x+9,GY-3,3,3,'#555');R(x+32,GY-3,3,3,'#555');R(x+40,GY-14,4,3,'#d9c36a')},
+ gate(x){for(let i=0;i<4;i++){R(x+i*7,GY-8,7,8,i%2?'#c9b48a':'#b39a70')}R(x+30,GY-26,3,26,'#444');R(x+33,GY-20,50,3,'#e8e8e8');for(let i=0;i<5;i++)R(x+36+i*10,GY-20,5,3,'#d03a2a');R(x-14,GY-28,14,28,'#5a4a3a');R(x-12,GY-24,10,7,'#9cc5ea');R(x-15,GY-30,16,3,'#3a2e22')},
+ dog(x){const j=Math.floor(tick/8)%2;R(x,GY-9,14,6,'#b98a56');R(x+12,GY-13,6,6,'#b98a56');R(x+16,GY-11,3,2,'#1b1424');R(x+13,GY-14,2,2,'#8a6236');R(x-2,GY-11+j,3,2,'#b98a56');R(x+1,GY-3,2,3,'#8a6236');R(x+10,GY-3,2,3,'#8a6236');R(x+15,GY-12,1,1,'#000')},
+ well(x){R(x,GY-12,24,12,'#8a8a8a');for(let i=0;i<4;i++)R(x+1+i*6,GY-12+(i%2)*6,5,5,'#a5a5a5');R(x+2,GY-28,2,16,'#6b4426');R(x+20,GY-28,2,16,'#6b4426');R(x,GY-30,24,3,'#8a5a2b');R(x+11,GY-27,1,8,'#ccc');R(x+9,GY-19,5,4,'#6b4426')},
+ tent(x){R(x,GY-26,40,2,'#c43c2c');for(let i=0;i<5;i++)R(x+i*8,GY-24,8,4,i%2?'#f2e6c8':'#c43c2c');R(x+2,GY-20,2,20,'#6b4426');R(x+36,GY-20,2,20,'#6b4426');R(x+4,GY-10,32,10,'#8a5a2b');for(let i=0;i<6;i++)R(x+6+i*5,GY-13,4,3,['#e8a33a','#7a3d1d','#4f7a2c'][i%3]);R(x+22,GY-22,8,12,'#6b5a8a');R(x+23,GY-27,6,5,'#e3ad86')},
+ phone(x){R(x,GY-40,12,20,'#1b1424');R(x+1,GY-38,10,15,'#7fd3ff');R(x+3,GY-35,6,2,'#fff');R(x+3,GY-31,4,2,'#fff')},
+ house(x){R(x,GY-30,40,30,'#e8d2a8');R(x-3,GY-34,46,5,'#b0442a');R(x+6,GY-22,9,9,'#ffd34d');R(x+25,GY-18,8,18,'#6b4426');R(x+28,GY-10,1,1,'#ffd34d');R(x+40,GY-10,8,10,'#4f7a2c')}
+};
+function draw(){
+ tick++;if(walking>0){scroll+=1.2;walking--}
+ drawBg();
+ if(obj&&OBJ[obj.k]){const ox=obj.x+(walking>0?(walking*1.2):0);OBJ[obj.k](Math.round(ox))}
+ const fr=walking>0&&Math.floor(tick/7)%2?SAMI2:SAMI;const bob=walking>0&&Math.floor(tick/7)%2?1:0;
+ spr(fr,22,GY-24+bob,false);
+ if(storm>0){storm--;c.fillStyle='rgba(214,170,110,'+Math.min(.55,storm/120)+')';c.fillRect(0,0,W,H);for(let i=0;i<40;i++)R((i*37+tick*3)%W,(i*23+tick)%H,4,1,'#f3d9a8')}
+ requestAnimationFrame(draw)}
+draw();
+/* ---------- game ---------- */
+const $=id=>document.getElementById(id);
+let S;
+function reset(){S={hp:5,water:80,food:70,money:50,day:1,min:7*60,inv:{food:1,wb:1,band:1,med:0},i:0,dog:false};obj=null;scroll=0;render();setMsg("أبو سامي تعطّلت سيارته في الطريق… 🚗💨 والبيت بعيد! ساعده يرجع لعيلته.");setBtns("ابدأ المشي","—",()=>next(),null)}
+function render(){$('hearts').textContent='❤'.repeat(Math.max(0,S.hp))+'♡'.repeat(Math.max(0,5-S.hp));
+ $('water').querySelector('i').style.width=Math.max(0,S.water)+'%';$('food').querySelector('i').style.width=Math.max(0,S.food)+'%';
+ $('money').querySelector('span').textContent=S.money;const h=Math.floor(S.min/60)%24,m=S.min%60;$('clock').textContent='اليوم '+S.day+' · '+h+':'+String(m).padStart(2,'0');
+ $('sFood').querySelector('b').textContent=S.inv.food;$('sWater').querySelector('b').textContent=S.inv.wb;$('sBand').querySelector('b').textContent=S.inv.band;$('sMed').querySelector('b').textContent=S.inv.med}
+function setMsg(t){$('msg').innerHTML=t}
+let fA,fB;function setBtns(a,b,FA,FB){$('bA').querySelector('.t').textContent=a;$('bB').querySelector('.t').textContent=b;fA=FA;fB=FB;$('bB').disabled=!FB}
+$('bA').onclick=()=>fA&&fA();$('bB').onclick=()=>fB&&fB();
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1300)}
+function fx(o){let msg=[];for(const k in o){const v=o[k];if(k==='hp'){S.hp=Math.min(5,S.hp+v);msg.push((v>0?'+':'')+v+'❤')}else if(k==='money'){S.money+=v;msg.push((v>0?'+':'')+v+'💵')}else if(k==='water'||k==='food'){S[k]=Math.max(0,Math.min(100,S[k]+v));msg.push((v>0?'+':'')+v+(k==='water'?'💧':'🍞'))}else if(k==='time'){S.min+=v}else{S.inv[k]+=v;msg.push((v>0?'+':'')+v+' '+({food:'🥫',wb:'🧴',band:'🩹',med:'💊'})[k])}}
+ if(S.min>=24*60){S.min-=24*60;S.day++}render();if(msg.length)toast(msg.join('  '))}
+const rnd=p=>Math.random()<p;
+const EV=[
+ {k:'car',p:'سيارة مهجورة',t:'سيارة مهجورة على جانب الطريق. باب الراكب موارب…',a:['فتّش',()=>rnd(.7)?(fx({wb:1,money:15,time:30}),'لقيت قنينة مي و15 ليرة تحت الكرسي! 😄'):(fx({hp:-1,time:30}),'انجرحت إيدك من زجاج مكسور! 😣')],b:['امضِ',()=>(fx({time:10}),'تركتها ومشيت… مين بيعرف شو كان فيها؟ 🤔')]},
+ {k:'dog',p:'كلب ضال',t:'كلب جائع ينبح عليك ويقرّب شوي شوي! 🐕',a:['أطعمه',()=>S.inv.food>0?(fx({food:-1}),S.dog=true,'أكل وصار يمشي معك! صار عندك رفيق 🐕❤'):(fx({hp:-1}),'ما عندك أكل… عضّك وهرب! 😖')],b:['اهرب',()=>rnd(.5)?(fx({water:-10,time:20}),'ركضت وتعبت… بس نجيت! 💨'):(fx({hp:-1,water:-10}),'لحقك وعضّك على رجلك! 😫')]},
+ {k:'gate',p:'حاجز',t:'قف! الطريق مسكّر. بدّك تدفع رسوم مرور 20 ليرة.',a:['ادفع',()=>S.money>=20?(fx({money:-20,time:10}),'دفعت وفتحولك الطريق 🚧'):'ما معك مصاري كفاية! لازم تلفّ 😓'],b:['لفّ من بعيد',()=>(fx({time:180,water:-15,food:-10}),'لفّيت 3 ساعات تحت الشمس… 🥵')]},
+ {k:'well',p:'بئر قديمة',t:'بئر قديمة… الحبل مهترئ والدلو صغير.',a:['جرّب تسحب',()=>rnd(.6)?(fx({water:35,time:30}),'طلعت مي باردة! شربت لترويت 💧😍'):(fx({hp:-1,time:30}),'انقطع الحبل ووقعت عالأرض! 🤕')],b:['امضِ',()=>(fx({time:10}),'ما بدّك تخاطر… كمّلت الطريق')]},
+ {k:'tent',p:'بائع متجول',t:'بائع: «تمر طازة! الكيلو بعشرة يا حجّي!» 🌴',a:['اشترِ',()=>S.money>=10?(fx({money:-10,food:30,time:15}),'التمر طيّب كتير! 😋'):'ما معك عشر ليرات… 😅'],b:['ساومه',()=>rnd(.5)?(fx({money:-5,food:30,time:20}),'نزّلو لخمسة! شاطر بالمساومة 😎'):(fx({time:20}),'زعل البائع وسكّر بسطتو! 😤')]},
+ {k:'storm',p:'عاصفة رملية',t:'عاصفة رملية جاية من بعيد! السما صارت صفرا… 🌪️',a:['احتمِ',()=>(fx({time:120}),storm=200,'استنيت ساعتين لحتى خلصت العاصفة ⏳')],b:['كمّل',()=>(storm=200,fx({hp:-1,water:-15}),'الرمل دخل بعيونك وعطّشت كتير! 😵')]},
+ {k:'phone',p:'رسالة',t:'رسالة من <b>أم سامي</b>: «وينك؟ العشا برد! 🍲 وجيب خبز معك!» 😅',a:['ردّ عليها',()=>(fx({time:5}),'«جايي… بس الطريق طويل!» 📱')],b:['اعمل حالك ما شفت',()=>(fx({hp:-1}),'بعتت 15 رسالة ورا بعض… عصّبت! 😬')]},
+];
+function next(){
+ if(S.i>=EV.length){walking=90;obj={k:'house',x:84};setMsg('…');setBtns('…','—',null,null);setTimeout(()=>{fx({time:20});end(true)},1600);return}
+ const e=EV[S.i++];fx({water:-6,food:-5,time:40});
+ if(S.water<=0||S.food<=0){S.hp--;render();toast('جوع وعطش! -1❤')}
+ if(S.hp<=0)return end(false);
+ walking=90;obj={k:e.k,x:e.k==='phone'?60:(e.k==='gate'?62:58)};if(e.k==='storm')obj=null;setMsg('…');setBtns('…','—',null,null);$('place').textContent='الطريق';
+ setTimeout(()=>{if(e.k==='storm')storm=60;$('place').textContent=e.p;setMsg(e.t);setBtns(e.a[0],e.b[0],()=>choose(e.a[1]),()=>choose(e.b[1]))},1500)}
+function choose(f){const r=f();setMsg(r);if(S.hp<=0)return setTimeout(()=>end(false),900);setBtns('تابع الطريق','—',()=>next(),null)}
+function end(win){$('oT').textContent=win?'وصلت للبيت! 🏠':'انتهت الرحلة 😢';$('oP').innerHTML=win?'أبو سامي وصل والعيلة استقبلتو… بس نسي الخبز! 😂<br>اليوم '+S.day+' · 💵 '+S.money:'ارتاح شوي وجرّب مرة تانية!';$('over').classList.add('on')}
+$('oB').onclick=()=>{$('over').classList.remove('on');reset()};
+/* inventory use */
+$('sFood').onclick=()=>{if(S.inv.food>0){S.inv.food--;fx({food:35})}};
+$('sWater').onclick=()=>{if(S.inv.wb>0){S.inv.wb--;fx({water:35})}};
+$('sBand').onclick=()=>{if(S.inv.band>0&&S.hp<5){S.inv.band--;fx({hp:1})}};
+$('sMed').onclick=()=>{if(S.inv.med>0&&S.hp<5){S.inv.med--;fx({hp:2})}};
+reset();
+</script>
+</body>
+</html>

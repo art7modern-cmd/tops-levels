@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1430"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="استوديو توبس">
+<title>استوديو توبس للفيديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d1430;--bg2:#141d42;--card:#1a2452;--card2:#222e63;--line:#2c3a78;--txt:#eef2ff;--mut:#9aa7d6;--yel:#ffc928;--red:#ff4b3e;--grn:#2ee07a;--blu:#4da3ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.55 "Baloo Bhaijaan 2",system-ui,Tahoma,sans-serif;
+    background:radial-gradient(900px 500px at 85% -10%,#2b3d9a55,transparent),radial-gradient(700px 400px at 0% 110%,#ff4b3e22,transparent),var(--bg)}
+  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:#0d1430cc;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--yel),#ff9a1f);display:grid;place-items:center;font-size:26px;box-shadow:0 6px 18px #ffc92844}
+  header h1{margin:0;font-size:24px;line-height:1.1}header h1 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+  .conn{margin-inline-start:auto;display:flex;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px}
+  .conn input{width:180px;direction:ltr;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;background:#0b1128;color:var(--txt)}
+  .dot{width:11px;height:11px;border-radius:50%;background:#667;display:inline-block;box-shadow:0 0 0 4px #66778822}
+  .dot.ok{background:var(--grn);box-shadow:0 0 0 4px #2ee07a33}.dot.bad{background:var(--red);box-shadow:0 0 0 4px #ff4b3e33}
+  #ctext{font-size:14px;font-weight:700;white-space:nowrap}
+  main{max-width:1240px;margin:0 auto;padding:20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+  .stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{color:var(--mut);font-size:13px;font-weight:700}
+  .drop{border:2px dashed #3e4fa0;border-radius:22px;background:linear-gradient(180deg,#1a2452,#141d42);padding:26px;text-align:center;cursor:pointer;font-size:19px;font-weight:800;transition:.2s}
+  .drop:hover,.drop.over{border-color:var(--yel);background:#22306a}
+  .drop .ic{font-size:40px;display:block}
+  .drop small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+  button{border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--card2);color:var(--txt);transition:.15s}
+  button:hover{filter:brightness(1.15)}
+  button.go{background:linear-gradient(135deg,var(--red),#ff7a2f);font-size:19px;padding:12px 28px;box-shadow:0 8px 22px #ff4b3e44}
+  button:disabled{opacity:.4;cursor:default;filter:none}
+  .bar label{color:var(--mut);font-size:13px;font-weight:700}
+  select,textarea{border:1px solid var(--line);border-radius:12px;padding:7px 10px;font:inherit;font-size:15px;background:#0f1738;color:var(--txt)}
+  .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px #0006}
+  .job.running{border-color:var(--yel);box-shadow:0 0 0 2px #ffc92833,0 10px 30px #0006}
+  .job.done{border-color:#2ee07a88}.job.err{border-color:#ff4b3e88}
+  .head{display:flex;gap:12px;padding:12px}
+  .thumb{width:118px;height:118px;border-radius:16px;flex:none;background:#0b1128 center/contain no-repeat;position:relative}
+  .badge{position:absolute;bottom:6px;inset-inline-start:6px;background:#000a;border-radius:8px;padding:0 7px;font-size:12px;font-weight:800;direction:ltr}
+  .num{position:absolute;top:6px;inset-inline-start:6px;background:var(--yel);color:#14234a;border-radius:8px;padding:0 8px;font-size:13px;font-weight:800}
+  .f{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .lbl{font-size:12px;color:var(--mut);font-weight:800}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{padding:4px 12px;border-radius:10px;font-size:14px;background:#0f1738;border:1px solid var(--line)}
+  .seg button.on{background:var(--yel);color:#14234a;border-color:var(--yel)}
+  .chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--mut)}
+  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 10px}
+  .chips button{padding:6px 4px;border-radius:12px;font-size:12.5px;line-height:1.2;background:#0f1738;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .chips button i{font-style:normal;font-size:20px}
+  .chips button.on{background:#ffc9281f;border-color:var(--yel);color:var(--yel)}
+  .extra{padding:0 12px 10px}.extra textarea{width:100%;direction:ltr;text-align:left;resize:vertical;min-height:46px;font-size:13px}
+  .st{padding:10px 14px;background:#0f1738;border-top:1px solid var(--line);font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .pg{flex:1;height:12px;border-radius:8px;background:#26326a;overflow:hidden;position:relative}
+  .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),#ff9a1f);border-radius:8px;transition:width .5s}
+  .running .pg i{background-size:30px 30px;background-image:linear-gradient(45deg,#fff3 25%,transparent 25%,transparent 50%,#fff3 50%,#fff3 75%,transparent 75%),linear-gradient(90deg,var(--yel),#ff9a1f);animation:mv 1s linear infinite}
+  @keyframes mv{to{background-position:30px 0,0 0}}
+  .done .pg i{background:var(--grn)}
+  .timer{direction:ltr;font-variant-numeric:tabular-nums;font-weight:800;min-width:118px;text-align:center;background:#1a2452;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:14px}
+  .timer em{font-style:normal;color:var(--yel)}
+  .st .x{background:none;color:var(--mut);padding:2px 6px}
+  .res{padding:12px}.res video{width:100%;border-radius:14px;background:#000;display:block}
+  .res a{display:inline-block;margin-top:8px;font-weight:800;color:var(--yel);text-decoration:none}
+  .help{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:22px;font-size:14.5px;color:var(--mut)}
+  .help b{color:var(--txt)}
+  .help code{background:#0b1128;color:var(--txt);padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+  @media(max-width:700px){
+  header{padding:10px 12px;gap:10px}.logo{width:40px;height:40px;font-size:22px}header h1{font-size:20px}
+  .conn{margin:0;width:100%;justify-content:space-between}.conn input{flex:1;width:auto;min-width:0}
+  main{padding:12px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat b{font-size:22px}
+  .drop{padding:18px;font-size:17px}
+  .bar{position:sticky;bottom:8px;z-index:4;gap:8px}.bar label,.bar>span{display:none}.bar select{flex:1;min-width:0;font-size:14px}
+  .bar .go{flex:1 1 100%;order:-1}
+  .jobs{grid-template-columns:1fr}.chips{grid-template-columns:repeat(4,1fr)}.chips button{font-size:11.5px}
+  .thumb{width:100px;height:100px}.seg button{padding:6px 12px}
+  .timer{min-width:96px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎬</div>
+  <h1>استوديو توبس<small>تحريك الصور بالذكاء — على جهازك ومجاناً</small></h1>
+  <div class="conn"><span class="dot" id="dot"></span><span id="ctext">غير متصل</span>
+    <input id="url" value="http://127.0.0.1:8188"><button id="test">فحص</button></div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><span>المقاطع</span><b id="sAll">0</b></div>
+    <div class="stat"><span>الجاهز</span><b id="sDone">0</b></div>
+    <div class="stat"><span>الوقت الكلي</span><b id="sTime" dir="ltr">00:00</b></div>
+    <div class="stat"><span>باقي تقريباً</span><b id="sLeft" dir="ltr">—</b></div>
+  </div>
+  <div class="drop" id="drop"><span class="ic">🖼️</span>اكبس لتختار صور (أو اسحبها لهون)<small>كل صورة بتصير مقطع. اختار الحركة، وكبوس «ولّد الكل» وروح اعمل شغلك 😄</small></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <div class="bar">
+    <button class="go" id="go" disabled>▶ ولّد الكل</button>
+    <button id="stop" disabled>⏹ وقّف</button>
+    <label class="chk" style="color:var(--txt)"><input type="checkbox" id="smooth"> ناعم 32 صورة/ث</label><span style="flex:1"></span>
+    <label>للصور الجديدة:</label>
+    <select id="defPreset"></select>
+    <select id="defDur"><option value="3">3 ثواني</option><option value="4">4 ثواني</option><option value="5" selected>5 ثواني</option></select>
+    <select id="defQ"><option value="n" selected>جودة عادية</option><option value="h">جودة عالية (أبطأ)</option><option value="x">جودة قصوى 🐢 (بطيء كتير)</option></select>
+  </div>
+  <div class="jobs" id="jobs"></div>
+  <div class="help"><b>نصايح:</b> الأصابع والتفاصيل بتطلع أحسن لما الشخصية تكون <b>كبيرة بالصورة</b> (قصّ الصورة حوالين الشخصية، وللشخصية الواقفة استعمل صورة <b>عمودية</b>). «عالية ✨» بتكبّر المقاس، و«قصوى 🐢» بتشيل التيربو: أحلى تفاصيل بس 5 ثواني ممكن تاخد 20–25 دقيقة (حطها وروح نام 😄). «ناعم» بيخلّي الفيديو 32 صورة/ث وبيحتاج إضافة RIFE.<br>
+  خلّي ComfyUI مفتوح بالخلفية. الفيديوهات بتنحفظ لحالها بـ <code>output/video</code>.</div>
+</main>
+<script>
+{
+const WF={
+  "97": {
+    "inputs": {
+      "image": "Teenage_boy_holding_smartphone_6965ec0c.jpg"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "تحميل صورة",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "108": {
+    "inputs": {
+      "filename_prefix": "video/Wan2.2_i2v",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "129:94",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "حفظ الفيديو",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.49"
+    }
+  },
+  "129:98": {
+    "inputs": {
+      "width": 832,
+      "height": 480,
+      "length": [
+        "129:163",
+        1
+      ],
+      "batch_size": 1,
+      "positive": [
+        "129:93",
+        0
+      ],
+      "negative": [
+        "129:89",
+        0
+      ],
+      "vae": [
+        "129:90",
+        0
+      ],
+      "start_image": [
+        "97",
+        0
+      ]
+    },
+    "class_type": "WanImageToVideo",
+    "_meta": {
+      "title": "وان صورة إلى فيديو",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:94": {
+    "inputs": {
+      "fps": [
+        "129:162",
+        0
+      ],
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "129:87",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "إنشاء فيديو",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:104": {
+    "inputs": {
+      "shift": 5.000000000000001,
+      "model": [
+        "129:116",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingSD3",
+    "_meta": {
+      "title": "تدفق عينات النموذج SD3",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:89": {
+    "inputs": {
+      "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+      "clip": [
+        "129:84",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:128": {
+    "inputs": {
+      "value": 20
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int (Steps)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:87": {
+    "inputs": {
+      "samples": [
+        "129:85",
+        0
+      ],
+      "vae": [
+        "129:90",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "فك ترميز VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:93": {
+    "inputs": {
+      "text": "The cartoon boy puts the phone in his pocket and walks happily to the right side of the frame with a natural confident walking cycle, arms swinging, small bounce in each step, his crossbody bag swinging with his steps, he walks across the frame. Static camera, no zoom, no camera movement. Keep the exact same character design, colors, clean cartoon outlines and the flat pure green background, no new objects, no text, no shadows on the background.",
+      "clip": [
+        "129:84",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:131": {
+    "inputs": {
+      "value": true
+    },
+    "class_type": "PrimitiveBoolean",
+    "_meta": {
+      "title": "Enable 4steps LoRA?",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:90": {
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "تحميل VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:84": {
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "تحميل CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:96": {
+    "inputs": {
+      "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "تحميل نموذج الانتشار",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:95": {
+    "inputs": {
+      "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "تحميل نموذج الانتشار",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:127": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int (split_step)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:126": {
+    "inputs": {
+      "value": 3.5
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (CFG)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:102": {
+    "inputs": {
+      "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "strength_model": 1.0000000000000002,
+      "model": [
+        "129:96",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "تحميل LoRA (نموذج فقط)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.49"
+    }
+  },
+  "129:101": {
+    "inputs": {
+      "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "strength_model": 1.0000000000000002,
+      "model": [
+        "129:95",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "تحميل LoRA (نموذج فقط)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.49"
+    }
+  },
+  "129:86": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": 1051129272763799,
+      "steps": [
+        "129:119",
+        0
+      ],
+      "cfg": [
+        "129:120",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": 0,
+      "end_at_step": [
+        "129:125",
+        0
+      ],
+      "return_with_leftover_noise": "enable",
+      "model": [
+        "129:104",
+        0
+      ],
+      "positive": [
+        "129:98",
+        0
+      ],
+      "negative": [
+        "129:98",
+        1
+      ],
+      "latent_image": [
+        "129:98",
+        2
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "KSampler (متقدم)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:85": {
+    "inputs": {
+      "add_noise": "disable",
+      "noise_seed": 0,
+      "steps": [
+        "129:119",
+        0
+      ],
+      "cfg": [
+        "129:120",
+        0
+      ],
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": [
+        "129:125",
+        0
+      ],
+      "end_at_step": [
+        "129:119",
+        0
+      ],
+      "return_with_leftover_noise": "disable",
+      "model": [
+        "129:103",
+        0
+      ],
+      "positive": [
+        "129:98",
+        0
+      ],
+      "negative": [
+        "129:98",
+        1
+      ],
+      "latent_image": [
+        "129:86",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "KSampler (متقدم)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:122": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (CFG)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:124": {
+    "inputs": {
+      "value": 2
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int (split_step)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:118": {
+    "inputs": {
+      "value": 4
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int (Steps)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:116": {
+    "inputs": {
+      "switch": [
+        "129:131",
+        0
+      ],
+      "on_false": [
+        "129:95",
+        0
+      ],
+      "on_true": [
+        "129:101",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch (Model)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:125": {
+    "inputs": {
+      "switch": [
+        "129:131",
+        0
+      ],
+      "on_false": [
+        "129:127",
+        0
+      ],
+      "on_true": [
+        "129:124",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch (Split Step)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:119": {
+    "inputs": {
+      "switch": [
+        "129:131",
+        0
+      ],
+      "on_false": [
+        "129:128",
+        0
+      ],
+      "on_true": [
+        "129:118",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch (Steps)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:120": {
+    "inputs": {
+      "switch": [
+        "129:131",
+        0
+      ],
+      "on_false": [
+        "129:126",
+        0
+      ],
+      "on_true": [
+        "129:122",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch (CFG)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:103": {
+    "inputs": {
+      "shift": 5.000000000000001,
+      "model": [
+        "129:117",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingSD3",
+    "_meta": {
+      "title": "تدفق عينات النموذج SD3",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.45"
+    }
+  },
+  "129:117": {
+    "inputs": {
+      "switch": [
+        "129:131",
+        0
+      ],
+      "on_false": [
+        "129:96",
+        0
+      ],
+      "on_true": [
+        "129:102",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Switch (Model)",
+      "cnr_id": "comfy-core",
+      "ver": "0.13.0"
+    }
+  },
+  "129:161": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (Duration)",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
+    }
+  },
+  "129:162": {
+    "inputs": {
+      "value": 16
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (FPS)",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
+    }
+  },
+  "129:163": {
+    "inputs": {
+      "expression": "floor (a * b + 1)",
+      "values.a": [
+        "129:161",
+        0
+      ],
+      "values.b": [
+        "129:162",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "تعبير رياضي",
+      "cnr_id": "comfy-core",
+      "ver": "0.19.1"
+    }
+  }
+};
+const NODE={vid:"129:94",dec:"129:87",img:"97",pos:"129:93",lat:"129:98",dur:"129:161",turbo:"129:131",seed:"129:86",save:"108"};
+const KEEP=" Keep the exact same character design, faces, clothes, colors and art style as the image, no new characters, no new objects, no text. Hands stay clean and well-formed with clear cartoon fingers, hand movements are slow and simple.";
+const GREEN=" Static camera, no zoom. Keep the flat pure green background, no shadows on the background.";
+const SCENE=" Keep the same background and scene as the image.";
+const P=[
+ ["talk","🗣️ عم يحكي","The character talks naturally to someone off-screen with friendly facial expressions, mouth moving, small hand gestures, slight head nods, natural blinking, stays in place."],
+ ["wave","👋 بيلوّح","The character smiles and waves hello with one hand toward the camera, friendly and cheerful, natural blinking, stays in place."],
+ ["laugh","😂 بيضحك","The character laughs happily, shoulders shaking, eyes squinting with joy, hand on the belly, stays in place."],
+ ["shock","😲 مصدوم","The character is suddenly surprised and shocked, eyes widen, mouth opens, leans back a little and raises both hands, then freezes in surprise."],
+ ["think","🤔 عم يفكّر","The character thinks hard with a hand on the chin, looks up and to the side, taps the chin, then gets an idea and raises one finger with a smile."],
+ ["point","👉 بيأشّر","The character points forward excitedly with one hand as if showing something important, eyebrows raised, small lean forward."],
+ ["sad","😢 زعلان","The character becomes sad, shoulders drop, looks down, sighs slowly, eyes glossy."],
+ ["angry","😠 معصّب","The character gets angry and frustrated, frowns, crosses arms, taps the foot, huffs."],
+ ["walkR","🚶 بيمشي لليمين","The character turns and walks to the right side of the frame with a natural walking cycle, arms swinging, small bounce in each step."],
+ ["walkL","🚶 بيمشي لليسار","The character turns and walks to the left side of the frame with a natural walking cycle, arms swinging, small bounce in each step."],
+ ["run","🏃 بيركض","The character runs happily forward with a natural running cycle, arms pumping, hair and clothes bouncing."],
+ ["jump","🎉 بينطّ من الفرحة","The character jumps up with joy, both fists in the air, big happy smile, lands softly."],
+ ["push","🎥 الكاميرا بتقرّب","Very slow cinematic camera push-in toward the main subject, subtle natural motion, gentle breathing and blinking, light breeze."],
+ ["orbit","🎥 الكاميرا بتلفّ","Slow cinematic camera orbit around the main subject, subtle natural motion, soft light."],
+ ["amb","🍃 هوا وحركة خفيفة","Gentle ambient motion: light breeze moves hair, clothes and leaves, soft flickering light, slow drifting dust, the characters breathe and blink naturally, very slow camera drift."],
+ ["custom","✍️ وصفي أنا","" ]];
+const $=s=>document.querySelector(s);
+let SMOOTH=true;try{SMOOTH=localStorage.getItem('topsSmooth')!=='0'}catch(e){}
+let jobs=[],running=false,stopReq=false,uid=0,ws=null,cid="tops"+Math.random().toString(36).slice(2),tick=null;
+const fillSel=(sel,v)=>{sel.innerHTML=P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');if(v)sel.value=v};
+fillSel($('#defPreset'),'talk');
+if(location.protocol.startsWith('http')){$('#url').value=location.origin;}
+const base=()=>$('#url').value.trim().replace(/\/+$/,'');
+// seconds of render per second of video (learned from real runs)
+let RATE={n:45,h:75,x:260};try{const r=JSON.parse(localStorage.getItem('topsRate')||'null');if(r)RATE=Object.assign(RATE,r)}catch(e){}
+const saveRate=()=>{try{localStorage.setItem('topsRate',JSON.stringify(RATE))}catch(e){}};
+const est=j=>Math.round(RATE[j.q]*j.dur*(j.dur>=5?1.2:1)+20);
+const fmt=t=>{t=Math.max(0,Math.round(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+async function test(){const d=$('#dot'),t=$('#ctext');try{const r=await fetch(base()+'/system_stats');if(!r.ok)throw 0;const j=await r.json();const g=(j.devices&&j.devices[0]&&j.devices[0].name)||'';d.className='dot ok';t.textContent='متصل ✅ '+g.replace(/^cuda:\d+\s*/,'').replace(/NVIDIA GeForce /,'').replace(/ :.*/,'').slice(0,24);return true}
+ catch(e){d.className='dot bad';t.textContent='ما في اتصال';return false}}
+$('#test').onclick=test;
+$('#smooth').checked=SMOOTH;$('#smooth').onchange=e=>{SMOOTH=e.target.checked;try{localStorage.setItem('topsSmooth',SMOOTH?'1':'0')}catch(x){}};
+function addFiles(fs){for(const f of fs){if(!f.type.startsWith('image/'))continue;const j={id:++uid,file:f,url:URL.createObjectURL(f),preset:$('#defPreset').value,dur:+$('#defDur').value,q:$('#defQ').value,green:false,extra:'',state:'wait',pct:0};
+ const im=new Image();im.onload=()=>{j.ar=im.width/im.height;j.green=isGreen(im);render()};im.src=j.url;jobs.push(j)}render()}
+function isGreen(im){try{const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let g=0;for(const i of[0,15,240,255]){const k=i*4;if(d[k+1]>140&&d[k]<110&&d[k+2]<110)g++}return g>=3}catch(e){return false}}
+function size(j){const ar=j.ar||1,h=j.q==='h';/* x = max quality: normal size, no turbo */if(ar>1.25)return h?[1024,576]:[832,480];if(ar<0.8)return h?[576,1024]:[480,832];return h?[768,768]:[640,640]}
+const drop=$('#drop');drop.onclick=()=>$('#file').click();$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stTxt={wait:'⏳ بالدور',up:'⬆️ عم يرفع',run:'⚙️ عم يولّد',done:'✅ جاهز',err:'❌ خطأ'};
+function timerHTML(j){if(j.state==='run'||j.state==='up'){const el=(Date.now()-j.t0)/1000;return `<span class="timer">${fmt(el)} <em>/ ~${fmt(est(j))}</em></span>`}
+ if(j.state==='done'&&j.took)return `<span class="timer">⏱ ${fmt(j.took)}</span>`;return `<span class="timer"><em>~${fmt(est(j))}</em></span>`}
+function render(){let n=0;$('#jobs').innerHTML=jobs.map(j=>{n++;const[w,h]=size(j);const cls=j.state==='done'?'done':j.state==='err'?'err':(j.state==='run'||j.state==='up')?'running':'';const lock=cls==='running'?' disabled':'';
+ return `<div class="job ${cls}" data-id="${j.id}">
+ <div class="head"><div class="thumb" style="background-image:url('${j.url}')"><span class="num">#${n}</span><span class="badge">${w}×${h}</span></div><div class="f">
+  <div><div class="lbl">المدة</div><div class="seg" data-k="dur">${[3,4,5].map(v=>`<button data-v="${v}" class="${v===j.dur?'on':''}"${lock}>${v} ث</button>`).join('')}</div></div>
+  <div><div class="lbl">الجودة</div><div class="seg" data-k="q"><button data-v="n" class="${j.q==='n'?'on':''}"${lock}>عادية</button><button data-v="h" class="${j.q==='h'?'on':''}"${lock}>عالية ✨</button><button data-v="x" class="${j.q==='x'?'on':''}"${lock}>قصوى 🐢</button></div></div>
+  <label class="chk"><input type="checkbox" data-k="green"${j.green?' checked':''}${lock}> خلفية خضرا (كروما)</label></div></div>
+ <div class="chips">${P.map(p=>{const m=p[1].match(/^(\S+)\s(.*)$/)||['',p[1],''];return `<button data-p="${p[0]}" class="${p[0]===j.preset?'on':''}"${lock}><i>${m[1]}</i>${m[2]}</button>`}).join('')}</div>
+ <div class="extra"><textarea data-k="extra" placeholder="${j.preset==='custom'?'Describe the motion in English…':'Extra details in English (optional)'}"${lock}>${esc(j.extra)}</textarea></div>
+ <div class="st"><span>${j.state==='err'?esc(j.msg||stTxt.err):stTxt[j.state]}</span><div class="pg"><i style="width:${j.state==='done'?100:j.pct}%"></i></div>${timerHTML(j)}${j.state==='wait'||j.state==='err'||j.state==='done'?'<button class="x" data-del>✕</button>':''}</div>
+ ${j.out?`<div class="res"><video src="${j.out}" controls loop muted playsinline></video><a href="${j.out}" download="Tops_${j.id}.mp4">⬇ نزّل الفيديو</a> &nbsp; <a href="${j.out}" target="_blank">↗ افتحو</a></div>`:''}</div>`}).join('');
+ $('#go').disabled=running||!jobs.some(j=>j.state==='wait'||j.state==='err');$('#stop').disabled=!running;stats()}
+function stats(){$('#sAll').textContent=jobs.length;$('#sDone').textContent=jobs.filter(j=>j.state==='done').length;
+ const tot=jobs.reduce((a,j)=>a+(j.took||0)+((j.state==='run'||j.state==='up')?(Date.now()-j.t0)/1000:0),0);$('#sTime').textContent=fmt(tot);
+ const left=jobs.reduce((a,j)=>a+(j.state==='wait'||j.state==='err'?est(j):(j.state==='run'||j.state==='up')?Math.max(5,est(j)-(Date.now()-j.t0)/1000):0),0);$('#sLeft').textContent=left?fmt(left):'—'}
+function liveTick(){const j=jobs.find(x=>x.state==='run'||x.state==='up');if(j){const el=(Date.now()-j.t0)/1000;j.pct=Math.max(j.pct,Math.min(97,Math.round(100*el/est(j))));
+ const c=document.querySelector(`.job[data-id="${j.id}"]`);if(c){c.querySelector('.pg i').style.width=j.pct+'%';c.querySelector('.timer').outerHTML=timerHTML(j)}}stats()}
+const J=e=>{const c=e.target.closest('.job');return c&&jobs.find(x=>x.id==c.dataset.id)};
+const reset=j=>{if(j.state==='done'){j.state='wait';j.out=null;j.took=0;j.pct=0}};
+$('#jobs').addEventListener('change',e=>{const j=J(e);if(j&&e.target.dataset.k==='green'){j.green=e.target.checked;reset(j);render()}});
+$('#jobs').addEventListener('input',e=>{if(e.target.dataset.k==='extra'){const j=J(e);if(j)j.extra=e.target.value}});
+$('#jobs').addEventListener('click',e=>{const j=J(e);if(!j)return;const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.hasAttribute('data-del')){jobs=jobs.filter(x=>x!==j);render();return}
+ if(b.dataset.p){j.preset=b.dataset.p;reset(j);render();return}
+ const seg=b.closest('.seg');if(seg){const k=seg.dataset.k;j[k]=k==='dur'?+b.dataset.v:b.dataset.v;reset(j);render()}});
+function prompt(j){const p=P.find(x=>x[0]===j.preset);let t=(p&&p[2])||'';if(j.extra.trim())t=(t?t+' ':'')+j.extra.trim();if(!t)t='Natural subtle motion, the characters breathe and blink.';return t+KEEP+(j.green?GREEN:SCENE)}
+function openWS(){return new Promise(res=>{try{ws=new WebSocket(base().replace(/^http/,'ws')+'/ws?clientId='+cid);ws.onopen=()=>res(true);ws.onerror=()=>res(false);
+ ws.onmessage=ev=>{if(typeof ev.data!=='string')return;let m;try{m=JSON.parse(ev.data)}catch(e){return}const j=jobs.find(x=>x.pid&&m.data&&x.pid===m.data.prompt_id);if(!j)return;
+  if(m.type==='progress'&&m.data.max>0){const v=m.data.value/m.data.max;if(v>=1){j.passes=(j.passes||0)+1}}}}catch(e){res(false)}})}
+async function runOne(j){j.state='up';j.pct=2;j.t0=Date.now();render();
+ const fd=new FormData();fd.append('image',j.file,'tops_'+Date.now()+'_'+j.file.name.replace(/[^\w.\-]/g,'_'));fd.append('overwrite','true');fd.append('type','input');
+ const up=await fetch(base()+'/upload/image',{method:'POST',body:fd});if(!up.ok)throw new Error('ما قدر يرفع الصورة ('+up.status+')');const u=await up.json();
+ const wf=JSON.parse(JSON.stringify(WF));const[w,h]=size(j);
+ wf[NODE.img].inputs.image=(u.subfolder?u.subfolder+'/':'')+u.name;wf[NODE.pos].inputs.text=prompt(j);
+ wf[NODE.lat].inputs.width=w;wf[NODE.lat].inputs.height=h;wf[NODE.dur].inputs.value=j.dur;wf[NODE.turbo].inputs.value=j.q!=='x';
+ if(SMOOTH){wf['900']={class_type:'RIFE VFI',inputs:{ckpt_name:'rife47.pth',clear_cache_after_n_frames:10,multiplier:2,fast_mode:true,ensemble:true,scale_factor:1,frames:[NODE.dec,0]}};wf[NODE.vid].inputs.images=['900',0];wf[NODE.vid].inputs.fps=32}
+ wf[NODE.seed].inputs.noise_seed=Math.floor(Math.random()*1e15);wf[NODE.save].inputs.filename_prefix='video/Tops_'+j.id;
+ j.state='run';render();
+ const r=await fetch(base()+'/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:wf,client_id:cid})});
+ const rj=await r.json().catch(()=>({}));if(!r.ok||!rj.prompt_id){const m=JSON.stringify(rj).slice(0,400);if(/RIFE/i.test(m))throw new Error('إضافة النعومة (RIFE) مو منزّلة — نزّلها أو شيل علامة «ناعم»');throw new Error('ComfyUI رفض الطلب: '+(rj.error&&rj.error.message||r.status))}j.pid=rj.prompt_id;
+ for(;;){if(stopReq)throw new Error('انوقف');await new Promise(s=>setTimeout(s,2500));
+  const hh=await fetch(base()+'/history/'+j.pid).then(x=>x.json()).catch(()=>null);const e=hh&&hh[j.pid];if(!e)continue;
+  if(e.status&&e.status.status_str==='error')throw new Error('خطأ بالتوليد (ممكن الذاكرة ما كفّت، جرّب مدة أقصر أو جودة عادية)');
+  const o=e.outputs&&e.outputs[NODE.save];if(o){const list=[].concat(o.images||[],o.videos||[],o.gifs||[],o.video||[]);const f=list.find(x=>x&&x.filename);
+   if(f){j.out=base()+'/view?filename='+encodeURIComponent(f.filename)+'&subfolder='+encodeURIComponent(f.subfolder||'')+'&type='+(f.type||'output');
+    j.took=(Date.now()-j.t0)/1000;const rate=Math.max(10,(j.took-20)/(j.dur*(j.dur>=5?1.2:1)));RATE[j.q]=Math.round(RATE[j.q]*0.4+rate*0.6);saveRate();
+    j.state='done';j.pct=100;render();return}}
+  if(e.status&&e.status.completed)throw new Error('خلص بس ما لقيت الفيديو')}}
+$('#go').onclick=async()=>{if(!(await test()))return;running=true;stopReq=false;render();await openWS();tick=setInterval(liveTick,1000);
+ for(const j of jobs){if(stopReq)break;if(j.state!=='wait'&&j.state!=='err')continue;try{await runOne(j)}catch(e){j.state='err';j.msg='❌ '+(e.message||e);j.took=0;render()}}
+ running=false;clearInterval(tick);try{ws&&ws.close()}catch(e){}render()};
+$('#stop').onclick=async()=>{stopReq=true;try{await fetch(base()+'/interrupt',{method:'POST'})}catch(e){}};
+test();render();
+}
+</script>
+</body>
+</html>

@@ -185,3 +185,32 @@
 #thdeco i::before{content:"";position:absolute;left:50%;top:-34px;height:34px;border-left:1.5px solid #ffd23c}
 @keyframes thsw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!important}
+/* ===== الإنجليزي والألماني (LTR) فقط: العربي لا يتأثر بأي سطر هنا ===== */
+[dir=ltr] .xbtn:not(.x),[dir=ltr] .back,[dir=ltr] .playb{scale:-1 1}
+[dir=ltr] .pl .del{left:auto;right:8px}
+[dir=ltr] .bubble:after{right:auto;left:-13px;border-left-color:transparent;border-right-color:var(--navy)}
+[dir=ltr] .game .tag{left:auto;right:10px;top:-9px}
+[dir=ltr] .game.g4{padding-left:16px;padding-right:178px}
+[dir=ltr] .g4 .grp{left:auto;right:2px}
+[dir=ltr] .hero .grp{left:auto;right:-2px}
+[dir=ltr] .g4 .tag,[dir=ltr] .hero .tag{right:auto;left:14px}
+[dir=ltr] .hero .playb{right:auto;left:16px}
+[dir=ltr] .hero .bar{margin-right:0;margin-left:58px}
+[dir=ltr] .lg-top .rk{margin-right:0;margin-left:auto}
+[dir=ltr] .back{right:auto;left:12px}
+[dir=ltr] .lrow.bot .nm small{margin-right:0;margin-left:4px}
+[dir=ltr] .slots{direction:ltr}
+[dir=ltr] .qcat,[dir=ltr] .ovx{left:auto;right:8px}
+[dir=ltr] .hintb{margin-right:0;margin-left:auto}
+[dir=ltr] .paint{left:auto;right:-4px}
+[dir=ltr] .msgh,[dir=ltr] .shl,[dir=ltr] .pvc,[dir=ltr] .mcard .pvc,[dir=ltr] .mcard .pvc p,[dir=ltr] .mcard .pvc b{text-align:left}
+[dir=ltr] .momk .mkb:after,[dir=ltr] .kbub:after{left:auto;right:-13px;border-right-color:transparent;border-left-color:var(--navy)}
+[dir=ltr] .knew{right:auto;left:-6px;rotate:-12deg}
+[dir=ltr] .sw:after{right:auto;left:2px}[dir=ltr] .sw.on:after{right:auto;left:28px}
+[dir=ltr] .mailb{left:auto;right:0}
+[dir=ltr] .mleg small{text-align:right}
+[dir=ltr] .sc .sn{left:auto;right:6px}
+[dir=ltr] #modal div[style*="display:flex"]>.btn{font-size:18px;padding-left:6px;padding-right:6px}
+/* مؤقت: أقسام لم تُترجم بعد تبقى مخفية بالإنجليزي والألماني */
+[dir=ltr] .momk,[dir=ltr] .game.g2,[dir=ltr] .game.g3,[dir=ltr] .makb,[dir=ltr] .greet>.mailb:not(.moneyb),[dir=ltr] #jzBan{display:none!important}
+[dir=ltr] #home .moneyb{top:0}

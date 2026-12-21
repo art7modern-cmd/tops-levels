@@ -138,7 +138,6 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Baloo,system-ui,sans-
 <div class="ov" id="listOv"><div class="card"><h2>📜 كلام الجميع</h2><div class="clues" id="clueList"></div><button class="btn" id="listClose">حسنًا</button></div></div>
 <div class="ov" id="introOv"><div class="card"><div class="big">🔍</div><h2 id="iTitle"></h2><p id="iTxt"></p><button class="btn g" id="introGo">ابدأ 🔍</button></div></div>
 <div class="ov" id="qOv"><div class="card"><h2 id="qTxt"></h2><div class="qfaces" id="qFaces"></div></div></div>
-<div class="ov" id="weekOv"><div class="card"><div class="big">⭐</div><h2>قضية الأسبوع</h2><p>مزهرية تيتا انكسرت! 🏺<br>القضية من فيديو توبس الجديد… هل تقدر تحلّها؟</p><button class="btn g" id="wkGo">حلّ القضية 🕵️</button><br><button class="btn" id="wkSkip">متابعة المراحل ◀</button></div></div>
 <div id="fx"></div>
 <script>
 "use strict";
@@ -147,10 +146,6 @@ const $=s=>document.querySelector(s);
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const shuf=(a,R)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=(a,R)=>a[Math.floor(R()*a.length)];
-/* ---------- weekly case (matches the week's Instagram reel) ---------- */
-const WEEK={id:"w1",L:14,salt:0,story:{room:"salon",owner:2,clue:{k:"vbroken",x:618,y:455,s:66},title:"مزهرية تيتا 🏺",intro:"انكسرت مزهرية تيتا المفضّلة في الصالون! 😱🏺 كل واحد يقول أين كان. ضع كل شخص في غرفته، ثم اكتشف الفاعل.",q:"من كسر مزهرية تيتا؟ 🏺"}};
-let FORCE=null,WMODE=false;
-function makeWeek(){FORCE=WEEK.story;ROOM_ADJ=ROOM_ADJ_OLD;let lv=null;for(let s=WEEK.salt;s<WEEK.salt+40&&!lv;s++)lv=makeLevel(WEEK.L,s);FORCE=null;ROOM_ADJ=ROOM_ADJ_NEW;if(lv)lv.week=1;return lv}
 /* ---------- scenes (1000x1000 units) ---------- */
 const NV="#1e2a5a",SW='stroke="#26315f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 /* soft shading: every flat colour becomes a gentle top-light → bottom-shade gradient */
@@ -224,18 +219,48 @@ function sceneBus(){
  return S}
 /* ---------- house map: 6 rooms ---------- */
 const ROOMS=[
- {id:"kitchen",n:"المطبخ",x:618,y:126,w:187,h:191,fl:"#f3e3c3",tags:["water"]},
- {id:"bath",n:"الحمام",x:453,y:100,w:152,h:160,fl:"#cfeaf7",tags:["water"]},
- {id:"salon",n:"الصالون",x:553,y:360,w:252,h:248,fl:"#f3c98b",tags:[]},
- {id:"kids",n:"غرفة الأولاد",x:214,y:365,w:191,h:243,fl:"#d9ecc0",tags:["bed"]},
- {id:"bed",n:"غرفة النوم",x:214,y:122,w:222,h:195,fl:"#f6d2dc",tags:["bed"]},
- {id:"balc",n:"الملعب",x:579,y:746,w:217,h:135,fl:"#e7dccb",tags:["out"]}];
-const ROOM_ADJ_OLD=[["kitchen","bath"],["kitchen","salon"],["bath","kids"],["salon","kids"],["salon","bed"],["kids","balc"],["bed","balc"]];
-const ROOM_ADJ_NEW=[["bed","bath"],["bath","kitchen"],["bed","kids"],["kitchen","salon"],["kids","balc"],["salon","balc"]];
-let ROOM_ADJ=ROOM_ADJ_NEW,HCLUE=null;
-function houseSVG(){let s=`<image href="img/house.webp" x="0" y="0" width="1000" height="1000" preserveAspectRatio="none"/>`;
- ROOMS.forEach(o=>{const w=o.n.length*15+34;s+=`<rect x="${o.x+o.w/2-w/2}" y="${o.y+4}" width="${w}" height="34" rx="17" fill="#ffffff" stroke="#26315f" stroke-width="4"/><text x="${o.x+o.w/2}" y="${o.y+29}" text-anchor="middle" font-size="22" font-weight="800" fill="#1e2a5a">${o.n}</text>`});
- if(HCLUE)s+=`<image href="img/k_${HCLUE.k}.webp" x="${HCLUE.x-HCLUE.s/2}" y="${HCLUE.y-HCLUE.s/2}" width="${HCLUE.s}" height="${HCLUE.s}"/>`;
+ {id:"kitchen",n:"المطبخ",x:0,y:0,w:520,h:330,fl:"#f3e3c3",tags:["water"]},
+ {id:"bath",n:"الحمام",x:520,y:0,w:480,h:330,fl:"#cfeaf7",tags:["water"]},
+ {id:"salon",n:"الصالون",x:0,y:330,w:520,h:350,fl:"#f3c98b",tags:[]},
+ {id:"kids",n:"غرفة الأولاد",x:520,y:330,w:480,h:350,fl:"#d9ecc0",tags:["bed"]},
+ {id:"bed",n:"غرفة النوم",x:0,y:680,w:520,h:320,fl:"#f6d2dc",tags:["bed"]},
+ {id:"balc",n:"البلكونة",x:520,y:680,w:480,h:320,fl:"#e7dccb",tags:["out"]}];
+const ROOM_ADJ=[["kitchen","bath"],["kitchen","salon"],["bath","kids"],["salon","kids"],["salon","bed"],["kids","balc"],["bed","balc"]];
+function houseSVG(){
+ const r=id=>ROOMS.find(q=>q.id===id);
+ const fur={
+  kitchen:o=>`<rect x="${o.x+20}" y="${o.y+20}" width="${o.w-40}" height="70" rx="10" fill="#fff" ${SW}/><circle cx="${o.x+90}" cy="${o.y+55}" r="18" fill="#3a4060"/><circle cx="${o.x+150}" cy="${o.y+55}" r="18" fill="#3a4060"/><rect x="${o.x+230}" y="${o.y+32}" width="90" height="46" rx="12" fill="#9fd8ff" ${SW}/>
+   <rect x="${o.x+o.w-110}" y="${o.y+20}" width="90" height="150" rx="14" fill="#e9f4ff" ${SW}/><line x1="${o.x+o.w-110}" y1="${o.y+80}" x2="${o.x+o.w-20}" y2="${o.y+80}" ${SW}/>
+   <rect x="${o.x+40}" y="${o.y+190}" width="150" height="100" rx="16" fill="#c9773b" ${SW}/><circle cx="${o.x+115}" cy="${o.y+240}" r="26" fill="#ffd36b" ${SW}/>`,
+  bath:o=>`<rect x="${o.x+o.w-190}" y="${o.y+30}" width="160" height="260" rx="60" fill="#fff" ${SW}/><rect x="${o.x+o.w-170}" y="${o.y+60}" width="120" height="200" rx="46" fill="#7fd0f5"/>
+   <ellipse cx="${o.x+80}" cy="${o.y+230}" rx="42" ry="52" fill="#fff" ${SW}/><rect x="${o.x+45}" y="${o.y+150}" width="70" height="40" rx="10" fill="#fff" ${SW}/>
+   <rect x="${o.x+40}" y="${o.y+30}" width="110" height="70" rx="22" fill="#fff" ${SW}/><circle cx="${o.x+95}" cy="${o.y+65}" r="16" fill="#9fd8ff" ${SW}/>`,
+  salon:o=>`<ellipse cx="${o.x+260}" cy="${o.y+190}" rx="200" ry="110" fill="#e2574c" ${SW}/><ellipse cx="${o.x+260}" cy="${o.y+190}" rx="140" ry="66" fill="none" stroke="#ffd36b" stroke-width="9" stroke-dasharray="22 14"/>
+   <rect x="${o.x+30}" y="${o.y+30}" width="300" height="80" rx="30" fill="#4aa86a" ${SW}/><rect x="${o.x+o.w-140}" y="${o.y+o.h-60}" width="120" height="40" rx="8" fill="#26314f" ${SW}/>
+   <g transform="translate(${o.x+o.w-60} ${o.y+70})"><circle r="34" fill="#3fa35a" ${SW}/></g>`,
+  kids:o=>`<rect x="${o.x+30}" y="${o.y+30}" width="110" height="190" rx="18" fill="#8fc7ff" ${SW}/><rect x="${o.x+40}" y="${o.y+40}" width="90" height="50" rx="14" fill="#fff" ${SW}/>
+   <rect x="${o.x+o.w-140}" y="${o.y+30}" width="110" height="190" rx="18" fill="#ff9fc0" ${SW}/><rect x="${o.x+o.w-130}" y="${o.y+40}" width="90" height="50" rx="14" fill="#fff" ${SW}/>
+   <circle cx="${o.x+120}" cy="${o.y+o.h-60}" r="30" fill="#ff6b4a" ${SW}/><path d="M${o.x+92} ${o.y+o.h-60} h56 M${o.x+120} ${o.y+o.h-88} v56" stroke="#fff" stroke-width="6"/>
+   <rect x="${o.x+o.w-170}" y="${o.y+o.h-95}" width="120" height="60" rx="10" fill="#ffd36b" ${SW}/>`,
+  bed:o=>`<rect x="${o.x+40}" y="${o.y+40}" width="230" height="250" rx="24" fill="#b08ae0" ${SW}/><rect x="${o.x+60}" y="${o.y+55}" width="85" height="55" rx="16" fill="#fff" ${SW}/><rect x="${o.x+165}" y="${o.y+55}" width="85" height="55" rx="16" fill="#fff" ${SW}/><rect x="${o.x+40}" y="${o.y+140}" width="230" height="150" rx="20" fill="#8a64c4" ${SW}/>
+   <rect x="${o.x+o.w-150}" y="${o.y+30}" width="120" height="70" rx="10" fill="#c9773b" ${SW}/><circle cx="${o.x+o.w-90}" cy="${o.y+65}" r="16" fill="#ffe37a" ${SW}/>`,
+  balc:o=>`<rect x="${o.x+10}" y="${o.y+o.h-40}" width="${o.w-20}" height="24" rx="10" fill="#9aa6b8" ${SW}/>${[...Array(8)].map((_,i)=>`<line x1="${o.x+40+i*58}" y1="${o.y+o.h-40}" x2="${o.x+40+i*58}" y2="${o.y+o.h-16}" stroke="#1e2a5a" stroke-width="5"/>`).join("")}
+   <g transform="translate(${o.x+70} ${o.y+80})"><rect x="-34" y="0" width="68" height="60" rx="10" fill="#c8763a" ${SW}/><circle cx="-14" cy="-14" r="34" fill="#3fa35a" ${SW}/><circle cx="18" cy="-22" r="28" fill="#55bd6d" ${SW}/></g>
+   <g transform="translate(${o.x+o.w-80} ${o.y+80})"><rect x="-34" y="0" width="68" height="60" rx="10" fill="#c8763a" ${SW}/><circle cx="0" cy="-16" r="32" fill="#ff8fb1" ${SW}/></g>
+   <rect x="${o.x+o.w/2-50}" y="${o.y+50}" width="100" height="100" rx="20" fill="#f5e6cf" ${SW}/>`};
+ let s=`<rect width="1000" height="1000" fill="#2b2f45"/>`;
+ ROOMS.forEach(o=>{s+=`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fl}"/>`;
+  if(o.id==="bath")s+=`<path d="M${o.x} ${o.y}h${o.w}v${o.h}h-${o.w}z" fill="url(#btile)"/>`;
+  if(o.id==="kitchen")s+=`<path d="M${o.x} ${o.y}h${o.w}v${o.h}h-${o.w}z" fill="url(#ktile)"/>`;
+  s+=fur[o.id](o)});
+ s=`<defs><pattern id="btile" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#cfeaf7"/><path d="M0 0h60v60" fill="none" stroke="#a9d6ee" stroke-width="4"/></pattern><pattern id="ktile" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#f3e3c3"/><rect width="40" height="40" fill="#ecd6ac"/><rect x="40" y="40" width="40" height="40" fill="#ecd6ac"/></pattern></defs>`+s;
+ // walls with door gaps
+ s+=`<g stroke="#1e2a5a" stroke-width="16" stroke-linecap="round">
+  <line x1="520" y1="0" x2="520" y2="120"/><line x1="520" y1="220" x2="520" y2="1000"/>
+  <line x1="0" y1="330" x2="200" y2="330"/><line x1="300" y1="330" x2="660" y2="330"/><line x1="760" y1="330" x2="1000" y2="330"/>
+  <line x1="0" y1="680" x2="160" y2="680"/><line x1="260" y1="680" x2="700" y2="680"/><line x1="800" y1="680" x2="1000" y2="680"/></g>
+  <rect x="4" y="4" width="992" height="992" fill="none" stroke="#1e2a5a" stroke-width="16" rx="18"/>`;
+ ROOMS.forEach(o=>{s+=`<g transform="translate(${o.x+o.w/2} ${o.y+o.h-26})"><rect x="-${o.n.length*13+18}" y="-22" width="${o.n.length*26+36}" height="40" rx="20" fill="#fff" stroke="#1e2a5a" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="27" fill="#1e2a5a">${o.n}</text></g>`});
  return s}
 function sceneHouse(n,R){
  const S={key:"house",seats:[],adj:[],across:[],rows:[]};
@@ -348,12 +373,12 @@ const AT={window:["أحب الجلوس بجانب النافذة.","لا أري�
 const FILL=["لا أتذكّر أين كنت بالضبط 🤔","اسأل الآخرين، سيخبرونك 😄","أي مكان يناسبني!"];
 /* ---------- level plan ---------- */
 const HOUSE=[
- {room:"kitchen",clue:{k:"plate",x:705,y:262,s:62},title:"لغز الكنافة 🍰",intro:"اختفت الكنافة من المطبخ! 😱 كل واحد يقول أين كان. ضع كل شخص في غرفته، ثم اكتشف الفاعل.",q:"من أكل الكنافة؟ 🍰"},
+ {room:"kitchen",title:"لغز الكنافة 🍰",intro:"اختفت الكنافة من المطبخ! 😱 كل واحد يقول أين كان. ضع كل شخص في غرفته، ثم اكتشف الفاعل.",q:"من أكل الكنافة؟ 🍰"},
  {room:"salon",title:"أين الريموت؟ 📺",intro:"اختفى ريموت التلفاز من الصالون! ضع كل شخص في الغرفة التي كان فيها.",q:"من خبّأ الريموت؟ 📺"},
  {room:"bath",owner:2,title:"صابونة تيتا 🧼",intro:"صابونة تيتا المعطّرة اختفت من الحمام! أين كان كل واحد؟",q:"من أخذ صابونة تيتا؟ 🧼"},
  {room:"kids",owner:5,title:"حصّالة سامي 🐷",intro:"حصّالة سامي ليست في غرفة الأولاد! 😢 رتّب أماكن الجميع.",q:"من أخذ حصّالة سامي؟ 🐷"},
- {room:"bed",owner:1,clue:{k:"book",x:358,y:280,s:58},title:"نظارة جدو 👓",intro:"جدو لا يجد نظارته! كانت في غرفة النوم… أين كان كل واحد؟",q:"من أخذ نظارة جدو؟ 👓"},
- {room:"balc",title:"شبّاك الجيران ⚽",intro:"طلعت الكورة من الملعب وكسرت شبّاك الجيران! ⚽😱 من كان في الملعب؟",q:"من شاط الكورة؟ ⚽"}];
+ {room:"bed",owner:1,title:"نظارة جدو 👓",intro:"جدو لا يجد نظارته! كانت في غرفة النوم… أين كان كل واحد؟",q:"من أخذ نظارة جدو؟ 👓"},
+ {room:"balc",owner:3,title:"وردة ماما 🌹",intro:"أحدهم قطف وردة ماما من البلكونة! 🌹 من كان هناك؟",q:"من قطف وردة ماما؟ 🌹"}];
 const GARDEN=[
  {room:"roses",owner:1,title:"ورد جدو 🌹",intro:"في حديقة جدو… أحدهم قطف أجمل وردة! ضع كل شخص في مكانه.",q:"من قطف وردة جدو؟ 🌹"},
  {room:"bbq",title:"قطعة الشواء 🍢",intro:"اختفت أول قطعة شواء قبل الغداء! 😋 أين كان كل واحد في الحديقة؟",q:"من أكل قطعة الشواء؟ 🍢"},
@@ -400,7 +425,7 @@ function makePlace(L,sp,R){
  if(sp.type==="seat")S=buildSeatScene(sp,R);
  else if(sp.type==="queue"){S=sceneQueue(sp.n);S.title="دور الحمّام 🚿"}
  else if(sp.type==="building"){S=sceneBuilding(sp.n,R);const k=Math.floor(R()*sp.n);story={floor:k,title:"عمارة الجيران 🏢",q:`عامل التوصيل يحمل بيتزا للطابق ${FLOOR(k)} 🍕<br>لمن البيتزا؟`,intro:"عامل التوصيل لا يعرف من يسكن في كل طابق! 🍕 ساعده: ضع كل جار في طابقه حسب كلامه."}}
- else if(sp.type==="house"){story=FORCE||pick(HOUSE,R);HCLUE=story.clue||null;S=sceneHouse(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room)){S.seats[0]=null;S=null}}
+ else if(sp.type==="house"){story=pick(HOUSE,R);S=sceneHouse(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room)){S.seats[0]=null;S=null}}
  else {story=pick(GARDEN,R);S=sceneGarden(sp.n,R);if(!S.seats.some(s=>s.room.id===story.room))S=null}
  if(!S)return null;
  if(story)S.title=story.title;
@@ -512,23 +537,23 @@ function makeLevel(L,salt=0){
 const store={get(){try{return JSON.parse(localStorage.getItem("family_v2"))||{}}catch(e){return{}}},set(v){try{localStorage.setItem("family_v2",JSON.stringify(v))}catch(e){}}};
 const HOST=(()=>{try{const P=window.parent;if(P&&P!==window&&P.CShost&&P.CShost.player())return P.CShost}catch(e){}return null})();
 const PL=HOST?HOST.player():null;
-const ST=HOST?{lvl:PL.casesLvl||1,coins:PL.coins||0,wk:PL.casesWk||""}:Object.assign({lvl:1,coins:100,wk:""},store.get());
+const ST=HOST?{lvl:PL.casesLvl||1,coins:PL.coins||0}:Object.assign({lvl:1,coins:100},store.get());
 const MUTE=HOST?!HOST.sound():false;
 if(HOST)document.body.classList.add("inapp"); // inside the app: keep the top clear of the camera
 let G=null,sel=null,salt=0;
 const scene=$("#scene"),tray=$("#tray"),CHECK=$("#checkBtn");
-function saveST(){$("#coins").textContent=ST.coins;if(HOST){try{PL.casesLvl=ST.lvl;PL.coins=ST.coins;PL.casesWk=ST.wk;HOST.save()}catch(e){}return}store.set(ST)}
+function saveST(){$("#coins").textContent=ST.coins;if(HOST){try{PL.casesLvl=ST.lvl;PL.coins=ST.coins;HOST.save()}catch(e){}return}store.set(ST)}
 let AC=null;function tone(f,t,d,type="sine",v=.15){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(v,AC.currentTime+t);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(gn).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.02)}catch(e){}}
 const SND={pick:()=>tone(660,0,.08,"triangle"),drop:()=>{tone(520,0,.07,"triangle");tone(780,.05,.09,"triangle")},bad:()=>{tone(220,0,.18,"square",.08);tone(180,.15,.25,"square",.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.25,"triangle",.18)),siren:()=>{for(let i=0;i<4;i++){tone(880,i*.3,.15,"sawtooth",.05);tone(660,i*.3+.15,.15,"sawtooth",.05)}}};
 /* ---------- start ---------- */
-function start(L){if(!WMODE&&window.__gate&&window.__gate(L))return;
+function start(L){if(window.__gate&&window.__gate(L))return;
  document.querySelectorAll(".ov.on").forEach(o=>o.classList.remove("on"));CHECK.style.display="none";$("#app").appendChild(CHECK);
- CH[3].n=WMODE?"أم سامي":"ماما";G=WMODE?makeWeek():makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
- const LT2=WMODE?"⭐ قضية الأسبوع":`المرحلة ${L}`;$("#lvl").innerHTML=`${LT2}<small>${G.title}</small>`;
+ G=makeLevel(L,salt);G.hearts=3;G.at={};G.done=false;sel=null;G.toks={};
+ $("#lvl").innerHTML=`المرحلة ${L}<small>${G.title}</small>`;
  $("#app").dataset.kind=G.kind;$("#app").dataset.type=G.type||G.kind;
  hearts();
  if(G.kind==="lineup")startLineup();else if(G.kind==="liar")startLiar();else startPlace();
- const b=$("#banner");b.innerHTML=`${LT2}<small>${G.title}</small>`;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+ const b=$("#banner");b.innerHTML=`المرحلة ${L}<small>${G.title}</small>`;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
  if(G.story||G.kind!=="place"||G.type==="queue")setTimeout(()=>showIntro(),900);
 }
 function showIntro(){$("#iTitle").innerHTML=G.title;$("#iTxt").innerHTML=G.intro;$("#introOv").classList.add("on")}
@@ -638,12 +663,12 @@ function win(){
  G.done=true;check();SND.win();
  Object.values(G.toks).forEach((t,i)=>setTimeout(()=>{t.classList.remove("ok");void t.offsetWidth;t.classList.add("ok")},i*90));
  confetti();
- const stars=G.hearts,gain=10+stars*5;ST.coins+=gain;if(G.week)ST.wk=WEEK.id;else ST.lvl=G.L+1;saveST();if(HOST)try{HOST.points(gain)}catch(e){}
+ const stars=G.hearts,gain=10+stars*5;ST.coins+=gain;ST.lvl=G.L+1;saveST();if(HOST)try{HOST.points(gain)}catch(e){}
  setTimeout(()=>{$("#wStars").innerHTML=[1,2,3].map(i=>`<img src="img/${i<=stars?"star_on":"star_off"}.webp" alt="">`).join("");
-  $("#wTxt").innerHTML=`${G.kind!=="place"||G.story?"حُلّت القضية! 🕵️":"الجميع سعيد بمكانه! 😄"}${G.week?"<br>⭐ برافو! حلّيت قضية الأسبوع":""}<br>+${gain} 🪙`;$("#winOv").classList.add("on")},1100)}
+  $("#wTxt").innerHTML=`${G.kind!=="place"||G.story?"حُلّت القضية! 🕵️":"الجميع سعيد بمكانه! 😄"}<br>+${gain} 🪙`;$("#winOv").classList.add("on")},1100)}
 function confetti(){const fx=$("#fx"),cols=["#ff5a5a","#ffd23f","#4cd07d","#4aa3ff","#c86bff"];for(let i=0;i<60;i++){const p=document.createElement("i");p.className="cf";p.style.background=cols[i%5];p.style.left=Math.random()*100+"%";p.style.top="-20px";fx.appendChild(p);
  p.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${innerHeight+40}px) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1200,delay:Math.random()*400,easing:"cubic-bezier(.3,.2,.6,1)"}).onfinish=()=>p.remove()}}
-$("#nextBtn").onclick=()=>{$("#winOv").classList.remove("on");salt=0;WMODE=false;start(ST.lvl)};
+$("#nextBtn").onclick=()=>{$("#winOv").classList.remove("on");salt=0;start(ST.lvl)};
 $("#retryBtn").onclick=()=>{$("#loseOv").classList.remove("on");start(G.L)};
 $("#hintBtn").onclick=()=>{
  if(G.done)return;
@@ -660,10 +685,8 @@ $("#listBtn").onclick=()=>{
 $("#listClose").onclick=()=>$("#listOv").classList.remove("on");
 $("#homeBtn").onclick=()=>{if(HOST)try{HOST.close()}catch(e){}};
 if(!HOST)$("#homeBtn").style.visibility="hidden";
-$("#wkGo").onclick=()=>{$("#weekOv").classList.remove("on");WMODE=true;start(WEEK.L)};
-$("#wkSkip").onclick=()=>{$("#weekOv").classList.remove("on");WMODE=false;start(ST.lvl)};
-saveST();if(ST.wk!==WEEK.id)$("#weekOv").classList.add("on");else start(ST.lvl);
-window.__fam={get G(){return G},makeLevel,start,ST,levelSpec,makeWeek,WEEK};
+saveST();start(ST.lvl);
+window.__fam={get G(){return G},makeLevel,start,ST,levelSpec};
 
 </script>
 <a href="../../" id="siteBack" style="position:fixed;z-index:999;left:10px;bottom:34px;display:flex;align-items:center;gap:4px;background:#fff;color:#1e2a5a;border:2px solid #1e2a5a;border-radius:999px;padding:2px 10px;font:800 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25);opacity:.92">🏠 الموقع</a>

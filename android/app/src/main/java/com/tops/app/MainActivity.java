@@ -81,7 +81,7 @@ public class MainActivity extends ComponentActivity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("image/*");
-                try { picker.launch(Intent.createChooser(i, Notif.tr(this, "اختار صورة", "Choose a picture", "Bild auswählen"))); }
+                try { picker.launch(Intent.createChooser(i, Notif.tr(MainActivity.this, "اختار صورة", "Choose a picture", "Bild auswählen"))); }
                 catch (Exception e) { pending.onReceiveValue(null); pending = null; return false; }
                 return true;
             }

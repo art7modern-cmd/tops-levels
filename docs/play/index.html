@@ -1813,7 +1813,7 @@ function quizEnd(){const p=players[cur],key=G.game+":"+G.s,st=ST(),n=G.ok>=9?3:G
  $("g1rd").innerHTML=`${tL("أجبت {0} من {1} صحيحة<br>أطول سلسلة: 🔥 {2}<br>",AR(G.ok),AR(G.Q.length),AR(G.best))}<b style="color:var(--blue);font-size:24px">${tL("+{0} نقطة</b>",AR(G.sc))}${coins?`${tL("<br>🪙 {0} عملة",AR(coins))}`:""}`;
  const hasNext=typeof G.s==="number"&&G.s<(G.game==="g1"?2:11);$("g1next").style.display=(n>0&&hasNext)?"":"none";
  if(n>=2)confetti();if(LV(p.pts).i>L0){const L=LV(p.pts);setTimeout(()=>{yay();confetti();modal(`<h2>${tL("مستوى جديد!")}</h2><div style="font-size:70px">${L.e}</div><p style="font-weight:900;font-size:24px;margin:6px 0 14px">${tL("وصلت إلى مستوى «{0}»!",L.t)}</p><button class="btn" onclick="tap();closeM()">${tL("رائع!")}</button>`)},500)}}
-if(!opts.lang){opts.lang=LANG;persist()}aiSend("lang:"+LANG);
+if(!opts.lang){opts.lang=LANG;opts.langA=1;persist()}aiSend("lang:"+LANG);
 loadLevels();loadRecipes();
 (function(){const imgs=["logo","family_selfie","b_back","b_settings","i_coin","i_star","ribbon","star_on","star_off","f1_bg","tops"];let n=0;const t0=Date.now();
  const step=()=>{n++;const pc=Math.min(100,n/imgs.length*100);const b=document.getElementById("spbar");if(b)b.style.width=pc+"%";if(n>=imgs.length)setTimeout(()=>document.getElementById("splash").classList.add("ready"),Math.max(250,1100-(Date.now()-t0)))};

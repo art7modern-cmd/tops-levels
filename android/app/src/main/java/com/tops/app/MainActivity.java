@@ -81,7 +81,7 @@ public class MainActivity extends ComponentActivity {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("image/*");
-                try { picker.launch(Intent.createChooser(i, "اختار صورة")); }
+                try { picker.launch(Intent.createChooser(i, Notif.tr(this, "اختار صورة", "Choose a picture", "Bild auswählen"))); }
                 catch (Exception e) { pending.onReceiveValue(null); pending = null; return false; }
                 return true;
             }
@@ -131,7 +131,7 @@ public class MainActivity extends ComponentActivity {
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "لا يوجد تطبيق لفتح الرابط", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Notif.tr(this, "لا يوجد تطبيق لفتح الرابط", "No app found to open this link", "Keine App zum Öffnen des Links gefunden"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -139,7 +139,7 @@ public class MainActivity extends ComponentActivity {
         Intent i = new Intent(Intent.ACTION_SEND);
         i.setType("text/plain");
         i.putExtra(Intent.EXTRA_TEXT, t);
-        startActivity(Intent.createChooser(i, "مشاركة"));
+        startActivity(Intent.createChooser(i, Notif.tr(this, "مشاركة", "Share", "Teilen")));
     }
 
     private void shareImage(String payload) {
@@ -159,9 +159,9 @@ public class MainActivity extends ComponentActivity {
             i.putExtra(Intent.EXTRA_STREAM, uri);
             i.putExtra(Intent.EXTRA_TEXT, msg);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivity(Intent.createChooser(i, "مشاركة الوصفة"));
+            startActivity(Intent.createChooser(i, Notif.tr(this, "مشاركة الوصفة", "Share the recipe", "Rezept teilen")));
         } catch (Exception e) {
-            Toast.makeText(this, "تعذّرت مشاركة الصورة", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Notif.tr(this, "تعذّرت مشاركة الصورة", "Couldn’t share the picture", "Bild konnte nicht geteilt werden"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -172,6 +172,7 @@ public class MainActivity extends ComponentActivity {
         else if (m.startsWith("shareimg:")) shareImage(m.substring(9));
         else if (m.startsWith("share:")) shareText(m.substring(6));
         else if (m.startsWith("ad:")) js("window.adDone&&adDone(0)"); // لا إعلانات في هذه النسخة
+        else if (m.startsWith("lang:")) Notif.prefs(this).edit().putString(Notif.KEY_LANG, m.substring(5)).apply();
         else if (m.equals("notif:on")) notifOn();
         else if (m.equals("notif:test")) { notifOn(); Notif.test(this); }
         else if (m.equals("notif:off")) { Notif.prefs(this).edit().putBoolean(Notif.KEY_ON, false).apply(); Notif.cancel(this); }

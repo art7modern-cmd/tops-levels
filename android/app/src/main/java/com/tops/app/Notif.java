@@ -17,7 +17,7 @@ import java.util.Calendar;
 
 /** تذكير يومي لطيف الساعة ٦ مساءً، فقط إذا لم يُفتح التطبيق في ذلك اليوم. */
 public class Notif extends BroadcastReceiver {
-    static final String PREF = "tops", KEY_ON = "notif_on", KEY_DAY = "last_open_day", CH = "daily";
+    static final String PREF = "tops", KEY_ON = "notif_on", KEY_DAY = "last_open_day", KEY_LANG = "lang", CH = "daily";
     static final String[] MSG = {
             "جدّو ضيّع شي جديد 👴 تساعده يلاقيه؟",
             "هديتك اليومية بانتظارك 🎁 لا تخلّيها تروح!",
@@ -32,6 +32,42 @@ public class Notif extends BroadcastReceiver {
             "توبس عم يستناك 😎 يلا نلعب سوا!",
             "نجمة جديدة ناطرتك ⭐ كمّل سلسلتك"
     };
+
+    static final String[] MSG_EN = {
+            "Jiddo lost something again 👴 Can you help him find it?",
+            "Your daily gift is waiting 🎁 Don’t miss it!",
+            "Mama asks: what shall we cook today? 🍲",
+            "Just two minutes… find out your brain age today 🧠",
+            "Someone passed you in the league 😏 Will you let that happen?",
+            "A new riddle is waiting for a smart detective 🕵️",
+            "The cups are waiting 🥤 Where’s the coin?",
+            "Your library misses you 📔 Write today’s page",
+            "Today’s challenge: 10 questions, no mistakes 🔥 Can you do it?",
+            "Guess the flag before time runs out 🌍",
+            "Tops is waiting for you 😎 Let’s play!",
+            "A new star is waiting for you ⭐ Keep your streak going"
+    };
+    static final String[] MSG_DE = {
+            "Jiddo hat wieder etwas verloren 👴 Hilfst du ihm suchen?",
+            "Dein Tagesgeschenk wartet 🎁 Verpass es nicht!",
+            "Mama fragt: Was kochen wir heute? 🍲",
+            "Nur zwei Minuten… finde dein Gehirnalter von heute heraus 🧠",
+            "Jemand hat dich in der Liga überholt 😏 Lässt du dir das gefallen?",
+            "Ein neues Rätsel wartet auf dich 🕵️",
+            "Die Becher warten 🥤 Wo ist die Münze?",
+            "Deine Bibliothek vermisst dich 📔 Schreib die Seite von heute",
+            "Aufgabe des Tages: 10 Fragen ohne Fehler 🔥 Schaffst du das?",
+            "Errate die Flagge, bevor die Zeit abläuft 🌍",
+            "Tops wartet auf dich 😎 Los, wir spielen!",
+            "Ein neuer Stern wartet auf dich ⭐ Mach weiter mit deiner Serie"
+    };
+
+    /** لغة التطبيق (ترسلها الصفحة: lang:ar / lang:en / lang:de)، والأساس عربي. */
+    static String lang(Context c) { return prefs(c).getString(KEY_LANG, "ar"); }
+    static String tr(Context c, String ar, String en, String de) {
+        String l = lang(c);
+        return "de".equals(l) ? de : "en".equals(l) ? en : ar;
+    }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREF, Context.MODE_PRIVATE); }
     static int today() { Calendar k = Calendar.getInstance(); return k.get(Calendar.YEAR) * 1000 + k.get(Calendar.DAY_OF_YEAR); }
@@ -75,15 +111,17 @@ public class Notif extends BroadcastReceiver {
         if (!NotificationManagerCompat.from(c).areNotificationsEnabled()) return;
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
-            if (nm != null) nm.createNotificationChannel(new NotificationChannel(CH, "تذكير يومي", NotificationManager.IMPORTANCE_DEFAULT));
+            if (nm != null) nm.createNotificationChannel(new NotificationChannel(CH, tr(c, "تذكير يومي", "Daily reminder", "Tägliche Erinnerung"), NotificationManager.IMPORTANCE_DEFAULT));
         }
         Intent open = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent op = PendingIntent.getActivity(c, 8, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        String msg = test ? "هيك رح يوصلك التذكير اليومي 🔔" : MSG[(today() % 1000) % MSG.length];
+        String l = lang(c);
+        String[] list = "de".equals(l) ? MSG_DE : "en".equals(l) ? MSG_EN : MSG;
+        String msg = test ? tr(c, "هيك رح يوصلك التذكير اليومي 🔔", "This is how your daily reminder will look 🔔", "So sieht deine tägliche Erinnerung aus 🔔") : list[(today() % 1000) % list.length];
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_notif)
                 .setColor(0xFF2F8CF0)
-                .setContentTitle("ألغاز توبس")
+                .setContentTitle(tr(c, "ألغاز توبس", "Tops Quiz", "Tops Quiz"))
                 .setContentText(msg)
                 .setContentIntent(op)
                 .setAutoCancel(true);

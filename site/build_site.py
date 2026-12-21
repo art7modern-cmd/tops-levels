@@ -222,7 +222,7 @@ def main():
         shutil.copy(os.path.join(ROOT, "site/manifest.webmanifest"), os.path.join(play, "manifest.webmanifest"))
         shutil.copy(os.path.join(ROOT, "site/icon.png"), os.path.join(play, "icon.png"))
         # نسخة المتصفح تبقى عربية لحد ما تخلص ترجمة التطبيق كاملة؛ بعدها يُحذف هذا السطر
-        i18 = os.path.join(play, "i18n.js"); tx = open(i18, encoding="utf-8").read(); k = 'if(old)return"ar";'
+        i18 = os.path.join(play, "i18n.js"); tx = open(i18, encoding="utf-8").read(); k = 'if((s.players||[]).length)return"ar";'
         assert k in tx; open(i18, "w", encoding="utf-8").write(tx.replace(k, 'return"ar";', 1))
         ix = open(os.path.join(play, "index.html"), encoding="utf-8").read()
         if "manifest.webmanifest" not in ix:

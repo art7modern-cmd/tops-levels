@@ -212,6 +212,7 @@ body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!im
 [dir=ltr] .sc .sn{left:auto;right:6px}
 [dir=ltr] #modal div[style*="display:flex"]>.btn{font-size:18px;padding-left:6px;padding-right:6px}
 [dir=ltr] .game.jzb .jzl b{font-size:min(11.5px,3vw)}
-/* مؤقت: أقسام لم تُترجم بعد تبقى مخفية بالإنجليزي والألماني */
-[dir=ltr] .momk,[dir=ltr] .game.g2,[dir=ltr] .game.g3,[dir=ltr] .makb,[dir=ltr] .greet>.mailb:not(.moneyb),[dir=ltr] #csBan{display:none!important}
-[dir=ltr] #home .moneyb{top:0}
+/* أقسام لم تُترجم بعد تبقى مخفية، وتظهر لحالها لما تنزل ترجمتها أونلاين (has-…) */
+[dir=ltr]:not(.has-kitchen) .momk,[dir=ltr]:not(.has-g2) .game.g2,[dir=ltr]:not(.has-g3) .game.g3,[dir=ltr]:not(.has-mak) .makb,[dir=ltr]:not(.has-msgs) .greet>.mailb[onclick^=showMsg]{display:none!important}
+[dir=ltr]:not(.has-msgs) #home .moneyb{top:0}
+[dir=ltr]:not(.has-msgs) #home .makb{top:49px}

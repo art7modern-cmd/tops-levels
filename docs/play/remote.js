@@ -11,14 +11,12 @@
    ====================================================================== */
 (function(){
 const DEF_SOON=[
- {id:"kids",e:"🕌",t:tL("ركن الصغار"),d:tL("الوضوء والصلاة وقصار السور والأدعية"),c:"#4fc3a1,#1e8c6e"},
- {id:"ramadan",e:"🌙",t:tL("رمضان مع توبس"),d:tL("ألغاز وتحديات رمضانية كل يوم"),c:"#8e7cf0,#5b3fc4"},
- {id:"liar",e:"🤥",t:tL("مين الكذّاب؟"),d:tL("لعبة جماعية مع العيلة والأصحاب"),c:"#ff8a65,#e0533a"},
- {id:"online",e:"🌍",t:tL("تحدّى أصحابك"),d:tL("دوري أونلاين مع لاعبين حقيقيين"),c:"#4fb3ff,#1f6fd1"}];
+ {id:"kids",e:"🕌",t:"ركن الصغار",d:"الوضوء والصلاة وقصار السور والأدعية",c:"#4fc3a1,#1e8c6e"},
+ {id:"ramadan",e:"🌙",t:"رمضان مع توبس",d:"ألغاز وتحديات رمضانية كل يوم",c:"#8e7cf0,#5b3fc4"},
+ {id:"liar",e:"🤥",t:"مين الكذّاب؟",d:"لعبة جماعية مع العيلة والأصحاب",c:"#ff8a65,#e0533a"},
+ {id:"online",e:"🌍",t:"تحدّى أصحابك",d:"دوري أونلاين مع لاعبين حقيقيين",c:"#4fb3ff,#1f6fd1"}];
 let CFG={soon:DEF_SOON};
 try{const c=JSON.parse(localStorage.getItem("tops_cfg")||"null");if(c&&c.soon)CFG=c}catch(e){}
-/* ترجمة عناوين الأقسام: من config.json مثل "en":{"t":"…","d":"…"} أو من i18n.js */
-const xT=(x,k)=>{k=k||"t";return x[LANG]&&x[LANG][k]||tL(x[k]||"")};
 const MODS={};window.TOPS=window.TOPS||{};
 window.TOPS.section=(id,open)=>{MODS[id]=open};
 
@@ -30,13 +28,13 @@ document.body.appendChild(S.firstElementChild);
 /* ---- قسم «قريبًا» على الرئيسية ---- */
 function drawSoon(){const home=document.getElementById("home");if(!home)return;let box=document.getElementById("soonBox");
  if(!box){box=document.createElement("div");box.id="soonBox";box.className="soonbox";const more=home.querySelector(".more");home.insertBefore(box,more||null)}
- const L=(CFG.soon||[]).filter(x=>x.state!=="hide"&&(LANG==="ar"||x.state!=="open"||x[LANG]));if(!L.length){box.innerHTML="";return}
- box.innerHTML=`<div class="sec-t">${tL("✨ قريبًا بالتطبيق")}</div><div class="sgrid">${L.map(x=>`<div class="sc ${x.state==="open"?"op":"lk"}" style="--g:linear-gradient(135deg,${x.c||"#9aa5c4,#6a7395"})" onclick="soonTap('${x.id}')">
-  <span class="se">${x.e||"✨"}</span><b>${xT(x)}</b><small>${xT(x,"d")}</small>${x.state==="open"?`<i class="sn">${tL("جديد!</i>")}`:`<i class="sl">${tL("🔒 قريبًا</i>")}`}</div>`).join("")}</div>`}
+ const L=(CFG.soon||[]).filter(x=>x.state!=="hide");if(!L.length){box.innerHTML="";return}
+ box.innerHTML=`<div class="sec-t">✨ قريبًا بالتطبيق</div><div class="sgrid">${L.map(x=>`<div class="sc ${x.state==="open"?"op":"lk"}" style="--g:linear-gradient(135deg,${x.c||"#9aa5c4,#6a7395"})" onclick="soonTap('${x.id}')">
+  <span class="se">${x.e||"✨"}</span><b>${x.t}</b><small>${x.d||""}</small>${x.state==="open"?`<i class="sn">جديد!</i>`:`<i class="sl">🔒 قريبًا</i>`}</div>`).join("")}</div>`}
 window.soonTap=async function(id){const x=(CFG.soon||[]).find(z=>z.id===id);if(!x)return;tap();
- if(x.state!=="open"||!x.js){toast(`${tL("{0} قريبًا إن شاء الله ✨",x.e)}`);return}
- try{if(!MODS[id])await loadMod(x);document.getElementById("xmodT").textContent=`${x.e} ${xT(x)}`;const b=document.getElementById("xmodB");b.innerHTML="";go("xmod");MODS[id](b)}
- catch(e){toast(tL("ما قدرنا نفتح القسم… جرّب بعد شوي 🌐"))}};
+ if(x.state!=="open"||!x.js){toast(`${x.e} قريبًا إن شاء الله ✨`);return}
+ try{if(!MODS[id])await loadMod(x);document.getElementById("xmodT").textContent=`${x.e} ${x.t}`;const b=document.getElementById("xmodB");b.innerHTML="";go("xmod");MODS[id](b)}
+ catch(e){toast("ما قدرنا نفتح القسم… جرّب بعد شوي 🌐")}};
 async function getTxt(path,v){const k="M:"+path;const old=await dbGet(k).catch(()=>null);if(old&&old.v===v)return old.js;
  try{const js=await (await fetch(LV_BASE+path+"?v="+v,{cache:"no-store"})).text();await dbPut(k,{v,js});return js}catch(e){if(old)return old.js;throw e}}
 async function loadMod(x){const js=await getTxt(x.js,x.v||1);new Function(js)();if(!MODS[x.id])throw new Error("no module")}
@@ -48,9 +46,9 @@ function applyTheme(){document.body.classList.toggle("th-ramadan",CFG.theme==="r
 /* ---- CSS ورقعة التصليح ---- */
 function applyCss(){let st=document.getElementById("cfgcss");if(!st){st=document.createElement("style");st.id="cfgcss";document.head.appendChild(st)}st.textContent=CFG.css||""}
 async function applyPatch(){if(!CFG.patch)return;try{const js=await getTxt(CFG.patch,CFG.patchV||1);new Function(js)()}catch(e){console.warn("patch",e)}}
-function maybeMsg(){let m=CFG.msg;if(!m||!m.id)return;if(LANG!=="ar"){if(!m[LANG])return;m=Object.assign({},m,m[LANG])}if(localStorage.getItem("tops_msg_"+m.id))return;
+function maybeMsg(){const m=CFG.msg;if(!m||!m.id)return;if(localStorage.getItem("tops_msg_"+m.id))return;
  const show=()=>{if(window.curScr!=="home"||document.getElementById("modal").classList.contains("on")){setTimeout(show,3000);return}
-  localStorage.setItem("tops_msg_"+m.id,"1");modal(`<div style="font-size:50px">${m.e||"📣"}</div><h2>${m.t||""}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px;line-height:1.6">${m.b||""}</p><button class="btn green" style="width:100%" onclick="tap();closeM()">${tL("تمام 👍")}</button>`)};setTimeout(show,2500)}
+  localStorage.setItem("tops_msg_"+m.id,"1");modal(`<div style="font-size:50px">${m.e||"📣"}</div><h2>${m.t||""}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px;line-height:1.6">${m.b||""}</p><button class="btn green" style="width:100%" onclick="tap();closeM()">تمام 👍</button>`)};setTimeout(show,2500)}
 
 /* ---- صورة شاشة البداية: عشوائية أو حسب المناسبة ----
    "hero":[{"img":"hero/eid.webp","v":1,"from":"03-20","to":"03-23"},   ← كل سنة (أو "2027-03-20")

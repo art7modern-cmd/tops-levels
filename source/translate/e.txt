@@ -1,0 +1,79 @@
+#food¦🍽️¦Food¦What food is this?¦Essen¦Welches Essen ist das?
+1¦🧀🍅🫓🇮🇹¦Pizza|Lasagne;Burger;Taco¦Pizza|Lasagne;Burger;Taco
+1¦🥩🥬🍞¦Burger|Pizza;Hot dog;Soup¦Burger|Pizza;Hotdog;Suppe
+1¦🍝🇮🇹¦Spaghetti|Pizza;Soup;Pie¦Spaghetti|Pizza;Suppe;Pfannkuchen
+1¦🍣🇯🇵¦Sushi|Ramen;Fried rice;Grilled fish¦Sushi|Ramen;Gebratener Reis;Grillfisch
+1¦🥔🔪🔥🍟¦Chips|Mashed potatoes;Pancakes;Popcorn¦Pommes|Kartoffelbrei;Pfannkuchen;Popcorn
+1¦🥛❄️🍦¦Ice cream|Yoghurt;Cheese;Pudding¦Eis|Joghurt;Käse;Pudding
+1¦🥩🔄🔥🌯¦Doner kebab|Falafel;Burger;Pizza¦Döner|Falafel;Burger;Pizza
+2¦🥚🥛🌾🍳🍁¦Pancakes|Omelette;Waffles;Bread¦Pfannkuchen|Omelett;Waffeln;Brot
+2¦🌽🔥💥🍿¦Popcorn|Crisps;Rice;Cornflakes¦Popcorn|Chips;Reis;Cornflakes
+2¦🍎🥧🇺🇸¦Apple pie|Cheesecake;Fruit salad;Jam¦Apfelkuchen|Käsekuchen;Obstsalat;Marmelade
+2¦🌶️🥩🫘🌮¦Taco|Sushi;Pizza;Sandwich¦Taco|Sushi;Pizza;Sandwich|Tacos come from Mexico.|Tacos kommen aus Mexiko.
+3¦🫛🧄🌿🟤⚪¦Falafel|Meatballs;Hummus;Nuggets¦Falafel|Frikadellen;Hummus;Nuggets|Falafel is made from chickpeas or broad beans.|Falafel macht man aus Kichererbsen oder Ackerbohnen.
+2¦🌿🍅🧅🍋¦Tabbouleh|Kunafa;Falafel;Maqluba¦Taboulé|Kunafa;Falafel;Maqluba|A fresh salad from Syria and Lebanon with lots of parsley, tomato and lemon.|Ein frischer Salat aus Syrien und Libanon mit viel Petersilie, Tomate und Zitrone.
+2¦🫘🥣🫒🍋¦Hummus|Kunafa;Tabbouleh;Baklava¦Hummus|Kunafa;Taboulé;Baklava|A creamy chickpea dip with sesame paste. People scoop it up with bread!|Eine Creme aus Kichererbsen und Sesampaste. Man isst sie mit Brot!
+2¦🍚🍗🍆🙃¦Maqluba|Tabbouleh;Hummus;Kibbeh¦Maqluba|Taboulé;Hummus;Kibbeh|The name means “upside down”, because the pot is flipped over to serve it!|Der Name bedeutet „umgedreht“, denn der Topf wird beim Servieren umgestürzt!
+2¦🧀🍯🔥🟠¦Kunafa|Baklava;Falafel;Maqluba¦Kunafa|Baklava;Falafel;Maqluba|A warm, crispy dessert with melted cheese and sweet syrup.|Ein warmer, knuspriger Nachtisch mit geschmolzenem Käse und süßem Sirup.
+3¦🥩🌾🏈¦Kibbeh|Hummus;Tabbouleh;Kunafa¦Kibbeh|Hummus;Taboulé;Kunafa|Bulgur and meat, shaped a little like a rugby ball.|Bulgur und Fleisch, geformt fast wie ein Rugbyball.
+3¦🍇🍃🍚¦Stuffed vine leaves|Hummus;Falafel;Kunafa¦Gefüllte Weinblätter|Hummus;Falafel;Kunafa|The leaves of the grapevine are rolled up with rice inside.|Die Blätter der Weinrebe werden mit Reis gefüllt und gerollt.
+#job¦👷¦Jobs¦What job is this?¦Berufe¦Welcher Beruf ist das?
+1¦🦷🪥😁¦Dentist|Hairdresser;Nurse;Pharmacist¦Zahnarzt|Friseur;Pfleger;Apotheker
+1¦🔥🚒💦¦Firefighter|Police officer;Driver;Paramedic¦Feuerwehrmann|Polizist;Fahrer;Sanitäter
+1¦✈️☁️🧑‍✈️¦Pilot|Sailor;Engineer;Driver¦Pilot|Seemann;Ingenieur;Fahrer
+1¦🍞🔥🌾¦Baker|Cook;Farmer;Waiter¦Bäcker|Koch;Bauer;Kellner
+1¦✂️💇¦Hairdresser|Tailor;Painter;Doctor¦Friseur|Schneider;Maler;Arzt
+1¦🪚🪵🪑¦Carpenter|Plumber;Baker;Gardener¦Tischler|Klempner;Bäcker;Gärtner
+1¦📚✏️🧑‍🏫¦Teacher|Pupil;Writer;Judge¦Lehrer|Schüler;Autor;Richter
+1¦🎣🌊🐟¦Fisherman|Sailor;Diver;Cook¦Fischer|Seemann;Taucher;Koch
+1¦🚀🌕🧑‍🚀¦Astronaut|Pilot;Astronomer;Engineer¦Astronaut|Pilot;Astronom;Ingenieur
+1¦🎨🖌️🖼️¦Painter|Photographer;Carpenter;Writer¦Maler|Fotograf;Tischler;Autor
+2¦🔌💡🔧¦Electrician|Plumber;Carpenter;Mechanic¦Elektriker|Klempner;Tischler;Mechaniker
+2¦📰🎤📷¦Journalist|Actor;Singer;Painter¦Journalist|Schauspieler;Sänger;Maler
+2¦🏗️📐🏠¦Architect|Farmer;Electrician;Driver¦Architekt|Bauer;Elektriker;Fahrer
+2¦💊🧴🏪¦Pharmacist|Doctor;Salesperson;Nurse¦Apotheker|Arzt;Verkäufer;Pfleger
+3¦⚖️📜👔¦Lawyer|Police officer;Teacher;Banker¦Anwalt|Polizist;Lehrer;Banker
+#place¦🌍¦Countries & cities¦Which country or city is this?¦Länder & Städte¦Welches Land oder welche Stadt ist das?
+1¦🗼🥖¦Paris|London;Rome;Madrid¦Paris|London;Rom;Madrid
+1¦🍕🏛️🛵¦Italy|Greece;Spain;France¦Italien|Griechenland;Spanien;Frankreich
+1¦🐪🏜️🔺🔺¦Egypt|Morocco;Jordan;Mexico¦Ägypten|Marokko;Jordanien;Mexiko
+1¦🐨🦘¦Australia|Brazil;India;Canada¦Australien|Brasilien;Indien;Kanada
+1¦🍁🏒❄️¦Canada|Russia;Sweden;USA¦Kanada|Russland;Schweden;USA
+1¦🍣🗻🌸¦Japan|China;South Korea;Thailand¦Japan|China;Südkorea;Thailand
+1¦🐼🧧🏯¦China|Japan;India;Vietnam¦China|Japan;Indien;Vietnam
+2¦🗽🍎🚕¦New York|London;Paris;Chicago¦New York|London;Paris;Chicago|New York is called the “Big Apple”.|New York nennt man „Big Apple“.
+2¦☕🕌🌉¦Istanbul|Cairo;Dubai;Baghdad¦Istanbul|Kairo;Dubai;Bagdad
+2¦🥨🏰🚗🌲¦Germany|Norway;Portugal;Ireland¦Deutschland|Norwegen;Portugal;Irland
+2¦🕰️🌧️💂¦London|Paris;Berlin;Rome¦London|Paris;Berlin;Rom
+2¦🏔️🍫🧀⌚¦Switzerland|Austria;France;Germany¦Schweiz|Österreich;Frankreich;Deutschland
+2¦🌷🚲🧀¦Netherlands|Denmark;Belgium;Switzerland¦Niederlande|Dänemark;Belgien;Schweiz
+3¦🛶🎭🌉🍝¦Venice|Naples;Milan;Athens¦Venedig|Neapel;Mailand;Athen|In Venice people travel by boat instead of by car.|In Venedig fährt man mit dem Boot statt mit dem Auto.
+3¦🦜🌳⚽🏖️¦Brazil|Mexico;India;Spain¦Brasilien|Mexiko;Indien;Spanien
+#story¦📖¦Stories & fairy tales¦Which story is this?¦Geschichten & Märchen¦Welche Geschichte ist das?
+1¦🧒🪵👃⬆️¦Pinocchio|Aladdin;Cinderella;Peter Pan¦Pinocchio|Aladin;Aschenputtel;Peter Pan|Pinocchio’s nose grew whenever he lied!|Pinocchios Nase wurde bei jeder Lüge länger!
+1¦👧🔴🐺👵¦Little Red Riding Hood|Cinderella;Snow White;Rapunzel¦Rotkäppchen|Aschenputtel;Schneewittchen;Rapunzel
+1¦👸🍎🪞¦Snow White|Cinderella;Rapunzel;Sleeping Beauty¦Schneewittchen|Aschenputtel;Rapunzel;Dornröschen
+1¦👠🕛🎃👸¦Cinderella|Snow White;Beauty and the Beast;Sleeping Beauty¦Aschenputtel|Schneewittchen;Rapunzel;Dornröschen
+1¦🧞🪔🧔¦Aladdin|Sinbad;Ali Baba;Peter Pan¦Aladin|Sindbad;Ali Baba;Peter Pan
+1¦🐢🐇🏁¦The Tortoise and the Hare|The Ant and the Grasshopper;The Lion and the Mouse;The Fox and the Crow¦Der Hase und die Schildkröte|Die Ameise und die Grille;Der Löwe und die Maus;Der Fuchs und der Rabe
+1¦👦👧🏠🍪🧙‍♀️¦Hansel and Gretel|Rapunzel;Snow White;Three Little Pigs¦Hänsel und Gretel|Rapunzel;Schneewittchen;Drei kleine Schweinchen
+2¦🧔💰🗝️ 40¦Ali Baba|Aladdin;Sinbad;Robin Hood¦Ali Baba|Aladin;Sindbad;Robin Hood|The magic words in the story are “Open Sesame”.|Das Zauberwort in der Geschichte heißt „Sesam, öffne dich“.
+2¦⛵🌊🦅🧔¦Sinbad|Ali Baba;Aladdin;Robinson Crusoe¦Sindbad|Ali Baba;Aladin;Robinson Crusoe
+2¦👸💇‍♀️⬇️🗼¦Rapunzel|Cinderella;Snow White;Sleeping Beauty¦Rapunzel|Aschenputtel;Schneewittchen;Dornröschen
+2¦🦁🐭🕸️¦The Lion and the Mouse|The Tortoise and the Hare;The Ant and the Grasshopper;Three Little Pigs¦Der Löwe und die Maus|Der Hase und die Schildkröte;Die Ameise und die Grille;Drei kleine Schweinchen|The little mouse saved the lion by gnawing through the net!|Die kleine Maus rettete den Löwen und nagte das Netz durch!
+3¦🧜‍♀️🌊👑🗣️❌¦The Little Mermaid|Sleeping Beauty;Cinderella;Snow White¦Die kleine Meerjungfrau|Dornröschen;Aschenputtel;Schneewittchen
+3¦👸😴🌹🏰¦Sleeping Beauty|Snow White;Cinderella;Rapunzel¦Dornröschen|Schneewittchen;Aschenputtel;Rapunzel
+#thing¦🏠¦Things & places¦What thing or place is this?¦Dinge & Orte¦Welches Ding oder welcher Ort ist das?
+1¦📚🤫🪑¦Library|School;Office;Museum¦Bücherei|Schule;Büro;Museum
+1¦🎢🎠🎡¦Theme park|Garden;Stadium;Beach¦Freizeitpark|Garten;Stadion;Strand
+1¦🦁🐒🦒🎟️¦Zoo|Forest;Beach;Farm¦Zoo|Wald;Strand;Bauernhof
+1¦✈️🧳🛂¦Airport|Train station;Hotel;Harbour¦Flughafen|Bahnhof;Hotel;Hafen
+1¦🌧️☀️🌈¦Rainbow|Cloud;Lightning;Sunset¦Regenbogen|Wolke;Blitz;Sonnenuntergang
+1¦🐝🍯🏠¦Beehive|Bird’s nest;Anthill;Bakery¦Bienenstock|Vogelnest;Ameisenhaufen;Bäckerei
+1¦🎂🎈🎁🕯️¦Birthday|Wedding;Easter;Graduation¦Geburtstag|Hochzeit;Ostern;Schulabschluss
+2¦⏰😴🛏️¦Alarm clock|Phone;Pillow;Lamp¦Wecker|Handy;Kissen;Lampe
+2¦🧊🏠🐧¦Igloo|Fridge;Tent;Castle¦Iglu|Kühlschrank;Zelt;Burg|Penguins and igloos never meet: penguins live in the south, igloos are built in the north!|Pinguine und Iglus treffen sich nie: Pinguine leben im Süden, Iglus baut man im Norden!
+2¦🌙⭐🔭¦Observatory|Museum;Airport;Lighthouse¦Sternwarte|Museum;Flughafen;Leuchtturm
+2¦🧳🛏️🔑🛎️¦Hotel|Airport;Hospital;School¦Hotel|Flughafen;Krankenhaus;Schule
+3¦🖼️🏺🦖🎫¦Museum|Library;Garden;Cinema¦Museum|Bücherei;Garten;Kino
+3¦🎓🎉🧑‍🎓¦Graduation|Birthday;Wedding;Holiday¦Schulabschluss|Geburtstag;Hochzeit;Urlaub

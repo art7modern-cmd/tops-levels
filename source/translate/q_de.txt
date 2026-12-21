@@ -1,0 +1,152 @@
+#din
+1|In welchem Land entstand die Pizza, wie wir sie kennen?|Italien|Frankreich;Griechenland;Spanien|Neapel ist berühmt als Heimat der Pizza.
+1|Womit isst man in Japan traditionell?|Essstäbchen|Löffel;Messer;Zahnstocher
+1|In welchem Monat fasten Muslime?|Ramadan|Schawwal;Radschab;Schaban|Der Ramadan endet mit einem großen Fest, dem Zuckerfest.
+1|Aus welchem Land kommt der Kilt, der Rock für Männer?|Schottland|Portugal;Polen;Türkei
+1|Welches Tier bringt nach dem Brauch zu Ostern die Eier?|Hase|Pferd;Löwe;Hai
+1|Aus welchem Land kommen die Matrjoschka-Puppen?|Russland|Brasilien;Ägypten;Japan
+1|Aus welchem Land kommen Tacos?|Mexiko|Indien;China;Norwegen
+2|Wie heißt das bunte indische Fest, bei dem man mit Farbpulver wirft?|Holi|Diwali;Halloween;Karneval
+2|Wie heißt das indische Lichterfest?|Diwali|Holi;Chanukka;Ostern
+2|In welcher Stadt findet das berühmte Oktoberfest statt?|München|Berlin;Wien;Hamburg|Es beginnt meistens schon im September!
+2|Wie heißt das traditionelle japanische Gewand?|Kimono|Sari;Poncho;Kilt
+2|Aus welchem Land kommt der Flamenco-Tanz?|Spanien|Österreich;Schweden;China
+2|Wie heißt das lange gewickelte Kleid aus Indien?|Sari|Kimono;Kaftan;Poncho
+2|Welche Stadt ist für ihren Karneval mit Samba-Umzügen berühmt?|Rio de Janeiro|Oslo;Berlin;Toronto
+3|Was isst man in Spanien an Silvester um Mitternacht, eine zu jedem Glockenschlag?|12 Trauben|12 Oliven;12 Kirschen;12 Nüsse
+3|Wie heißt der traditionelle Kriegstanz der Māori in Neuseeland?|Haka|Samba;Tango;Polka|Die Rugby-Mannschaft von Neuseeland tanzt ihn vor ihren Spielen.
+3|Wie heißt die japanische Kunst, Papier zu falten?|Origami|Karaoke;Ikebana;Sudoku
+3|Wie viele Tiere gibt es im chinesischen Tierkreis?|12|7;10;20
+3|Wie heißt das karierte Stoffmuster aus Schottland?|Tartan|Batik;Denim;Samt
+#sci
+1|Welcher Planet ist der Sonne am nächsten?|Merkur|Venus;Mars;Erde
+1|Wie viele Farben hat ein Regenbogen?|7|5;6;8|So zählt man sie traditionell.
+1|Welches Gas brauchen wir zum Atmen?|Sauerstoff|Kohlendioxid;Stickstoff;Helium
+1|Bei wie viel Grad Celsius kocht Wasser?|100|50;80;120|Das gilt auf Meereshöhe. Hoch in den Bergen kocht Wasser schon früher!
+1|Was ist der größte Planet in unserem Sonnensystem?|Jupiter|Saturn;Erde;Neptun|In den Jupiter würden mehr als tausend Erden passen.
+1|Welcher Planet heißt „Roter Planet“?|Mars|Venus;Jupiter;Merkur
+1|Welches Organ pumpt das Blut durch den Körper?|Herz|Lunge;Leber;Magen
+2|Was ist das härteste natürliche Material?|Diamant|Eisen;Gold;Glas
+2|Wie viele Knochen hat ein erwachsener Mensch?|206|150;300;106|Babys haben etwa 300 Knochen, manche wachsen später zusammen.
+2|Was ist das größte Organ des Menschen?|Haut|Leber;Herz;Lunge
+2|Was ist das Schnellste im Universum?|Licht|Schall;Eine Rakete;Wind
+2|Welcher Planet ist für seine großen Ringe berühmt?|Saturn|Mars;Erde;Merkur
+2|Was ist der kleinste lebende Baustein des Körpers?|Zelle|Organ;Gewebe;Knochen
+2|Wie heißt der Vorgang, bei dem Pflanzen mit Sonnenlicht Nahrung herstellen?|Fotosynthese|Atmung;Verdauung;Verdunstung
+2|Wie viele Planeten hat unser Sonnensystem?|8|7;9;10|Pluto war früher ein Planet. Seit 2006 gilt er als Zwergplanet.
+2|Welches Gas nehmen Pflanzen aus der Luft auf, um Nahrung herzustellen?|Kohlendioxid|Sauerstoff;Helium;Stickstoff
+3|Wie lange braucht das Sonnenlicht ungefähr bis zur Erde?|8 Minuten|Eine Sekunde;Eine Stunde;Einen ganzen Tag
+3|Welches Metall ist bei Zimmertemperatur flüssig?|Quecksilber|Eisen;Kupfer;Aluminium
+3|Welcher Stern ist der Erde am nächsten?|Die Sonne|Der Mond;Der Polarstern;Sirius|Die Sonne ist ein Stern, und zwar der nächste. Der Mond ist kein Stern!
+3|Woraus besteht Wasser?|Wasserstoff und Sauerstoff|Kohlenstoff und Sauerstoff;Wasserstoff und Stickstoff;Natrium und Chlor
+#geo
+1|Was ist der größte Kontinent?|Asien|Afrika;Europa;Nordamerika
+1|Was ist der längste Fluss in Afrika?|Nil|Kongo;Niger;Sambesi
+1|Was ist der größte Ozean?|Pazifik|Atlantik;Indischer Ozean;Arktischer Ozean
+1|Auf welchem Kontinent liegt Ägypten?|Afrika|Asien;Europa;Australien
+1|Was ist der höchste Berg der Welt?|Everest|Kilimandscharo;Mont Blanc;Matterhorn
+1|Wie viele Kontinente gibt es?|7|5;6;8|So lernt man es meistens in Deutschland.
+2|Was ist die größte heiße Wüste der Welt?|Sahara|Gobi;Kalahari;Atacama
+2|In welchem Meer schwimmt man leicht oben, weil es so salzig ist?|Totes Meer|Rotes Meer;Schwarzes Meer;Nordsee
+2|Was ist das kleinste Land der Welt?|Vatikanstadt|Monaco;Malta;San Marino
+2|Was ist das größte Land Afrikas?|Algerien|Ägypten;Sudan;Kenia
+2|Welcher Fluss fließt durch Köln?|Rhein|Elbe;Donau;Spree
+2|Welcher Fluss fließt durch Hamburg?|Elbe|Rhein;Donau;Main
+2|Welche Meerenge trennt Europa von Afrika?|Gibraltar|Bosporus;Hormus;Beringstraße
+3|Was ist der höchste Berg Deutschlands?|Zugspitze|Brocken;Feldberg;Watzmann|Sie ist 2962 Meter hoch.
+3|Welches Land hat die meisten Seen?|Kanada|Russland;Finnland;USA
+3|Was ist die größte Insel der Welt?|Grönland|Madagaskar;Großbritannien;Island
+3|Was ist die längste Gebirgskette an Land?|Anden|Himalaja;Alpen;Atlas|Die Anden ziehen sich durch den Westen Südamerikas.
+3|Welches Land ist nach dem Äquator benannt?|Ecuador|Kenia;Brasilien;Indonesien
+#his
+1|Wer baute die Pyramiden von Gizeh?|Die alten Ägypter|Die Römer;Die Griechen;Die Perser
+1|Wer war der erste Mensch auf dem Mond?|Neil Armstrong|Juri Gagarin;Buzz Aldrin;Christoph Kolumbus
+1|Was war die Hauptstadt des Römischen Reiches in seiner Blütezeit?|Rom|Athen;Paris;London
+1|Welcher Entdecker erreichte 1492 Amerika?|Christoph Kolumbus|Marco Polo;Vasco da Gama;James Cook
+1|Welches berühmte Schiff sank 1912?|Titanic|Santa Maria;Mayflower;Queen Mary
+1|Was trugen Ritter zum Schutz?|Rüstung|Schlafanzug;Regenmantel;Federn
+2|In welchem Jahr landeten zum ersten Mal Menschen auf dem Mond?|1969|1950;1980;2000
+2|In welchem Jahr fiel die Berliner Mauer?|1989|1961;1975;2001
+2|Wer malte die Mona Lisa?|Leonardo da Vinci|Pablo Picasso;Vincent van Gogh;Claude Monet
+2|Wer revolutionierte um 1450 in Mainz den Buchdruck?|Johannes Gutenberg|Albert Einstein;Isaac Newton;Thomas Edison
+2|Wer war die letzte Königin des alten Ägypten?|Kleopatra|Nofretete;Victoria;Elisabeth
+2|Von welchem Gelehrten kommt das Wort „Algorithmus“?|Al-Chwarizmi|Avicenna;Aristoteles;Archimedes|Er lebte in Bagdad. Das Wort „Algebra“ kommt aus dem Titel seines Buches.
+2|Wie hieß der alte Handelsweg zwischen China und dem Westen?|Seidenstraße|Goldstraße;Salzstraße;Gewürzweg
+3|Wer erfand die Keilschrift?|Die Sumerer|Die Wikinger;Die Römer;Die Azteken
+3|Welche römische Stadt wurde im Jahr 79 von einem Vulkan verschüttet?|Pompeji|Rom;Venedig;Mailand|Der Vulkan heißt Vesuv.
+3|In welchem Jahr begann der Zweite Weltkrieg?|1939|1914;1945;1929
+3|Wer bekam zwei Nobelpreise in zwei verschiedenen Naturwissenschaften?|Marie Curie|Isaac Newton;Charles Darwin;Galileo Galilei|Sie bekam sie in Physik und in Chemie.
+3|Wie nennt man die langen Schiffe der Wikinger mit geschnitztem Drachenkopf?|Drachenboote|Tigerboote;Adlerflöße;Löwenschiffe
+#spo
+1|Wie viele Spieler hat eine Fußballmannschaft auf dem Platz?|11|9;10;12
+1|Wie oft findet die Fußball-WM normalerweise statt?|Alle 4 Jahre|Alle 2 Jahre;Alle 3 Jahre;Alle 5 Jahre
+1|Wie viele Ringe hat das olympische Zeichen?|5|4;6;7
+1|Bei welchem Spiel sagt man „Schachmatt“?|Schach|Karten;Domino;Halma
+1|Welches Land war Gastgeber der WM 2022?|Katar|Deutschland;Brasilien;Japan
+1|Wie viele Minuten dauert ein normales Fußballspiel?|90|60;80;120
+1|In welcher Sportart war Muhammad Ali berühmt?|Boxen|Tennis;Basketball;Laufen
+2|Welche Mannschaft gewann die WM 2022?|Argentinien|Frankreich;Brasilien;Marokko
+2|Wie viele Spieler hat eine Basketballmannschaft auf dem Feld?|5|4;6;7
+2|Welche afrikanische Mannschaft erreichte als erste ein WM-Halbfinale?|Marokko|Senegal;Ghana;Kamerun|Das war bei der WM 2022 in Katar.
+2|Wie viele Figuren hat jeder Spieler am Anfang einer Schachpartie?|16|8;12;20
+2|In welchem Jahr wurde Deutschland zum vierten Mal Fußball-Weltmeister?|2014|2006;2010;2018|Das Finale gegen Argentinien endete 1:0.
+2|Welche drei Länder waren Gastgeber der WM 2026?|USA, Kanada und Mexiko|Spanien, Portugal und Marokko;Brasilien, Argentinien und Chile;Deutschland, Frankreich und Italien
+3|In welcher Stadt fanden 1896 die ersten modernen Olympischen Spiele statt?|Athen|Paris;London;Rom
+3|Wie lang ist ein Marathon ungefähr?|42 Kilometer|10 Kilometer;21 Kilometer;100 Kilometer
+3|Wie viele Felder hat ein Schachbrett?|64|48;32;100
+#ani
+1|Was ist das schnellste Landtier?|Gepard|Löwe;Pferd;Gazelle
+1|Was ist das größte Tier der Welt?|Blauwal|Elefant;Hai;Giraffe
+1|Welches Tier nennt man „Wüstenschiff“?|Kamel|Pferd;Elefant;Esel
+1|Wie viele Beine hat eine Spinne?|8|6;4;10
+1|Was fressen Pandas meistens?|Bambus|Fisch;Honig;Bananen
+1|Was ist das höchste Tier der Welt?|Giraffe|Elefant;Kamel;Strauß
+1|Welches Tier trägt sein Junges im Beutel?|Känguru|Bär;Affe;Kaninchen
+1|Welches Tier kann seine Hautfarbe ändern?|Chamäleon|Igel;Schildkröte;Pinguin
+2|Wie viele Herzen hat ein Krake?|3|1;2;4
+2|Was ist der größte Vogel der Welt?|Strauß|Adler;Pinguin;Falke|Strauße können nicht fliegen, aber sehr schnell laufen.
+2|Welches ist das einzige Säugetier, das richtig fliegen kann?|Fledermaus|Gleithörnchen;Pinguin;Delfin
+2|Wie viele Beine hat ein Insekt?|6|4;8;10
+2|Wie nennt man ein junges Schwein?|Ferkel|Welpe;Fohlen;Kalb
+2|Wie nennt man ein junges Pferd?|Fohlen|Kalb;Kitz;Lamm
+3|Bei welchem Vogel sind die Augen größer als das Gehirn?|Strauß|Eule;Adler;Papagei
+3|Wie alt kann eine Riesenschildkröte ungefähr werden?|Über 100 Jahre|10 Jahre;30 Jahre;50 Jahre
+3|Welches australische Tier bekommt das meiste Wasser aus Blättern?|Koala|Känguru;Emu;Krokodil
+3|Welches Meerestier atmet Luft und säugt seine Jungen?|Delfin|Hai;Krake;Tintenfisch|Delfine sind Säugetiere und keine Fische.
+#math
+1|Wie viel ist 7 × 8?|56|54;64;48
+1|Wie viele Seiten hat ein Sechseck?|6|5;7;8
+1|Wie viele Minuten hat eine Stunde?|60|30;100;45
+1|Was ist die Hälfte von der Hälfte von hundert?|25|50;20;10
+1|Was hat Zähne und kann nicht beißen?|Kamm|Hai;Frosch;Hund
+1|Was muss man zerbrechen, bevor man es benutzen kann?|Ei|Fenster;Stift;Brot
+2|Wie viele Tage hat ein Schaltjahr?|366|365;360;364
+2|Wie viele Sekunden hat eine Stunde?|3600|600;1000;60
+2|Sami ist 8 Jahre alt, sein Bruder ist doppelt so alt. Wie alt ist sein Bruder?|16|10;12;20
+2|Wie viel ergeben die Winkel eines Dreiecks zusammen?|180 Grad|90 Grad;270 Grad;360 Grad
+2|Welche Zahl kommt als Nächstes: 2, 4, 8, 16, …?|32|20;24;18|Jede Zahl ist das Doppelte der vorigen.
+2|Was wird größer, je mehr man davon wegnimmt?|Loch|Kuchen;Kerze;Meer
+2|Was hat einen Hals, aber keinen Kopf?|Flasche|Giraffe;Kerze;Schlange
+2|Was geht hoch, wenn der Regen runterkommt?|Schirm|Eimer;Stein;Boot
+3|Wie viele Monate haben 28 Tage?|12|1;2;4|Jeder Monat hat mindestens 28 Tage!
+3|Wie viel sind 15 % von 200?|30|15;20;45
+3|Was ist die einzige gerade Primzahl?|2|4;0;6
+3|Du überholst in einem Rennen den Zweiten. Auf welchem Platz bist du jetzt?|Zweiter|Erster;Dritter;Letzter|Du hast seinen Platz übernommen, also bist du Zweiter und nicht Erster!
+#gen
+1|Wie heißt die Mehrzahl von „Buch“?|Bücher|Buche;Buchen;Buchs
+1|Was ist das Gegenteil von „lang“?|Kurz|Breit;Dünn;Schwer
+1|Wie viele Buchstaben hat das Alphabet von A bis Z?|26|24;28;30|Dazu kommen im Deutschen noch ä, ö, ü und ß.
+1|Welche Farbe entsteht aus Blau und Gelb?|Grün|Orange;Lila;Braun
+1|Welche Farbe entsteht aus Rot und Weiß?|Rosa|Orange;Lila;Grau
+1|In welcher Stadt steht der Eiffelturm?|Paris|Rom;London;Berlin
+1|Welches Instrument hat schwarze und weiße Tasten?|Klavier|Geige;Trommel;Flöte
+2|Wer schrieb „Faust“?|Johann Wolfgang von Goethe|Friedrich Schiller;Erich Kästner;Franz Kafka
+2|Welche Stadt nennt man „Big Apple“?|New York|Chicago;Los Angeles;Boston
+2|Wie heißt die Schrift, die blinde Menschen mit den Fingern lesen?|Braille|Morse;Keilschrift;Hieroglyphen
+2|Wie viele Jahre hat ein Jahrhundert?|100|10;50;1000
+2|Womit misst man die Temperatur?|Thermometer|Barometer;Kompass;Mikroskop
+2|Welches Gerät zeigt uns die Himmelsrichtungen?|Kompass|Uhr;Fernrohr;Waage
+3|Wer schrieb „Les Misérables“ (Die Elenden)?|Victor Hugo|Leo Tolstoi;William Shakespeare;Charles Dickens
+3|Welche Sprache hat die meisten Muttersprachler der Welt?|Chinesisch|Englisch;Arabisch;Spanisch
+3|Wer komponierte „Eine kleine Nachtmusik“?|Mozart|Beethoven;Bach;Vivaldi
+3|Wie viele Saiten hat eine Geige?|4|3;5;6

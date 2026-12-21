@@ -1,0 +1,26 @@
+#en¦💬¦Sayings¦Which saying is this?
+1¦🍎📅🚫👩‍⚕️¦An apple a day keeps the doctor away¦Practice makes perfect;Time flies;Better late than never
+1¦⏰🪽¦Time flies¦Better late than never;Practice makes perfect;Easy come, easy go
+1¦🐦🌅🪱¦The early bird catches the worm¦Birds of a feather flock together;Time flies;Look before you leap
+2¦🐦✋ > 🐦🐦🌳¦A bird in the hand is worth two in the bush¦The early bird catches the worm;Birds of a feather flock together;Practice makes perfect
+2¦🥛💧😭❌¦Don’t cry over spilt milk¦Too many cooks spoil the broth;Better late than never;Time flies
+2¦🗣️🥈 🤐🥇¦Speech is silver, silence is golden¦All that glitters is not gold;Actions speak louder than words;Time flies
+2¦👩‍🍳👨‍🍳👩‍🍳👨‍🍳🍲🤢¦Too many cooks spoil the broth¦An apple a day keeps the doctor away;Don’t cry over spilt milk;Practice makes perfect
+2¦✨❌🥇¦All that glitters is not gold¦Speech is silver, silence is golden;Time flies;Easy come, easy go
+2¦👀➡️🦘¦Look before you leap¦Better late than never;Time flies;Actions speak louder than words
+3¦🐦🐦🐦 = 🐦🐦🐦¦Birds of a feather flock together¦A bird in the hand is worth two in the bush;The early bird catches the worm;Too many cooks spoil the broth
+3¦🥚🥚🥚🧺❌¦Don’t put all your eggs in one basket¦Don’t cry over spilt milk;Too many cooks spoil the broth;Look before you leap
+3¦🐱🏖️ 🐭💃¦When the cat’s away, the mice will play¦Birds of a feather flock together;Look before you leap;Easy come, easy go
+#de¦💬¦Sprichwörter¦Welches Sprichwort ist das?
+1¦🐦🌅🪱¦Der frühe Vogel fängt den Wurm¦Übung macht den Meister;Ende gut, alles gut;Morgenstund hat Gold im Mund
+1¦🔚👍✅¦Ende gut, alles gut¦Übung macht den Meister;Der frühe Vogel fängt den Wurm;Aller Anfang ist schwer
+1¦🌅🥇👄¦Morgenstund hat Gold im Mund¦Der frühe Vogel fängt den Wurm;Es ist nicht alles Gold, was glänzt;Ende gut, alles gut
+2¦🐦✋ > 🕊️🏠¦Lieber den Spatz in der Hand als die Taube auf dem Dach¦Der frühe Vogel fängt den Wurm;Gleich und gleich gesellt sich gern;Ende gut, alles gut
+2¦🗣️🥈 🤐🥇¦Reden ist Silber, Schweigen ist Gold¦Es ist nicht alles Gold, was glänzt;Morgenstund hat Gold im Mund;Aller Anfang ist schwer
+2¦👨‍🍳👩‍🍳👨‍🍳👩‍🍳🥣🤢¦Viele Köche verderben den Brei¦Übung macht den Meister;Hunger ist der beste Koch;Ende gut, alles gut
+2¦✨❌🥇¦Es ist nicht alles Gold, was glänzt¦Reden ist Silber, Schweigen ist Gold;Morgenstund hat Gold im Mund;Ende gut, alles gut
+2¦🍎⬇️🌳¦Der Apfel fällt nicht weit vom Stamm¦Der frühe Vogel fängt den Wurm;Viele Köche verderben den Brei;Aller Anfang ist schwer
+2¦😋🥇👨‍🍳¦Hunger ist der beste Koch¦Viele Köche verderben den Brei;Übung macht den Meister;Ende gut, alles gut
+3¦🐦🐦🐦 = 🐦🐦🐦¦Gleich und gleich gesellt sich gern¦Lieber den Spatz in der Hand als die Taube auf dem Dach;Der frühe Vogel fängt den Wurm;Ende gut, alles gut
+3¦🗣️🌲🌲🔁👂¦Wie man in den Wald hineinruft, so schallt es heraus¦Der Apfel fällt nicht weit vom Stamm;Reden ist Silber, Schweigen ist Gold;Aller Anfang ist schwer
+3¦🐱🏖️ 🐭💃¦Wenn die Katze aus dem Haus ist, tanzen die Mäuse auf dem Tisch¦Gleich und gleich gesellt sich gern;Viele Köche verderben den Brei;Ende gut, alles gut

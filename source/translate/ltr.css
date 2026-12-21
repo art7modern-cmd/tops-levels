@@ -1,0 +1,31 @@
+/* ===== الإنجليزي والألماني (LTR) فقط: العربي لا يتأثر بأي سطر هنا ===== */
+[dir=ltr] .xbtn:not(.x),[dir=ltr] .back,[dir=ltr] .playb{scale:-1 1}
+[dir=ltr] .pl .del{left:auto;right:8px}
+[dir=ltr] .bubble:after{right:auto;left:-13px;border-left-color:transparent;border-right-color:var(--navy)}
+[dir=ltr] .game .tag{left:auto;right:8px;top:6px;font-size:11px;padding:0 7px}
+[dir=ltr] .game.g4{padding-left:16px;padding-right:178px}
+[dir=ltr] .g4 .grp{left:auto;right:2px}
+[dir=ltr] .hero .grp{left:auto;right:-2px}
+[dir=ltr] .g4 .tag,[dir=ltr] .hero .tag{right:auto;left:14px;top:-14px;font-size:15px;padding:2px 12px}
+[dir=ltr] .hero .playb{right:auto;left:16px}
+[dir=ltr] .hero .bar{margin-right:0;margin-left:58px}
+[dir=ltr] .lg-top .rk{margin-right:0;margin-left:auto}
+[dir=ltr] .back{right:auto;left:12px}
+[dir=ltr] .lrow.bot .nm small{margin-right:0;margin-left:4px}
+[dir=ltr] .slots{direction:ltr}
+[dir=ltr] .qcat,[dir=ltr] .ovx{left:auto;right:8px}
+[dir=ltr] .hintb{margin-right:0;margin-left:auto}
+[dir=ltr] .paint{left:auto;right:-4px}
+[dir=ltr] .msgh,[dir=ltr] .shl,[dir=ltr] .pvc,[dir=ltr] .mcard .pvc,[dir=ltr] .mcard .pvc p,[dir=ltr] .mcard .pvc b{text-align:left}
+[dir=ltr] .momk .mkb:after,[dir=ltr] .kbub:after{left:auto;right:-13px;border-right-color:transparent;border-left-color:var(--navy)}
+[dir=ltr] .knew{right:auto;left:-6px;rotate:-12deg}
+[dir=ltr] .sw:after{right:auto;left:2px}[dir=ltr] .sw.on:after{right:auto;left:28px}
+[dir=ltr] .mailb{left:auto;right:0}
+[dir=ltr] .mleg small{text-align:right}
+[dir=ltr] .sc .sn{left:auto;right:6px}
+[dir=ltr] #modal div[style*="display:flex"]>.btn{font-size:18px;padding-left:6px;padding-right:6px}
+[dir=ltr] .game.jzb .jzl b{font-size:min(11.5px,3vw)}
+/* أقسام لم تُترجم بعد تبقى مخفية، وتظهر لحالها لما تنزل ترجمتها أونلاين (has-…) */
+html:not([lang=ar]):not(.has-kitchen) .momk,html:not([lang=ar]):not(.has-g2) .game.g2,html:not([lang=ar]):not(.has-g3) .game.g3,html:not([lang=ar]):not(.has-mak) .makb,html:not([lang=ar]):not(.has-msgs) .greet>.mailb[onclick^=showMsg]{display:none!important}
+html:not([lang=ar]):not(.has-msgs) #home .moneyb{top:0}
+html:not([lang=ar]):not(.has-msgs) #home .makb{top:49px}

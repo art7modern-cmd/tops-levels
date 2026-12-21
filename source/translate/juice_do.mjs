@@ -1,0 +1,10 @@
+import {load} from './mod.mjs';import {core,dict} from './modcore.mjs';import fs from 'fs';
+const M=dict(fs.readFileSync('juice.txt','utf8')),m=load('juice');let h=m.html;if(h.includes('applyLang'))throw 'done already';
+const i=h.lastIndexOf('const TXT='),j=h.indexOf('\n',h.indexOf(' win:[',i));let tx=h.slice(i,j);
+tx=tx.replace(/"([^"]*[\u0621-\u064a][^"]*)"/g,(x,s)=>{if(!M[s])throw 'no '+s;return'tL('+x+')'});h=h.slice(0,i)+tx+h.slice(j);
+h=h.replace(/textContent="المرحلة "\+/g,'textContent=tL("المرحلة ")+').replace('G.mys?"مرحلة الألغاز ❓":G.ice?"مرحلة الثلج ❄️":"المرحلة "+L','G.mys?tL("مرحلة الألغاز ❓"):G.ice?tL("مرحلة الثلج ❄️"):tL("المرحلة ")+L');
+const css='[dir=ltr] #start .coins{left:auto;right:12px}[dir=ltr] #start .close{right:auto;left:12px}[dir=ltr] .ttl{font-size:clamp(20px,6.8vw,33px)}[dir=ltr] #banner{font-size:36px;white-space:nowrap}[dir=ltr] #lose .big{font-size:20px}';
+h=h.replace('</head>',()=>core(M,css)+'</head>');
+const k=h.indexOf('<script>',h.indexOf('</head>'));h=h.slice(0,k)+'<script>applyLang(document.body)</script>'+h.slice(k);
+const left=h.slice(h.indexOf('<script>applyLang')).split('\n').filter(l=>/"[^"]*[\u0621-\u064a]/.test(l.replace(/tL\("[^"]*"\)/g,'')));console.log('LEFT',left.map(x=>x.slice(0,200)));
+m.save(h,x=>x,x=>x.replace('f.title="عصاير تيتا"','f.title=(window.tL||String)("عصاير تيتا")'));

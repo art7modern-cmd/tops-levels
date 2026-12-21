@@ -126,16 +126,16 @@ def story_pages(page, STORE):
 
 
 # الألعاب على الموقع: كم مرحلة تجربة، وبعدها «حمّل التطبيق» (التطبيق نفسه وصفحة /play ما عليهم حد)
-GATE = {"juice": ("function startLevel(L){", 5), "cases": ("function start(L){", 4)}
+GATE = {"juice": ("function startLevel(L){", 5, ""), "cases": ("function start(L){", 4, "!WMODE&&")}  # قضية الأسبوع مفتوحة دائمًا
 
 def gate_games(DOCS, STORE):
     import os
-    for g, (fn, lim) in GATE.items():
+    for g, (fn, lim, cond) in GATE.items():
         f = os.path.join(DOCS, "games", g, "index.html")
         if not os.path.exists(f): continue
         s = open(f, encoding="utf-8").read()
         if "__gate" in s or fn not in s: continue
-        s = s.replace(fn, fn + "if(window.__gate&&window.__gate(L))return;", 1)
+        s = s.replace(fn, fn + "if(" + cond + "window.__gate&&window.__gate(L))return;", 1)
         box = f"""<style>#gate{{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:rgba(10,16,45,.72);padding:18px;font-family:Baloo,system-ui,sans-serif}}#gate.on{{display:grid}}
 #gate .gb{{background:#fff;border-radius:28px;max-width:380px;width:100%;padding:22px 20px 20px;text-align:center;color:#162048;box-shadow:0 20px 60px #0008;animation:gp .45s cubic-bezier(.2,.9,.3,1.3) both}}
 @keyframes gp{{from{{opacity:0;transform:scale(.85)}}}}#gate img.t{{width:150px;margin:-60px auto 0;display:block}}#gate h3{{margin:6px 0 4px;font-size:25px}}#gate p{{margin:0 0 16px;color:#5d6890;font-weight:600;font-size:16px;line-height:1.6}}

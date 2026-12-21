@@ -63,9 +63,18 @@ FOOT = """<footer class="ft"><div class="ftw"><a href="{root}" class="ftl"><img 
 <nav class="ftn"><a href="{root}#games">الألعاب</a><a href="{root}#stories">القصص</a><a href="{root}recipes/">مطبخ العيلة</a><a href="{root}games/cards/">البطاقات</a><a href="{root}app/">التطبيق</a><a href="{root}privacy.html">الخصوصية</a></nav>
 <p class="ftc">© 2026 ألغاز توبس • Topstobe</p></div></footer></body></html>"""
 
+SHOP_AT = '<a href="games/cards/">البطاقات</a>'
+SHOP = '''<a href="picks/" aria-label="متجر توبس"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:4px"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>المتجر</a>'''
+SHOP_M = '''<a class="mshop" href="picks/" aria-label="متجر توبس"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>المتجر</a>
+'''
+
 def page(path, title, desc, body, root, img=None, extra=""):
     url = SITE + path.replace("index.html", "")
     out = HEAD.format(title=e(title), desc=e(desc), url=url, img=img or SITE + "img/og.jpg", root=root, extra=extra, STORE=STORE) + body + FOOT.format(root=root, YT=YT, IG=IG, TT=TT, FB=FB, STORE=STORE, IYT=home_new.ICON["yt"], ITT=home_new.ICON["tt"], IIG=home_new.ICON["ig"], IFB=home_new.ICON["fb"])
+    if path == "index.html":  # رابط «متجر توبس» (صفحة docs/picks) بالصفحة الرئيسية
+        for a, z in ((SHOP_AT, SHOP + SHOP_AT), ('<details class="lsel">', SHOP_M + '<details class="lsel">'), ('<a href="app/">التطبيق</a>', '<a href="picks/">متجر توبس</a><a href="app/">التطبيق</a>'), ("site.css?v=8", "site.css?v=9")):
+            assert a in out, "shop link: " + a
+            out = out.replace(a, z, 1)
     full = os.path.join(DOCS, path); os.makedirs(os.path.dirname(full), exist_ok=True)
     out = out.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))  # كل الأرقام إنجليزية
     open(full, "w", encoding="utf-8").write(out)
@@ -212,6 +221,9 @@ def main():
         shutil.rmtree(play, ignore_errors=True); shutil.copytree(ASSETS, play)
         shutil.copy(os.path.join(ROOT, "site/manifest.webmanifest"), os.path.join(play, "manifest.webmanifest"))
         shutil.copy(os.path.join(ROOT, "site/icon.png"), os.path.join(play, "icon.png"))
+        # نسخة المتصفح تبقى عربية لحد ما تخلص ترجمة التطبيق كاملة؛ بعدها يُحذف هذا السطر
+        i18 = os.path.join(play, "i18n.js"); tx = open(i18, encoding="utf-8").read(); k = 'if(old)return"ar";'
+        assert k in tx; open(i18, "w", encoding="utf-8").write(tx.replace(k, 'return"ar";', 1))
         ix = open(os.path.join(play, "index.html"), encoding="utf-8").read()
         if "manifest.webmanifest" not in ix:
             ix = ix.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ألغاز توبس"><meta name="theme-color" content="#2F8CF0">', 1)

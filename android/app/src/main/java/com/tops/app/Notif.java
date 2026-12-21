@@ -17,7 +17,7 @@ import java.util.Calendar;
 
 /** تذكير يومي لطيف الساعة ٦ مساءً، فقط إذا لم يُفتح التطبيق في ذلك اليوم. */
 public class Notif extends BroadcastReceiver {
-    static final String PREF = "tops", KEY_ON = "notif_on", KEY_DAY = "last_open_day", KEY_LANG = "lang", CH = "daily";
+    static final String PREF = "tops", KEY_ON = "notif_on", KEY_DAY = "last_open_day", KEY_LANG = "lang", KEY_MSGS = "notif_msgs", CH = "daily";
     static final String[] MSG = {
             "جدّو ضيّع شي جديد 👴 تساعده يلاقيه؟",
             "هديتك اليومية بانتظارك 🎁 لا تخلّيها تروح!",
@@ -117,11 +117,21 @@ public class Notif extends BroadcastReceiver {
         PendingIntent op = PendingIntent.getActivity(c, 8, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String l = lang(c);
         String[] list = "de".equals(l) ? MSG_DE : "en".equals(l) ? MSG_EN : MSG;
+        String title = tr(c, "ألغاز توبس", "Tops Quiz", "Tops Quiz");
+        try { // نصوص الإشعارات من config.json (notif) إذا موجودة، بلا تحديث للتطبيق
+            org.json.JSONObject o = new org.json.JSONObject(p.getString(KEY_MSGS, "{}"));
+            title = o.optString("title", title);
+            org.json.JSONArray arr = o.optJSONArray("msgs");
+            if (arr != null && arr.length() > 0) {
+                list = new String[arr.length()];
+                for (int i = 0; i < list.length; i++) list[i] = arr.getString(i);
+            }
+        } catch (org.json.JSONException ignored) { }
         String msg = test ? tr(c, "هيك رح يوصلك التذكير اليومي 🔔", "This is how your daily reminder will look 🔔", "So sieht deine tägliche Erinnerung aus 🔔") : list[(today() % 1000) % list.length];
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_notif)
                 .setColor(0xFF2F8CF0)
-                .setContentTitle(tr(c, "ألغاز توبس", "Tops Quiz", "Tops Quiz"))
+                .setContentTitle(title)
                 .setContentText(msg)
                 .setContentIntent(op)
                 .setAutoCancel(true);

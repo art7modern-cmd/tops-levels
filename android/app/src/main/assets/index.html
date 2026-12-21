@@ -653,7 +653,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
   <div id="toast"></div>
 </div>
 <script>applyLang(document.body);window.IMGP="";</script>
-<script src="kitchen.js"></script>
+<script src="kitchen.js"></script><script>window.RECIPES=LD("RECIPES",window.RECIPES)</script>
 <script>
 const AV=["sami","lulu","ziad","tops","uncle","abu","jiddo","teta","mom","dad","neighbor","delivery"];
 const AVF=["cap","braids","glasses","hijab","curly","pony","cat","bear","robot"];
@@ -848,8 +848,8 @@ const C3=[["🇹🇷",tL("تركيا"),tL("أنقرة"),[tL("إسطنبول"),tL
 const STG=[["🚩",tL("أعلام سهلة"),tL("اعرف البلد من علمه"),12],["🔍",tL("أعلام متشابهة"),tL("انتبه للتفاصيل!"),12],["🏛️",tL("العواصم"),tL("ما عاصمة هذا البلد؟"),14],["🗺️",tL("الخرائط"),tL("اعرف البلد من شكله"),0]];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== بيانات «سؤال وجواب» ===== [موضوع، صعوبة، سؤال، جواب، [خيارات خاطئة]، معلومة] */
-const CATS={din:["🕌","ديني"],sci:["🔬","علوم"],geo:["🌍","جغرافيا"],his:["📜","تاريخ"],spo:["⚽","رياضة"],ani:["🐾","حيوانات"],math:["🧮","رياضيات وألغاز"],gen:["💡","ثقافة عامة"]};
-const Q2=[
+const CATS={din:["🕌",tL("ديني")],sci:["🔬",tL("علوم")],geo:["🌍",tL("جغرافيا")],his:["📜",tL("تاريخ")],spo:["⚽",tL("رياضة")],ani:["🐾",tL("حيوانات")],math:["🧮",tL("رياضيات وألغاز")],gen:["💡",tL("ثقافة عامة")]};
+const Q2=LD("Q2",[
 ["din",1,"كم عدد أركان الإسلام؟","5",["4","6","3"],"الشهادتان، والصلاة، والزكاة، وصوم رمضان، والحج."],
 ["din",1,"ما أول سورة في القرآن الكريم؟","الفاتحة",["البقرة","الإخلاص","الناس"],"تُسمّى أيضًا «أم الكتاب»."],
 ["din",1,"كم عدد الصلوات المفروضة في اليوم؟","5",["3","4","6"]],
@@ -994,7 +994,7 @@ const Q2=[
 ["gen",3,"ما أكثر لغة يتحدث بها الناس لغةً أمًّا في العالم؟","الصينية",["الإنجليزية","العربية","الإسبانية"]],
 ["gen",3,"من الأديب العربي الذي فاز بجائزة نوبل للآداب سنة 1988؟","نجيب محفوظ",["طه حسين","توفيق الحكيم","العقاد"]],
 ["gen",3,"ما الخط العربي الذي نكتب به عادةً في دفاترنا لأنه سريع وبسيط؟","الرقعة",["الثلث","الكوفي","الديواني"]]
-];
+]);
 let G=null;
 /* ===== حفظ النجوم ===== */
 function ST(){const p=players[cur];p.st=p.st||{};if(p.g1){p.g1.forEach((v,i)=>{if(v)p.st["g1:"+i]=Math.max(p.st["g1:"+i]||0,v)});delete p.g1}return p.st}
@@ -1031,9 +1031,9 @@ function g2Make(s){const p=players[cur],seen=p.seen||[];let pool;
  return pool.map(({q:r,i},k)=>{let ty=types[k];if(ty==="w"&&!fitsW(r[3]))ty="c";const base={id:i,big:CATS[r[0]][0],small:1,a:r[3],t:r[5]||"",ty,T:TY2[ty]};
   if(ty==="c")return{...base,q:r[2],o:shuf([r[3],...r[4]])};
   if(ty==="t"){const yes=Math.random()<.5,shown=yes?r[3]:shuf(r[4])[0];return{...base,q:`${tL("{0}\nالجواب: «{1}»",r[2],shown)}`,a:yes?"صح":"خطأ",o:["صح","خطأ"],why:`${tL("الجواب الصحيح: {0}",r[3])}`}}
-  return{...base,q:r[2],tiles:mkTiles(r[3])}})}
+  return{...base,q:r[2],a:UP(r[3]),tiles:mkTiles(UP(r[3]))}})}
 /* ===== لعبة 3: خمّن الإيموجي ===== [صعوبة، إيموجي، جواب، [خيارات خاطئة]، معلومة] */
-const E3={
+const E3=LD("E3",{
 food:["🍽️","أكلات","ما هذه الأكلة؟",[
 [1,"🌿🍅🧅🍋","تبولة",["فتوش","حمص","مجدرة"],"التبولة من أشهر سلطات بلاد الشام."],
 [1,"🥩🔄🔥🌯","شاورما",["فلافل","كباب","برغر"]],
@@ -1119,9 +1119,9 @@ thing:["🏠","أشياء وأماكن","ما هذا الشيء أو المكا�
 [2,"🌙⭐🔭","مرصد",["متحف","طائرة","مختبر"]],
 [2,"🧳🛏️🔑🛎️","فندق",["مطار","مستشفى","بيت"]],
 [3,"🖼️🏺🦖🎫","متحف",["مكتبة","حديقة","سينما"]],
-[3,"🎓🎉🧑‍🎓","التخرج",["عيد ميلاد","العيد","حفلة عرس"]]]]};
+[3,"🎓🎉🧑‍🎓","التخرج",["عيد ميلاد","العيد","حفلة عرس"]]]]});
 const G3ORD=["mix","food","job","place","prov","story","thing"];
-function drawG3(){$("g3list").innerHTML=G3ORD.map((k,i)=>{const c=k==="mix"?["🎲","خليط","من كل الأنواع"]:[E3[k][0],E3[k][1],`${AR(E3[k][3].length)} لغزًا`];
+function drawG3(){$("g3list").innerHTML=G3ORD.map((k,i)=>{const c=k==="mix"?["🎲",tL("خليط"),tL("من كل الأنواع")]:[E3[k][0],E3[k][1],`${tL("{0} لغزًا",AR(E3[k][3].length))}`];
  return`<div class="stg card" onclick="startStage('g3','${k}')"><div class="si">${c[0]}</div><div style="flex:1"><b>${c[1]}</b><small>${c[2]}</small></div><div class="ss">${starTxt(starsOf("g3:"+k))}</div></div>`}).join("")}
 function g3Make(s){const p=players[cur],seen=p.seen3||[];let pool=[];
  (s==="mix"?Object.keys(E3):[s]).forEach(k=>E3[k][3].forEach((r,j)=>pool.push({k,r,id:k+j})));
@@ -1129,8 +1129,8 @@ function g3Make(s){const p=players[cur],seen=p.seen3||[];let pool=[];
  const types=shuf(["c","c","c","c","c","c","t","t","w","w"]).concat(["c","c","c"]);
  return pool.map(({k,r,id},n)=>{let ty=types[n];if(ty==="w"&&!fitsW(r[2]))ty="c";const base={id3:id,big:r[1],emo:1,a:r[2],t:r[4]||"",ty,T:TY2[ty]+(r[2].length>14?5:0),q:E3[k][2]};
   if(ty==="c")return{...base,o:shuf([r[2],...r[3]])};
-  if(ty==="t"){const yes=Math.random()<.5,shown=yes?r[2]:shuf(r[3])[0];return{...base,q:`هل الجواب «${shown}»؟`,a:yes?"صح":"خطأ",o:["صح","خطأ"],why:`الجواب الصحيح: ${r[2]}`}}
-  return{...base,q:E3[k][2].replace(tL("ما "),tL("اكتب اسم ")).replace("؟",""),tiles:mkTiles(r[2])}})}
+  if(ty==="t"){const yes=Math.random()<.5,shown=yes?r[2]:shuf(r[3])[0];return{...base,q:`${tL("هل الجواب «{0}»؟",shown)}`,a:yes?"صح":"خطأ",o:["صح","خطأ"],why:`${tL("الجواب الصحيح: {0}",r[2])}`}}
+  return{...base,q:E3[k][2].replace(tL("ما "),tL("اكتب اسم ")).replace("؟",""),a:UP(r[2]),tiles:mkTiles(UP(r[2]))}})}
 /* ===== لعبة 4: ألغاز عيلتنا ===== */
 const CASES=[
  {id:"glasses",par:60,t:tL("جدو ضيّع نظارته"),e:"👓",lv:tL("سهل"),who:"jiddo",bg:"f1_bg.webp",top:"rgb(229,204,173)",bot:"rgb(200,137,86)"},
@@ -1259,8 +1259,8 @@ HINT.lift=()=>{const s=C.s;if(!C.inv.find(x=>x.k==="key")&&!s.unl)returntL("ال
  if(!s.unl)returntL("اختر المفتاح من الحقيبة 🎒 ثم اكبس على قفل علبة الكهرباء.");if(!s.lift||!s.stair)returntL("في علبة الكهرباء: شغّل قاطع المصعد وقاطع الدرج.");
  if(!s.read)returntL("تيتا تركت رسالة… اسحب الأصيص 🪴 واقرأ الورقة.");return`${tL("اطلب المصعد، واختر طابق تيتا: {0} = {1}.",s.fq,AR(s.floor))}`;};
 /* ===== رسالة اليوم من العيلة ===== [شخصية، نوع، نص، جواب لغز؟] */
-const MT={tip:["💡","نصيحة"],fact:["📘","معلومة"],recipe:["🍳","وصفة"],joke:["😂","نكتة"],oops:["😅","موقف"],riddle:["🧩","لغز"],hello:["👋","تحية"]};
-const MSGS=[
+const MT={tip:["💡",tL("نصيحة")],fact:["📘",tL("معلومة")],recipe:["🍳",tL("وصفة")],joke:["😂",tL("نكتة")],oops:["😅",tL("موقف")],riddle:["🧩",tL("لغز")],hello:["👋",tL("تحية")]};
+const MSGS=LD("MSGS",[
 ["jiddo","tip","يا ولدي، من جدّ وجد، ومن زرع حصد. العب قليلًا، وادرس قليلًا، وستصبح بطلًا!"],
 ["jiddo","oops","بحثتُ عن نظارتي ساعة كاملة… ثم وجدتها فوق رأسي! 😂 لا تخبر تيتا!"],
 ["jiddo","tip","اشرب الماء قبل أن تعطش، ونَم باكرًا لتستيقظ نشيطًا ☀️"],
@@ -1332,7 +1332,7 @@ const MSGS=[
 ["tops","hello","كل لغز تحلّه يجعل عقلك أقوى… مثل العضلات! 🧠💪"],
 ["tops","riddle","ما الشيء الذي يرتفع ولا ينزل أبدًا؟","العمر 🎂"],
 ["tops","joke","أنا لبستُ النظارة الشمسية… لأن ذكاءك يلمع كثيرًا! 😎✨"],
-["tops","hello","هل جرّبت «ألغاز عيلتنا»؟ جدّو ينتظرك هناك 👓"]];
+["tops","hello","هل جرّبت «ألغاز عيلتنا»؟ جدّو ينتظرك هناك 👓"]]);
 const NAMES={jiddo:tL("جدّو"),teta:tL("تيتا"),mom:tL("ماما"),dad:tL("بابا"),sami:tL("سامي"),lulu:tL("لولو"),ziad:tL("زياد"),uncle:tL("العم"),abu:tL("أبو صالح"),neighbor:tL("الجارة"),delivery:tL("الدليفري"),tops:tL("توبس")};
 function dayN(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
 const MSG_H=3;
@@ -1383,15 +1383,15 @@ window.goBack=function(){if($("modal").classList.contains("on")){if(!adWait)clos
  if(up==="exit")aiSend("exit");else{tap();go(up)}};
 /* ===== مطبخ العيلة ===== */
 const DISH_IMG=new Set(RECIPES.map(r=>r.id));          // ids that have img/dish_<id>.webp
-const UNITS={"م.ك":"ملعقة كبيرة","م.ص":"ملعقة صغيرة"};
-const MOM_Q=["ماذا نطبخ اليوم؟ 🤔","عندي وصفة جديدة لكِ! 😋","محتارة بالغداء؟ تعالي 🍲","طبخة اليوم جاهزة! 👩‍🍳","شو رأيك نطبخ سوا؟ 🥘"];
-const MOM_HI=["أهلًا بكِ في مطبخي! اختاري طبخة، وأنا أشرح لكِ خطوة خطوة 👩‍🍳","كل الوصفات مجرّبة في بيتنا، والمقادير مضبوطة 😉","محتارة؟ اكبسي «ساعديني أختار» وأنا أقترح عليكِ 💡"];
+const UNITS={"م.ك":tL("ملعقة كبيرة"),"م.ص":tL("ملعقة صغيرة")};
+const MOM_Q=[tL("ماذا نطبخ اليوم؟ 🤔"),tL("عندي وصفة جديدة لكِ! 😋"),tL("محتارة بالغداء؟ تعالي 🍲"),tL("طبخة اليوم جاهزة! 👩‍🍳"),tL("شو رأيك نطبخ سوا؟ 🥘")];
+const MOM_HI=[tL("أهلًا بكِ في مطبخي! اختاري طبخة، وأنا أشرح لكِ خطوة خطوة 👩‍🍳"),tL("كل الوصفات مجرّبة في بيتنا، والمقادير مضبوطة 😉"),tL("محتارة؟ اكبسي «ساعديني أختار» وأنا أقترح عليكِ 💡")];
 let kC="all",kR=null,kS=4,kT=null;
 const kP=()=>{const p=players[cur];p.kfav=p.kfav||[];p.kdone=p.kdone||{};return p};
 const kById=id=>RECIPES.find(r=>r.id===id);
 const kToday=()=>RECIPES[(dayN()*7+3)%RECIPES.length];
 function kPic(r,cls){const src=r._img||(DISH_IMG.has(r.id)?`dish_${r.id}.webp`:"");return src?`<img class="${cls}" src="${src}" alt="">`:`<span class="${cls} kemo">${r.e||"🍽️"}</span>`}
-function kTime(m){const h=Math.floor(m/60),r=m%60,H=["","ساعة","ساعتان"][h]||AR(h)+" ساعات";if(!h)return AR(m)+" د";if(!r)return H;if(r===30)return H+" ونصف";if(r===15)return H+" وربع";return H+" و"+AR(r)+" د"}
+function kTime(m){const h=Math.floor(m/60),r=m%60,H=["",tL("ساعة"),tL("ساعتان")][h]||AR(h)+tL(" ساعات");if(!h)return AR(m)+tL(" د");if(!r)return H;if(r===30)return H+tL(" ونصف");if(r===15)return H+tL(" وربع");return H+tL(" و")+AR(r)+tL(" د")}
 function kFrac(x){const w=Math.floor(x+1e-9),f=x-w,F=[[0,""],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];let b=F[0];for(const c of F)if(Math.abs(c[0]-f)<Math.abs(b[0]-f))b=c;const W=b[0]===1?w+1:w;return(W?AR(W):"")+b[1]||"¼"}
 const PL={"حبة":"حبّات","فص":"فصوص","رغيف":"أرغفة","عود":"أعواد","ورقة":"ورقات","حزمة":"حزم","علبة":"علب","كوب":"أكواب","ملعقة كبيرة":"ملاعق كبيرة","ملعقة صغيرة":"ملاعق صغيرة"};
 function kQty(q,u,k){if(!q)return"";let v=q*k;
@@ -1401,31 +1401,31 @@ function kQty(q,u,k){if(!q)return"";let v=q*k;
  else if(u==="م.ك"||u==="م.ص")v=v>=1?Math.round(v*2)/2:Math.max(.25,Math.round(v*4)/4);
  const U=UNITS[u]||u;return`<bdi>${kFrac(v)}</bdi> ${v>=3&&v<=10&&v===Math.floor(v)&&PL[U]?PL[U]:U}`}
 function kHome(){kShopBadge();const r=kToday();$("kbub").textContent=MOM_HI[dayN()%MOM_HI.length];
- $("ktoday").innerHTML=`<div class="kt-l">${kPic(r,"ktpic")}</div><div class="kt-r"><span class="ktag"><img src="ki_today.webp" alt="">طبخة اليوم</span><b>${r.n}</b><small>📍 ${r.o} • ⏱ ${kTime(r.t)} • 👥 ${AR(r.s)}</small><button class="btn green" onclick="kOpen('${r.id}')">افتحي الوصفة ◀</button></div>`;
- $("kcats").innerHTML=[["all","الكل",""],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[0],`<img src="ki_${k}.webp" alt="">`])].map(c=>`<button class="${kC===c[0]?"on":""}" onclick="tap();kCat('${c[0]}')">${c[2]}${c[1]}</button>`).join("");
+ $("ktoday").innerHTML=`<div class="kt-l">${kPic(r,"ktpic")}</div><div class="kt-r"><span class="ktag"><img src="ki_today.webp" alt="">${tL("طبخة اليوم")}</span><b>${r.n}</b><small>📍 ${r.o} • ⏱ ${kTime(r.t)} • 👥 ${AR(r.s)}</small><button class="btn green" onclick="kOpen('${r.id}')">${tL("افتحي الوصفة ◀")}</button></div>`;
+ $("kcats").innerHTML=[["all",tL("الكل"),""],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[0],`<img src="ki_${k}.webp" alt="">`])].map(c=>`<button class="${kC===c[0]?"on":""}" onclick="tap();kCat('${c[0]}')">${c[2]}${c[1]}</button>`).join("");
  kDraw()}
 function kCat(c){kC=c;$("kq").value="";kHome();if(c==="fav")$("kgrid").scrollIntoView({behavior:"smooth",block:"start"})}
 function kDraw(){const p=kP(),q=$("kq").value.trim();let L=RECIPES;
  if(kC==="fav")L=L.filter(r=>p.kfav.includes(r.id));else if(kC!=="all")L=L.filter(r=>r.c===kC);
  if(q)L=RECIPES.filter(r=>(r.n+r.o+r.ing.map(i=>i[2]).join(" ")).includes(q));
- $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} • ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?'<i class="knew">جديد ✨</i>':""}</div>`).join("")
- :`<div class="kempty">${kC==="fav"?"لم تحفظي أي وصفة بعد. اكبسي 🤍 داخل أي وصفة لتجديها هنا.":"لم نجد وصفة بهذا الاسم 🤔"}</div>`}
+ $("kgrid").innerHTML=L.length?L.map(r=>`<div class="kcard" onclick="kOpen('${r.id}')">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)} • ${r.o}</small>${p.kfav.includes(r.id)?'<i class="kf">❤️</i>':""}${p.kdone[r.id]?'<i class="kd">✅</i>':r.online?tL("<i class=\"knew\">جديد ✨</i>"):""}</div>`).join("")
+ :`<div class="kempty">${kC==="fav"?tL("لم تحفظي أي وصفة بعد. اكبسي 🤍 داخل أي وصفة لتجديها هنا."):tL("لم نجد وصفة بهذا الاسم 🤔")}</div>`}
 function kOpen(id,serv){tap();kR=kById(id);kS=serv||kR.s;kR._done={i:{},s:{}};go("recipe");kDrawR();$("recipe").scrollTop=0}
 function kDrawR(){const r=kR,p=kP(),k=kS/r.s;$("rtitle").textContent=r.n;$("rfav").textContent=p.kfav.includes(r.id)?"❤️":"🤍";
  $("rbody").innerHTML=`<div class="rhero card">${kPic(r,"rpic")}<div class="rtags"><span>📍 ${r.o}</span><span>⏱ ${kTime(r.t)}</span><span>📊 ${r.l}</span></div></div>
- <div class="rserv card"><b>👥 عدد الأشخاص</b><div class="rsv"><button onclick="kServ(1)">+</button><span><bdi>${AR(kS)}</bdi></span><button onclick="kServ(-1)">−</button></div></div>
- ${kS!==r.s?`<div class="rnote">ⓘ عدّلنا المقادير لـ${AR(kS)} أشخاص. الأرقام المكتوبة داخل الخطوات هي للكمية الأصلية (${AR(r.s)} أشخاص)، وقد يحتاج الطبخ وقتًا أطول قليلًا مع الكميات الكبيرة.</div>`:""}
- <h3 class="rh">🧺 المقادير</h3><div class="ring card">${r.ing.map((g,i)=>`<label class="${r._done.i[i]?"ok":""}" onclick="kChk('i',${i},event)"><i></i><span>${g[0]?`<b>${kQty(g[0],g[1],k)}</b> `:""}${g[2]}${g[0]?"":` <em>(حسب الرغبة)</em>`}</span></label>`).join("")}</div>
- <p class="kshoph">✔️ علّمي على اللي ناقصك، أو اتركيها كلها فاضية لنضيف الكل</p><button class="btn kshopb" onclick="kShopAdd()">🛒 ${kSel()?`أضيفي المحدّد (${AR(kSel().length)}) للمشتريات`:"أضيفي كل المقادير للمشتريات"}</button>
- <h3 class="rh">👩‍🍳 طريقة التحضير</h3><div class="rsteps">${r.st.map((x,i)=>`<div class="rstep card ${r._done.s[i]?"ok":""}"><span class="rn" onclick="kChk('s',${i},event)">${r._done.s[i]?"✓":AR(i+1)}</span><p onclick="kChk('s',${i},event)">${x[0]}</p>${x[1]?`<button class="rtm" onclick="kTimer(${i})">⏱ مؤقّت ${kTime(x[1])}</button>`:""}</div>`).join("")}</div>
- <div class="rtip card"><img src="mom_head.webp" alt=""><div><b>نصيحة ماما 💡</b><p>${r.tip}</p></div></div>
- <div class="ract"><button class="btn blue" onclick="kShareCard()">📤 شاركي الوصفة</button><button class="btn green" onclick="kDone()">${p.kdone[r.id]?"✅ طبختها":"طبختها! ✅"}</button></div>`}
+ <div class="rserv card">${tL("<b>👥 عدد الأشخاص</b>")}<div class="rsv"><button onclick="kServ(1)">+</button><span><bdi>${AR(kS)}</bdi></span><button onclick="kServ(-1)">−</button></div></div>
+ ${kS!==r.s?`<div class="rnote">${tL("ⓘ عدّلنا المقادير لـ{0} أشخاص. الأرقام المكتوبة داخل الخطوات هي للكمية الأصلية ({1} أشخاص)، وقد يحتاج الطبخ وقتًا أطول قليلًا مع الكميات الكبيرة.",AR(kS),AR(r.s))}</div>`:""}
+ <h3 class="rh">${tL("🧺 المقادير")}</h3><div class="ring card">${r.ing.map((g,i)=>`<label class="${r._done.i[i]?"ok":""}" onclick="kChk('i',${i},event)"><i></i><span>${g[0]?`<b>${kQty(g[0],g[1],k)}</b> `:""}${g[2]}${g[0]?"":` <em>${tL("(حسب الرغبة)")}</em>`}</span></label>`).join("")}</div>
+ <p class="kshoph">${tL("✔️ علّمي على اللي ناقصك، أو اتركيها كلها فاضية لنضيف الكل")}</p><button class="btn kshopb" onclick="kShopAdd()">🛒 ${kSel()?`${tL("أضيفي المحدّد ({0}) للمشتريات",AR(kSel().length))}`:tL("أضيفي كل المقادير للمشتريات")}</button>
+ <h3 class="rh">${tL("👩‍🍳 طريقة التحضير")}</h3><div class="rsteps">${r.st.map((x,i)=>`<div class="rstep card ${r._done.s[i]?"ok":""}"><span class="rn" onclick="kChk('s',${i},event)">${r._done.s[i]?"✓":AR(i+1)}</span><p onclick="kChk('s',${i},event)">${x[0]}</p>${x[1]?`<button class="rtm" onclick="kTimer(${i})">${tL("⏱ مؤقّت {0}",kTime(x[1]))}</button>`:""}</div>`).join("")}</div>
+ <div class="rtip card"><img src="mom_head.webp" alt=""><div>${tL("<b>نصيحة ماما 💡</b>")}<p>${r.tip}</p></div></div>
+ <div class="ract"><button class="btn blue" onclick="kShareCard()">${tL("📤 شاركي الوصفة")}</button><button class="btn green" onclick="kDone()">${p.kdone[r.id]?tL("✅ طبختها"):tL("طبختها! ✅")}</button></div>`}
 function kServ(d){tap();kS=Math.min(20,Math.max(1,kS+d));const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
 function kChk(t,i,e){e&&e.preventDefault();tap();kR._done[t][i]=!kR._done[t][i];const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
-function kFav(){const p=kP(),i=p.kfav.indexOf(kR.id);tap();if(i<0){p.kfav.push(kR.id);toast("حفظناها في وصفاتكِ ❤️")}else p.kfav.splice(i,1);persist();$("rfav").textContent=i<0?"❤️":"🤍"}
-function kDone(){const p=kP();if(p.kdone[kR.id]){toast("صحتين وعافية! 😋");return}p.kdone[kR.id]=Date.now();p.coins+=10;persist();refreshCoins();yay();confetti();toast("صحتين وعافية! +10 🪙");const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
+function kFav(){const p=kP(),i=p.kfav.indexOf(kR.id);tap();if(i<0){p.kfav.push(kR.id);toast(tL("حفظناها في وصفاتكِ ❤️"))}else p.kfav.splice(i,1);persist();$("rfav").textContent=i<0?"❤️":"🤍"}
+function kDone(){const p=kP();if(p.kdone[kR.id]){toast(tL("صحتين وعافية! 😋"));return}p.kdone[kR.id]=Date.now();p.coins+=10;persist();refreshCoins();yay();confetti();toast(tL("صحتين وعافية! +10 🪙"));const y=$("recipe").scrollTop;kDrawR();$("recipe").scrollTop=y}
 function kShare(){const r=kR,k=kS/r.s,strip=h=>h.replace(/<[^>]+>/g,"");
- shareText(`🍲 ${r.n} (${r.o})\n👥 لـ${AR(kS)} أشخاص • ⏱ ${kTime(r.t)}\n\n🧺 المقادير:\n${r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n")}\n\n👩‍🍳 الطريقة:\n${r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n")}\n\n💡 نصيحة ماما: ${r.tip}\n\nمن «مطبخ العيلة»`)}
+ shareText(`${tL("🍲 {0} ({1})\n👥 لـ{2} أشخاص • ⏱ {3}\n\n🧺 المقادير:\n{4}\n\n👩‍🍳 الطريقة:\n{5}\n\n💡 نصيحة ماما: {6}\n\nمن «مطبخ العيلة»",r.n,r.o,AR(kS),kTime(r.t),r.ing.map(g=>"• "+(g[0]?strip(kQty(g[0],g[1],k))+" ":"")+g[2]).join("\n"),r.st.map((x,i)=>AR(i+1)+". "+x[0]).join("\n"),r.tip)}`)}
 /* ===== بطاقة الوصفة كصورة ===== */
 function kLoadImgs(){return window.KIMG?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="kitchen_imgs.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const kImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
@@ -1444,14 +1444,14 @@ async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d
  c.fillStyle="#ffffff";c.beginPath();c.arc(W/2,340,265,0,7);c.fill();
  if(dish){const s=Math.min(540/dish.width,500/dish.height);const dw=dish.width*s,dh=dish.height*s;c.drawImage(dish,(W-dw)/2,340-dh/2+10,dw,dh)}
  // الشريط العلوي
- c.fillStyle=NAVY;kRR(c,W/2-210,34,420,64,32);c.fill();F(900,34);c.fillStyle="#ffc928";c.textAlign="center";c.fillText("🍲 مطبخ العيلة",W/2,78);
+ c.fillStyle=NAVY;kRR(c,W/2-210,34,420,64,32);c.fill();F(900,34);c.fillStyle="#ffc928";c.textAlign="center";c.fillText(tL("🍲 مطبخ العيلة"),W/2,78);
  let y=720;c.textAlign="center";c.fillStyle=NAVY;F(900,76);kWrap(c,r.n,W-120).forEach(l=>{c.fillText(l,W/2,y);y+=88});
- F(600,34);c.fillStyle="#7a6152";c.fillText(`📍 ${r.o}   ⏱ ${kTime(r.t)}   👥 ${AR(kS)} أشخاص`,W/2,y+4);y+=60;
+ F(600,34);c.fillStyle="#7a6152";c.fillText(`${tL("📍 {0}   ⏱ {1}   👥 {2} أشخاص",r.o,kTime(r.t),AR(kS))}`,W/2,y+4);y+=60;
  const sec=(t)=>{y+=30;c.textAlign="right";F(900,50);c.fillStyle=OR;c.fillText(t,R,y);y+=22;c.fillStyle="#f1d9bf";c.fillRect(60,y,W-120,4);y+=50};
- sec("🧺 المقادير");c.textAlign="right";
- r.ing.forEach(gx=>{const q=gx[0]?strip(kQty(gx[0],gx[1],k))+" ":"";F(600,36);const lines=kWrap(c,q+gx[2]+(gx[0]?"":" (حسب الرغبة)"),W-170);
+ sec(tL("🧺 المقادير"));c.textAlign="right";
+ r.ing.forEach(gx=>{const q=gx[0]?strip(kQty(gx[0],gx[1],k))+" ":"";F(600,36);const lines=kWrap(c,q+gx[2]+(gx[0]?"":tL(" (حسب الرغبة)")),W-170);
   c.fillStyle=OR;c.beginPath();c.arc(R-10,y-12,9,0,7);c.fill();c.fillStyle=NAVY;lines.forEach(l=>{c.fillText(l,R-36,y);y+=50});y+=6});
- sec("👩‍🍳 طريقة التحضير");
+ sec(tL("👩‍🍳 طريقة التحضير"));
  r.st.forEach((x,i)=>{F(500,35);const lines=kWrap(c,x[0],W-200);c.fillStyle=OR;c.beginPath();c.arc(R-26,y-13,26,0,7);c.fill();
   c.fillStyle="#fff";F(900,30);c.textAlign="center";c.fillText(AR(i+1),R-26,y-2);c.textAlign="right";F(500,35);c.fillStyle="#2b2f45";
   lines.forEach(l=>{c.fillText(l,R-74,y);y+=52});y+=14});
@@ -1459,44 +1459,44 @@ async function kCardMake(){const r=kR,k=kS/r.s,W=1080,NAVY="#162048",OR="#f26b1d
  y+=20;F(500,33);const tl=kWrap(c,r.tip,W-330);const th=Math.max(200,90+tl.length*48);
  c.fillStyle="#fff2cf";kRR(c,60,y,W-120,th,36);c.fill();c.strokeStyle="#f0c96a";c.lineWidth=3;c.stroke();
  if(mom){c.save();c.beginPath();c.arc(R-90,y+100,78,0,7);c.fillStyle="#fde7d3";c.fill();c.clip();c.drawImage(mom,R-168,y+22,156,156);c.restore();c.strokeStyle=NAVY;c.lineWidth=4;c.beginPath();c.arc(R-90,y+100,78,0,7);c.stroke()}
- c.textAlign="right";F(900,38);c.fillStyle=NAVY;c.fillText("نصيحة ماما 💡",R-195,y+66);F(500,33);c.fillStyle="#3a2c22";let ty=y+118;tl.forEach(l=>{c.fillText(l,R-195,ty);ty+=48});y+=th+50;
+ c.textAlign="right";F(900,38);c.fillStyle=NAVY;c.fillText(tL("نصيحة ماما 💡"),R-195,y+66);F(500,33);c.fillStyle="#3a2c22";let ty=y+118;tl.forEach(l=>{c.fillText(l,R-195,ty);ty+=48});y+=th+50;
  // التذييل
  const fh=250;c.fillStyle=NAVY;c.fillRect(0,y,W,fh);c.fillStyle="#ffc928";c.fillRect(0,y,W,10);
  if(logo){const s=170/logo.height;c.drawImage(logo,70,y+40,logo.width*s,170)}
- c.textAlign="right";F(900,48);c.fillStyle="#fff";c.fillText("طبخات عيلتنا 🍲",R,y+92);
- F(600,32);c.fillStyle="#ffc928";c.fillText("من «مطبخ العيلة» في تطبيق ألغاز Tops",R,y+146);
- F(500,28);c.fillStyle="#c9d3f2";c.fillText("حمّلي التطبيق مجانًا من Google Play ▶",R,y+196);
+ c.textAlign="right";F(900,48);c.fillStyle="#fff";c.fillText(tL("طبخات عيلتنا 🍲"),R,y+92);
+ F(600,32);c.fillStyle="#ffc928";c.fillText(tL("من «مطبخ العيلة» في تطبيق ألغاز Tops"),R,y+146);
+ F(500,28);c.fillStyle="#c9d3f2";c.fillText(tL("حمّلي التطبيق مجانًا من Google Play ▶"),R,y+196);
  y+=fh;const out=document.createElement("canvas");out.width=W;out.height=y;out.getContext("2d").drawImage(cv,0,0);
  return out.toDataURL("image/jpeg",.88)}
 let kCardUrl="";
-async function kShareCard(){tap();modal(`<h2>جارٍ تجهيز البطاقة… 🍲</h2><div class="lb" style="margin:14px auto;width:70%"><i style="width:60%"></i></div>`);
- try{kCardUrl=await kCardMake()}catch(e){closeM();toast("تعذّر تجهيز الصورة، شاركي الوصفة كنص");kShare();return}
- modal(`<h2>بطاقة الوصفة 📸</h2><div class="kcprev"><img src="${kCardUrl}" alt=""></div>
- <div class="ract" style="margin-top:12px"><button class="btn green" onclick="kSendCard()">📤 شاركي الصورة</button><button class="btn blue" onclick="closeM();kShare()">📝 كنص</button></div>
- <button class="btn white" style="margin-top:10px;font-size:17px;padding:6px 22px" onclick="tap();closeM()">إغلاق</button>`)}
-function kSendCard(){tap();const b64=kCardUrl.split(",")[1],msg=`🍲 ${kR.n} من «مطبخ العيلة» في تطبيق ألغاز Tops\n${STORE}`;
+async function kShareCard(){tap();modal(`<h2>${tL("جارٍ تجهيز البطاقة… 🍲")}</h2><div class="lb" style="margin:14px auto;width:70%"><i style="width:60%"></i></div>`);
+ try{kCardUrl=await kCardMake()}catch(e){closeM();toast(tL("تعذّر تجهيز الصورة، شاركي الوصفة كنص"));kShare();return}
+ modal(`<h2>${tL("بطاقة الوصفة 📸")}</h2><div class="kcprev"><img src="${kCardUrl}" alt=""></div>
+ <div class="ract" style="margin-top:12px"><button class="btn green" onclick="kSendCard()">${tL("📤 شاركي الصورة")}</button><button class="btn blue" onclick="closeM();kShare()">${tL("📝 كنص")}</button></div>
+ <button class="btn white" style="margin-top:10px;font-size:17px;padding:6px 22px" onclick="tap();closeM()">${tL("إغلاق")}</button>`)}
+function kSendCard(){tap();const b64=kCardUrl.split(",")[1],msg=`${tL("🍲 {0} من «مطبخ العيلة» في تطبيق ألغاز Tops\n{1}",kR.n,STORE)}`;
  if(aiSend("shareimg:"+kR.id+"|"+msg+"|"+b64)){closeM();return}
- const a=document.createElement("a");a.href=kCardUrl;a.download=`وصفة-${kR.n}.jpg`;document.body.appendChild(a);a.click();a.remove();toast("حفظنا الصورة 📥")}
+ const a=document.createElement("a");a.href=kCardUrl;a.download=`${tL("وصفة-{0}.jpg",kR.n)}`;document.body.appendChild(a);a.click();a.remove();toast(tL("حفظنا الصورة 📥"))}
 /* المؤقّت */
-function kTimer(i){tap();const m=kR.st[i][1];clearInterval(kT&&kT.iv);kT={end:Date.now()+m*60000,i,n:kR.n};kT.iv=setInterval(kTick,500);kTick();toast("بدأ المؤقّت ⏱")}
+function kTimer(i){tap();const m=kR.st[i][1];clearInterval(kT&&kT.iv);kT={end:Date.now()+m*60000,i,n:kR.n};kT.iv=setInterval(kTick,500);kTick();toast(tL("بدأ المؤقّت ⏱"))}
 function kTick(){if(!kT)return;const left=Math.max(0,kT.end-Date.now()),mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60,el=$("ktimer");
- el.innerHTML=`<img src="ki_timer.webp" alt=""><span><bdi dir="ltr">${AR(String(mm).padStart(2,"0"))}:${AR(String(ss).padStart(2,"0"))}</bdi><small>الخطوة ${AR(kT.i+1)} • اكبسي للإيقاف</small></span>`;el.classList.add("on");
+ el.innerHTML=`<img src="ki_timer.webp" alt=""><span><bdi dir="ltr">${AR(String(mm).padStart(2,"0"))}:${AR(String(ss).padStart(2,"0"))}</bdi>${tL("<small>الخطوة {0} • اكبسي للإيقاف</small>",AR(kT.i+1))}</span>`;el.classList.add("on");
  if(left<=0){clearInterval(kT.iv);kT=null;el.classList.remove("on");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
   let n=0;const ring=()=>{yay();if(++n<3)setTimeout(ring,900)};ring();
-  modal(`<img class="kmom" src="mom_pot.webp" alt=""><h2>⏰ انتهى الوقت!</h2><p style="font-weight:700;font-size:18px;margin:8px 0 16px">انتهت مدّة الخطوة. تفقّدي الطبخة 👩‍🍳</p><button class="btn green" onclick="tap();closeM()">تمام</button>`)}}
-function kStopAsk(){if(!kT)return;modal(`<h2>نوقف المؤقّت؟</h2><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" onclick="tap();closeM()">لا</button><button class="btn pink" style="flex:1" onclick="kStop()">نعم، أوقفه</button></div>`)}
+  modal(`<img class="kmom" src="mom_pot.webp" alt=""><h2>${tL("⏰ انتهى الوقت!")}</h2><p style="font-weight:700;font-size:18px;margin:8px 0 16px">${tL("انتهت مدّة الخطوة. تفقّدي الطبخة 👩‍🍳")}</p><button class="btn green" onclick="tap();closeM()">${tL("تمام")}</button>`)}}
+function kStopAsk(){if(!kT)return;modal(`<h2>${tL("نوقف المؤقّت؟")}</h2><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" onclick="tap();closeM()">${tL("لا")}</button><button class="btn pink" style="flex:1" onclick="kStop()">${tL("نعم، أوقفه")}</button></div>`)}
 function kStop(){tap();closeM();if(kT){clearInterval(kT.iv);kT=null}$("ktimer").classList.remove("on")}
 /* ساعديني أختار */
 let kW={};
 function kPick(){tap();kW={};kStep1()}
 function kOpt(arr,fn){return`<div class="kopts">${arr.map(a=>`<button onclick="tap();${fn}('${a[0]}')">${a[1]}</button>`).join("")}</div>`}
-function kStep1(){modal(`<img class="kmom" src="mom_think.webp" alt=""><h2>ماذا نطبخ؟</h2><p class="kq">1 من 3: نوع الطبخة</p>${kOpt([["any","🎲 أي شي"],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[1]+" "+v[0]])],"kStep2")}`)}
-function kStep2(c){kW.c=c;modal(`<h2>قديش عندك وقت؟ ⏱</h2><p class="kq">2 من 3</p>${kOpt([["30","⚡ أقل من نص ساعة"],["60","🙂 ساعة تقريبًا"],["999","😌 ما في مشكلة"]],"kStep3")}`)}
-function kStep3(t){kW.t=+t;modal(`<h2>لكم شخص؟ 👥</h2><p class="kq">3 من 3</p>${kOpt([["2","2"],["4","4"],["6","6"],["8","8 أو أكثر"]],"kRes")}`)}
+function kStep1(){modal(`<img class="kmom" src="mom_think.webp" alt=""><h2>${tL("ماذا نطبخ؟")}</h2><p class="kq">${tL("1 من 3: نوع الطبخة")}</p>${kOpt([["any",tL("🎲 أي شي")],...Object.entries(KITCHEN_CATS).map(([k,v])=>[k,v[1]+" "+v[0]])],"kStep2")}`)}
+function kStep2(c){kW.c=c;modal(`<h2>${tL("قديش عندك وقت؟ ⏱")}</h2><p class="kq">${tL("2 من 3")}</p>${kOpt([["30",tL("⚡ أقل من نص ساعة")],["60",tL("🙂 ساعة تقريبًا")],["999",tL("😌 ما في مشكلة")]],"kStep3")}`)}
+function kStep3(t){kW.t=+t;modal(`<h2>${tL("لكم شخص؟ 👥")}</h2><p class="kq">${tL("3 من 3")}</p>${kOpt([["2","2"],["4","4"],["6","6"],["8",tL("8 أو أكثر")]],"kRes")}`)}
 function kRes(n){kW.n=+n;let L=RECIPES.filter(r=>(kW.c==="any"||r.c===kW.c)&&r.t<=kW.t);let note="";
- if(!L.length){L=RECIPES.filter(r=>kW.c==="any"||r.c===kW.c).sort((a,b)=>a.t-b.t).slice(0,3);note=`<p class="kq">ما في شي بهالوقت بالضبط، هذه أسرع الخيارات 👇</p>`}
+ if(!L.length){L=RECIPES.filter(r=>kW.c==="any"||r.c===kW.c).sort((a,b)=>a.t-b.t).slice(0,3);note=`<p class="kq">${tL("ما في شي بهالوقت بالضبط، هذه أسرع الخيارات 👇")}</p>`}
  L=L.slice().sort(()=>Math.random()-.5).slice(0,3);yay();
- modal(`<img class="kmom" src="mom_tray.webp" alt=""><h2>اقتراحات ماما 😋</h2>${note}<div class="kres">${L.map(r=>`<div class="kcard" onclick="closeM();kOpen('${r.id}',${kW.n})">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)}</small></div>`).join("")}</div><button class="btn white" style="margin-top:12px;font-size:18px;padding:8px 22px" onclick="kPick()">🔄 أسئلة من جديد</button>`)}
+ modal(`<img class="kmom" src="mom_tray.webp" alt=""><h2>${tL("اقتراحات ماما 😋")}</h2>${note}<div class="kres">${L.map(r=>`<div class="kcard" onclick="closeM();kOpen('${r.id}',${kW.n})">${kPic(r,"kcpic")}<b>${r.n}</b><small>⏱ ${kTime(r.t)}</small></div>`).join("")}</div><button class="btn white" style="margin-top:12px;font-size:18px;padding:8px 22px" onclick="kPick()">${tL("🔄 أسئلة من جديد")}</button>`)}
 setInterval(()=>{const e=$("mkq");if(e&&window.curScr==="home")e.textContent=MOM_Q[Math.floor(Date.now()/6000)%MOM_Q.length]},6000);
 function privacy(){const S=[[tL("ما الذي نحفظه؟"),tL("أسماء اللاعبين وتقدّمهم (النجوم، العملات، الصور، الوصفات المحفوظة) تُحفظ على جهازك فقط، ولا تُرسل إلينا ولا إلى أي خادم. لا نطلب حسابًا، ولا نجمع البريد أو الهاتف أو الموقع أو جهات الاتصال.")],
 [tL("الإنترنت"),tL("نستعمل الإنترنت لتنزيل ألغاز ووصفات جديدة فقط، دون إرسال أي معلومات عنك. الروابط (يوتيوب، إنستغرام، المشاركة، المتجر) تُفتح في تطبيقاتها وتخضع لسياساتها.")],
@@ -1532,7 +1532,7 @@ function notifAskOnce(){if(!inApp()||opts.notifAsked)return;opts.notifAsked=1;pe
  <button class="btn green" style="width:100%" onclick="closeM();notifSet(true);tap()">${tL("نعم، ذكّرني 👍")}</button><button class="btn white" style="width:100%;margin-top:8px" onclick="closeM();notifSet(false);tap()">${tL("لاحقًا")}</button>`)}
 
 /* ===== قائمة المشتريات الذكية 🛒: تحوّل مقادير الطبخ إلى ما يُشترى من السوق ===== */
-const SH_CAT={veg:"🥬 خضار وفواكه",meat:"🍗 لحوم ودجاج",dairy:"🥛 ألبان وبيض",bread:"🍞 خبز",pantry:"🌾 مؤونة",spice:"🧂 بهارات وتوابل"};
+const SH_CAT={veg:tL("🥬 خضار وفواكه"),meat:tL("🍗 لحوم ودجاج"),dairy:tL("🥛 ألبان وبيض"),bread:tL("🍞 خبز"),pantry:tL("🌾 مؤونة"),spice:tL("🧂 بهارات وتوابل")};
 // [تعبير, فئة, طريقة, رقم]  الطرق: p=بالاسم فقط • w=وزن (غ لكل كوب) • n=عدد • b=ربطة (كوب لكل ربطة) • l=سائل • lemon • can=علبة (كوب لكل علبة) • tom=بندورة (حبة لكل كوب) • x=لا يُشترى
 const SH_RULES=[
  [/^ماء(?!\s*(ورد|زهر))/,"","x"],
@@ -1569,7 +1569,7 @@ function shItems(r,k,sel){const out=[];
 function shFmt(it){if(it.v==null)return"";const v=it.v;
  if(it.unit==="غ"){if(v>=1000){const kg=Math.ceil(v/100)/10;return`${AR(String(kg).replace(".","٫"))} كغ`}return`${AR(v<100?Math.ceil(v/25)*25:Math.ceil(v/50)*50)} غ`}
  if(it.unit==="مل"){const ml=Math.ceil(v/50)*50;return ml>=1000?`${AR(String(Math.ceil(ml/250)/4).replace(".","٫"))} لتر`:`${AR(ml)} مل`}
- const n=Math.ceil(v*2)/2,U=it.unit,pl={"حبة":"حبّات","رأس":"رؤوس","ربطة":"ربطات","علبة":"علب","رغيف":"أرغفة","عود":"أعواد","ورقة":"ورقات","فص":"فصوص"};
+ const n=Math.ceil(v*2)/2,U=it.unit,pl={"حبة":tL("حبّات"),"رأس":tL("رؤوس"),"ربطة":tL("ربطات"),"علبة":tL("علب"),"رغيف":tL("أرغفة"),"عود":tL("أعواد"),"ورقة":tL("ورقات"),"فص":tL("فصوص")};
  return`${kFrac(n)} ${n>=3&&n<=10&&n===Math.floor(n)&&pl[U]?pl[U]:U}`}
 const kShopR=()=>{const p=players[cur];if(!Array.isArray(p.shopR)){p.shopR=[];p.shop=[]}p.shopOk=p.shopOk||{};return p.shopR};
 function shList(){const m=new Map();kShopR().forEach(x=>{const r=kById(x.id);if(!r)return;shItems(r,x.s/r.s,x.sel).forEach(it=>{const key=it.name+"|"+(it.unit||"");const o=m.get(key);if(o){if(o.v!=null&&it.v!=null)o.v+=it.v}else m.set(key,Object.assign({},it))})});
@@ -1577,29 +1577,29 @@ function shList(){const m=new Map();kShopR().forEach(x=>{const r=kById(x.id);if(
 function kSel(){const d=kR._done.i;const sel=Object.keys(d).filter(k=>d[k]).map(Number);return sel.length?sel:null}
 function kShopAdd(){const L=kShopR(),r=kR,sel=kSel(),i=L.findIndex(x=>x.id===r.id),e={id:r.id,s:kS,sel};if(i>=0)L[i]=e;else L.push(e);
  const p=players[cur];shItems(r,1,sel).forEach(it=>delete p.shopOk[it.name]);persist();tap();yay();
- toast(sel?`أضفنا ${AR(sel.length)} من المقادير للمشتريات 🛒`:"أضفنا كل مقادير الطبخة للمشتريات 🛒");kShopBadge()}
+ toast(sel?`${tL("أضفنا {0} من المقادير للمشتريات 🛒",AR(sel.length))}`:tL("أضفنا كل مقادير الطبخة للمشتريات 🛒"));kShopBadge()}
 function kShopBadge(){const e=$("kshopn");if(!e||cur==null)return;const ok=players[cur].shopOk||{};const n=kShopR().length?shList().filter(x=>!ok[x.name]).length:0;e.textContent=n?AR(n):"";e.style.display=n?"":"none"}
 function kShopOpen(){tap();const L=kShopR(),p=players[cur];
- if(!L.length){modal(`<div style="font-size:54px">🛒</div><h2>قائمة المشتريات فاضية</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">افتحي أي وصفة واكبسي «أضيفي للمشتريات»، ونحن نحسب لكِ شو لازم تشتري.</p><button class="btn" onclick="tap();closeM()">حسنًا</button>`);return}
+ if(!L.length){modal(`<div style="font-size:54px">🛒</div><h2>${tL("قائمة المشتريات فاضية")}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 14px">${tL("افتحي أي وصفة واكبسي «أضيفي للمشتريات»، ونحن نحسب لكِ شو لازم تشتري.")}</p><button class="btn" onclick="tap();closeM()">${tL("حسنًا")}</button>`);return}
  const items=shList(),cats=Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c));
- modal(`<h2>🛒 قائمة المشتريات</h2>
- <div class="shr">${L.map(x=>{const r=kById(x.id);return r?`<span>${r.n} <small>(👥 ${AR(x.s)}${x.sel?` • ${AR(x.sel.length)} غرض`:""})</small><b onclick="kShopDel('${x.id}')">✕</b></span>`:""}).join("")}</div>
+ modal(`<h2>${tL("🛒 قائمة المشتريات")}</h2>
+ <div class="shr">${L.map(x=>{const r=kById(x.id);return r?`<span>${r.n} <small>(👥 ${AR(x.s)}${x.sel?` ${tL("• {0} غرض",AR(x.sel.length))}`:""})</small><b onclick="kShopDel('${x.id}')">✕</b></span>`:""}).join("")}</div>
  <div class="shl">${cats.map(c=>`<div class="shg">${SH_CAT[c]}</div>`+items.map(x=>x.cat!==c?"":`<label class="${p.shopOk[x.name]?"ok":""}" onclick="kShopTick('${x.name.replace(/'/g,"")}',event)"><i></i><span>${x.name}${x.v!=null?` <b><bdi>${shFmt(x)}</bdi></b>`:""}</span></label>`).join("")).join("")}
- <p class="shnote">الكميات تقريبية ومجموعة من كل الطبخات. البهارات والزيت بدون كمية، لأنها غالبًا موجودة بالبيت.</p></div>
- <div class="ract shact" style="margin-top:12px"><button class="btn green" onclick="kShopShare()">📤 أرسليها</button><button class="btn white" onclick="kShopClear()">🗑️ مسح القائمة</button></div>
- <button class="btn white" style="margin-top:8px;font-size:16px;padding:6px 14px" onclick="closeM();mAddFrom({c:'food',n:'مشتريات السوق'})">💰 سجّلي المبلغ بمصروف البيت</button>
- <button class="btn white" style="margin-top:8px;font-size:16px;padding:5px 18px" onclick="tap();closeM()">إغلاق</button>`)}
+ <p class="shnote">${tL("الكميات تقريبية ومجموعة من كل الطبخات. البهارات والزيت بدون كمية، لأنها غالبًا موجودة بالبيت.")}</p></div>
+ <div class="ract shact" style="margin-top:12px"><button class="btn green" onclick="kShopShare()">${tL("📤 أرسليها")}</button><button class="btn white" onclick="kShopClear()">${tL("🗑️ مسح القائمة")}</button></div>
+ <button class="btn white" style="margin-top:8px;font-size:16px;padding:6px 14px" onclick="closeM();mAddFrom({c:'food',n:'${tL("مشتريات السوق")}'})">${tL("💰 سجّلي المبلغ بمصروف البيت")}</button>
+ <button class="btn white" style="margin-top:8px;font-size:16px;padding:5px 18px" onclick="tap();closeM()">${tL("إغلاق")}</button>`)}
 function kShopTick(n,e){e&&e.preventDefault();const ok=players[cur].shopOk;ok[n]?delete ok[n]:ok[n]=1;persist();tap();const y=document.querySelector(".shl").scrollTop;kShopOpen();document.querySelector(".shl").scrollTop=y;kShopBadge()}
 function kShopDel(id){const p=players[cur];p.shopR=kShopR().filter(x=>x.id!==id);persist();kShopBadge();if(p.shopR.length)kShopOpen();else closeM()}
-function kShopClear(){modal(`<h2>نمسح القائمة كلها؟ 🗑️</h2><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" onclick="kShopOpen()">لا</button><button class="btn pink" style="flex:1" onclick="kShopClearYes()">نعم</button></div>`)}
-function kShopClearYes(){const p=players[cur];p.shopR=[];p.shopOk={};persist();kShopBadge();closeM();toast("مسحنا القائمة 🧹")}
-function kShopShare(){const p=players[cur],items=shList().filter(x=>!p.shopOk[x.name]);if(!items.length){toast("اشتريتي كل شي! 👏");return}
+function kShopClear(){modal(`<h2>${tL("نمسح القائمة كلها؟ 🗑️")}</h2><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" onclick="kShopOpen()">${tL("لا")}</button><button class="btn pink" style="flex:1" onclick="kShopClearYes()">${tL("نعم")}</button></div>`)}
+function kShopClearYes(){const p=players[cur];p.shopR=[];p.shopOk={};persist();kShopBadge();closeM();toast(tL("مسحنا القائمة 🧹"))}
+function kShopShare(){const p=players[cur],items=shList().filter(x=>!p.shopOk[x.name]);if(!items.length){toast(tL("اشتريتي كل شي! 👏"));return}
  const names=kShopR().map(x=>{const r=kById(x.id);return r?r.n:""}).filter(Boolean).join("، ");closeM();
- shareText("🛒 قائمة المشتريات\n(لطبخات: "+names+")\n\n"+Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c)).map(c=>SH_CAT[c]+"\n"+items.filter(x=>x.cat===c).map(x=>"▫️ "+x.name+(x.v!=null?" — "+shFmt(x):"")).join("\n")).join("\n\n"))}
+ shareText(tL("🛒 قائمة المشتريات\n(لطبخات: ")+names+")\n\n"+Object.keys(SH_CAT).filter(c=>items.some(x=>x.cat===c)).map(c=>SH_CAT[c]+"\n"+items.filter(x=>x.cat===c).map(x=>"▫️ "+x.name+(x.v!=null?" — "+shFmt(x):"")).join("\n")).join("\n\n"))}
 const LINKS={yt:"https://www.youtube.com/@Topstobe",ig:"https://www.instagram.com/topstobe",privacy:"https://topstobe.com/privacy.html"};
 function openUrl(u){tap();if(aiSend("url:"+u))return;const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function shareApp(){shareText(tL("🧩 جرّب تطبيق «ألغاز Tops»: ألغاز وتحدّيات لكل العيلة!"))}
-function maybeMsg(){if(LANG!=="ar")return;/* رسائل العيلة: ترجمتها بالمرحلة الثانية */const p=players[cur],d=slotN();if(p.msgSlot===d)return;p.msgSlot=d;persist();setTimeout(showMsg,700)}
+function maybeMsg(){if(!hasSec("msgs"))return;const p=players[cur],d=slotN();if(p.msgSlot===d)return;p.msgSlot=d;persist();setTimeout(showMsg,700)}
 /* ---------- أدوات مشتركة للألغاز الجديدة ---------- */
 function setScene(bg,top,bot){C.bg=bg;$("scene").innerHTML="";const r=$("croot");r.querySelectorAll(".dark,.ov,.spot").forEach(x=>x.remove());r.style.background=`linear-gradient(${top} 50%,${bot} 50%)`;caseLayout()}
 function pct(d){const r=d.getBoundingClientRect(),sc=$("scene").getBoundingClientRect();return[(r.left+r.width/2-sc.left)/sc.width*100,(r.top+r.height/2-sc.top)/sc.height*100]}
@@ -1709,9 +1709,9 @@ async function dbPut(k,v){const d=await idb();return new Promise(ok=>{const t=d.
 window.registerLevel=function(L){const meta={id:L.id,t:L.t,e:L.e,lv:L.lv,who:L.who||"tops",par:L.par||120,top:L.top||"#e9dcc6",bot:L.bot||"#a88a6a",remote:1};
  BUILD[L.id]=L.build;HINT[L.id]=L.hint||(()=>tL("فتّش جيدًا… كل شيء ممكن أن يخبّئ سرًّا 👀"));meta.bg=SRC(L.bg);
  const at=CASES.findIndex(c=>c.id===L.id);if(at>=0)CASES[at]=meta;else{const soon=CASES.findIndex(c=>!c.id);if(soon>=0)CASES.splice(soon,0,meta);else CASES.push(meta)}};
-function runLevel(rec){if(LANG!=="ar")return;/* الألغاز الأونلاين: ترجمتها بالمرحلة الثالثة */for(const n in rec.imgs)RIMG[n]=URL.createObjectURL(rec.imgs[n]);try{new Function(rec.js)()}catch(e){console.warn("level error",e)}}
+function runLevel(rec,l){if(LANG!=="ar"&&!(l&&(l.langs||[]).includes(LANG)))return;/* levels.json: "langs":["en","de"] للألغاز المترجمة */for(const n in rec.imgs)RIMG[n]=URL.createObjectURL(rec.imgs[n]);try{new Function(rec.js)()}catch(e){console.warn("level error",e)}}
 /* ===== وصفات أونلاين: recipes.json في tops-levels — تُحفظ للعمل بدون نت ===== */
-function addRecipe(r,blob){if(!r||!r.id)return;if(blob){try{r._img=URL.createObjectURL(blob)}catch(e){}}r.online=1;
+function addRecipe(r,blob){if(!r||!r.id)return;if(LANG!=="ar"){const x=xL(r);if(!x)return;r=Object.assign({},r,x)}if(blob){try{r._img=URL.createObjectURL(blob)}catch(e){}}r.online=1;
  const i=RECIPES.findIndex(x=>x.id===r.id);if(i>=0){if(!RECIPES[i].online)return;RECIPES[i]=r}else RECIPES.push(r)}
 async function loadRecipes(){
  try{const idx=await dbGet("rindex");for(const id of (idx&&idx.ids)||[]){const c=await dbGet("R:"+id);if(c)addRecipe(c.r,c.img)}if(window.curScr==="kitchen")kHome()}catch(e){}
@@ -1723,13 +1723,13 @@ async function loadRecipes(){
    const rec=Object.assign({},r);delete rec.img;await dbPut("R:"+r.id,{v:r.v,r:rec,img});addRecipe(rec,img)}
   await dbPut("rindex",{ids});if(window.curScr==="kitchen")kHome()}catch(e){}}
 async function loadLevels(){let idx=null;
- try{idx=await dbGet("index");(idx&&idx.levels||[]).forEach(async l=>{const r=await dbGet("L:"+l.id);if(r)runLevel(r)})}catch(e){}
+ try{idx=await dbGet("index");(idx&&idx.levels||[]).forEach(async l=>{const r=await dbGet("L:"+l.id);if(r)runLevel(r,l)})}catch(e){}
  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
   const j=await (await fetch(LV_BASE+"levels.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal})).json();
   for(const l of j.levels||[]){const old=await dbGet("L:"+l.id);if(old&&old.v===l.v)continue;
    const js=await (await fetch(LV_BASE+l.path+"/level.js?v="+l.v)).text();const imgs={};
    for(const n of l.imgs||[]){const b=await (await fetch(LV_BASE+l.path+"/"+n+".webp?v="+l.v)).arrayBuffer();imgs[n]=new Blob([b],{type:"image/webp"})}
-   const rec={v:l.v,js,imgs};await dbPut("L:"+l.id,rec);runLevel(rec)}
+   const rec={v:l.v,js,imgs};await dbPut("L:"+l.id,rec);runLevel(rec,l)}
   await dbPut("index",j);if(window.curScr==="g4")drawG4()}catch(e){}}
 /* ===== المحرّك المشترك ===== */
 const TY={c:12,f:12,t:7,w:25},TY2={c:20,t:12,w:30};

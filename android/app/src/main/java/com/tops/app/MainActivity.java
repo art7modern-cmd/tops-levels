@@ -173,6 +173,7 @@ public class MainActivity extends ComponentActivity {
         else if (m.startsWith("share:")) shareText(m.substring(6));
         else if (m.startsWith("ad:")) js("window.adDone&&adDone(0)"); // لا إعلانات في هذه النسخة
         else if (m.startsWith("lang:")) Notif.prefs(this).edit().putString(Notif.KEY_LANG, m.substring(5)).apply();
+        else if (m.startsWith("notifmsgs:")) Notif.prefs(this).edit().putString(Notif.KEY_MSGS, m.substring(10)).apply();
         else if (m.equals("notif:on")) notifOn();
         else if (m.equals("notif:test")) { notifOn(); Notif.test(this); }
         else if (m.equals("notif:off")) { Notif.prefs(this).edit().putBoolean(Notif.KEY_ON, false).apply(); Notif.cancel(this); }

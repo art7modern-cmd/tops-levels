@@ -18,7 +18,8 @@ const DEF_SOON=[
 let CFG={soon:DEF_SOON};
 try{const c=JSON.parse(localStorage.getItem("tops_cfg")||"null");if(c&&c.soon)CFG=c}catch(e){}
 /* ترجمة عناوين الأقسام: من config.json مثل "en":{"t":"…","d":"…"} أو من i18n.js */
-const xT=(x,k)=>{k=k||"t";return x[LANG]&&x[LANG][k]||tL(x[k]||"")};
+const xT=(x,k)=>{k=k||"t";const o=xL(x);return o&&o[k]||tL(x[k]||"")};
+window.TOPS=window.TOPS||{};window.TOPS.has=id=>LANG==="ar"||(CFG.soon||[]).some(x=>x.id===id&&xL(x));
 const MODS={};window.TOPS=window.TOPS||{};
 window.TOPS.section=(id,open)=>{MODS[id]=open};
 
@@ -30,7 +31,7 @@ document.body.appendChild(S.firstElementChild);
 /* ---- قسم «قريبًا» على الرئيسية ---- */
 function drawSoon(){const home=document.getElementById("home");if(!home)return;let box=document.getElementById("soonBox");
  if(!box){box=document.createElement("div");box.id="soonBox";box.className="soonbox";const more=home.querySelector(".more");home.insertBefore(box,more||null)}
- const L=(CFG.soon||[]).filter(x=>x.state!=="hide"&&(LANG==="ar"||x.state!=="open"||x[LANG]));if(!L.length){box.innerHTML="";return}
+ const L=(CFG.soon||[]).filter(x=>x.state!=="hide"&&(LANG==="ar"||x.state!=="open"||xL(x)));if(!L.length){box.innerHTML="";return}
  box.innerHTML=`<div class="sec-t">${tL("✨ قريبًا بالتطبيق")}</div><div class="sgrid">${L.map(x=>`<div class="sc ${x.state==="open"?"op":"lk"}" style="--g:linear-gradient(135deg,${x.c||"#9aa5c4,#6a7395"})" onclick="soonTap('${x.id}')">
   <span class="se">${x.e||"✨"}</span><b>${xT(x)}</b><small>${xT(x,"d")}</small>${x.state==="open"?`<i class="sn">${tL("جديد!</i>")}`:`<i class="sl">${tL("🔒 قريبًا</i>")}`}</div>`).join("")}</div>`}
 window.soonTap=async function(id){const x=(CFG.soon||[]).find(z=>z.id===id);if(!x)return;tap();
@@ -48,7 +49,7 @@ function applyTheme(){document.body.classList.toggle("th-ramadan",CFG.theme==="r
 /* ---- CSS ورقعة التصليح ---- */
 function applyCss(){let st=document.getElementById("cfgcss");if(!st){st=document.createElement("style");st.id="cfgcss";document.head.appendChild(st)}st.textContent=CFG.css||""}
 async function applyPatch(){if(!CFG.patch)return;try{const js=await getTxt(CFG.patch,CFG.patchV||1);new Function(js)()}catch(e){console.warn("patch",e)}}
-function maybeMsg(){let m=CFG.msg;if(!m||!m.id)return;if(LANG!=="ar"){if(!m[LANG])return;m=Object.assign({},m,m[LANG])}if(localStorage.getItem("tops_msg_"+m.id))return;
+function maybeMsg(){let m=CFG.msg;if(!m||!m.id)return;if(LANG!=="ar"){if(!xL(m))return;m=Object.assign({},m,xL(m))}if(localStorage.getItem("tops_msg_"+m.id))return;
  const show=()=>{if(window.curScr!=="home"||document.getElementById("modal").classList.contains("on")){setTimeout(show,3000);return}
   localStorage.setItem("tops_msg_"+m.id,"1");modal(`<div style="font-size:50px">${m.e||"📣"}</div><h2>${m.t||""}</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px;line-height:1.6">${m.b||""}</p><button class="btn green" style="width:100%" onclick="tap();closeM()">${tL("تمام 👍")}</button>`)};setTimeout(show,2500)}
 
@@ -73,7 +74,7 @@ applyAll();applyPatch();applyHero();
 (async()=>{try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
  const r=await fetch(LV_BASE+"config.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal});if(!r.ok)return;const c=await r.json();
  if(!c||!Array.isArray(c.soon))return;const patchChanged=c.patch&&(c.patch!==CFG.patch||c.patchV!==CFG.patchV);
- CFG=c;localStorage.setItem("tops_cfg",JSON.stringify(c));applyAll();if(patchChanged)applyPatch();maybeMsg();cacheHero()}catch(e){}})();
+ CFG=c;localStorage.setItem("tops_cfg",JSON.stringify(c));langSync(c);applyAll();if(patchChanged)applyPatch();maybeMsg();cacheHero()}catch(e){}})();
 maybeMsg();
 const _go=window.go;window.go=function(id){_go(id);if(id==="home")drawSoon()};
 })();

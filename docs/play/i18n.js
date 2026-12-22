@@ -929,6 +929,8 @@ const I18N={
 "بطاقاتي":{"en":"My Cards","de":"Karten"},
 "جديد":{"en":"New","de":"Neu"},
 "ديني":{"en":"Cultures","de":"Kulturen"},
+"الإسلام":{"en":"Islam","de":"Islam"},
+"اختر لغتك":{"en":"Choose your language","de":"Wähle deine Sprache"},
 "علوم":{"en":"Science","de":"Wissenschaft"},
 "جغرافيا":{"en":"Geography","de":"Geografie"},
 "تاريخ":{"en":"History","de":"Geschichte"},
@@ -1092,7 +1094,26 @@ const LANGDATA={"en":{"Q2":[["din",1,"In which country did pizza as we know it b
 ["gen",3,"Who wrote “Les Misérables”?","Victor Hugo",["Leo Tolstoy","William Shakespeare","Charles Dickens"]],
 ["gen",3,"Which language has the most native speakers in the world?","Chinese",["English","Arabic","Spanish"]],
 ["gen",3,"Who wrote the fairy tale “The Ugly Duckling”?","Hans Christian Andersen",["Charles Dickens","Lewis Carroll","Jules Verne"]],
-["gen",3,"How many strings does a violin have?","4",["3","5","6"]]],"E3":{"food":["🍽️","Food","What food is this?",[[1,"🧀🍅🫓🇮🇹","Pizza",["Lasagne","Burger","Taco"]],
+["gen",3,"How many strings does a violin have?","4",["3","5","6"]],
+["isl",1,"How many pillars of Islam are there?","5",["4","6","3"],"The declaration of faith, prayer, zakat, fasting in Ramadan and the pilgrimage."],
+["isl",1,"What is the first surah of the Qur’an?","Al-Fatiha",["Al-Baqarah","Al-Ikhlas","An-Nas"],"It is also called “the Mother of the Book”."],
+["isl",1,"How many daily prayers are obligatory?","5",["3","4","6"]],
+["isl",1,"In which month do Muslims fast?","Ramadan",["Shaban","Rajab","Shawwal"],"Ramadan is the ninth month of the Islamic calendar."],
+["isl",1,"What is the mosque around the Kaaba called?","Al-Masjid al-Haram",["The Prophet’s Mosque","Al-Aqsa Mosque","Quba Mosque"]],
+["isl",1,"What is the longest surah of the Qur’an?","Al-Baqarah",["Al Imran","An-Nisa","Al-Kahf"],"It has 286 verses."],
+["isl",1,"Which prophet built the ark?","Nuh (Noah)",["Ibrahim (Abraham)","Musa (Moses)","Hud"]],
+["isl",2,"How many surahs are in the Qur’an?","114",["100","120","99"]],
+["isl",2,"Which prophet was swallowed by the whale?","Yunus (Jonah)",["Musa (Moses)","Nuh (Noah)","Yusuf (Joseph)"]],
+["isl",2,"What is the shortest surah of the Qur’an?","Al-Kawthar",["Al-Ikhlas","Al-Falaq","Al-Fatiha"],"Al-Kawthar has only three verses."],
+["isl",2,"How many prophets are mentioned by name in the Qur’an?","25",["20","30","15"]],
+["isl",2,"In which city was the Prophet Muhammad ﷺ born?","Mecca",["Medina","Taif","Jerusalem"]],
+["isl",2,"Into how many parts (juz) is the Qur’an divided?","30",["20","40","60"]],
+["isl",2,"Towards which mosque did Muslims first pray?","Al-Aqsa Mosque",["Al-Masjid al-Haram","The Prophet’s Mosque","Quba Mosque"]],
+["isl",3,"Which surah does not begin with “Bismillah”?","At-Tawbah",["Al-Anfal","Yunus","Hud"]],
+["isl",3,"Who was the first muezzin in Islam?","Bilal ibn Rabah",["Ammar ibn Yasir","Zayd ibn Harithah","Abu Hurairah"]],
+["isl",3,"What was the first major battle in Islam?","Badr",["Uhud","The Trench","Tabuk"],"It took place in the second year after the Hijrah."],
+["isl",3,"Over about how many years was the Qur’an revealed?","23",["10","30","40"]],
+["isl",3,"Which surah equals a third of the Qur’an?","Al-Ikhlas",["Al-Fatiha","Al-Kawthar","An-Nas"]]],"E3":{"food":["🍽️","Food","What food is this?",[[1,"🧀🍅🫓🇮🇹","Pizza",["Lasagne","Burger","Taco"]],
 [1,"🥩🥬🍞","Burger",["Pizza","Hot dog","Soup"]],
 [1,"🍝🇮🇹","Spaghetti",["Pizza","Soup","Pie"]],
 [1,"🍣🇯🇵","Sushi",["Ramen","Fried rice","Grilled fish"]],
@@ -1315,7 +1336,26 @@ const LANGDATA={"en":{"Q2":[["din",1,"In which country did pizza as we know it b
 ["gen",3,"Wer schrieb „Les Misérables“ (Die Elenden)?","Victor Hugo",["Leo Tolstoi","William Shakespeare","Charles Dickens"]],
 ["gen",3,"Welche Sprache hat die meisten Muttersprachler der Welt?","Chinesisch",["Englisch","Arabisch","Spanisch"]],
 ["gen",3,"Wer komponierte „Eine kleine Nachtmusik“?","Mozart",["Beethoven","Bach","Vivaldi"]],
-["gen",3,"Wie viele Saiten hat eine Geige?","4",["3","5","6"]]],"E3":{"food":["🍽️","Essen","Welches Essen ist das?",[[1,"🧀🍅🫓🇮🇹","Pizza",["Lasagne","Burger","Taco"]],
+["gen",3,"Wie viele Saiten hat eine Geige?","4",["3","5","6"]],
+["isl",1,"Wie viele Säulen hat der Islam?","5",["4","6","3"],"Glaubensbekenntnis, Gebet, Zakat, Fasten im Ramadan und Pilgerfahrt."],
+["isl",1,"Wie heißt die erste Sure im Koran?","Al-Fatiha",["Al-Baqara","Al-Ichlas","An-Nas"],"Sie heißt auch „Mutter des Buches“."],
+["isl",1,"Wie viele Pflichtgebete gibt es am Tag?","5",["3","4","6"]],
+["isl",1,"In welchem Monat fasten Muslime?","Ramadan",["Schaban","Radschab","Schawwal"],"Der Ramadan ist der neunte Monat im islamischen Kalender."],
+["isl",1,"Wie heißt die Moschee rund um die Kaaba?","Al-Masdschid al-Haram",["Die Prophetenmoschee","Die Al-Aqsa-Moschee","Die Quba-Moschee"]],
+["isl",1,"Wie heißt die längste Sure im Koran?","Al-Baqara",["Al Imran","An-Nisa","Al-Kahf"],"Sie hat 286 Verse."],
+["isl",1,"Welcher Prophet baute die Arche?","Nuh (Noah)",["Ibrahim (Abraham)","Musa (Mose)","Hud"]],
+["isl",2,"Wie viele Suren hat der Koran?","114",["100","120","99"]],
+["isl",2,"Welcher Prophet wurde vom Wal verschluckt?","Yunus (Jona)",["Musa (Mose)","Nuh (Noah)","Yusuf (Josef)"]],
+["isl",2,"Wie heißt die kürzeste Sure im Koran?","Al-Kauthar",["Al-Ichlas","Al-Falaq","Al-Fatiha"],"Al-Kauthar hat nur drei Verse."],
+["isl",2,"Wie viele Propheten werden im Koran mit Namen genannt?","25",["20","30","15"]],
+["isl",2,"In welcher Stadt wurde der Prophet Muhammad ﷺ geboren?","Mekka",["Medina","Taif","Jerusalem"]],
+["isl",2,"In wie viele Teile (Dschuz) ist der Koran eingeteilt?","30",["20","40","60"]],
+["isl",2,"In Richtung welcher Moschee beteten die Muslime zuerst?","Al-Aqsa-Moschee",["Al-Masdschid al-Haram","Prophetenmoschee","Quba-Moschee"]],
+["isl",3,"Welche Sure beginnt nicht mit „Bismillah“?","At-Tauba",["Al-Anfal","Yunus","Hud"]],
+["isl",3,"Wer war der erste Muezzin im Islam?","Bilal ibn Rabah",["Ammar ibn Yasir","Zaid ibn Haritha","Abu Huraira"]],
+["isl",3,"Wie heißt die erste große Schlacht im Islam?","Badr",["Uhud","Grabenschlacht","Tabuk"],"Sie war im zweiten Jahr nach der Hidschra."],
+["isl",3,"Über ungefähr wie viele Jahre wurde der Koran offenbart?","23",["10","30","40"]],
+["isl",3,"Welche Sure entspricht einem Drittel des Korans?","Al-Ichlas",["Al-Fatiha","Al-Kauthar","An-Nas"]]],"E3":{"food":["🍽️","Essen","Welches Essen ist das?",[[1,"🧀🍅🫓🇮🇹","Pizza",["Lasagne","Burger","Taco"]],
 [1,"🥩🥬🍞","Burger",["Pizza","Hotdog","Suppe"]],
 [1,"🍝🇮🇹","Spaghetti",["Pizza","Suppe","Pfannkuchen"]],
 [1,"🍣🇯🇵","Sushi",["Ramen","Gebratener Reis","Grillfisch"]],
@@ -1426,8 +1466,10 @@ async function langSync(c){const nt=c.notif&&c.notif[LANG];if(inApp())aiSend("no
     const sp=document.getElementById("splash");if(sp&&sp.classList.contains("on"))location.reload()}catch(e){}}
 function tL(k,...a){const d=LANG==="ar"?null:I18N[k];let v=d?(d[LANG]||d.en||k):k;return a.length?v.replace(/\{(\d)\}/g,(m,i)=>i in a?a[i]:m):v}
 const UP=s=>LANG==="ar"?s:s.toUpperCase();
-function setLang(l){opts.lang=l;opts.langA=0;persist();location.reload()}
-function langAsk(){tap();modal(`<h2>🌐 ${tL("اللغة")}</h2>`+Object.entries(LANGN).map(([k,n])=>`<button class="btn ${k===LANG?"green":"white"}" style="width:100%;margin-top:8px" onclick="setLang('${k}')">${n}${k===LANG?" ✓":""}</button>`).join(""))}
+function setLang(l){const same=l===LANG;opts.lang=l;opts.langA=0;opts.langPick=1;persist();if(same)closeM();else location.reload()}
+/* أول فتحة للاعب جديد: يختار لغته بنفسه */
+function langFirst(){if(players.length||opts.langPick||/topstobe\.com$/.test(location.hostname))return;const w=setInterval(()=>{const s=document.getElementById("splash");if(!s||!s.classList.contains("on"))return clearInterval(w);if(s.classList.contains("ready")){clearInterval(w);langAsk(1)}},200)}
+function langAsk(first){tap();modal(`<h2>🌐 ${first?tL("اختر لغتك"):tL("اللغة")}</h2>`+Object.entries(LANGN).map(([k,n])=>`<button class="btn ${k===LANG?"green":"white"}" style="width:100%;margin-top:8px" onclick="setLang('${k}')">${n}${k===LANG?" ✓":""}</button>`).join(""))}
 /* يترجم النصوص المكتوبة داخل الصفحة نفسها */
 function applyLang(root){if(LANG==="ar")return;document.title=tL("ألغاز توبس");const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){const p=n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;const s=n.nodeValue.trim();if(s&&I18N[s])n.nodeValue=n.nodeValue.replace(s,()=>tL(s))}

@@ -83,6 +83,8 @@
 بطاقاتي¦My Cards¦Karten
 جديد¦New¦Neu
 ديني¦Cultures¦Kulturen
+الإسلام¦Islam¦Islam
+اختر لغتك¦Choose your language¦Wähle deine Sprache
 علوم¦Science¦Wissenschaft
 جغرافيا¦Geography¦Geografie
 تاريخ¦History¦Geschichte

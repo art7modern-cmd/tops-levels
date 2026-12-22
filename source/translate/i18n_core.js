@@ -28,8 +28,10 @@ async function langSync(c){const nt=c.notif&&c.notif[LANG];if(inApp())aiSend("no
     const sp=document.getElementById("splash");if(sp&&sp.classList.contains("on"))location.reload()}catch(e){}}
 function tL(k,...a){const d=LANG==="ar"?null:I18N[k];let v=d?(d[LANG]||d.en||k):k;return a.length?v.replace(/\{(\d)\}/g,(m,i)=>i in a?a[i]:m):v}
 const UP=s=>LANG==="ar"?s:s.toUpperCase();
-function setLang(l){opts.lang=l;opts.langA=0;persist();location.reload()}
-function langAsk(){tap();modal(`<h2>🌐 ${tL("اللغة")}</h2>`+Object.entries(LANGN).map(([k,n])=>`<button class="btn ${k===LANG?"green":"white"}" style="width:100%;margin-top:8px" onclick="setLang('${k}')">${n}${k===LANG?" ✓":""}</button>`).join(""))}
+function setLang(l){const same=l===LANG;opts.lang=l;opts.langA=0;opts.langPick=1;persist();if(same)closeM();else location.reload()}
+/* أول فتحة للاعب جديد: يختار لغته بنفسه */
+function langFirst(){if(players.length||opts.langPick||/topstobe\.com$/.test(location.hostname))return;const w=setInterval(()=>{const s=document.getElementById("splash");if(!s||!s.classList.contains("on"))return clearInterval(w);if(s.classList.contains("ready")){clearInterval(w);langAsk(1)}},200)}
+function langAsk(first){tap();modal(`<h2>🌐 ${first?tL("اختر لغتك"):tL("اللغة")}</h2>`+Object.entries(LANGN).map(([k,n])=>`<button class="btn ${k===LANG?"green":"white"}" style="width:100%;margin-top:8px" onclick="setLang('${k}')">${n}${k===LANG?" ✓":""}</button>`).join(""))}
 /* يترجم النصوص المكتوبة داخل الصفحة نفسها */
 function applyLang(root){if(LANG==="ar")return;document.title=tL("ألغاز توبس");const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){const p=n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE")continue;const s=n.nodeValue.trim();if(s&&I18N[s])n.nodeValue=n.nodeValue.replace(s,()=>tL(s))}

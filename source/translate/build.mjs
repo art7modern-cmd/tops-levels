@@ -25,7 +25,13 @@ R(I,'tiles:mkTiles(r[3])}','a:UP(r[3]),tiles:mkTiles(UP(r[3]))}');R(I,'tiles:mkT
 R(I,'runLevel(r)})}catch','runLevel(r,l)})}catch');R(I,'runLevel(rec)}\n','runLevel(rec,l)}\n');
 R(I,'q:E3[k][2].replace(tL("ما "),tL("اكتب اسم ")).replace("؟","")','q:LANG!=="ar"?tL("اكتب الجواب بالحروف"):E3[k][2].replace("ما ","اكتب اسم ").replace("؟","")');
 R(I,'din:["🕌"','din:[LANG==="ar"?"🕌":"🎎"');R(I,'النسخة 11.0','النسخة 12.0');
-R(I,'loadLevels();loadRecipes();','if(!opts.lang){opts.lang=LANG;opts.langA=1;persist()}aiSend("lang:"+LANG);\nloadLevels();loadRecipes();');
+// قسم «الإسلام» للأجنبي: لحاله، وما بيدخل بالأسئلة المخلوطة
+R(I,'gen:["💡",tL("ثقافة عامة")]};','gen:["💡",tL("ثقافة عامة")]};\nif(LANG!=="ar")CATS.isl=["🕌",tL("الإسلام")];');
+R(I,'filter(x=>PATH[s][1].includes(x.q[1]))','filter(x=>x.q[0]!=="isl"&&PATH[s][1].includes(x.q[1]))');
+R(I,'<img class="logo" src="logo.webp" alt="ألغاز توبس">','<div class="logow" style="--lg:url(logo.webp)"><div class="lgd"><img class="logo" id="splogo" src="logo.webp" alt="ألغاز توبس"><i class="lgs"></i></div>'+[...Array(10)].map((_,i)=>'<i class="st" style="--a:'+(i*36+17)+'deg"></i>').join('')+'</div>');
+R(I,'applyLang(document.body);window.IMGP','applyLang(document.body);if(LANG!=="ar"){const l=document.getElementById("splogo");l.src="logo_en.webp";l.closest(".logow").style.setProperty("--lg","url(logo_en.webp)")}window.IMGP');
+{const n=out[I].split('<span class="tag">جديد!</span>').length-1;console.log('علامات جديد',n);out[I]=out[I].split('<span class="tag">جديد!</span>').join('')}
+R(I,'loadLevels();loadRecipes();','if(!opts.lang){opts.lang=LANG;opts.langA=1;persist()}langFirst();aiSend("lang:"+LANG);\nloadLevels();loadRecipes();');
 R('extra.js','M=M||{cur:"ل.س",','M=M||{cur:{ar:"ل.س",en:"$",de:"€"}[LANG]||"$",');
 R('extra.js','${mFmt(n)} ${M.cur}</bdi>','${mFmt(n)} ${tL(M.cur)}</bdi>');
 R('extra.js','<span>${M.cur}</span>','<span>${tL(M.cur)}</span>',1);
@@ -40,6 +46,6 @@ R('remote.js','const MODS={};','/* ترجمة عناوين الأقسام: من 
 R('remote.js','function maybeMsg(){const m=CFG.msg;if(!m||!m.id)return;','function maybeMsg(){let m=CFG.msg;if(!m||!m.id)return;if(LANG!=="ar"){if(!xL(m))return;m=Object.assign({},m,xL(m))}');
 }
 for(const f in out)fs.writeFileSync(D+f,out[f]);
-fs.writeFileSync(D+'extra.css',(fs.existsSync('orig/extra.css')?'':fs.copyFileSync(D+'extra.css','orig/extra.css')||'')+fs.readFileSync('orig/extra.css','utf8').trimEnd()+'\n'+fs.readFileSync('ltr.css','utf8'));
+fs.writeFileSync(D+'extra.css',(fs.existsSync('orig/extra.css')?'':fs.copyFileSync(D+'extra.css','orig/extra.css')||'')+fs.readFileSync('orig/extra.css','utf8').trimEnd()+'\n'+fs.readFileSync('logo.css','utf8')+fs.readFileSync('ltr.css','utf8'));
 
 const miss=[...keys].filter(([k])=>!M[k]);console.log('بلا ترجمة:',miss.length,miss.filter(([,w])=>{const n=+w.slice(2);return w[0]!=='i'||n<1383||n>1600}).map(x=>x.join('@')));

@@ -106,7 +106,8 @@
  function draw(){var g=document.querySelector("#home .games");if(!g||document.getElementById("csBan")||!ok("cases"))return;
   var d=document.createElement("div");d.id="csBan";d.className="game csb";d.onclick=function(){if(window.soonTap)soonTap("cases")};
   d.innerHTML='<div class="csl"><img src="'+B+'av_tops.webp" alt=""><b>🔍</b></div><div style="flex:1;position:relative"><h3>'+(window.tL||String)("قضايا عيلتنا")+'</h3><p>'+(window.tL||String)("مين أكل الكنافة؟ اكتشف الفاعل! 🕵️")+'</p></div><span class="csn">'+(window.tL||String)("🧪 تجريبي")+'</span>';
-  var j=document.getElementById("jzBan");if(j&&j.nextSibling)g.insertBefore(d,j.nextSibling);else if(j)g.appendChild(d);else g.insertBefore(d,g.firstChild)}
+  var j=g.querySelector(".g4.hero")||document.getElementById("jzBan"); /* القضايا تحت «ألغاز عيلتنا» */
+  if(j&&j.nextSibling)g.insertBefore(d,j.nextSibling);else g.appendChild(d)}
  draw();setTimeout(draw,1500);setTimeout(draw,6000);
 })();
 

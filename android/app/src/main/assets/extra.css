@@ -185,6 +185,19 @@
 #thdeco i::before{content:"";position:absolute;left:50%;top:-34px;height:34px;border-left:1.5px solid #ffd23c}
 @keyframes thsw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!important}
+
+/* ===== حركة اللوغو بشاشة البداية (نفس حركة شورت «التحديث الجديد») ===== */
+#splash .logow{position:relative;z-index:2;width:min(140px,36vw);margin-top:auto;animation:lgidle 2.9s 2.6s ease-in-out infinite}
+[dir=ltr] #splash .logow{width:min(170px,44vw)}
+#splash .logow .lgd{position:relative;animation:lgdrop 2.6s linear both}
+#splash .logow .logo,[dir=ltr] #splash .logow .logo{display:block;width:100%;margin:0;animation:none}
+#splash .logow .lgs{position:absolute;inset:0;-webkit-mask:var(--lg) center/100% 100% no-repeat;mask:var(--lg) center/100% 100% no-repeat;background:linear-gradient(107deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0;animation:lgshine .8s 1.3s ease-in-out both}
+#splash .logow .st{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;animation:lgstar .7s .42s ease-out}
+#splash .logow .st:before{content:"✦";position:absolute;transform:translate(-50%,-50%);font-size:22px;line-height:1;color:#ffd23f;-webkit-text-stroke:1px #fff}
+@keyframes lgdrop{0.00%{transform:translateY(-330.0%) rotate(-10.00deg) scale(0.880,1.160)}5.38%{transform:translateY(-317.8%) rotate(-9.63deg) scale(0.880,1.160)}9.62%{transform:translateY(-260.4%) rotate(-7.89deg) scale(0.880,1.160)}13.08%{transform:translateY(-154.9%) rotate(-4.69deg) scale(0.880,1.160)}16.15%{transform:translateY(-0.2%) rotate(-0.01deg) scale(0.880,1.160)}16.15%{transform:translateY(17.0%) rotate(0.00deg) scale(1.340,0.660)}18.46%{transform:translateY(8.5%) rotate(4.06deg) scale(1.170,0.830)}20.77%{transform:translateY(-5.4%) rotate(6.10deg) scale(0.950,1.050)}23.08%{transform:translateY(-11.7%) rotate(6.05deg) scale(0.839,1.161)}25.38%{transform:translateY(-10.6%) rotate(4.41deg) scale(0.871,1.129)}27.69%{transform:translateY(-5.5%) rotate(1.99deg) scale(0.976,1.024)}30.00%{transform:translateY(-1.2%) rotate(-0.40deg) scale(1.059,0.941)}32.31%{transform:translateY(-0.1%) rotate(-2.13deg) scale(1.075,0.925)}34.62%{transform:translateY(-1.6%) rotate(-2.89deg) scale(1.037,0.963)}36.92%{transform:translateY(-3.5%) rotate(-2.71deg) scale(0.988,1.012)}39.23%{transform:translateY(-4.1%) rotate(-1.86deg) scale(0.964,1.036)}41.54%{transform:translateY(-3.2%) rotate(-0.71deg) scale(0.972,1.028)}43.85%{transform:translateY(-1.5%) rotate(0.36deg) scale(0.995,1.005)}46.15%{transform:translateY(-0.1%) rotate(1.09deg) scale(1.013,0.987)}48.46%{transform:translateY(0.5%) rotate(1.36deg) scale(1.017,0.983)}50.77%{transform:translateY(0.4%) rotate(1.21deg) scale(1.008,0.992)}53.08%{transform:translateY(-0.1%) rotate(0.77deg) scale(0.997,1.003)}55.38%{transform:translateY(-0.4%) rotate(0.23deg) scale(0.992,1.008)}57.69%{transform:translateY(-0.3%) rotate(-0.24deg) scale(0.994,1.006)}60.00%{transform:translateY(-0.0%) rotate(-0.54deg) scale(0.999,1.001)}62.31%{transform:translateY(0.1%) rotate(-0.63deg) scale(1.003,0.997)}64.62%{transform:translateY(0.2%) rotate(-0.53deg) scale(1.004,0.996)}66.92%{transform:translateY(0.1%) rotate(-0.31deg) scale(1.002,0.998)}69.23%{transform:translateY(-0.0%) rotate(-0.06deg) scale(0.999,1.001)}71.54%{transform:translateY(-0.1%) rotate(0.14deg) scale(0.998,1.002)}73.85%{transform:translateY(-0.1%) rotate(0.23deg) scale(0.999,1.001)}100.00%{transform:translateY(0.0%) rotate(0.00deg) scale(1.000,1.000)}}
+@keyframes lgshine{to{background-position:-30% 0}}
+@keyframes lgstar{from{opacity:1;transform:rotate(var(--a)) translateX(10px)}to{opacity:0;transform:rotate(var(--a)) translateX(min(105px,28vw))}}
+@keyframes lgidle{0%,100%{transform:none}25%{transform:rotate(3deg) scale(1.02)}75%{transform:rotate(-3deg) scale(.985)}}
 /* ===== الإنجليزي والألماني (LTR) فقط: العربي لا يتأثر بأي سطر هنا ===== */
 [dir=ltr] .xbtn:not(.x),[dir=ltr] .back,[dir=ltr] .playb{scale:-1 1}
 [dir=ltr] .pl .del{left:auto;right:8px}
@@ -216,3 +229,5 @@ body.th-ramadan #home{background:linear-gradient(#16235c,#2f3f99 55%,#5a6fd0)!im
 html:not([lang=ar]):not(.has-kitchen) .momk,html:not([lang=ar]):not(.has-g2) .game.g2,html:not([lang=ar]):not(.has-g3) .game.g3,html:not([lang=ar]):not(.has-mak) .makb,html:not([lang=ar]):not(.has-msgs) .greet>.mailb[onclick^=showMsg]{display:none!important}
 html:not([lang=ar]):not(.has-msgs) #home .moneyb{top:0}
 html:not([lang=ar]):not(.has-msgs) #home .makb{top:49px}
+/* فيديوهات القناة بالعربي */
+html:not([lang=ar]) .watch{display:none!important}

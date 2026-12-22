@@ -487,7 +487,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
   <!-- 1. splash -->
   <section id="splash" class="screen on">
     <div class="rays"></div>
-    <img class="logo" src="logo.webp" alt="ألغاز توبس">
+    <div class="logow" style="--lg:url(logo.webp)"><div class="lgd"><img class="logo" id="splogo" src="logo.webp" alt="ألغاز توبس"><i class="lgs"></i></div><i class="st" style="--a:17deg"></i><i class="st" style="--a:53deg"></i><i class="st" style="--a:89deg"></i><i class="st" style="--a:125deg"></i><i class="st" style="--a:161deg"></i><i class="st" style="--a:197deg"></i><i class="st" style="--a:233deg"></i><i class="st" style="--a:269deg"></i><i class="st" style="--a:305deg"></i><i class="st" style="--a:341deg"></i></div>
     <div class="tag">ألغاز وتحدّيات لكل العيلة</div>
     <div class="hero">
       <img class="fam" src="family_selfie.webp" alt="">
@@ -543,10 +543,10 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
     </div>
     <div class="games">
       <div class="game g4 hero" onclick="tap();go('g4')"><img class="grp" src="family_selfie.webp" alt=""><div style="flex:1"><h3>ألغاز عيلتنا</h3><p>فتّش واكتشف السر!</p><div class="bar"><div id="g4bar" style="width:0%"></div></div></div><span class="tag">⭐ مميّزة</span><img class="playb" src="b_play.webp" alt=""><i class="shine"></i></div>
-      <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div><span class="tag">جديد!</span></div>
-      <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div><span class="tag">جديد!</span></div>
+      <div class="game g1" onclick="tap();go('g1')"><div class="ic">🌍</div><div style="flex:1"><h3>خمّن البلد</h3><p>أعلام، عواصم، وخرائط قريبًا</p><div class="bar"><div id="g1bar" style="width:0%"></div></div></div></div>
+      <div class="game g2" onclick="tap();go('g2')"><div class="ic">🧠</div><div style="flex:1"><h3>سؤال وجواب</h3><p>ديني، علوم، تاريخ، ألغاز… وأكثر</p><div class="bar"><div id="g2bar" style="width:0%"></div></div></div></div>
+      <div class="game g3" onclick="tap();go('g3')"><div class="ic">😜</div><div style="flex:1"><h3>خمّن الإيموجي</h3><p>أكلات، مهن، أمثال، حكايات…</p><div class="bar"><div id="g3bar" style="width:0%"></div></div></div></div>
+      <div class="game gar" onclick="tap();go('arcade')"><div class="ic">🎮</div><div style="flex:1"><h3>ألعاب سريعة</h3><p>بالونات، ذاكرة، حساب… وتمرين العقل 🧠</p></div></div>
     </div>
     <div class="more">
       <div class="watch card" onclick="openUrl(LINKS.yt)">
@@ -652,7 +652,7 @@ html,body{height:100%;font-family:Tops,system-ui,sans-serif;color:var(--navy);ov
   <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="card mcard" id="mc"></div></div>
   <div id="toast"></div>
 </div>
-<script>applyLang(document.body);window.IMGP="";</script>
+<script>applyLang(document.body);if(LANG!=="ar"){const l=document.getElementById("splogo");l.src="logo_en.webp";l.closest(".logow").style.setProperty("--lg","url(logo_en.webp)")}window.IMGP="";</script>
 <script src="kitchen.js"></script><script>window.RECIPES=LD("RECIPES",window.RECIPES)</script>
 <script>
 const AV=["sami","lulu","ziad","tops","uncle","abu","jiddo","teta","mom","dad","neighbor","delivery"];
@@ -849,6 +849,7 @@ const STG=[["🚩",tL("أعلام سهلة"),tL("اعرف البلد من علم
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== بيانات «سؤال وجواب» ===== [موضوع، صعوبة، سؤال، جواب، [خيارات خاطئة]، معلومة] */
 const CATS={din:[LANG==="ar"?"🕌":"🎎",tL("ديني")],sci:["🔬",tL("علوم")],geo:["🌍",tL("جغرافيا")],his:["📜",tL("تاريخ")],spo:["⚽",tL("رياضة")],ani:["🐾",tL("حيوانات")],math:["🧮",tL("رياضيات وألغاز")],gen:["💡",tL("ثقافة عامة")]};
+if(LANG!=="ar")CATS.isl=["🕌",tL("الإسلام")];
 const Q2=LD("Q2",[
 ["din",1,"كم عدد أركان الإسلام؟","5",["4","6","3"],"الشهادتان، والصلاة، والزكاة، وصوم رمضان، والحج."],
 ["din",1,"ما أول سورة في القرآن الكريم؟","الفاتحة",["البقرة","الإخلاص","الناس"],"تُسمّى أيضًا «أم الكتاب»."],
@@ -1024,7 +1025,7 @@ function drawG2(){const node=i=>{const open=i===0||starsOf("g2:"+(i-1))>0,n=star
  $("g2path").innerHTML=[0,1,2,3].map(r=>`<div class="lvlname">${PATH[r*3][0]}</div><div class="prow">${[0,1,2].map(k=>node(r*3+k)).join("")}</div>`).join("");
  $("g2cats").innerHTML=Object.entries(CATS).map(([k,c])=>`<div class="cat card" onclick="startStage('g2','${k}')"><span>${c[0]}</span><b>${c[1]}</b><small>${starTxt(starsOf("g2:"+k))}</small></div>`).join("")}
 function g2Make(s){const p=players[cur],seen=p.seen||[];let pool;
- if(typeof s==="number"){pool=Q2.map((q,i)=>({q,i})).filter(x=>PATH[s][1].includes(x.q[1]))}
+ if(typeof s==="number"){pool=Q2.map((q,i)=>({q,i})).filter(x=>x.q[0]!=="isl"&&PATH[s][1].includes(x.q[1]))}
  else pool=Q2.map((q,i)=>({q,i})).filter(x=>x.q[0]===s);
  pool=[...shuf(pool.filter(x=>!seen.includes(x.i))),...shuf(pool.filter(x=>seen.includes(x.i)))].slice(0,13);
  const types=shuf(["c","c","c","c","c","c","t","t","w","w"]).concat(["c","c","c"]);
@@ -1797,7 +1798,7 @@ function quizEnd(){const p=players[cur],key=G.game+":"+G.s,st=ST(),n=G.ok>=9?3:G
  $("g1rd").innerHTML=`${tL("أجبت {0} من {1} صحيحة<br>أطول سلسلة: 🔥 {2}<br>",AR(G.ok),AR(G.Q.length),AR(G.best))}<b style="color:var(--blue);font-size:24px">${tL("+{0} نقطة</b>",AR(G.sc))}${coins?`${tL("<br>🪙 {0} عملة",AR(coins))}`:""}`;
  const hasNext=typeof G.s==="number"&&G.s<(G.game==="g1"?2:11);$("g1next").style.display=(n>0&&hasNext)?"":"none";
  if(n>=2)confetti();if(LV(p.pts).i>L0){const L=LV(p.pts);setTimeout(()=>{yay();confetti();modal(`<h2>${tL("مستوى جديد!")}</h2><div style="font-size:70px">${L.e}</div><p style="font-weight:900;font-size:24px;margin:6px 0 14px">${tL("وصلت إلى مستوى «{0}»!",L.t)}</p><button class="btn" onclick="tap();closeM()">${tL("رائع!")}</button>`)},500)}}
-if(!opts.lang){opts.lang=LANG;opts.langA=1;persist()}aiSend("lang:"+LANG);
+if(!opts.lang){opts.lang=LANG;opts.langA=1;persist()}langFirst();aiSend("lang:"+LANG);
 loadLevels();loadRecipes();
 (function(){const imgs=["logo","family_selfie","b_back","b_settings","i_coin","i_star","ribbon","star_on","star_off","f1_bg","tops"];let n=0;const t0=Date.now();
  const step=()=>{n++;const pc=Math.min(100,n/imgs.length*100);const b=document.getElementById("spbar");if(b)b.style.width=pc+"%";if(n>=imgs.length)setTimeout(()=>document.getElementById("splash").classList.add("ready"),Math.max(250,1100-(Date.now()-t0)))};

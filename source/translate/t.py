@@ -16,7 +16,7 @@ def ctx(b,lang,noclock=False):
     return c
 STEPS=[('home',"closeM();go('home')"),('settings',"settings()"),('league',"closeM();go('league')"),('g1',"go('g1')"),('q0',"startStage('g1',0)"),('q2',"startStage('g1',2)"),
 ('word',"(()=>{const q=[...G.Q,...G.X].find(x=>x.ty==='w');if(q){G.Q[0]=q;G.i=0;g1Q()}})()"),('fact',"g1Done(true,null)"),('res',"G.ok=9;G.sc=120;quizEnd()"),
-('g2',"closeM();go('g2')"),('g2q',"startStage('g2','his')"),('g3',"quitQuiz();go('g3')"),('g3q',"startStage('g3','prov')"),('g3w',"(()=>{for(let z=0;z<30;z++){startStage('g3','thing');const q=G.Q.find(x=>x.ty==='w');if(q){G.Q[0]=q;g1Q();break}}})()"),('g3d',"g1Done(true,null)"),('g4',"quitQuiz();go('g4')"),('case0',"startCase(0)"),('case1',"startCase(1)"),('case5',"startCase(5)"),('closet',"go('closet')"),('frames',"clTab(1)"),
+('g2',"closeM();go('g2')"),('g2q',"startStage('g2','his')"),('g2i',"quitQuiz();startStage('g2','isl')"),('g3',"quitQuiz();go('g3')"),('g3q',"startStage('g3','prov')"),('g3w',"(()=>{for(let z=0;z<30;z++){startStage('g3','thing');const q=G.Q.find(x=>x.ty==='w');if(q){G.Q[0]=q;g1Q();break}}})()"),('g3d',"g1Done(true,null)"),('g4',"quitQuiz();go('g4')"),('case0',"startCase(0)"),('case1',"startCase(1)"),('case5',"startCase(5)"),('closet',"go('closet')"),('frames',"clTab(1)"),
 ('arcade',"go('arcade')"),('memory',"agStart('memory')"),('sticks',"agStart('sticks')"),('match',"agStart('match')"),('money',"localStorage.tops_money=JSON.stringify({cur:M?M.cur:'€',budget:900,asked:1,dig:'en',items:[{a:120,c:'food',n:'',t:Date.now()},{a:45,c:'fun',n:'',t:Date.now()-1}]});moneyOpen()"),('madd',"mAdd()"),
 ('gift',"closeM();go('home');players[0].gDay=1;showGift()"),('share',"shareApp()"),('privacy',"privacy()"),('brain',"brainStart()"),('who',"closeM();go('who')"),('new',"go('new')")]
 def run(b,port,lang,shots=None,errs=None):
@@ -34,7 +34,7 @@ if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch();E=[]
         if 'ar' in sys.argv:
-            o=run(b,8102,'ar',None,E);n=run(b,8101,'ar',None,E)
+            import copy;S0=STEPS[:];STEPS[:]=[x for x in STEPS if x[0]!='g2i'];o=run(b,8102,'ar',None,E);n=run(b,8101,'ar',None,E);STEPS[:]=S0
             for k in o:
                 if o[k]!=n[k]:
                     a,c=o[k].split('\n'),n[k].split('\n');print('DIFF',k,[x for x in c if x not in a][:6],[x for x in a if x not in c][:6])

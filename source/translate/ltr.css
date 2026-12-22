@@ -29,3 +29,5 @@
 html:not([lang=ar]):not(.has-kitchen) .momk,html:not([lang=ar]):not(.has-g2) .game.g2,html:not([lang=ar]):not(.has-g3) .game.g3,html:not([lang=ar]):not(.has-mak) .makb,html:not([lang=ar]):not(.has-msgs) .greet>.mailb[onclick^=showMsg]{display:none!important}
 html:not([lang=ar]):not(.has-msgs) #home .moneyb{top:0}
 html:not([lang=ar]):not(.has-msgs) #home .makb{top:49px}
+/* فيديوهات القناة بالعربي */
+html:not([lang=ar]) .watch{display:none!important}

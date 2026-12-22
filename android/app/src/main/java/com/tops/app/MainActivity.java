@@ -139,7 +139,8 @@ public class MainActivity extends ComponentActivity {
     }
 
     private void js(String code) {
-        if (web != null) web.post(() -> web.evaluateJavascript(code, null));
+        final WebView w = web;
+        if (w != null) w.post(() -> { if (w == web) w.evaluateJavascript(code, null); });
     }
 
     private void openUrl(String u) {

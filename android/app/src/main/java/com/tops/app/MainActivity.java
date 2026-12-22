@@ -40,6 +40,7 @@ import java.io.FileOutputStream;
  */
 public class MainActivity extends ComponentActivity {
     private WebView web;
+    private static long lastGone = 0;
     private String lastMsg = "";
     private ValueCallback<Uri[]> pending;
     private ActivityResultLauncher<Intent> picker;
@@ -94,6 +95,22 @@ public class MainActivity extends ComponentActivity {
                 openUrl(u.toString());
                 return true;
             }
+
+            /** النظام أوقف محرّك الصفحة (ذاكرة قليلة مثلًا): بلا هذا يتعطّل التطبيق كله (SIGTRAP). نفتح الصفحة من جديد. */
+            @android.annotation.TargetApi(26)
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                if (v != web) { v.destroy(); return true; }
+                web = null;
+                if (v.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) v.getParent()).removeView(v);
+                v.destroy();
+                long now = android.os.SystemClock.elapsedRealtime();
+                boolean again = lastGone > 0 && now - lastGone < 15000; // تكرّر بسرعة: نغلق بهدوء بدل حلقة لا تنتهي
+                lastGone = now;
+                if (isFinishing() || isDestroyed()) return true;
+                if (again) finish(); else recreate();
+                return true;
+            }
         });
         web.addJavascriptInterface(new Bridge(), "AppInventor");
 
@@ -104,8 +121,8 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
-        if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("file:///android_asset/index.html");
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null)
+            web.loadUrl("file:///android_asset/index.html");
     }
 
     private void hideBars() {

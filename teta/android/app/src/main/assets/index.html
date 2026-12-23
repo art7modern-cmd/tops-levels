@@ -1285,13 +1285,13 @@ setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
 {const box=$("#intro"),el=id=>$("#"+id),anim=(id,k,o)=>el(id).animate(k,Object.assign({fill:"forwards"},o));
   let loaded=0,ended=false,skip=false;const T0=performance.now(),timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
   Promise.all(PRE.map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{loaded++;r()};i.src="img/"+n+".webp"}))).then(()=>{});
-  const bar=()=>{if(ended)return;const p=Math.round(Math.min(loaded/PRE.length,Math.max(0,(performance.now()-T0-1300)/2400))*100);el("lb").style.width=p+"%";el("lp").textContent=p+"%";requestAnimationFrame(bar)};bar();
+  const bar=()=>{if(ended)return;const p=Math.round(Math.min(loaded/PRE.length,Math.max(0,(performance.now()-T0-1300)/4200))*100);el("lb").style.width=p+"%";el("lp").textContent=p+"%";requestAnimationFrame(bar)};bar();
   const lg=["ar","en","de","tr","fr"].includes(LANG)?LANG:"en",nm=el("inName");
   nm.querySelector(".w").src=`img/word_${lg}.webp`;nm.querySelector(".c").src=`img/word_${lg}_c.webp`;nm.classList.toggle("two",lg==="tr"||lg==="fr");
   el("inSub").textContent={ar:"رتّب وازرع",en:"Sort & Farm",de:"Sortier & Ernte",tr:"Diz ve Ek",fr:"Tri et Ferme"}[lg];
   // juice colours rise inside the letters behind a moving wave
-  const fill=()=>{const c=box.querySelector("#inName .c"),t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1200),y=108-k*122;let p=[];
-      for(let x=0;x<=20;x++)p.push(`${x*5}% ${y+Math.sin(x*.75+now/110)*7*(1-k*.7)}%`);c.style.clipPath=`polygon(${p.join(",")},100% 130%,0 130%)`;if(k<1&&!ended)requestAnimationFrame(step);else c.style.clipPath="none"};requestAnimationFrame(step)};
+  const fill=()=>{const c=box.querySelector("#inName .c"),t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/2800),y=108-k*122;let p=[];
+      for(let x=0;x<=20;x++)p.push(`${x*5}% ${y+Math.sin(x*.6+now/230)*7*(1-k*.6)}%`);c.style.clipPath=`polygon(${p.join(",")},100% 130%,0 130%)`;if(k<1&&!ended)requestAnimationFrame(step);else c.style.clipPath="none"};requestAnimationFrame(step)};
   const bits=()=>{const cols=["#ff3b5c","#ff9d1f","#ffd93b","#a64dff","#ff6fae","#4fc3ff"];for(let k=0;k<26;k++){const i=document.createElement("i"),a=k/26*6.283+Math.random()*.3,d=110+Math.random()*150;
       i.style.cssText=`background:${cols[k%6]};height:${10+Math.random()*22}px`;el("inBits").appendChild(i);
       i.animate([{transform:`rotate(${a}rad) translateY(-20px) scaleY(.4)`,opacity:1},{transform:`rotate(${a}rad) translateY(${-d}px) scaleY(1.3)`,opacity:1,offset:.6},{transform:`rotate(${a}rad) translateY(${-d-40}px) scaleY(.2)`,opacity:0}],{duration:800+Math.random()*300,easing:"cubic-bezier(.15,.7,.4,1)",fill:"forwards"})}};
@@ -1307,6 +1307,6 @@ setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
     anim("inSplash",[{opacity:1,transform:"translate(-50%,-50%) scale(.25)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.45},{opacity:0,transform:"translate(-50%,-50%) scale(1.45)"}],{duration:620,easing:"ease-out"});
     anim("inGame",[{opacity:0,transform:"translateY(-50%) scale(.3)"},{opacity:1,transform:"translateY(-50%) scale(1.09)",offset:.65},{opacity:1,transform:"translateY(-50%) scale(1)"}],{duration:620,delay:120,easing:"ease-out"})});
   at(2550,()=>{fill();[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.2,"triangle",.1))});
-  at(4300,finish)}
+  at(6100,finish)}
 }</script>
 </body></html>

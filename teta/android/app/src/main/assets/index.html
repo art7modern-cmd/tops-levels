@@ -101,7 +101,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 <div id="intro"><div id="inRays"></div>
   <div id="inTops"><img src="img/in_tops.webp" alt="TOPS"><i></i></div>
   <img id="inDrop" src="img/in_drop.webp" alt=""><img id="inSplash" src="img/in_splash.webp" alt=""><div id="inBits"></div>
-  <div id="inGame"><img src="img/logo_game.webp" alt=""><div id="inName"><span class="w"></span><span class="c" aria-hidden="true"></span></div><p id="inSub"></p></div>
+  <div id="inGame"><img src="img/logo_game.webp" alt=""><div id="inName"><img class="w" alt=""><img class="c" alt=""></div><p id="inSub"></p></div>
   <div id="inBar"><span id="lb"></span><em id="lp">0%</em></div><div id="inFlash"></div></div>
 <section id="start" class="scr">
   <div id="floaty"></div><div id="ssnow"></div>
@@ -503,10 +503,11 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #inSplash{position:absolute;left:50%;top:46%;width:82%;opacity:0}
 #inBits{position:absolute;left:50%;top:46%}#inBits i{position:absolute;left:-4px;top:-10px;width:8px;border-radius:8px;transform-origin:4px 10px;opacity:0;border:1.5px solid rgba(255,255,255,.8)}
 #inGame{position:absolute;left:3%;right:3%;top:46%;opacity:0}#inGame>img{width:100%;display:block;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
-#inName{position:absolute;left:21%;right:21%;top:69.5%;translate:0 -50%;height:1.5em;font-weight:800;text-align:center;line-height:1.45;white-space:nowrap}
-#inName span{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;color:#fff;text-shadow:var(--ol)}
-#inName .c{text-shadow:none;background:linear-gradient(90deg,#ff3b5c,#ff9d1f 25%,#ffe23b 45%,#ff6fae 70%,#ff9d1f);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:polygon(0 130%,100% 130%,100% 130%)}
-#inSub{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;text-align:center;color:#ffe9a8;font-weight:800;font-size:20px;text-shadow:var(--ol)}
+#inName{position:absolute;left:7%;right:7%;top:71%;translate:0 -50%}
+#inName.two{left:16%;right:16%;top:73%}
+#inName img{display:block;width:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#inName .c{position:absolute;left:0;top:0;filter:none;clip-path:polygon(0 130%,100% 130%,100% 130%)}
+#inSub{position:absolute;left:0;right:0;top:100%;margin:14px 0 0;text-align:center;color:#ffe9a8;font-weight:800;font-size:23px;text-shadow:var(--ol)}
 #inBar{position:absolute;left:18%;right:18%;bottom:calc(env(safe-area-inset-bottom) + 8vh);height:22px;border-radius:12px;background:#170a3d;border:2.5px solid #ffc83d;overflow:hidden;opacity:0}
 #inBar span{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ff3b5c,#ff9d1f,#ffe23b)}
 #inBar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#fff;text-shadow:var(--ol)}
@@ -1285,8 +1286,9 @@ setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
   let loaded=0,ended=false,skip=false;const T0=performance.now(),timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
   Promise.all(PRE.map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{loaded++;r()};i.src="img/"+n+".webp"}))).then(()=>{});
   const bar=()=>{if(ended)return;const p=Math.round(Math.min(loaded/PRE.length,Math.max(0,(performance.now()-T0-1300)/2400))*100);el("lb").style.width=p+"%";el("lp").textContent=p+"%";requestAnimationFrame(bar)};bar();
-  const [name,sub]=GAME_NAME.split(":");box.querySelectorAll("#inName span").forEach(e=>e.textContent=name.trim());el("inSub").textContent=(sub||"").trim();
-  const fit=()=>{const n=el("inName"),t=n.firstElementChild;n.style.fontSize="44px";const k=n.clientWidth/t.scrollWidth;if(k<1)n.style.fontSize=44*k+"px"};
+  const lg=["ar","en","de","tr","fr"].includes(LANG)?LANG:"en",nm=el("inName");
+  nm.querySelector(".w").src=`img/word_${lg}.webp`;nm.querySelector(".c").src=`img/word_${lg}_c.webp`;nm.classList.toggle("two",lg==="tr"||lg==="fr");
+  el("inSub").textContent={ar:"رتّب وازرع",en:"Sort & Farm",de:"Sortier & Ernte",tr:"Diz ve Ek",fr:"Tri et Ferme"}[lg];
   // juice colours rise inside the letters behind a moving wave
   const fill=()=>{const c=box.querySelector("#inName .c"),t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1200),y=108-k*122;let p=[];
       for(let x=0;x<=20;x++)p.push(`${x*5}% ${y+Math.sin(x*.75+now/110)*7*(1-k*.7)}%`);c.style.clipPath=`polygon(${p.join(",")},100% 130%,0 130%)`;if(k<1&&!ended)requestAnimationFrame(step);else c.style.clipPath="none"};requestAnimationFrame(step)};
@@ -1303,7 +1305,7 @@ setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
   at(1550,()=>{const h=box.clientHeight;anim("inDrop",[{opacity:1,transform:`translate(-50%,${-h*.6}px) scale(.8,1.15)`},{opacity:1,transform:"translate(-50%,0) scale(.9,1.1)",offset:.82},{opacity:1,transform:"translate(-50%,18px) scale(1.4,.6)"}],{duration:480,easing:"cubic-bezier(.5,0,.9,.6)"});anim("inBar",[{opacity:0},{opacity:1}],{duration:300})});
   at(2030,()=>{el("inDrop").style.visibility="hidden";bits();tone(520,0,.16,"sine",.2,160);vib(25);
     anim("inSplash",[{opacity:1,transform:"translate(-50%,-50%) scale(.25)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.45},{opacity:0,transform:"translate(-50%,-50%) scale(1.45)"}],{duration:620,easing:"ease-out"});
-    anim("inGame",[{opacity:0,transform:"translateY(-50%) scale(.3)"},{opacity:1,transform:"translateY(-50%) scale(1.09)",offset:.65},{opacity:1,transform:"translateY(-50%) scale(1)"}],{duration:620,delay:120,easing:"ease-out"});fit()});
+    anim("inGame",[{opacity:0,transform:"translateY(-50%) scale(.3)"},{opacity:1,transform:"translateY(-50%) scale(1.09)",offset:.65},{opacity:1,transform:"translateY(-50%) scale(1)"}],{duration:620,delay:120,easing:"ease-out"})});
   at(2550,()=>{fill();[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.2,"triangle",.1))});
   at(4300,finish)}
 }</script>

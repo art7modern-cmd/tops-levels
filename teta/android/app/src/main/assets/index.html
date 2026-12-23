@@ -396,6 +396,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="top"><button class="ib" id="farmHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><span class="sp"></span>
   <div class="pill"><img src="img/pz_seeds.webp" alt=""><b id="seedN">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">0</b></div></div>
   <div id="fhint" hidden></div>
+  <button class="fbtn" id="ordBtn"><em><img src="img/t_basket.webp" alt=""></em><span></span></button>
   <button class="gb" id="arrBtn"></button>
   <button class="gb" id="shopBtn"><img src="img/t_basket.webp" alt=""><span></span></button>
 </section>
@@ -446,6 +447,37 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #start .fbtn{pointer-events:auto}
 #start #farmBtn{order:2}
 </style>
+<style>
+#tut{position:absolute;z-index:200;font-size:46px;line-height:1;pointer-events:none;animation:tapx 1s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+#ordBtn{position:absolute;z-index:10;right:10px;top:calc(max(16px,var(--sa) + 10px) + 68px)}
+#ordBtn em{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:linear-gradient(#9b5cff,#5b22c9);border:3px solid #ffc83d;box-shadow:0 5px 8px rgba(0,0,0,.35)}
+#ordBtn img{width:46px;height:46px;filter:none}
+#ordG{display:flex;justify-content:center;gap:22px;margin:6px 0 4px;direction:ltr}
+.need{display:flex;flex-direction:column;align-items:center;gap:4px}.need .mini{height:110px}
+.need b{background:#c2304a;color:#fff;border-radius:12px;padding:1px 12px;font-size:16px}.need.ok b{background:#1f9d3a}
+#ordPay{display:flex;justify-content:center;align-items:center;gap:6px;margin:8px 0 12px;font-weight:800;font-size:22px;color:#fff;direction:ltr}
+#ordPay img{width:32px;height:32px;margin-left:14px}
+#order .sheet .gb{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px auto 0;width:82%}#order .gb img{width:24px}
+#giveBtn:disabled{filter:grayscale(.9);opacity:.6}#otherBtn{font-size:17px;opacity:.9}
+#items i{position:absolute;pointer-events:none;z-index:1250;display:block}
+#items .swy{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+#items .smoke{width:18px;height:18px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.85),rgba(255,255,255,0) 70%);opacity:0;animation:smk 3.9s linear infinite}
+@keyframes smk{0%{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translate(60%,-60px) scale(2.4)}}
+#items .drip{width:4px;height:6px;border-radius:50%;background:#bfe9ff;opacity:0;animation:drp 1.1s ease-in infinite}
+@keyframes drp{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}50%{transform:translate(calc(var(--dx)*.6),-10px)}100%{opacity:0;transform:translate(var(--dx),30px)}}
+#items .ripple{width:26px;height:11px;border:1.5px solid rgba(220,245,255,.9);border-radius:50%;opacity:0;animation:rpl 2.8s ease-out infinite}
+@keyframes rpl{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+#items .bfly{width:12px;height:10px;animation:fly 11s ease-in-out infinite}
+#items .bfly::before,#items .bfly::after{content:"";position:absolute;top:0;width:6px;height:9px;border-radius:60% 60% 50% 50%;background:var(--c);animation:flap .22s ease-in-out infinite alternate}
+#items .bfly::before{left:0;transform-origin:100% 50%}#items .bfly::after{right:0;transform-origin:0 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(60px,-35px)}50%{transform:translate(20px,-70px)}75%{transform:translate(-50px,-25px)}}
+#items .fire{width:6px;height:6px;border-radius:50%;background:#fff6a0;box-shadow:0 0 10px 4px rgba(255,235,120,.8);animation:fly 6s ease-in-out infinite,ripe 1.7s ease-in-out infinite}
+#items .birds{width:100%;height:30px;animation:brd 19s linear infinite}
+#items .birds::before{content:"︶ ︶";position:absolute;white-space:nowrap;color:#3a3452;font-weight:800;font-size:13px;transform:scaleY(-1);letter-spacing:-2px}
+@keyframes brd{0%{transform:translate(-20%,0)}55%,100%{transform:translate(115%,-60px)}}
+</style>
+<section id="order" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="ordT"></h2><div id="ordG"></div><div id="ordPay"></div><button class="gb" id="giveBtn"></button><button class="gb" id="otherBtn"></button></div></section>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
 <script>{
@@ -1009,6 +1041,20 @@ function placeLand(){const sc=$("#farm"),W=sc.clientWidth,H=sc.clientHeight,s=Ma
   l.style.width=768*s+"px";l.style.height=1376*s+"px";l.style.left=(W-768*s)/2+"px";l.style.top=(H-1376*s)/2+"px";l.style.transformOrigin="0 0";camApply();farmK=Math.min(1,W/(768*s)*1.02)}
 let arranging=false;
 const POS=(id,x,y)=>(S.farm.pos&&S.farm.pos[id])||[x,y];
+const CELL0=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]];
+const cellPos=([i,j])=>[400+i*130-j*83,650+(i*49+j*76)*farmK];
+function freeCell(x,y,skip){const used=[];for(let k=0;k<(S.farm.own.bed||0);k++)if(k!==skip)used.push(String(S.farm.cell[k]));
+  let best=null,bd=1e9;for(let i=-4;i<=7;i++)for(let j=-4;j<=7;j++){const[a,b]=cellPos([i,j]);if(a<110||a>660||b<430||b>1130||used.includes(String([i,j])))continue;const d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[i,j]}}return best||CELL0[skip]}
+function bedCells(){const F=S.farm;F.cell=F.cell||[];for(let k=0;k<(F.own.bed||0);k++)if(!F.cell[k]){const old=F.pos&&F.pos["bed"+k];
+  F.cell[k]=old?freeCell(old[0],old[1],k):CELL0[k];if(F.cell.some((c,n)=>n<k&&String(c)===String(F.cell[k])))F.cell[k]=freeCell(...cellPos(F.cell[k]),k)}return F.cell}
+function freeSpot(id,x,y){const wid=i=>i==="fridge"?104:ITEMS.find(t=>t[0]===i)[4],solid=i=>i!=="path",others=[];
+  if(!solid(id))return[x,y];
+  ITEMS.forEach(([i,,ix,iy,w])=>{if(i!=="bed"&&i!==id&&solid(i)&&S.farm.own[i])others.push([...POS(i,ix,iy),w*.42])});
+  if(id!=="fridge")others.push([...POS("fridge",672,1120),38]);
+  bedCells().slice(0,S.farm.own.bed||0).forEach(c=>others.push([...cellPos(c),92]));
+  const r=wid(id)*.42,ok=(a,b)=>others.every(([ox,oy,or])=>Math.hypot(a-ox,(b-oy)*1.35)>=(r+or));
+  for(let d=0;d<=420;d+=12)for(let n=0;n<(d?24:1);n++){const t=n/24*2*Math.PI,a=x+Math.cos(t)*d,b=y+Math.sin(t)*d*.7;if(a>=50&&a<=718&&b>=340&&b<=1240&&ok(a,b))return[a,b]}
+  return[x,y]}
 function sprite(src,x,y,w,cls){const i=document.createElement("img");i.src="img/"+src+".webp";i.alt="";i.className=cls||"";
   const xx=384+(x-384)*farmK;i.style.cssText=`left:${(xx-w/2)/7.68}%;bottom:${(1376-y)/13.76}%;width:${w*farmK/7.68}%;z-index:${Math.round(y)}`;
   i.style.left=(xx-w*farmK/2)/7.68+"%";$("#items").appendChild(i);return i}
@@ -1017,13 +1063,14 @@ function drawFarm(fresh){const{t:tm,w}=season(),F=S.farm;placeLand();
   $("#farm").dataset.sky=(w?"w-":"")+tm;
   const box=$("#items");box.innerHTML="";
   {const[fx,fy]=POS("fridge",672,1120),fr=sprite("it_fridge",fx,fy,104,"itm frg");fr.dataset.id="fridge";fr.onclick=()=>{if(!arranging)openFridge()};const q=stockCount();if(q){const bd=document.createElement("span");bd.className="fq";bd.textContent=q;bd.dataset.id="fridge";bd.style.cssText=`left:${(384+(fx-384)*farmK)/7.68+2}%;bottom:${(1376-fy+145)/13.76}%`;bd.onclick=openFridge;box.appendChild(bd)}}
-  ITEMS.forEach(([id,p,x,y,wd])=>{if(id!="bed"&&F.own[id]){const[px,py]=POS(id,x,y),e=sprite("it_"+id,px,py,wd,"itm");e.dataset.id=id;if(fresh==id)e.classList.add("drop1")}});
-  for(let k=0;k<(F.own.bed||0);k++){const[x,y]=POS("bed"+k,...BEDS[k]),b=sprite("it_bed",x,y,215,"bed");b.dataset.id="bed"+k;if(fresh=="bed"&&k==F.own.bed-1)b.classList.add("drop1");
+  ITEMS.forEach(([id,p,x,y,wd])=>{if(id!="bed"&&F.own[id]){const[px,py]=POS(id,x,y),e=sprite("it_"+id,px,py,wd,"itm");e.dataset.id=id;if(id=="path")e.style.zIndex=2;if(fresh==id)e.classList.add("drop1")}});
+  for(let k=0;k<(F.own.bed||0);k++){const[x,y]=cellPos(bedCells()[k]),b=sprite("it_bed",x,y,215,"bed");b.style.zIndex=1;b.dataset.id="bed"+k;if(fresh=="bed"&&k==F.own.bed-1)b.classList.add("drop1");
     const c=F.beds[k];let top=b;
-    if(c){const st=Math.min(3,S.wins-c.at);top=sprite("pl_"+c.p+st,x,y-22,[70,105,128,140][st],st==3?"plant ripe":"plant");top.style.zIndex=y+1;top.dataset.id="bed"+k;
-      if(st==3){const bk=sprite("t_basket",x+45,y-10,62,"bk");bk.style.zIndex=y+2;bk.dataset.id="bed"+k;bk.onclick=()=>bedTap(k)}}
+    if(c){const st=Math.min(3,S.wins-c.at);top=sprite("pl_"+c.p+st,x,y-22,[70,105,128,140][st],st==3?"plant ripe":"plant");top.style.zIndex=Math.round(y);top.dataset.id="bed"+k;
+      if(st==3){const bk=sprite("t_basket",x+45,y-10,62,"bk");bk.style.zIndex=Math.round(y)+1;bk.dataset.id="bed"+k;bk.onclick=()=>bedTap(k)}}
     b.onclick=top.onclick=()=>{if(!arranging)bedTap(k)}}
-  coinsUI();$("#seedN").textContent=S.seeds;
+  liven();coinsUI();$("#seedN").textContent=S.seeds;
+  if(!S.order)newOrder();$("#ordBtn span").textContent=fstr("order");$("#ordBtn").classList.toggle("new",canGive());
   const beds=F.own.bed||0,hint=$("#fhint"),msg=!beds?fstr("empty"):F.beds.slice(0,beds).filter(Boolean).length==0?fstr("tapBed"):"";
   const m2=arranging?fstr("dragHint"):msg;hint.textContent=m2;hint.hidden=!m2;$("#arrBtn").textContent=arranging?fstr("arrDone"):fstr("arr");$("#shopBtn span").textContent=fstr("shop")}
 function bedTap(k){const c=S.farm.beds[k];ac();
@@ -1041,13 +1088,14 @@ function drawShop(){const F=S.farm,g=$("#shopG");$("#shopT").textContent=fstr("s
 {const sc=$("#farm");let g=null;
   const home=id=>id=="fridge"?[672,1120]:id.startsWith("bed")?BEDS[+id.slice(3)]:ITEMS.find(i=>i[0]==id).slice(2,4);
   sc.addEventListener("pointerdown",e=>{const t=e.target.closest("#items [data-id]");if(!arranging||!t)return;e.stopPropagation();e.preventDefault();
-    const id=t.dataset.id,[x,y]=POS(id,...home(id));
+    const id=t.dataset.id,[x,y]=id.startsWith("bed")?cellPos(bedCells()[+id.slice(3)]):POS(id,...home(id));
     g={id,x,y,sx:e.clientX,sy:e.clientY,els:[...document.querySelectorAll(`#items [data-id="${id}"]`)],p:e.pointerId,nx:x,ny:y};t.setPointerCapture&&t.setPointerCapture(e.pointerId);vib(12)},true);
   sc.addEventListener("pointermove",e=>{if(!g||e.pointerId!=g.p)return;e.stopPropagation();
     const l=$("#land"),r=sc.getBoundingClientRect(),z=r.width/sc.clientWidth*cam.z,ux=parseFloat(l.style.width)/768,uy=parseFloat(l.style.height)/1376;
     g.nx=Math.max(40,Math.min(728,g.x+(e.clientX-g.sx)/z/ux/farmK));g.ny=Math.max(330,Math.min(1250,g.y+(e.clientY-g.sy)/z/uy));
     g.els.forEach(n=>n.style.translate=`${(g.nx-g.x)*farmK*ux}px ${(g.ny-g.y)*uy}px`)},true);
-  const end=e=>{if(!g||e.pointerId!=g.p)return;S.farm.pos=S.farm.pos||{};S.farm.pos[g.id]=[Math.round(g.nx),Math.round(g.ny)];g=null;save();SND.tap();drawFarm()};
+  const end=e=>{if(!g||e.pointerId!=g.p)return;if(g.id.startsWith("bed")){const k=+g.id.slice(3);S.farm.cell[k]=freeCell(g.nx,g.ny,k)}
+    else{S.farm.pos=S.farm.pos||{};S.farm.pos[g.id]=freeSpot(g.id,g.nx,g.ny).map(Math.round)}g=null;save();SND.tap();drawFarm()};
   sc.addEventListener("pointerup",end,true);sc.addEventListener("pointercancel",end,true);
   $("#arrBtn").addEventListener("click",()=>{arranging=!arranging;ac();SND.tap();drawFarm()})}
 function toFarm(){arranging=false;showScr("farm");cam={z:1,x:0,y:0};const{w}=season();flakes($("#fsnow"),w,45);drawFarm()}
@@ -1131,12 +1179,65 @@ function drawFridge(){const list=Object.keys(S.stock).filter(c=>S.stock[c]>0),n=
   box.innerHTML=list.map((c,k)=>{const row=Math.floor(k/4),inRow=Math.min(4,list.length-row*4),x=50.2+(k%4-(inRow-1)/2)*16.6;
     return `<div class="slot" style="left:${x}%;bottom:${100-[92.3,76.2,60.8,45.6][row]}%">${miniBottle(+c).replace(/<\/span>$/,`<b>×${S.stock[c]}</b></span>`)}</div>`}).join("")+(n?"":`<p>${fstr("noStock")}</p>`);
   const b=$("#sellBtn");b.disabled=!n;b.innerHTML=n?`${fstr("sell")} <i class="cc"><img src="img/ui_coin.webp" alt="">+${n*JUICE_P}</i>`:fstr("sell")}
-function sellAll(){const n=stockCount();if(!n)return;S.coins+=n*JUICE_P;S.stock={};save();SND.coin();confetti();vib([30,40,60]);
+function sellAll(){const n=stockCount();if(!n)return;S.sold=1;S.coins+=n*JUICE_P;S.stock={};save();SND.coin();confetti();vib([30,40,60]);
   const slots=[...document.querySelectorAll("#frB .slot")];$("#sellBtn").disabled=true;
   slots.forEach((e,k)=>e.animate([{transform:"translateX(-50%)",opacity:1},{transform:"translate(-50%,-30px) scale(1.15)",opacity:1,offset:.35},{transform:"translate(160%,-260%) scale(.2)",opacity:0}],{duration:600,delay:k*60,easing:"ease-in",fill:"forwards"}));
   setTimeout(()=>{drawFridge();coinsUI();toast("\u200e+"+n*JUICE_P)},650+slots.length*60)}
 const openFridge=()=>{ac();SND.tap();drawFridge();ov("fridge")};
 $("#sellBtn").addEventListener("click",sellAll);
+Object.assign(FSTR,{
+ order:{ar:"طلبية الجيران",en:"Neighbours",de:"Nachbarn",tr:"Komşular",fr:"Voisins"},
+ ordT:{ar:"طلبية الجيران",en:"Neighbours' order",de:"Bestellung",tr:"Komşu siparişi",fr:"Commande"},
+ give:{ar:"سلّم الطلبية",en:"Deliver",de:"Liefern",tr:"Teslim et",fr:"Livrer"},
+ other:{ar:"طلبية تانية",en:"Another order",de:"Andere",tr:"Başka sipariş",fr:"Autre"},
+ thanks:{ar:"شكراً يا جار!",en:"Thank you!",de:"Danke!",tr:"Teşekkürler!",fr:"Merci !"}
+});
+function newOrder(){const pool=[...new Set([0,1,2,5,...Object.keys(S.stock).map(Number)])].sort(()=>Math.random()-.5),need={};let n=0;
+  pool.slice(0,2+(Math.random()<.3)).forEach(c=>{const q=1+Math.floor(Math.random()*3);need[c]=q;n+=q});S.order={need,pay:n*9};save()}
+const canGive=()=>S.order&&Object.entries(S.order.need).every(([c,q])=>(S.stock[c]||0)>=q);
+function drawOrder(){if(!S.order)newOrder();$("#ordT").textContent=fstr("ordT");
+  $("#ordG").innerHTML=Object.entries(S.order.need).map(([c,q])=>{const h=Math.min(q,S.stock[c]||0);return `<div class="need${h>=q?" ok":""}">${miniBottle(+c)}<b>\u200e${h}/${q}</b></div>`}).join("");
+  $("#ordPay").innerHTML=`<img src="img/ui_coin.webp" alt="">\u200e+${S.order.pay}<img src="img/pz_seeds.webp" alt="">\u200e+1`;
+  const b=$("#giveBtn");b.textContent=fstr("give");b.disabled=!canGive();$("#otherBtn").innerHTML=`${fstr("other")} <img src="img/ui_coin.webp" alt="">10`}
+$("#ordBtn").addEventListener("click",()=>{ac();SND.tap();drawOrder();ov("order")});
+$("#giveBtn").addEventListener("click",()=>{if(!canGive())return;Object.entries(S.order.need).forEach(([c,q])=>S.stock[c]-=q);const pay=S.order.pay;S.coins+=pay;S.seeds++;newOrder();cl("order");SND.coin();setTimeout(()=>SND.done(),250);vib([30,40,60]);confetti();drawFarm();toast(fstr("thanks")+" \u200e+"+pay)});
+$("#otherBtn").addEventListener("click",()=>{if(S.coins<10){SND.bad();return}S.coins-=10;newOrder();SND.tap();drawOrder();drawFarm()});
+/* the farm is alive */
+function liven(){const box=$("#items"),{t:tm,w}=season(),add=(cls,x,y,style="")=>{const e=document.createElement("i");e.className=cls;e.style.cssText=`left:${x/7.68}%;top:${y/13.76}%;${style}`;box.appendChild(e)};
+  const at=(id,dx,dy)=>{const e=box.querySelector(`img[data-id="${id}"]`);if(!e)return null;const it=ITEMS.find(t=>t[0]===id),[x,y]=POS(id,it[2],it[3]);return[384+(x-384+dx)*farmK,y+dy*farmK]};
+  box.querySelectorAll('img[data-id="lemontree"],img[data-id="olive"],img[data-id="bush"],img[data-id="pergola"]').forEach((e,k)=>{e.classList.add("swy");e.style.animationDelay=-k*.9+"s"});
+  let p=at("house",46,-232);if(p)for(let k=0;k<3;k++)add("smoke",p[0],p[1],`animation-delay:${k*1.3}s`);
+  p=at("fountain",0,-105);if(p)for(let k=0;k<10;k++)add("drip",p[0],p[1],`--dx:${(k%2?1:-1)*(8+k*3)}px;animation-delay:${k*.14}s`);
+  p=at("pond",0,-62);if(p)for(let k=0;k<2;k++)add("ripple",p[0]-30+k*60,p[1]+k*14,`animation-delay:${k*1.4}s`);
+  if(!w&&tm!="night")for(let k=0;k<4;k++)add("bfly",[170,560,330,640][k],[560,800,980,480][k],`--c:${["#ffd23c","#ff7ab8","#7ad1ff","#fff"][k]};animation-delay:${-k*3}s`);
+  if(tm=="night")for(let k=0;k<14;k++)add("fire",90+Math.random()*590,420+Math.random()*700,`animation-delay:${-Math.random()*6}s`);
+  if(tm!="night")add("birds",0,330)}
+/* soft music-box tune and farm sounds, made on the fly (no files) */
+let musT=0,musN=0;
+function note(f,t,d,vol,type){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function musicStep(){if(!AC||AC.state!=="running"||document.hidden)return;const t=AC.currentTime+.05,CH=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],MEL=[[0,1,2,1],[2,1,0,2],[1,2,0,1],[2,0,1,2]];
+  if(S.mus!==false){const bar=Math.floor(musN/4)%16,c=CH[bar%4],i=musN%4,m=MEL[(bar>>2)%4][i];
+    if(i==0){note(c[0]/2,t,1.9,.035,"triangle");note(c[1],t,1.7,.012)}note(c[m]*2,t,.75,.028);if(i==2&&bar%2)note(c[(m+1)%3]*4,t+.2,.5,.012)}
+  musN++;
+  if(S.snd&&!$("#farm").classList.contains("hide")&&!season().w&&Math.random()<.22){
+    if(season().t=="night")for(let k=0;k<5;k++)note(4200,t+k*.06,.04,.012);
+    else{const f=2300+Math.random()*900;for(let k=0;k<3;k++){note(f+k*220,t+k*.11,.08,.018)}}}}
+document.addEventListener("pointerdown",()=>{ac();if(!musT)musT=setInterval(musicStep,420)},true);
+document.addEventListener("visibilitychange",()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
+/* first-time guide: one hand that points at the next step */
+const shown=id=>!$("#"+id).classList.contains("hide");
+function tutTarget(){const F=S.farm,beds=F.own.bed||0;
+  if([...document.querySelectorAll(".ov:not(.hide)")].some(e=>e.id!=="fridge"&&e.id!=="shop"))return null;
+  if(shown("fridge"))return $(stockCount()&&!S.sold?"#sellBtn":"#fridge .x");
+  if(shown("shop"))return beds?$("#shop .x"):document.querySelector('#shopG img[src="img/it_bed.webp"]');
+  if(shown("game")||shown("win"))return null;
+  if(shown("farm")){if(arranging)return null;if(stockCount()&&!S.sold)return $("#items .frg");if(!beds)return $("#shopBtn");
+    if(!F.beds.slice(0,beds).some(Boolean)&&S.seeds>0)return $("#items .bed");S.tutF=1;save();return null}
+  return shown("start")?$(S.wins?"#farmBtn":"#playBtn"):null}
+setInterval(()=>{let h=$("#tut");const t=S.tutF?null:tutTarget();if(!t){if(h)h.remove();return}
+  if(!h){h=document.createElement("div");h.id="tut";h.textContent="👆";stage.appendChild(h)}
+  const r=t.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=stage.offsetWidth/sr.width;
+  h.style.left=(r.left-sr.left+r.width/2)*k-20+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
 const PRE=["teta_bg","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
 function play(n,v){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.connect(g).connect(a.destination);b.start()}catch(e){return false}return true}

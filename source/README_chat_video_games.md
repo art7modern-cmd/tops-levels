@@ -14,3 +14,5 @@
 | reel_weekly_vase | ريل قضية الأسبوع (reel.py) |
 | journey_abu_sami | تجربة لعبة «رحلة أبو سامي» |
 | pages | صفحات البرومبتات (page48–page55، آخرها 20 لغز للعباقرة) |
+| long_museum_escape | فيديو «اهرب من المتحف!» الطويل (museum1–10.py، museum_full.py، final_join.py) |
+| long_10_riddles_tools | أدوات فيديو «١٠ ألغاز» الطويل (long1–10.py، key2.py، sfx.py) |

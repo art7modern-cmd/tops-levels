@@ -457,8 +457,8 @@ function layout(){
   const avail=y1-y0, perRow=Math.max(top,bot);
   let h=two?avail/2.7:avail/1.5;
   h=Math.min(h,(W*0.94)/(perRow*a*1.28),300);
-  const w=a*h, gapR=h*0.4, pad=h*0.26, block=two?2*h+gapR:h;
-  const by=y0+pad+Math.max(0,(avail-pad-block)*0.3);
+  const w=a*h, gapR=h*(two?0.3:0.4), pad=h*0.14, block=two?2*h+gapR:h;
+  const by=y0+pad+Math.max(0,(avail-pad-block)*(two?0.12:0.22));
   const rows=two?[{k:top,y:by},{k:bot,y:by+h+gapR}]:[{k:n,y:by}];
   const pos=[];
   rows.forEach(r=>{const gap=(W-r.k*w)/(r.k+1);for(let i=0;i<r.k;i++)pos.push({x:gap+i*(w+gap),y:r.y})});
@@ -612,16 +612,16 @@ function makeStream(x0,y0,x1,y1,dir,c){
   const d=D(y1);
   sv.innerHTML=`<path d="${d}" fill="none" stroke="${p[2]}" stroke-width="${sw}" stroke-linecap="round"/>`+
     `<path d="${d}" fill="none" stroke="${p[1]}" stroke-width="${sw*0.6}" stroke-linecap="round"/>`+
-    `<path d="${d}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="${Math.max(1.4,sw*0.16)}" stroke-linecap="round" stroke-dasharray="${sw*1.3} ${sw*1.7}" transform="translate(${-dir*sw*0.12} 0)"/>`;
+    `<path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="${Math.max(1.2,sw*0.18)}" stroke-linecap="round" transform="translate(${-dir*sw*0.14} 0)"/>`;
   fx.appendChild(sv);
   const ps=[...sv.querySelectorAll("path")],L=ps[0].getTotalLength(),body=ps.slice(0,2),fl=ps[2];
   body.forEach(pa=>{pa.style.strokeDasharray=`${L} ${L}`;pa.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:100,easing:"ease-in",fill:"forwards"})});
-  fl.animate([{strokeDashoffset:0},{strokeDashoffset:-sw*3*5}],{duration:450,iterations:Infinity});
-  fl.animate([{opacity:0},{opacity:1}],{duration:140,fill:"forwards"});
+  fl.style.strokeDasharray=`${L} ${L}`;fl.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:100,easing:"ease-in",fill:"forwards"});
+  fl.animate([{opacity:.55},{opacity:1},{opacity:.6}],{duration:520,iterations:Infinity,easing:"ease-in-out"});
   return{el:sv,
    // keep the bottom of the stream on the rising juice, so it merges into it instead of showing a line inside
    to(y){const nd=D(y);ps.forEach(pa=>pa.setAttribute("d",nd))},
-   end(){const L2=ps[0].getTotalLength();body.forEach(pa=>{pa.getAnimations().forEach(a=>a.cancel());pa.style.strokeDasharray=`${L2} ${L2}`;pa.animate([{strokeDashoffset:0},{strokeDashoffset:-L2}],{duration:130,easing:"ease-in",fill:"forwards"})});fl.animate([{opacity:1},{opacity:0}],{duration:90,fill:"forwards"})}};
+   end(){const L2=ps[0].getTotalLength();ps.forEach(pa=>{pa.getAnimations().forEach(a=>a.cancel());pa.style.strokeDasharray=`${L2} ${L2}`;pa.animate([{strokeDashoffset:0},{strokeDashoffset:-L2}],{duration:210,easing:"cubic-bezier(.5,0,1,1)",fill:"forwards"})});setTimeout(()=>sv.remove(),260)}};
 }
 function splash(x,y,c,cnt){const p=PAL[c];
   for(let q=0;q<cnt;q++){const d=document.createElement("div");d.className="drop";const z=3+Math.random()*4;

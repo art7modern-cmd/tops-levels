@@ -248,7 +248,8 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .rew{height:62px;min-width:62%;justify-content:center;gap:8px;color:#fff;text-shadow:var(--ol);background:none;box-shadow:none;border-radius:0;border:0 solid transparent;border-image:url(img/ui_reward.webp) 0 70 fill/0 30px/0 stretch;padding:0 26px 2px;font-size:28px}
 .rew img{width:46px;margin-left:-6px}
 #start .title{visibility:hidden}
-.play{background-image:url(img/ui_play.webp)!important;aspect-ratio:600/292!important;width:min(64vw,280px)!important}
+.play{background-image:url(img/ui_play.webp)!important;aspect-ratio:600/250!important;width:min(48vw,208px)!important;gap:8px;margin-bottom:6px}
+.play b{font-size:clamp(22px,6.2vw,27px)!important}.play small{font-size:12px!important;padding:0 7px;white-space:nowrap}
 .play b{margin-top:-3%!important}
 .pz .x{top:9.5%;left:7%;width:40px;height:40px;z-index:2}
 #hud .pill{margin-left:12px}
@@ -456,7 +457,7 @@ function layout(){
   const y0=Math.max($("#hud").getBoundingClientRect().bottom,$(".rib").getBoundingClientRect().bottom)-sr.top+10, y1=$("#bar").getBoundingClientRect().top-sr.top-16;
   const avail=y1-y0, perRow=Math.max(top,bot);
   let h=two?avail/2.7:avail/1.5;
-  h=Math.min(h,(W*0.94)/(perRow*a*1.28),300);
+  h=Math.min(h,(W*0.94)/(perRow*a*1.28),300)*(two?.92:.84); // Ahmad: bottles a bit smaller
   const w=a*h, gapR=h*(two?0.3:0.4), pad=h*0.14, block=two?2*h+gapR:h;
   const by=y0+pad+Math.max(0,(avail-pad-block)*(two?0.12:0.22));
   const rows=two?[{k:top,y:by},{k:bot,y:by+h+gapR}]:[{k:n,y:by}];

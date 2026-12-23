@@ -91,7 +91,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .play:active{transform:scale(.95)}
 .cards{display:flex;gap:10px;margin:12px 0 max(4vh,calc(env(safe-area-inset-bottom) + 14px))}
 .card2{position:relative;width:min(40vw,160px);aspect-ratio:520/227;font-weight:800;font-size:clamp(14px,4vw,17px);line-height:1;padding-bottom:4px;filter:drop-shadow(0 5px 6px rgba(30,42,90,.35))}
-#dailyBtn,#giftBtn{background:url(img/ui_plate.webp) center/100% 100% no-repeat;color:#fff;text-shadow:var(--ol)}
+
 .card2:active{transform:scale(.95)}.card2 small{display:none}
 .card2 .ok{position:absolute;top:-10px;left:-6px;background:#3fbf3a;color:#fff;text-shadow:none;border:2.5px solid #0b3566;border-radius:10px;font-size:12px;padding:1px 7px}
 @keyframes pulse{50%{transform:scale(1.05)}}
@@ -106,11 +106,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="pill st"><img src="img/star_y.webp" alt=""><b class="sn">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">100</b></div></div>
   <div class="title"><b class="nm"></b><i class="sub"></i></div>
   <button class="play" id="playBtn"><b data-t="play">العب</b><small id="startLv">المرحلة 1</small></button>
-  <div class="fx2"><button class="fbtn" id="farmBtn"><img src="img/btn_farm.webp" alt=""><span></span></button><button class="fbtn" id="wheelBtn"><img src="img/btn_wheel.webp" alt=""><span></span></button></div>
-  <div class="cards">
-    <button class="card2" id="dailyBtn"><span data-t="daily">تحدّي اليوم</span><small>+50</small><span class="ok" id="dailyOk" data-t="done" hidden>تم ✓</span></button>
-    <button class="card2" id="giftBtn"><span data-t="gift">هدية اليوم</span><small id="giftTxt">افتحها</small></button>
-  </div>
+  <div class="fx2"><div class="col"><button class="fbtn" id="wheelBtn"><img src="img/btn_wheel.webp" alt=""><span></span></button><button class="fbtn" id="giftBtn"><img src="img/btn_gift.webp" alt=""><span data-t="gift">هدية اليوم</span><small id="giftTxt" hidden></small></button></div><div class="col"><button class="fbtn" id="farmBtn"><img src="img/btn_farm.webp" alt=""><span></span></button><button class="fbtn" id="dailyBtn"><img src="img/btn_daily.webp" alt=""><span data-t="daily">تحدّي اليوم</span><b class="ok" id="dailyOk" hidden>✓</b></button></div></div>
 </section>
 <!-- ============ GAME SCREEN ============ -->
 <style>
@@ -396,7 +392,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="top"><button class="ib" id="farmHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><span class="sp"></span>
   <div class="pill"><img src="img/pz_seeds.webp" alt=""><b id="seedN">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">0</b></div></div>
   <div id="fhint" hidden></div>
-  <button class="fbtn" id="ordBtn"><em><img src="img/t_basket.webp" alt=""></em><span></span></button>
+  <button class="fbtn" id="ordBtn"><img src="img/btn_order.webp" alt=""><span></span></button>
   <button class="gb" id="arrBtn"></button>
   <button class="gb" id="shopBtn"><img src="img/t_basket.webp" alt=""><span></span></button>
 </section>
@@ -445,13 +441,11 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #setBtn,#farmHome{grid-column:3;justify-self:end}
 #start .fx2{position:absolute;left:0;right:0;top:calc(max(16px,var(--sa) + 10px) + 68px);margin:0;padding:0 10px;justify-content:space-between;direction:ltr;pointer-events:none;z-index:5}
 #start .fbtn{pointer-events:auto}
-#start #farmBtn{order:2}
+
 </style>
 <style>
 #tut{position:absolute;z-index:200;font-size:46px;line-height:1;pointer-events:none;animation:tapx 1s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 #ordBtn{position:absolute;z-index:10;right:10px;top:calc(max(16px,var(--sa) + 10px) + 68px)}
-#ordBtn em{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:linear-gradient(#9b5cff,#5b22c9);border:3px solid #ffc83d;box-shadow:0 5px 8px rgba(0,0,0,.35)}
-#ordBtn img{width:46px;height:46px;filter:none}
 #ordG{display:flex;justify-content:center;gap:22px;margin:6px 0 4px;direction:ltr}
 .need{display:flex;flex-direction:column;align-items:center;gap:4px}.need .mini{height:110px}
 .need b{background:#c2304a;color:#fff;border-radius:12px;padding:1px 12px;font-size:16px}.need.ok b{background:#1f9d3a}
@@ -478,6 +472,12 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 @keyframes brd{0%{transform:translate(-20%,0)}55%,100%{transform:translate(115%,-60px)}}
 </style>
 <section id="order" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="ordT"></h2><div id="ordG"></div><div id="ordPay"></div><button class="gb" id="giveBtn"></button><button class="gb" id="otherBtn"></button></div></section>
+<style>
+#start .fx2 .col{display:flex;flex-direction:column;gap:12px;align-items:center;width:86px}
+#start .fbtn span{white-space:nowrap;font-size:13px}
+.fbtn .ok{position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;background:#2fae3f;border:2px solid #fff;display:grid;place-items:center;font-size:14px}.fbtn .ok[hidden]{display:none}
+#start .play{margin-bottom:max(7vh,calc(env(safe-area-inset-bottom) + 30px))}
+</style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
 <script>{
@@ -947,7 +947,7 @@ $("#playBtn").addEventListener("click",()=>{ac();SND.tap();showScr("game");start
 $("#homeBtn").addEventListener("click",()=>{if(busy||packing)return;hideSay();toStart()});
 $("#winHome").addEventListener("click",()=>{toStart()});
 $("#nextBtn").addEventListener("click",()=>{SND.tap();showScr("game");startLevel(S.lvl)});
-function toStart(){$("#startLv").textContent=t("level",S.lvl);coinsUI();$("#dailyOk").hidden=S.daily!=today();$("#giftTxt").textContent=S.gift==today()?t("tomorrow"):t("open");showScr("start");startExtras()}
+function toStart(){$("#startLv").textContent=t("level",S.lvl);coinsUI();$("#dailyOk").hidden=S.daily!=today();$("#giftBtn").classList.toggle("new",S.gift!=today());showScr("start");startExtras()}
 
 /* ---------- win ---------- */
 function win(){
@@ -1009,9 +1009,9 @@ S.farm=S.farm||{own:{},beds:[]};S.wins=S.wins||0;if(S.seeds==null)S.seeds=2;S.fr
 function useFree(k){if(S.fr[k]>0){S.fr[k]--;save();updBar();return true}return false}
 const BED_P=40;
 // id, price, x and bottom y on the 768x1376 land picture, width
-const ITEMS=[["bed",BED_P],["fence",50,255,995,135],["path",50,390,1095,170],["jars",60,265,1105,90],["bush",60,100,905,125],["lantern",70,505,1005,55],["lemontree",80,90,810,145],
-["barrow",90,655,895,100],["hay",90,500,1190,125],["scare",100,675,690,80],["well",150,290,545,110],["hive",150,120,665,130],["olive",150,680,790,150],["pond",200,610,985,215],["coop",200,420,1010,110],
-["swing",220,145,1190,165],["bridge",220,500,1085,135],["fountain",300,160,1045,155],["pergola",350,140,560,185],["stall",350,515,545,130],["barn",500,555,385,240],["tractor",600,370,1200,150],["mill",700,660,590,165],["house",900,220,380,290]];
+const ITEMS=[["bed",BED_P],["fence",50,255,995,135],["path",50,390,1095,170],["jars",60,265,1105,90],["bush",60,110,985,125],["lantern",70,505,1005,55],["lemontree",80,90,885,145],
+["barrow",90,660,950,100],["hay",90,500,1190,125],["scare",100,170,775,80],["well",150,150,625,110],["hive",150,95,740,130],["olive",150,690,860,150],["pond",200,610,985,215],["coop",200,420,1010,110],
+["swing",220,145,1190,165],["bridge",220,500,1085,135],["fountain",300,160,1045,155],["stall",350,635,600,130],["tractor",600,370,1200,150],["mill",700,678,715,165],];
 const BEDS=[[384,650],[250,735],[518,735],[384,820],[250,905],[518,905]];
 const FRUITS=["lemon","straw","orange","grape"];
 function season(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,w=[11,0,1].includes(d.getMonth());
@@ -1044,7 +1044,7 @@ const POS=(id,x,y)=>(S.farm.pos&&S.farm.pos[id])||[x,y];
 const CELL0=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]];
 const cellPos=([i,j])=>[400+i*130-j*83,650+(i*49+j*76)*farmK];
 function freeCell(x,y,skip){const used=[];for(let k=0;k<(S.farm.own.bed||0);k++)if(k!==skip)used.push(String(S.farm.cell[k]));
-  let best=null,bd=1e9;for(let i=-4;i<=7;i++)for(let j=-4;j<=7;j++){const[a,b]=cellPos([i,j]);if(a<110||a>660||b<430||b>1130||used.includes(String([i,j])))continue;const d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[i,j]}}return best||CELL0[skip]}
+  let best=null,bd=1e9;for(let i=-4;i<=7;i++)for(let j=-4;j<=7;j++){const[a,b]=cellPos([i,j]);if(a<110||a>660||b<600||b>1130||used.includes(String([i,j])))continue;const d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[i,j]}}return best||CELL0[skip]}
 function bedCells(){const F=S.farm;F.cell=F.cell||[];for(let k=0;k<(F.own.bed||0);k++)if(!F.cell[k]){const old=F.pos&&F.pos["bed"+k];
   F.cell[k]=old?freeCell(old[0],old[1],k):CELL0[k];if(F.cell.some((c,n)=>n<k&&String(c)===String(F.cell[k])))F.cell[k]=freeCell(...cellPos(F.cell[k]),k)}return F.cell}
 function freeSpot(id,x,y){const wid=i=>i==="fridge"?104:ITEMS.find(t=>t[0]===i)[4],solid=i=>i!=="path",others=[];
@@ -1053,12 +1053,14 @@ function freeSpot(id,x,y){const wid=i=>i==="fridge"?104:ITEMS.find(t=>t[0]===i)[
   if(id!=="fridge")others.push([...POS("fridge",672,1120),38]);
   bedCells().slice(0,S.farm.own.bed||0).forEach(c=>others.push([...cellPos(c),92]));
   const r=wid(id)*.42,ok=(a,b)=>others.every(([ox,oy,or])=>Math.hypot(a-ox,(b-oy)*1.35)>=(r+or));
-  for(let d=0;d<=420;d+=12)for(let n=0;n<(d?24:1);n++){const t=n/24*2*Math.PI,a=x+Math.cos(t)*d,b=y+Math.sin(t)*d*.7;if(a>=50&&a<=718&&b>=340&&b<=1240&&ok(a,b))return[a,b]}
+  for(let d=0;d<=420;d+=12)for(let n=0;n<(d?24:1);n++){const t=n/24*2*Math.PI,a=x+Math.cos(t)*d,b=y+Math.sin(t)*d*.7;if(a>=50&&a<=718&&b>=540&&b<=1240&&ok(a,b))return[a,b]}
   return[x,y]}
 function sprite(src,x,y,w,cls){const i=document.createElement("img");i.src="img/"+src+".webp";i.alt="";i.className=cls||"";
   const xx=384+(x-384)*farmK;i.style.cssText=`left:${(xx-w/2)/7.68}%;bottom:${(1376-y)/13.76}%;width:${w*farmK/7.68}%;z-index:${Math.round(y)}`;
   i.style.left=(xx-w*farmK/2)/7.68+"%";$("#items").appendChild(i);return i}
 function drawFarm(fresh){const{t:tm,w}=season(),F=S.farm;placeLand();
+  if(!F.v2){F.v2=1;[["house",900],["barn",500],["pergola",350]].forEach(([i,p])=>{if(F.own[i]){S.coins+=p;delete F.own[i]}});
+    Object.keys(F.pos||{}).forEach(k=>{if(F.pos[k][1]<560)delete F.pos[k]});(F.cell||[]).forEach((c,k)=>{if(c&&cellPos(c)[1]<600)F.cell[k]=null});save()}
   $("#landbg").src="img/"+(w?"land_snow":tm=="day"?"land_day":tm=="eve"?"land_eve":"land_night")+".webp";
   $("#farm").dataset.sky=(w?"w-":"")+tm;
   const box=$("#items");box.innerHTML="";
@@ -1092,7 +1094,7 @@ function drawShop(){const F=S.farm,g=$("#shopG");$("#shopT").textContent=fstr("s
     g={id,x,y,sx:e.clientX,sy:e.clientY,els:[...document.querySelectorAll(`#items [data-id="${id}"]`)],p:e.pointerId,nx:x,ny:y};t.setPointerCapture&&t.setPointerCapture(e.pointerId);vib(12)},true);
   sc.addEventListener("pointermove",e=>{if(!g||e.pointerId!=g.p)return;e.stopPropagation();
     const l=$("#land"),r=sc.getBoundingClientRect(),z=r.width/sc.clientWidth*cam.z,ux=parseFloat(l.style.width)/768,uy=parseFloat(l.style.height)/1376;
-    g.nx=Math.max(40,Math.min(728,g.x+(e.clientX-g.sx)/z/ux/farmK));g.ny=Math.max(330,Math.min(1250,g.y+(e.clientY-g.sy)/z/uy));
+    g.nx=Math.max(40,Math.min(728,g.x+(e.clientX-g.sx)/z/ux/farmK));g.ny=Math.max(540,Math.min(1250,g.y+(e.clientY-g.sy)/z/uy));
     g.els.forEach(n=>n.style.translate=`${(g.nx-g.x)*farmK*ux}px ${(g.ny-g.y)*uy}px`)},true);
   const end=e=>{if(!g||e.pointerId!=g.p)return;if(g.id.startsWith("bed")){const k=+g.id.slice(3);S.farm.cell[k]=freeCell(g.nx,g.ny,k)}
     else{S.farm.pos=S.farm.pos||{};S.farm.pos[g.id]=freeSpot(g.id,g.nx,g.ny).map(Math.round)}g=null;save();SND.tap();drawFarm()};
@@ -1206,7 +1208,7 @@ $("#otherBtn").addEventListener("click",()=>{if(S.coins<10){SND.bad();return}S.c
 function liven(){const box=$("#items"),{t:tm,w}=season(),add=(cls,x,y,style="")=>{const e=document.createElement("i");e.className=cls;e.style.cssText=`left:${x/7.68}%;top:${y/13.76}%;${style}`;box.appendChild(e)};
   const at=(id,dx,dy)=>{const e=box.querySelector(`img[data-id="${id}"]`);if(!e)return null;const it=ITEMS.find(t=>t[0]===id),[x,y]=POS(id,it[2],it[3]);return[384+(x-384+dx)*farmK,y+dy*farmK]};
   box.querySelectorAll('img[data-id="lemontree"],img[data-id="olive"],img[data-id="bush"],img[data-id="pergola"]').forEach((e,k)=>{e.classList.add("swy");e.style.animationDelay=-k*.9+"s"});
-  let p=at("house",46,-232);if(p)for(let k=0;k<3;k++)add("smoke",p[0],p[1],`animation-delay:${k*1.3}s`);
+  let p=[297,62];for(let k=0;k<3;k++)add("smoke",p[0],p[1],`animation-delay:${k*1.3}s`);
   p=at("fountain",0,-105);if(p)for(let k=0;k<10;k++)add("drip",p[0],p[1],`--dx:${(k%2?1:-1)*(8+k*3)}px;animation-delay:${k*.14}s`);
   p=at("pond",0,-62);if(p)for(let k=0;k<2;k++)add("ripple",p[0]-30+k*60,p[1]+k*14,`animation-delay:${k*1.4}s`);
   if(!w&&tm!="night")for(let k=0;k<4;k++)add("bfly",[170,560,330,640][k],[560,800,980,480][k],`--c:${["#ffd23c","#ff7ab8","#7ad1ff","#fff"][k]};animation-delay:${-k*3}s`);

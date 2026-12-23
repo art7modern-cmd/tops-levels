@@ -106,7 +106,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="pill st"><img src="img/star_y.webp" alt=""><b class="sn">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">100</b></div></div>
   <div class="title"><b class="nm"></b><i class="sub"></i></div>
   <button class="play" id="playBtn"><b data-t="play">العب</b><small id="startLv">المرحلة 1</small></button>
-  <div class="fx2"><div class="col"><button class="fbtn" id="wheelBtn"><img src="img/btn_wheel.webp" alt=""><span></span></button><button class="fbtn" id="giftBtn"><img src="img/btn_gift.webp" alt=""><span data-t="gift">هدية اليوم</span><small id="giftTxt" hidden></small></button></div><div class="col"><button class="fbtn" id="farmBtn"><img src="img/btn_farm.webp" alt=""><span></span></button><button class="fbtn" id="dailyBtn"><img src="img/btn_daily.webp" alt=""><span data-t="daily">تحدّي اليوم</span><b class="ok" id="dailyOk" hidden>✓</b></button></div></div>
+  <div class="fx2"><div class="col"><button class="fbtn" id="wheelBtn"><em style="--i:url(img/big_wheel.webp)"><img src="img/big_wheel.webp" alt=""></em><span></span></button><button class="fbtn" id="giftBtn"><em style="--i:url(img/big_gift.webp)"><img src="img/big_gift.webp" alt=""></em><span data-t="gift">هدية اليوم</span><small id="giftTxt" hidden></small></button></div><div class="col"><button class="fbtn" id="farmBtn"><em style="--i:url(img/big_farm.webp)"><img src="img/big_farm.webp" alt=""></em><span></span></button><button class="fbtn" id="dailyBtn"><em style="--i:url(img/big_daily.webp)"><img src="img/big_daily.webp" alt=""></em><span data-t="daily">تحدّي اليوم</span><b class="ok" id="dailyOk" hidden>✓</b></button></div></div>
 </section>
 <!-- ============ GAME SCREEN ============ -->
 <style>
@@ -392,7 +392,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div class="top"><button class="ib" id="farmHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><span class="sp"></span>
   <div class="pill"><img src="img/pz_seeds.webp" alt=""><b id="seedN">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">0</b></div></div>
   <div id="fhint" hidden></div>
-  <button class="fbtn" id="ordBtn"><img src="img/btn_order.webp" alt=""><span></span></button>
+  <button class="fbtn" id="ordBtn"><em style="--i:url(img/big_order.webp)"><img src="img/big_order.webp" alt=""></em><span></span></button>
   <button class="gb" id="arrBtn"></button>
   <button class="gb" id="shopBtn"><img src="img/t_basket.webp" alt=""><span></span></button>
 </section>
@@ -477,6 +477,18 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #start .fbtn span{white-space:nowrap;font-size:13px}
 .fbtn .ok{position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;background:#2fae3f;border:2px solid #fff;display:grid;place-items:center;font-size:14px}.fbtn .ok[hidden]{display:none}
 #start .play{margin-bottom:max(7vh,calc(env(safe-area-inset-bottom) + 30px))}
+</style>
+<style>
+/* big corner buttons: the drawing spills out of the tile, and a soft shine runs across instead of hopping */
+.fbtn{animation:none!important}
+.fbtn em{position:relative;display:block;width:82px;height:82px;font-style:normal}
+.fbtn em img{width:100%!important;height:100%!important;display:block;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))!important}
+.fbtn em::after{content:"";position:absolute;inset:0;-webkit-mask:var(--i) center/100% 100% no-repeat;mask:var(--i) center/100% 100% no-repeat;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.28) 55%,transparent 62%) no-repeat;background-size:300% 100%;background-position:120% 0;animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%{background-position:120% 0}32%,100%{background-position:-20% 0}}
+#wheelBtn em::after{animation-delay:.5s}#giftBtn em::after{animation-delay:1s}#dailyBtn em::after{animation-delay:1.5s}
+.fbtn span{margin-top:-2px}
+#start .fx2 .col{gap:10px}
 </style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>

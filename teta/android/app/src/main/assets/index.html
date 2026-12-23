@@ -52,6 +52,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .ib{width:54px;height:54px}
 /* tap: the juice sloshes a little when the bottle is lifted or put down */
 .ly.wav::before{display:none}
+.ly .lens{position:absolute;left:40%;right:40%;height:calc(var(--ew) * 0.26);border-radius:50%;pointer-events:none}
 .ly .surf{position:absolute;left:40%;width:20%;overflow:visible;pointer-events:none}
 .bot{transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 /* full bottle: a golden spiral of sparkles climbs around it */
@@ -138,7 +139,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .ly:not(.f)::after{content:"";position:absolute;left:40%;right:40%;bottom:calc(var(--ew) * -0.13);height:calc(var(--ew) * 0.26);border-radius:50%;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--l) 88%,#000) 0%,color-mix(in srgb,var(--l) 86%,#fff) 15%,var(--l) 35%,var(--l) 70%,color-mix(in srgb,var(--l) 80%,#000) 100%)}
 .ly.q:not(.f)::after{background:none;border-bottom:2px solid rgba(255,255,255,.38);box-sizing:border-box}
 .ly{z-index:0}
-.ly.top::before{content:"";position:absolute;left:40%;right:40%;top:calc(var(--ew) * -0.13);height:calc(var(--ew) * 0.26);border-radius:50%;background:radial-gradient(ellipse at 45% 45%,color-mix(in srgb,var(--l) 72%,#fff),color-mix(in srgb,var(--l) 88%,#fff) 70%);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--l) 60%,#fff)}
+.ly.top::before,.ly .lens{content:"";position:absolute;left:40%;right:40%;top:calc(var(--ew) * -0.13);height:calc(var(--ew) * 0.26);border-radius:50%;background:radial-gradient(ellipse at 45% 45%,color-mix(in srgb,var(--l) 72%,#fff),color-mix(in srgb,var(--l) 88%,#fff) 70%);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--l) 60%,#fff)}
 .ly img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--fs);height:var(--fs);object-fit:contain;filter:drop-shadow(0 1px 1px rgba(30,42,90,.35));opacity:.95}
 .ly.q{background:linear-gradient(90deg,#2c375f 40%,#4b5889 44%,#64729f 50%,#4b5889 56%,#2c375f 60%)}
 .qm{position:absolute;left:50%;transform:translate(-50%,-46%);font-family:system-ui,Arial,sans-serif;font-weight:900;font-size:calc(var(--fs) * 1.05);line-height:1;color:#fff;text-shadow:0 2px 0 #0b3566}
@@ -650,20 +651,20 @@ function slosh(i,str){unslosh(i);const d=els[i];if(!d||d.classList.contains("fro
   sv.setAttribute("class","surf");sv.setAttribute("viewBox",`0 0 ${w} ${pad+low}`);sv.setAttribute("preserveAspectRatio","none");
   sv.style.top=-pad+"px";sv.style.height=(pad+low+1)+"px";
   const stop=(o,c)=>`<stop offset="${o}" style="stop-color:${c}"/>`,base="var(--l)",mix=(p,c)=>`color-mix(in srgb,var(--l) ${p}%,${c})`;
-  sv.innerHTML=`<defs><linearGradient id="${id}">${stop(0,mix(88,"#000"))}${stop(.15,mix(86,"#fff"))}${stop(.35,base)}${stop(.7,base)}${stop(1,mix(80,"#000"))}</linearGradient></defs><path fill="url(#${id})"/><path style="fill:${mix(78,"#fff")};stroke:${mix(55,"#fff")};stroke-width:1.5"/>`;
-  const [body,lens]=sv.querySelectorAll("path"),img=top.querySelector("img");
+  sv.innerHTML=`<defs><linearGradient id="${id}">${stop(0,mix(88,"#000"))}${stop(.15,mix(86,"#fff"))}${stop(.35,base)}${stop(.7,base)}${stop(1,mix(80,"#000"))}</linearGradient></defs><path fill="url(#${id})"/>`;
+  const body=sv.querySelector("path"),lens=document.createElement("div"),img=top.querySelector("img");
   top.style.transition="none";top.style.height=(H0-low)+"px";top.style.marginBottom="0";top.classList.add("wav");
   // the svg sits on the true surface, which is now `low` px above the shortened layer
-  sv.style.top=-(pad+low)+"px";top.appendChild(sv);
+  sv.style.top=-(pad+low)+"px";top.appendChild(sv);lens.className="lens";lens.style.top=-(low+E)+"px";top.appendChild(lens);
   if(img)img.style.marginTop=-low/2+"px";
   const t0=performance.now();let raf=0;
-  const done=()=>{cancelAnimationFrame(raf);sv.remove();top.classList.remove("wav");top.style.height=H0+"px";if(img){img.style.marginTop="";img.style.rotate=""}void top.offsetHeight;top.style.transition=""};
-  const frame=now=>{if(!top.isConnected)return;const t=Math.max(0,now-t0)/1000,q=Math.exp(-2.6*t),tilt=A*q*Math.sin(t*13),rip=A*.45*q*Math.sin(t*23);
-    const up=[],lo=[],line=[];
-    for(let k=0;k<=N;k++){const u=k/N*2-1,x=k/N*w,y=pad+u*tilt+Math.cos(u*Math.PI)*rip*.6,e=E*Math.sqrt(1-u*u);
-      line.push(`${x} ${y}`);up.push(`${x} ${y-e}`);lo.unshift(`${x} ${y+e}`)}
+  const done=()=>{cancelAnimationFrame(raf);sv.remove();lens.remove();top.classList.remove("wav");top.style.height=H0+"px";if(img){img.style.marginTop="";img.style.rotate=""}void top.offsetHeight;top.style.transition=""};
+  const frame=now=>{if(!top.isConnected)return;const t=Math.max(0,now-t0)/1000,q=Math.exp(-2.6*t)*Math.pow(Math.max(0,1-t/1.35),1.5),tilt=A*q*Math.sin(t*13),rip=A*.45*q*Math.sin(t*23);
+    const line=[];
+    for(let k=0;k<=N;k++){const u=k/N*2-1,x=k/N*w,y=pad+u*tilt+(1+Math.cos(u*Math.PI))*rip*.3;
+      line.push(`${x} ${y}`)}
     body.setAttribute("d",`M${line.join("L")}L${w} ${pad+low+1}L0 ${pad+low+1}Z`);
-    lens.setAttribute("d",`M${up.concat(lo).join("L")}Z`);
+    lens.style.transform=`translateY(${(line[N/2].split(" ")[1]-pad)}px) rotate(${Math.atan2(tilt,w/2)}rad)`;
     if(img)img.style.rotate=(tilt/A*12)+"deg";
     if(t<1.35)raf=requestAnimationFrame(frame);else{done();d._stop=null}};
   d._stop=done;frame(t0);

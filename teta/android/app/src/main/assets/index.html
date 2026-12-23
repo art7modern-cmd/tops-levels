@@ -429,11 +429,23 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .mini .mlab{top:50%;bottom:20%;background:#fff4dc;border-top:2px solid #d99a1f;border-bottom:2px solid #d99a1f;display:grid;place-items:center;left:4%;right:4%}
 .mini .mlab img{width:58%}
 .mini .glass{position:absolute;max-width:none}
-.slot b{position:absolute;left:50%;bottom:-9px;translate:-50% 0;z-index:3;background:#3a1d8a;border:1.5px solid #ffc83d;border-radius:10px;color:#fff;font-size:12px;line-height:15px;padding:0 6px}
+.slot::before{content:"";position:absolute;left:8%;right:8%;bottom:-4px;height:9px;border-radius:50%;background:rgba(40,40,110,.32);filter:blur(2px)}
+.slot b{position:absolute;white-space:nowrap;left:50%;translate:-50% 0;top:-19px;z-index:3;background:#3a1d8a;border:1.5px solid #ffc83d;border-radius:10px;color:#fff;font-size:12px;line-height:15px;padding:0 6px}
 .frw .x{position:absolute;top:-6px;right:-14px;width:44px;height:44px}
 #sellBtn{min-width:200px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}#sellBtn:disabled{filter:grayscale(.9);opacity:.7}
 </style>
 <section id="fridge" class="scr ov hide"><div class="frs"><div class="frw"><img src="img/fr_big.webp" alt=""><h2 id="frT"></h2><div id="frB"></div><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button></div><button class="gb" id="sellBtn"></button></div></section>
+<style>
+#start .top,#farm .top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto;direction:ltr;align-items:center;gap:6px;padding-left:10px;padding-right:10px;box-sizing:border-box;width:100%}
+#start .top>*,#farm .top>*{grid-row:1;margin:0!important}
+#start .top .sp,#farm .top .sp{display:none}
+#start .top>.pill:not(.st),#farm .top>.pill:last-child{grid-column:1;justify-self:start;margin-left:10px!important}
+#start .top>.pill.st,#farm .top>.pill:not(:last-child){grid-column:2;justify-self:center}
+#setBtn,#farmHome{grid-column:3;justify-self:end}
+#start .fx2{position:absolute;left:0;right:0;top:calc(max(16px,var(--sa) + 10px) + 68px);margin:0;padding:0 10px;justify-content:space-between;direction:ltr;pointer-events:none;z-index:5}
+#start .fbtn{pointer-events:auto}
+#start #farmBtn{order:2}
+</style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
 <script>{
@@ -1117,7 +1129,7 @@ const stockCount=()=>Object.values(S.stock).reduce((a,b)=>a+b,0);
 function drawFridge(){const list=Object.keys(S.stock).filter(c=>S.stock[c]>0),n=stockCount(),box=$("#frB");
   $("#frT").textContent=fstr("fridge");
   box.innerHTML=list.map((c,k)=>{const row=Math.floor(k/4),inRow=Math.min(4,list.length-row*4),x=50.2+(k%4-(inRow-1)/2)*16.6;
-    return `<div class="slot" style="left:${x}%;bottom:${100-[31.4,45.8,61.8,76.6][row]}%">${miniBottle(+c)}<b>×${S.stock[c]}</b></div>`}).join("")+(n?"":`<p>${fstr("noStock")}</p>`);
+    return `<div class="slot" style="left:${x}%;bottom:${100-[92.3,76.2,60.8,45.6][row]}%">${miniBottle(+c).replace(/<\/span>$/,`<b>×${S.stock[c]}</b></span>`)}</div>`}).join("")+(n?"":`<p>${fstr("noStock")}</p>`);
   const b=$("#sellBtn");b.disabled=!n;b.innerHTML=n?`${fstr("sell")} <i class="cc"><img src="img/ui_coin.webp" alt="">+${n*JUICE_P}</i>`:fstr("sell")}
 function sellAll(){const n=stockCount();if(!n)return;S.coins+=n*JUICE_P;S.stock={};save();SND.coin();confetti();vib([30,40,60]);
   const slots=[...document.querySelectorAll("#frB .slot")];$("#sellBtn").disabled=true;

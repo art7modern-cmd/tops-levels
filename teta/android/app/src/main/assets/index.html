@@ -51,8 +51,8 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .rib span{height:62px;min-width:170px;padding:0 30px 2px}
 .ib{width:54px;height:54px}
 /* tap: the juice sloshes a little when the bottle is lifted or put down */
-.bot .lv.slosh{animation:slosh .7s ease-out}
-@keyframes slosh{20%{transform:skewY(3deg)}45%{transform:skewY(-2.2deg)}70%{transform:skewY(1.1deg)}100%{transform:none}}
+.ly.wav::before{display:none}
+.ly .surf{position:absolute;left:40%;width:20%;overflow:visible;pointer-events:none}
 .bot{transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 /* full bottle: a golden spiral of sparkles climbs around it */
 .spk{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 10px 3px rgba(255,210,80,.75);border-radius:50%;background:radial-gradient(circle,#fff 0,#fff6b0 35%,#ffc83d 60%,rgba(255,200,61,0) 72%);pointer-events:none;z-index:40}
@@ -530,6 +530,7 @@ async function pour(i,j,n){
   try{st=await pourAnim(i,j,n,snap)}catch(e){}
   finally{if(st&&st.el)setTimeout(()=>st.el.remove(),80);
     [i,j].forEach(k=>{const d=els[k];if(!d)return;try{d.getAnimations().forEach(a=>a.cancel())}catch(e){}d.style.transition="";d.style.transform="";d.style.zIndex=2+k;d.classList.remove("tilt");renderB(k,k===rev)});
+    slosh(j,.8);slosh(i,.6);
     if(rev>=0)tone(740,0,.12,"triangle",.12,1100);
     lock.delete(i);lock.delete(j);active--}
   updBar();
@@ -551,6 +552,7 @@ function deadCheck(){if(busy||active>0||!G||$("#game").classList.contains("hide"
 function unNudge(){clearTimeout(deadT);document.querySelectorAll("#bar .nudge").forEach(b=>b.classList.remove("nudge"))}
 async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=unitH();
   const c=snap.c,p=PAL[c];
+  unslosh(i);unslosh(j);
   const right=pos[j].x+w/2>=geo.W/2, ang=right?80:-80; // body lies toward the middle of the screen
   const EZ="cubic-bezier(.4,0,.2,1)",FLY=380,BACK=340;
   const tx=pos[j].x+w/2, ty=pos[j].y+h*0.03;
@@ -569,6 +571,7 @@ async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=
   const ax=(mx-sx)*0.55,ay=Math.min(my-sy,0)*0.55-h*0.16;
   const A1=src.animate([{transform:lift,offset:0},{transform:`translate(${ax}px,${ay}px) rotate(${ang*0.22}deg)`,offset:0.5},{transform:tr,offset:1}],{duration:FLY,easing:EZ,fill:"forwards"});
   const L1=lv.animate([{transform:"rotate(0deg)",offset:0},{transform:`rotate(${-ang*0.22}deg)`,offset:0.5},{transform:`rotate(${-ang}deg)`,offset:1}],{duration:FLY,easing:EZ,fill:"forwards"});
+  lys.forEach(l=>l.style.boxShadow=`${-2*w}px 0 0 color-mix(in srgb,var(--l) 88%,#000),${2*w}px 0 0 color-mix(in srgb,var(--l) 80%,#000)`);
   lv.style.transition="none";place(k,0);
   await A1.finished;lv.style.transform=`rotate(${-ang}deg)`;L1.cancel();
   // stream
@@ -590,12 +593,12 @@ async function pourAnim(i,j,n,snap){const src=els[i],dst=els[j],{h,w,pos}=geo,u=
   await wait(dur);
   const endY=pos[j].y+h-botOff()-(snap.dLen+n)*u;
   st.end();fr.end();
-  lastDrop(tx,my+h*0.2,endY,c);slosh(j);
+  lastDrop(tx,my+h*0.2,endY,c);
   await wait(50);
   const A2=src.animate([{transform:tr,offset:0},{transform:`translate(0,${-h*0.05}px) rotate(${-ang*0.04}deg)`,offset:0.8},{transform:"translate(0,0) rotate(0deg)",offset:1}],{duration:BACK,easing:EZ,fill:"forwards"});
   lys.forEach(l=>l.style.transition=`height ${BACK}ms ${EZ},bottom ${BACK}ms ${EZ}`);place(1,n);
   const L2=lv.animate([{transform:`rotate(${-ang}deg)`,offset:0},{transform:`rotate(${ang*0.04}deg)`,offset:0.8},{transform:"rotate(0deg)",offset:1}],{duration:BACK,easing:EZ,fill:"forwards"});
-  await A2.finished;lv.style.transform="rotate(0deg)";L2.cancel();slosh(i);
+  await A2.finished;lv.style.transform="rotate(0deg)";L2.cancel();
   return st;
 }
 /* foam and small bubbles on the surface that is filling up */
@@ -637,7 +640,34 @@ function lastDrop(x,y0,y1,c){const p=PAL[c],z=Math.max(6,geo.w*0.09),d=document.
 function anyMove(){for(let i=0;i<G.st.length;i++)for(let j=0;j<G.st.length;j++)if(canPourV(i,j))return true;return false}
 
 /* ---------- effects ---------- */
-function slosh(i){const lv=els[i]&&els[i].querySelector(".lv");if(!lv)return;lv.classList.remove("slosh");void lv.offsetWidth;lv.classList.add("slosh");setTimeout(()=>lv.classList.remove("slosh"),720)}
+/* the surface really rocks: it is redrawn as a wave that settles down, and the fruit sways with it */
+let wavN=0;
+function unslosh(i){const d=els[i];if(d&&d._stop){d._stop();d._stop=null}}
+function slosh(i,str){unslosh(i);const d=els[i];if(!d||d.classList.contains("frozen"))return;
+  const lys=d.querySelectorAll(".lv .ly"),top=lys[lys.length-1];if(!top)return;
+  const w=geo.w,A=w*0.13*(str||1),E=w*0.13,pad=A*1.3+E,H0=parseFloat(top.style.height),low=A*1.3,N=20,id="wg"+(++wavN);
+  const sv=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  sv.setAttribute("class","surf");sv.setAttribute("viewBox",`0 0 ${w} ${pad+low}`);sv.setAttribute("preserveAspectRatio","none");
+  sv.style.top=-pad+"px";sv.style.height=(pad+low+1)+"px";
+  const stop=(o,c)=>`<stop offset="${o}" style="stop-color:${c}"/>`,base="var(--l)",mix=(p,c)=>`color-mix(in srgb,var(--l) ${p}%,${c})`;
+  sv.innerHTML=`<defs><linearGradient id="${id}">${stop(0,mix(88,"#000"))}${stop(.15,mix(86,"#fff"))}${stop(.35,base)}${stop(.7,base)}${stop(1,mix(80,"#000"))}</linearGradient></defs><path fill="url(#${id})"/><path style="fill:${mix(78,"#fff")};stroke:${mix(55,"#fff")};stroke-width:1.5"/>`;
+  const [body,lens]=sv.querySelectorAll("path"),img=top.querySelector("img");
+  top.style.transition="none";top.style.height=(H0-low)+"px";top.style.marginBottom="0";top.classList.add("wav");
+  // the svg sits on the true surface, which is now `low` px above the shortened layer
+  sv.style.top=-(pad+low)+"px";top.appendChild(sv);
+  if(img)img.style.marginTop=-low/2+"px";
+  const t0=performance.now();let raf=0;
+  const done=()=>{cancelAnimationFrame(raf);sv.remove();top.classList.remove("wav");top.style.height=H0+"px";if(img){img.style.marginTop="";img.style.rotate=""}void top.offsetHeight;top.style.transition=""};
+  const frame=now=>{if(!top.isConnected)return;const t=Math.max(0,now-t0)/1000,q=Math.exp(-2.6*t),tilt=A*q*Math.sin(t*13),rip=A*.45*q*Math.sin(t*23);
+    const up=[],lo=[],line=[];
+    for(let k=0;k<=N;k++){const u=k/N*2-1,x=k/N*w,y=pad+u*tilt+Math.cos(u*Math.PI)*rip*.6,e=E*Math.sqrt(1-u*u);
+      line.push(`${x} ${y}`);up.push(`${x} ${y-e}`);lo.unshift(`${x} ${y+e}`)}
+    body.setAttribute("d",`M${line.join("L")}L${w} ${pad+low+1}L0 ${pad+low+1}Z`);
+    lens.setAttribute("d",`M${up.concat(lo).join("L")}Z`);
+    if(img)img.style.rotate=(tilt/A*12)+"deg";
+    if(t<1.35)raf=requestAnimationFrame(frame);else{done();d._stop=null}};
+  d._stop=done;frame(t0);
+}
 function spiral(j){const{h,w,pos}=geo,cx=pos[j].x+w/2,top=pos[j].y-h*0.02,bot=pos[j].y+h*1.02,N=56,R=w*0.72;
   for(let k=0;k<N;k++){const t=k/(N-1),a=t*Math.PI*4,x=cx+Math.cos(a)*R*(1-t*0.25),y=bot-(bot-top)*t,front=Math.sin(a)>0,big=k%4===0;
     const d=big?document.createElement("img"):document.createElement("i");

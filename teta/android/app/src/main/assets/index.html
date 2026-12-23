@@ -1306,6 +1306,8 @@ setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
   at(2030,()=>{el("inDrop").style.visibility="hidden";bits();tone(520,0,.16,"sine",.2,160);vib(25);
     anim("inSplash",[{opacity:1,transform:"translate(-50%,-50%) scale(.25)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)",offset:.45},{opacity:0,transform:"translate(-50%,-50%) scale(1.45)"}],{duration:620,easing:"ease-out"});
     anim("inGame",[{opacity:0,transform:"translateY(-50%) scale(.3)"},{opacity:1,transform:"translateY(-50%) scale(1.09)",offset:.65},{opacity:1,transform:"translateY(-50%) scale(1)"}],{duration:620,delay:120,easing:"ease-out"})});
+  const jelly=(ms,d,k)=>at(ms,()=>el("inName").animate([[1,1],[1+.09*k,1-.11*k],[1-.07*k,1+.09*k],[1+.04*k,1-.04*k],[1-.02*k,1+.02*k],[1,1]].map(([x,y])=>({transform:`scale(${x},${y})`})),{duration:d,easing:"ease-in-out"}));
+  jelly(2600,900,.7);jelly(3600,800,.45);jelly(5400,900,1);at(5400,()=>vib([25,40,25]));
   at(2550,()=>{fill();[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.2,"triangle",.1))});
   at(6100,finish)}
 }</script>

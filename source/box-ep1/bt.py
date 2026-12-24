@@ -12,14 +12,14 @@ with sync_playwright() as p:
             if g.is_visible('#say'):g.click('#say')
             else:break
     def tap(s):g.click(s,timeout=6000);g.wait_for_timeout(250)
-    g.goto('http://127.0.0.1:8120/index.html');g.wait_for_timeout(800);shot('1title');tap('#go');g.wait_for_timeout(5200);talk();g.wait_for_timeout(300);tap('#dr');g.wait_for_timeout(700);shot('2door');g.wait_for_timeout(900);talk();g.wait_for_timeout(1500);shot('3liv');talk()
+    g.goto('http://127.0.0.1:8120/index.html');g.wait_for_timeout(800);shot('1title');tap('#go');g.wait_for_timeout(5200);talk();g.wait_for_timeout(300);shot('2knock');tap('#dr');g.wait_for_timeout(2600);shot('2door');talk();tap('#dbx');g.wait_for_timeout(900);g.wait_for_timeout(1500);shot('3liv');talk()
     tap('#bx');talk();shot('4note');tap('.x');tap('#clk');talk();shot('5clock');tap('.x');tap('#cab');tap('#mt');shot('6draw');talk();tap('.x')
-    tap('#rooms [data-k=hall]');shot('7hall');tap('#sec');talk();g.mouse.move(185,520);g.mouse.wheel(0,-100);[g.mouse.wheel(0,-100) for _ in range(6)];g.wait_for_timeout(200);shot('7zoom');tap('#sec');shot('7sec');talk();print('zoom',g.evaluate('__S.sec'));tap('#zm');tap('#strs');talk()
-    for i in range(9):
+    tap('#rooms [data-k=hall]');shot('7hall');tap('#sec');talk();g.mouse.move(173,535);g.mouse.wheel(0,-100);[g.mouse.wheel(0,-100) for _ in range(6)];g.wait_for_timeout(200);shot('7zoom');tap('#sec');shot('7sec');talk();print('zoom',g.evaluate('__S.sec'));tap('#zm');tap('#strs');talk()
+    for i in range(10):
         g.click('#up');g.wait_for_timeout(300)
         if i==5:shot('8st')
     g.wait_for_timeout(2300);shot('9cat');talk();g.wait_for_timeout(500);talk();shot('10mir');talk();tap('.x')
-    tap('#rooms [data-k=kit]');shot('11kit');tap('#ket');talk();tap('#bag [data-k=matches]');tap('#ket');g.wait_for_timeout(3800);talk();shot('12boil');tap('#bag [data-k=mirror]');tap('#ket');g.wait_for_timeout(3100);shot('13fog');talk()
+    tap('#rooms [data-k=kit]');shot('11kit');tap('#ket');talk();tap('#bag [data-k=matches]');tap('#ket');g.wait_for_timeout(3800);talk();shot('12boil');tap('#bag [data-k=mirror]');tap('#ket');g.wait_for_timeout(3900);shot('13fog');talk()
     tap('#rooms [data-k=living]');tap('#bx');talk();tap('#try')
     def setd(v):
         for i in range(3):

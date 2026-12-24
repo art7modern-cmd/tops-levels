@@ -1,0 +1,141 @@
+مكتبتي¦My Room¦Mein Zimmer
+💡 الضو¦💡 Light¦💡 Licht
+🌙 عتمة¦🌙 Dark¦🌙 Dunkel
+📚 الكتب¦📚 Books¦📚 Bücher
+🛋️ الزاوية¦🛋️ Corner¦🛋️ Ecke
+✍️ المكتب¦✍️ Desk¦✍️ Tisch
+🔐 الخزنة¦🔐 Safe¦🔐 Tresor
+👈 اسحب الغرفة يمين وشمال 👉¦👈 Swipe the room left and right 👉¦👈 Wische nach links und rechts 👉
+📔 دفتري السرّي¦📔 My secret diary¦📔 Mein geheimes Tagebuch
+📔 مذكراتي¦📔 Diary¦📔 Tagebuch
+📝 أسرار¦📝 Secrets¦📝 Geheimes
+🖼️ صور¦🖼️ Photos¦🖼️ Fotos
+🔐 خزنتي¦🔐 My safe¦🔐 Mein Tresor
+💎 حط شي بالخزنة¦💎 Add something to the safe¦💎 Etwas in den Tresor legen
+➕ حط شي بالخزنة¦➕ Add something to the safe¦➕ Etwas in den Tresor legen
+شو هو؟ (مثلًا: ذهب العرس، دولارات التوفير)¦What is it? (e.g. Grandma’s ring, holiday savings)¦Was ist es? (z. B. Omas Ring, Urlaubskasse)
+القيمة أو الكمية¦Value or amount¦Wert oder Menge
+العملة / الوحدة¦Currency / unit¦Währung / Einheit
+ملاحظة: وين اشتريته، رقم القطعة، أي تفصيل…¦Note: where you bought it, serial number, any detail…¦Notiz: wo gekauft, Seriennummer, weitere Angaben …
+📷 صورة¦📷 Photo¦📷 Foto
+حفظ بالخزنة¦Save to safe¦Im Tresor speichern
+حذف¦Delete¦Löschen
+📦 صندوق التيتا¦📦 Teta’s memory box¦📦 Tetas Erinnerungskiste
+🖼️ ذكرى جديدة¦🖼️ New memory¦🖼️ Neue Erinnerung
+"🖼️ ذكرى"¦"🖼️ Memory"¦"🖼️ Erinnerung"
+📷 اختار صورة¦📷 Choose a photo¦📷 Foto auswählen
+السنة أو المناسبة (مثلًا: عرس عمّي 1992)¦Year or occasion (e.g. Uncle’s wedding 1992)¦Jahr oder Anlass (z. B. Hochzeit 1992)
+شو بتتذكّر من هالصورة؟¦What do you remember about this photo?¦Woran erinnert dich dieses Foto?
+حفظ بالصندوق¦Save to box¦In der Kiste speichern
+📔 صفحة جديدة¦📔 New page¦📔 Neue Seite
+"📔 صفحة"¦"📔 Page"¦"📔 Seite"
+"🤫 سر"¦"🤫 Secret"¦"🤫 Geheimnis"
+"🤫 سر جديد"¦"🤫 New secret"¦"🤫 Neues Geheimnis"
+العنوان¦Title¦Titel
+اكتب هون… محدا رح يشوفه غيرك 🤫¦Write here… nobody will see it but you 🤫¦Schreib hier … niemand außer dir sieht es 🤫
+حفظ بالمكتبة¦Save to library¦In der Bibliothek speichern
+>حفظ<¦>Save<¦>Speichern<
+أ-¦A-¦A-
+أ+¦A+¦A+
+✏️ عدّل القصة¦✏️ Edit story¦✏️ Geschichte bearbeiten
+✍️ قصة جديدة¦✍️ New story¦✍️ Neue Geschichte
+اكتب قصتك… أو الصق نص كتاب أو قصة عندك¦Write your story… or paste the text of a story or book you own¦Schreib deine Geschichte … oder füge einen eigenen Text ein
+📚 مكتبتي¦📚 My library¦📚 Meine Bibliothek
+📖 كتاب جديد¦📖 New book¦📖 Neues Buch
+اسم الكتاب¦Book title¦Buchtitel
+الكاتب (إذا بتعرفه)¦Author (if you know)¦Autor (falls bekannt)
+شو عجبك فيه؟ اقتباس؟ ملاحظة؟¦What did you like? A quote? A note?¦Was hat dir gefallen? Ein Zitat? Eine Notiz?
+⚙️ الخزنة¦⚙️ Safe¦⚙️ Tresor
+الخزنة مشفّرة برمزك. إذا نسيت الرمز ما في أي طريقة ترجّع اللي جواتها — ولا حتى نحنا.¦The safe is encrypted with your PIN. If you forget it, nobody can get the contents back, not even us.¦Der Tresor ist mit deiner PIN verschlüsselt. Wenn du sie vergisst, kann niemand den Inhalt zurückholen, auch wir nicht.
+🗑️ امسح الخزنة وابدأ من جديد¦🗑️ Delete the safe and start again¦🗑️ Tresor löschen und neu anfangen
+🗑️ حذف الصورة¦🗑️ Delete photo¦🗑️ Foto löschen
+ما قدرنا نحفظ 😕¦Couldn’t save 😕¦Speichern hat nicht geklappt 😕
+ليلة هادية… والقمر ضاوي 🌙¦A quiet night… and the moon is shining 🌙¦Eine ruhige Nacht … und der Mond scheint 🌙
+أحلى قعدة 🛋️¦The best seat in the house 🛋️¦Der beste Platz im Haus 🛋️
+"الساعة "¦"It’s "¦"Es ist "
+ما في شي ورا اللوحة… 👀¦Nothing behind the painting… 👀¦Nichts hinter dem Bild … 👀
+🌱 نبتة صغيرة على المكتب¦🌱 A little plant on the desk¦🌱 Eine kleine Pflanze auf dem Tisch
+🕯️ شمعة على المكتب¦🕯️ A candle on the desk¦🕯️ Eine Kerze auf dem Tisch
+🐱 قطة نايمة عالكنباية¦🐱 A cat asleep on the sofa¦🐱 Eine schlafende Katze auf dem Sofa
+✨ أضواء صغيرة بالغرفة¦✨ Fairy lights in the room¦✨ Eine Lichterkette im Zimmer
+🐠 حوض سمك على المكتبة¦🐠 A fish tank on the shelf¦🐠 Ein Aquarium auf dem Regal
+🌸 النبتة زهّرت¦🌸 The plant is in bloom¦🌸 Die Pflanze blüht
+🎁 جديد بالغرفة: ¦🎁 New in your room: ¦🎁 Neu im Zimmer: 
+"صفحة وحدة"¦"1 page"¦"1 Seite"
+" صفحات"¦" pages"¦" Seiten"
+كمان ويظهر بالغرفة: ¦to go until this appears in your room: ¦noch, dann erscheint im Zimmer: 
+🌸 غرفتك صارت كاملة! كمّل كتابة 💛¦🌸 Your room is complete! Keep writing 💛¦🌸 Dein Zimmer ist komplett! Schreib weiter 💛
+علّقنا الصورة 🖼️¦Photo is on the wall 🖼️¦Das Foto hängt 🖼️
+🔐 رمز سرّي جديد¦🔐 New secret PIN¦🔐 Neue geheime PIN
+اختار رمز من 4 أرقام¦Choose a 4-digit PIN¦Wähle eine PIN mit 4 Ziffern
+الدفتر والخزنة بيتشفّروا بهالرمز. إذا نسيته ما في طريقة ترجّع اللي جواتها، فاختار رمز بتتذكّره.¦Your diary and safe are encrypted with this PIN. If you forget it, the contents can’t be recovered, so choose one you’ll remember.¦Tagebuch und Tresor werden mit dieser PIN verschlüsselt. Ohne sie lässt sich nichts wiederherstellen. Wähle also eine, die du dir merken kannst.
+اكتب الرمز¦Enter your PIN¦PIN eingeben
+نسيت الرمز؟¦Forgot your PIN?¦PIN vergessen?
+استنى ${AR(Math.ceil((lockUntil-Date.now())/1000))} ثانية ⏳¦Wait ${AR(Math.ceil((lockUntil-Date.now())/1000))} seconds ⏳¦Warte ${AR(Math.ceil((lockUntil-Date.now())/1000))} Sekunden ⏳
+الرمز 4 أرقام¦The PIN has 4 digits¦Die PIN hat 4 Ziffern
+اكتبه كمان مرة للتأكيد¦Enter it again to confirm¦Zur Bestätigung noch einmal eingeben
+ما تطابقوا… رجاع اختار رمز¦They don’t match… choose a PIN again¦Stimmt nicht überein … wähle noch einmal
+عم نجهّز الخزنة… 🔧¦Setting up your safe… 🔧¦Tresor wird eingerichtet … 🔧
+عم نفتح… 🔓¦Opening… 🔓¦Wird geöffnet … 🔓
+رمز غلط ❌ (¦Wrong PIN ❌ (¦Falsche PIN ❌ (
+رمز غلط… استنى 30 ثانية ⏳¦Wrong PIN… wait 30 seconds ⏳¦Falsche PIN … warte 30 Sekunden ⏳
+قفلنا الخزنة 🔒¦Safe locked 🔒¦Tresor gesperrt 🔒
+➕ خبّي صورة¦➕ Hide a photo¦➕ Foto verstecken
+ما في صور مخبّاية لسا 🖼️¦No hidden photos yet 🖼️¦Noch keine versteckten Fotos 🖼️
+انحذفت¦Deleted¦Gelöscht
+صفحة جديدة بالمذكرات¦New diary page¦Neue Tagebuchseite
+"سر جديد"¦"New secret"¦"Neues Geheimnis"
+بلا عنوان¦Untitled¦Ohne Titel
+دفترك فاضي… اكتب أول صفحة 📔¦Your diary is empty… write your first page 📔¦Dein Tagebuch ist leer … schreib die erste Seite 📔
+ما في أسرار لسا 🤫¦No secrets yet 🤫¦Noch keine Geheimnisse 🤫
+الصفحة فاضية ✏️¦The page is empty ✏️¦Die Seite ist leer ✏️
+انحفظت بالخزنة 🔒¦Saved in your safe 🔒¦Im Tresor gespeichert 🔒
+خبّينا الصورة 🔒¦Photo hidden 🔒¦Foto versteckt 🔒
+انمسحت الخزنة¦Safe deleted¦Tresor gelöscht
+"مصاري"¦"Money"¦"Geld"
+"دهب"¦"Gold"¦"Gold"
+"مجوهرات"¦"Jewellery"¦"Schmuck"
+"أوراق مهمة"¦"Documents"¦"Dokumente"
+"ساعة"¦"Watch"¦"Uhr"
+"مفاتيح"¦"Keys"¦"Schlüssel"
+"غيره"¦"Other"¦"Anderes"
+💰 مصاري ودهب¦💰 Money and gold¦💰 Geld und Gold
+الرف فاضي¦Nothing here yet¦Noch leer
+💍 أشيا ثمينة وأوراق¦💍 Valuables and documents¦💍 Wertsachen und Dokumente
+كل شي هون مشفّر برمزك 🔐 — سجّل فيها شو عندك ووين، لتتذكّر دايمًا.¦Everything here is encrypted with your PIN 🔐 Note down what you have and where, so you always remember.¦Alles hier ist mit deiner PIN verschlüsselt 🔐 Notiere, was du hast und wo es ist, damit du es nie vergisst.
+"غرام"¦"g"¦"g"
+اكتب شو هو 💎¦Write what it is 💎¦Schreib, was es ist 💎
+انحفظ بالخزنة 🔐¦Saved in your safe 🔐¦Im Tresor gespeichert 🔐
+صور قديمة وذكريات حلوة… كل صورة إلها حكاية 💛¦Old photos and happy memories… every picture has a story 💛¦Alte Fotos und schöne Erinnerungen … jedes Bild hat eine Geschichte 💛
+➕ حط ذكرى بالصندوق¦➕ Add a memory¦➕ Erinnerung hinzufügen
+▶️ قلّب الصور¦▶️ Flip through the photos¦▶️ Fotos durchblättern
+الصندوق فاضي… حط أول صورة ذكرى 📷¦The box is empty… add your first memory 📷¦Die Kiste ist leer … füge die erste Erinnerung hinzu 📷
+اختار صورة أول شي 📷¦Choose a photo first 📷¦Wähle zuerst ein Foto 📷
+انحفظت بالصندوق 📦¦Saved in the box 📦¦In der Kiste gespeichert 📦
+بدي إقرأه¦Want to read¦Will ich lesen
+عم إقرأه¦Reading¦Lese ich gerade
+خلّصته ⭐¦Finished ⭐¦Gelesen ⭐
+الكل¦All¦Alle
+قصص الأنبياء¦Prophets¦Propheten
+من قصص القرآن¦From the Qur’an¦Aus dem Koran
+حكايات¦Tales¦Märchen & Geschichten
+قصصي¦My stories¦Meine Geschichten
+📖 قصص للقراءة¦📖 Stories to read¦📖 Geschichten
+📚 قائمة كتبي¦📚 My book list¦📚 Meine Bücherliste
+كتبتها أنا¦Written by me¦Von mir geschrieben
+✍️ اكتب قصة أو الصق كتاب¦✍️ Write or paste a story¦✍️ Geschichte schreiben oder einfügen
+لسا ما في قصص هون 📚¦No stories here yet 📚¦Hier gibt es noch keine Geschichten 📚
+ دقيقة قراءة¦ min read¦ Min. Lesezeit
+➕ ضيف كتاب لقائمتي¦➕ Add a book to my list¦➕ Buch zu meiner Liste hinzufügen
+قائمتك فاضية… ضيف كتابك الأول 📚¦Your list is empty… add your first book 📚¦Deine Liste ist leer … füge dein erstes Buch hinzu 📚
+المكتبة مو مقفولة — للأسرار استعمل الخزنة 🔐¦The library isn’t locked. For secrets, use the safe 🔐¦Die Bibliothek ist nicht gesperrt. Für Geheimes nimm den Tresor 🔐
+📚 المصدر: ¦📚 Source: ¦📚 Quelle: 
+اكتب العنوان والنص ✍️¦Write a title and some text ✍️¦Schreib einen Titel und einen Text ✍️
+انحفظت بالمكتبة 📚¦Saved in your library 📚¦In der Bibliothek gespeichert 📚
+اكتب اسم الكتاب 📖¦Write the book title 📖¦Schreib den Buchtitel 📖
+الرفوف تعبّت 😅¦The shelves are full 😅¦Die Regale sind voll 😅
+الخيميائي¦The Alchemist¦Der Alchimist
+باولو كويلو¦Paulo Coelho¦Paulo Coelho
+مئة عام من العزلة¦One Hundred Years of Solitude¦Hundert Jahre Einsamkeit
+ماركيز¦Gabriel García Márquez¦Gabriel García Márquez
+ar-SY-u-nu-latn¦en-GB¦de-DE

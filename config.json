@@ -1,8 +1,8 @@
 {
  "v": 1,
  "langs": {
-  "en": {"p": "lang/en.json", "v": 1},
-  "de": {"p": "lang/de.json", "v": 1}
+  "en": {"p": "lang/en.json", "v": 2},
+  "de": {"p": "lang/de.json", "v": 2}
  },
  "soon": [
   {

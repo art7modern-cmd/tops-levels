@@ -68,6 +68,7 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:2px}
 .ph section{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efe0bd;border:12px solid #f8efd8;box-shadow:0 14px 30px #000;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;direction:ltr}.ph section:first-child{border:0;background:url(img/photo.webp) center/100% 100%!important}
 .ph section img{width:100%;display:block;filter:sepia(1) contrast(.9) brightness(.92)}.ph svg{position:absolute;inset:-8% -10%;width:120%;height:116%}
 .ph section.k{transform:rotateY(180deg);align-items:center;color:#5a3417;font-size:30px;text-align:center;direction:rtl;background:#e6d3a8}
+.ex{border-radius:14px;background:#d8394b;font-size:22px;border:2px solid #1a1f3d}#ttl .ex{position:absolute;z-index:2;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);width:46px;height:46px}
 /* title / end */
 #ttl{position:absolute;inset:0;z-index:80;background:#050817;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 6vh) 24px calc(env(safe-area-inset-bottom,0px) + 34px);text-align:center;overflow:hidden}
 #ttl .bg{position:absolute;inset:0;background:linear-gradient(#050817e8,#05081700 34%,#05081700 74%,#050817d9),url(img/door.webp) center/cover}
@@ -80,23 +81,24 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:2px}
 </style></head><body>
 <div id="app">
  <div id="stage"><div id="rm"></div><div id="glow"></div><div id="dark"></div><div id="flash"></div></div><div id="grain"></div>
- <div id="hud"><b>📦 سرّ الصندوق</b><button id="zm" aria-label="تكبير الصورة"><svg viewBox="0 0 60 60"><rect x="3" y="3" width="54" height="54" rx="14" fill="#7a4be0" stroke="#1a1f3d" stroke-width="5"/><circle cx="27" cy="27" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="m36 36 10 10M27 21v12M21 27h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button><button id="snd" aria-label="الصوت"><img src="img/b_sound.webp" alt=""></button><button id="hint" aria-label="تلميح"><img src="img/b_hint.webp" alt=""></button></div>
+ <div id="hud"><b>📦 سرّ الصندوق</b><button id="zm" aria-label="تكبير الصورة"><svg viewBox="0 0 60 60"><rect x="3" y="3" width="54" height="54" rx="14" fill="#7a4be0" stroke="#1a1f3d" stroke-width="5"/><circle cx="27" cy="27" r="12" fill="none" stroke="#fff" stroke-width="5"/><path d="m36 36 10 10M27 21v12M21 27h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button><button id="snd" aria-label="الصوت"><img src="img/b_sound.webp" alt=""></button><button id="hint" aria-label="تلميح"><img src="img/b_hint.webp" alt=""></button><button class="ex hide" aria-label="خروج">✕</button></div>
  <div id="st" class="hide"></div>
  <div id="foot" class="hide"><div id="bag"></div><div id="rooms"></div></div>
  <div id="ov" class="hide"></div>
  <button id="say" class="hide"></button>
  <div id="blk"></div>
- <div id="ttl"><div class="bg"></div><h1>سرّ الصندوق</h1><p>الحلقة 1: القفل الأول</p><button class="btn" id="go">ابدأ</button><small>🎧 أحلى مع الصوت وفي غرفة مظلمة</small></div>
+ <div id="ttl"><div class="bg"></div><button class="ex hide" aria-label="خروج">✕</button><h1>سرّ الصندوق</h1><p>الحلقة 1: القفل الأول</p><button class="btn" id="go">ابدأ</button><small>🎧 أحلى مع الصوت وفي غرفة مظلمة</small></div>
 </div>
 <script>{
 const $=s=>document.querySelector(s),app=$("#app"),stage=$("#stage"),rm=$("#rm"),ov=$("#ov"),st=$("#st");
+let HOST=null;try{HOST=parent!==window&&parent.BXhost||null}catch(e){}
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* ===== الحل: مرآة 2 ثم درج 4 ثم ساعة 7 ===== */
 const CODE=[2,4,7],CREAK=[2,3,6,8],STEPS=10;
 const S={room:"hall",bag:[],sel:null,note:0,clock:0,drawer:0,mirror:0,fire:0,fog:0,climbed:0,wrong:0,hints:0,t0:0,open:0,strikes:0,dial:[0,0,0]};
 /* ===== الصوت: كله مولّد ===== */
-let AC,out,on=true;
-function audio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();out=AC.createGain();out.gain.value=.9;out.connect(AC.destination);
+let AC,out,on=HOST?HOST.sound():true;
+function audio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();out=AC.createGain();out.gain.value=on?.9:0;out.connect(AC.destination);
  const nb=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;audio.n=nb;
  [55,55.6,82.6].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i==2?"triangle":"sine";o.frequency.value=f;g.gain.value=i==2?.02:.07;o.connect(g).connect(out);o.start()});
  const w=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();w.buffer=nb;w.loop=true;f.type="bandpass";f.frequency.value=420;f.Q.value=2.2;g.gain.value=.05;l.frequency.value=.11;lg.gain.value=220;l.connect(lg).connect(f.frequency);l.start();w.connect(f).connect(g).connect(out);w.start()}
@@ -213,7 +215,7 @@ async function opened(){busy=true;S.open=1;const T=Math.round((Date.now()-S.t0)/
  $("#dark").style.opacity=1;FX.heart();await wait(1000);FX.heart();await wait(1000);FX.knocks();$("#bx").classList.add("shake");await wait(1700);
  await say([["n","طَق… طَق… طَق…"],["j","الباب مرة ثانية؟!"]]);pose=2;$("#jid").innerHTML=img("j2");FX.knocks();$("#bx").classList.remove("shake");void $("#bx").offsetWidth;$("#bx").classList.add("shake");await wait(1700);
  await say([["n","لا. الصوت هذه المرة… من <b>داخل الصندوق</b>."]]);FX.sting();$("#blk").textContent="";$("#blk").classList.add("on");await wait(1500);
- const t=$("#ttl");t.querySelector("h1").textContent="يتبع…";t.querySelector("p").innerHTML=`من الولد الخامس؟<br><span style="color:#ffd45e">الحلقة 2: الوجه الممحي</span>`;t.querySelector("small").textContent=`وقتك ${Math.floor(T/60)}:${String(T%60).padStart(2,"0")} • التلميحات ${S.hints} • محاولات خاطئة ${S.wrong} • السر المخبّأ ${S.sec?"وجدته ⭐":"لم تجده!"}`;const g=$("#go");g.textContent="العب من جديد";g.onclick=()=>location.reload();t.classList.remove("hide");$("#blk").classList.remove("on");busy=false}
+ const t=$("#ttl");t.querySelector("h1").textContent="يتبع…";t.querySelector("p").innerHTML=`من الولد الخامس؟<br><span style="color:#ffd45e">الحلقة 2: الوجه الممحي</span>`;t.querySelector("small").textContent=`وقتك ${Math.floor(T/60)}:${String(T%60).padStart(2,"0")} • التلميحات ${S.hints} • محاولات خاطئة ${S.wrong} • السر المخبّأ ${S.sec?"وجدته ⭐":"لم تجده!"}`;const g=$("#go");g.textContent="العب من جديد";g.onclick=()=>HOST?HOST.again():location.reload();if(HOST){const w=HOST.win(S.sec);if(w)t.querySelector("small").insertAdjacentHTML("beforebegin",`<b style="position:relative;margin-top:12px;font-size:20px;color:#ffd45e">+${w} 🪙</b>`)}t.classList.remove("hide");$("#blk").classList.remove("on");busy=false}
 /* ===== التلميحات: من الأخف للأقوى ===== */
 const HL={};
 function hint(){let k,a;if(!S.note)[k,a]=["n",["ابدأ بالصندوق في الصالة."]];
@@ -227,6 +229,10 @@ function hint(){let k,a;if(!S.note)[k,a]=["n",["ابدأ بالصندوق في �
 $("#hint").onclick=()=>{if(!busy&&S.t0){FX.tap();hint()}};
 $("#snd").onclick=()=>{on=!on;if(out)out.gain.value=on?.9:0;$("#snd").classList.toggle("off",!on)};
 document.addEventListener("visibilitychange",()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
+/* ===== جوّا التطبيق: خروج، مكافأة ===== */
+if(HOST){let ask=0;document.querySelectorAll(".ex").forEach(b=>{b.classList.remove("hide");b.onclick=()=>{if(!S.t0||S.open||Date.now()-ask<6000)return HOST.close();if(busy)return;ask=Date.now();say("اضغط على ✕ مرة ثانية للخروج. ستبدأ الحلقة من جديد عندما تعود.")}})}
+if(!on)$("#snd").classList.add("off");
+["living","hall","kitchen","stairs","door","photo","clock","mirror","kettle","drawer","chest","j1","j2","j3","paper","c_scared","o_matches"].forEach(n=>{new Image().src="img/"+n+".webp"});
 /* ===== البرق ===== */
 async function storm(){for(;;){await wait(11000+Math.random()*8000);if(document.hidden||busy||!S.t0||S.open||!st.classList.contains("hide"))continue;S.strikes++;const f=$("#flash"),k=$("#kid");
  if(k&&S.strikes>=2){k.style.opacity=1}

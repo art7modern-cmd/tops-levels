@@ -159,3 +159,20 @@
   modal('<div style="font-size:60px;line-height:1.1">🎉</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><button class="btn green" style="width:100%" onclick="__updGo()">'+t[2]+'</button><button class="btn white" style="width:100%;margin-top:8px" onclick="closeM()">'+t[3]+'</button>')}catch(e){}}
  bar();setInterval(function(){bar();ask()},5000);
 })();
+
+/* رقعة ١٢: بانر «سرّ الصندوق 📦» أول شي بالرئيسية (بيفتح القسم الأونلاين box) */
+(function(){
+ if(window.__bxBan)return;window.__bxBan=1;
+ var st=document.createElement("style"),T=window.tL||String;
+ st.textContent='#soonBox .sc[onclick*="\'box\'"]{display:none}'
+ +'.game.bxb{min-height:150px;margin-top:20px;overflow:visible;padding:14px 16px;border-width:3px;align-items:flex-end;background:linear-gradient(90deg,#05081700 30%,#050817d9 70%),url('+LV_BASE+'modules/box/img/door.webp?v=1) 50% 84%/cover;box-shadow:0 5px 0 var(--navy),0 8px 22px #0b123066}'
+ +'.game.bxb h3{font-size:27px;color:#ffd45e;text-shadow:0 2px 6px #000}.game.bxb p{font-size:15px;color:#fff;text-shadow:0 1px 4px #000}'
+ +'.game.bxb .bxn{position:absolute;top:-14px;right:14px;background:linear-gradient(#ff7a6b,#d8394b);color:#fff;font-weight:900;font-size:14px;border:2.5px solid var(--navy);border-radius:14px;padding:1px 10px;transform:rotate(3deg);box-shadow:0 3px 0 var(--navy)}';
+ document.head.appendChild(st);
+ function ok(){return !window.LANG||LANG==="ar"||!!(window.TOPS&&TOPS.has&&TOPS.has("box"))}
+ function draw(){var g=document.querySelector("#home .games"),d=document.getElementById("bxBan");if(!g||!ok())return;
+  if(!d){d=document.createElement("div");d.id="bxBan";d.className="game bxb";d.onclick=function(){if(window.soonTap)soonTap("box")};
+   d.innerHTML='<div style="flex:1;position:relative;text-align:start;padding-inline-end:38%"><h3>'+T("سرّ الصندوق")+'</h3><p>'+T("من طرق الباب ليلًا؟ 👀")+'</p></div><span class="bxn">'+T("🔥 الحلقة 1")+'</span>'}
+  if(g.firstChild!==d)g.insertBefore(d,g.firstChild)}
+ draw();setTimeout(draw,1700);setTimeout(draw,6200);
+})();

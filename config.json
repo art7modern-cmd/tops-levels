@@ -32,6 +32,19 @@
    "v": 2
   },
   {
+   "id": "road",
+   "e": "🗺️",
+   "t": "ألغاز عيلتنا",
+   "d": "طريق الألغاز",
+   "c": "#5fe09a,#178a4c",
+   "ar": {"t": "ألغاز عيلتنا", "d": "طريق الألغاز"},
+   "en": {"t": "Family Riddles", "d": "The riddle road"},
+   "de": {"t": "Familienrätsel", "d": "Der Rätselweg"},
+   "state": "hide",
+   "js": "modules/road.js",
+   "v": 1
+  },
+  {
    "id": "box",
    "e": "📦",
    "t": "سرّ الصندوق",
@@ -115,7 +128,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 28,
+ "patchV": 29,
  "msg": null,
  "hero": []
 }

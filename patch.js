@@ -252,3 +252,14 @@
   tools();upd()}
  lay();[400,1600,3500,6100].forEach(function(t){setTimeout(lay,t)});
 })();
+
+/* رقعة ١٤: «ألغاز عيلتنا» بتفتح طريق المراحل (القسم الأونلاين road). إذا ما قدر يحمّله بترجع اللستة القديمة */
+(function(){
+ if(window.__road)return;window.__road=1;
+ var g=window.go;
+ window.go=function(id){var me=this,a=arguments;
+  if(id==="g4"&&typeof soonTap==="function"&&document.querySelector('#soonBox .sc.op[onclick*="\'road\'"]')){
+   try{players[cur].lastG="g4";persist()}catch(e){}
+   return Promise.resolve(soonTap("road")).then(function(){if(!document.getElementById("rdWrap"))g.call(me,"g4")})}
+  return g.apply(this,a)};
+})();

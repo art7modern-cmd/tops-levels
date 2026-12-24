@@ -7,7 +7,7 @@ const LANGS=Object.keys(LANGN);
 const LANG=(()=>{const s=jGet("tops_players")||{},o=s.opts||{};
   if(LANGS.includes(o.lang))return o.lang;if((s.players||[]).length)return"ar"; /* اللاعبون القدامى يبقون على العربي */
   const l=String(navigator.language||"en").slice(0,2).toLowerCase();return LANGS.includes(l)?l:"en"})();
-window.LANG=LANG;
+window.LANG=LANG;window.APPV=8; /* رقم النسخة: لتنبيه التحديث (رقعة ١١) */
 /* ===== باب الترجمة الأونلاين =====
    ملف lang/<لغة>.json بالمستودع: {"v":1,"t":{"النص العربي":"translation"},"data":{"Q2":[…],"E3":{…},"MSGS":[…],"RECIPES":[…]},
    "show":["g2","g3","msgs","kitchen","mak"],"hide":[],"css":"…","js":"…"}
@@ -15,7 +15,7 @@ window.LANG=LANG;
 const PACK=LANG==="ar"?{}:(jGet("tops_lang_"+LANG)||{});
 for(const k in PACK.t||{})(I18N[k]=I18N[k]||{})[LANG]=PACK.t[k];
 const LD=(n,v)=>PACK.data&&PACK.data[n]||LANG!=="ar"&&(LANGDATA[LANG]||LANGDATA.en)[n]||v;
-const xL=x=>x[LANG]||x.en;
+const xL=x=>x[LANG]||(LANG==="ar"?null:x.en); /* النسخة 7: لازم "ar" جنب "en" بـ config.json، لأنها كانت ترجع الإنجليزي للعربي */
 const SECS=["g2","g3"]; /* الأقسام المترجمة داخل التطبيق نفسه */
 const hasSec=s=>LANG==="ar"||SECS.concat(PACK.show||[]).includes(s)&&!(PACK.hide||[]).includes(s);
 async function langSync(c){const nt=c.notif&&c.notif[LANG];if(inApp())aiSend("notifmsgs:"+JSON.stringify(nt||{})); /* config.json ← "notif":{"ar":{"title":"…","msgs":["…"]}} */

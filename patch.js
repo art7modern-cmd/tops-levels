@@ -138,3 +138,24 @@
  if(typeof shareGo==="function"){var sg=shareGo;window.shareGo=function(u){return sg(fix(u))}}
  if(typeof aiSend==="function"){var as=aiSend;window.aiSend=function(m){m=String(m);if(/^share/.test(m))m=fix(m);return as(m)}}
 })();
+
+/* رقعة ١١: تنبيه «في تحديث جديد» للي عنده نسخة أقدم من آخر نسخة على Google Play
+   LAST = رقم آخر نسخة منشورة (كبّره بعد كل نشر فقط). النسخ ≥8 بتعرّف حالها بـ window.APPV، و7 بنعرفها من tL */
+(function(){
+ if(window.__upd)return;window.__upd=1;
+ var LAST=7,V=window.APPV||(typeof tL==="function"?7:4);
+ if(V>=LAST||typeof inApp!=="function"||!inApp()||typeof modal!=="function")return;
+ var X={ar:["تحديث جديد وصل!","نسخة جديدة من ألغاز توبس صارت جاهزة، فيها لغات جديدة وتحسينات. نقاطك وعملاتك تبقى محفوظة.","⬆️ حدّث الآن","لاحقًا","تحديث"],
+  en:["New update!","A new version of Tops Quiz is ready. Your points and coins stay safe.","⬆️ Update now","Later","Update"],
+  de:["Neues Update!","Eine neue Version von Tops Quiz ist da. Deine Punkte und Münzen bleiben erhalten.","⬆️ Jetzt aktualisieren","Später","Update"]};
+ var t=X[window.LANG||"ar"]||X.en,st=document.createElement("style");
+ st.textContent="#updB{position:relative;width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffd54a,#ff9f1c);border:2.5px solid var(--navy);border-radius:20px;padding:9px 14px;margin:4px 0 10px;box-shadow:0 4px 0 var(--navy);font-family:inherit;font-weight:900;font-size:18px;color:var(--navy);cursor:pointer}#updB i{font-style:normal;font-size:26px}#updB u{text-decoration:none;margin-inline-start:auto;background:var(--navy);color:#fff;border-radius:14px;padding:4px 12px;font-size:15px}";
+ document.head.appendChild(st);
+ window.__updGo=function(){closeM();openUrl(STORE)};
+ function bar(){var g=document.querySelector("#home .games");if(!g||document.getElementById("updB"))return;var b=document.createElement("button");b.id="updB";b.innerHTML="<i>🎉</i>"+t[0]+"<u>"+t[4]+"</u>";b.onclick=window.__updGo;g.parentNode.insertBefore(b,g)}
+ function ask(){try{var d=Math.floor(Date.now()/864e5),l=+localStorage.getItem("tops_updDay")||0;
+  var m=document.getElementById("modal");if(d-l<2||window.curScr!=="home"||!m||m.classList.contains("on"))return;
+  localStorage.setItem("tops_updDay",d);
+  modal('<div style="font-size:60px;line-height:1.1">🎉</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><button class="btn green" style="width:100%" onclick="__updGo()">'+t[2]+'</button><button class="btn white" style="width:100%;margin-top:8px" onclick="closeM()">'+t[3]+'</button>')}catch(e){}}
+ bar();setInterval(function(){bar();ask()},5000);
+})();

@@ -6,6 +6,7 @@
    "e": "🧃",
    "t": "عصاير تيتا",
    "d": "رتّب العصير بالقزايز",
+   "ar": {"t": "عصاير تيتا", "d": "رتّب العصير بالقزايز"},
    "en": {"t": "Teta’s Juices", "d": "Sort the juice in the bottles"},
    "de": {"t": "Tetas Säfte", "d": "Sortiere den Saft in den Flaschen"},
    "c": "#7fdcff,#2a83e6",
@@ -48,10 +49,13 @@
    "e": "🕌",
    "t": "ركن الصغار",
    "d": "الوضوء والصلاة وجلسة مع جدّو",
+   "ar": {"t": "ركن الصغار", "d": "الوضوء والصلاة وجلسة مع جدّو"},
+   "en": {"t": "Kids’ Corner", "d": "Wudu, prayer and time with Jiddo"},
+   "de": {"t": "Kinderecke", "d": "Wudu, Gebet und Zeit mit Jiddo"},
    "c": "#4fc3a1,#1e8c6e",
    "state": "open",
    "js": "modules/kids.js",
-   "v": 3
+   "v": 4
   },
   {
    "id": "ramadan",
@@ -81,7 +85,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 21,
+ "patchV": 22,
  "msg": null,
  "hero": []
 }

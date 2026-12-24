@@ -1,0 +1,20 @@
+import {transform,keys} from './cod.mjs';import {dict} from './modcore.mjs';import fs from 'fs';
+let s=transform(fs.readFileSync('orig/kids.js','utf8'),'k',1).replaceAll('tL(','K_(');
+const M=dict(fs.readFileSync('kids.txt','utf8')),Y=dict(fs.readFileSync('kids_say.txt','utf8'));
+const miss=[...keys.keys()].filter(k=>!M[k]&&!Y[k]&&!/﴿|بِسْمِ|سورة/.test(k));console.log('بلا ترجمة (لازم تكون التحيّات والصلاة الإبراهيمية بس):',miss);
+const R=(a,z)=>{if(s.split(a).length!==2)throw new Error((s.split(a).length-1)+'x '+a);s=s.replace(a,()=>z)};
+R('const IMG=LV_BASE',`/* الترجمة: مفتاحها النص العربي. كلمات الصلاة والقرآن بتضل بالعربي، وتحتها معناها (KY) */
+const LG=window.LANG&&window.LANG!=="ar"?window.LANG:0;
+const KT=${JSON.stringify(M)};
+const KY=${JSON.stringify(Y)};
+const K_=(k,...a)=>{const d=LG&&KT[k];const v=d?(d[LG]||d.en):k;return a.length?v.replace(/\\{(\\d)\\}/g,(m,i)=>a[i]):v};
+const mean=k=>{const d=LG&&KY[k];return d?\`<small class="mean" dir="ltr">\${d[LG]||d.en}</small>\`:""};
+const IMG=LV_BASE`);
+R('x!=="السجدة الثانية"','x!==SALAH[7][0]');
+s=s.replace('<div class="say">«${say}»</div>','<div class="say"><span dir="rtl">«${say}»</span>${mean(say)}</div>');if(!s.includes('${mean(say)}'))throw 'say';
+s=s.replace('<span>${t}</span></div>`).join("")\n','<span dir="rtl">${t}</span>${mean(t)}</div>`).join("")\n');if(!s.includes('${mean(t)}'))throw 't';
+s=s.replaceAll('"><span>${t}</span>','"><span dir="rtl">${t}</span>');
+R('go1(dx<0?-1:1)','go1((dx<0?-1:1)*(LG?-1:1))');
+R('.kd .tip{','.kd .mean{display:block;font-size:14px;font-weight:700;line-height:1.45;color:#5a4a20;margin-top:3px}.kd .ml.du .mean{color:#4a5578!important;font-weight:700!important}\n[dir=ltr] .kd .bub{border-radius:20px 20px 4px 20px}[dir=ltr] .kd .nav .btn{font-size:18px}[dir=ltr] .kd .lc b{font-size:22px}[dir=ltr] .kd .card p{font-size:16.5px;line-height:1.5}[dir=ltr] .kd .tbl div{font-size:12px}\n.kd .tip{');
+s=s.replace(/ qs\.push\(\{q:K_\("ماذا نقول في السجود؟"\)/,' if(!LG)$&');if(!s.includes('if(!LG) qs.push'))throw 'q';
+fs.writeFileSync('../tops-levels/modules/kids.js',s);

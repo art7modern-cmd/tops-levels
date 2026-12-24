@@ -26,7 +26,7 @@
    "c": "#38468a,#0b1230",
    "state": "open",
    "js": "modules/box.js",
-   "v": 1
+   "v": 2
   },
   {
    "id": "cases",
@@ -102,7 +102,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 23,
+ "patchV": 24,
  "msg": null,
  "hero": []
 }

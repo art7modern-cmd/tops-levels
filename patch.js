@@ -172,7 +172,7 @@
  function ok(){return !window.LANG||LANG==="ar"||!!(window.TOPS&&TOPS.has&&TOPS.has("box"))}
  function draw(){var g=document.querySelector("#home .games"),d=document.getElementById("bxBan");if(!g||!ok())return;
   if(!d){d=document.createElement("div");d.id="bxBan";d.className="game bxb";d.onclick=function(){if(window.soonTap)soonTap("box")};
-   d.innerHTML='<div style="flex:1;position:relative;text-align:start;padding-inline-end:38%"><h3>'+T("سرّ الصندوق")+'</h3><p>'+T("من طرق الباب ليلًا؟ 👀")+'</p></div><span class="bxn">'+T("🔥 الحلقة 1")+'</span>'}
+   d.innerHTML='<div style="flex:1;position:relative;text-align:start;padding-inline-end:38%"><h3>'+T("سرّ الصندوق")+'</h3><p>'+T("من طرق الباب ليلًا؟ 👀")+'</p></div><span class="bxn">'+T("🔥 الحلقة 2 نزلت")+'</span>'}
   if(g.firstChild!==d)g.insertBefore(d,g.firstChild)}
  draw();setTimeout(draw,1700);setTimeout(draw,6200);
 })();

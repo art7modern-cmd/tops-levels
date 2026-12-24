@@ -11,7 +11,7 @@ with sync_playwright() as p:
         bad=f.evaluate("performance.getEntriesByType('resource').filter(r=>r.responseStatus>=400).map(r=>r.name)");c0=g.evaluate("players[cur].coins")
         f.click('#go');f.wait_for_timeout(7000)
         if port==8107:g.screenshot(path='bl3.png')
-        print(bad,g.evaluate("[BXhost.win(1),BXhost.win(1),players[cur].coins]"),c0);f.evaluate("setTimeout(()=>document.querySelector('#hud .ex').click(),50),0");g.wait_for_timeout(500);print(g.evaluate("[curScr,!!document.getElementById('bxWrap'),String(musicStart).length>40]"),E);c.close()
+        print(bad,g.evaluate("[BXhost.prog(),BXhost.win(1,1),BXhost.win(1,1),BXhost.win(0,2),BXhost.prog(),players[cur].coins]"),c0);f.evaluate("setTimeout(()=>document.querySelector('#hud .ex').click(),50),0");g.wait_for_timeout(500);print(g.evaluate("[curScr,!!document.getElementById('bxWrap'),String(musicStart).length>40]"),E);c.close()
 from PIL import Image
 W=Image.new('RGB',(1170,800))
 for i in range(3):W.paste(Image.open(f'bl{i+1}.png').convert('RGB'),(390*i,0))

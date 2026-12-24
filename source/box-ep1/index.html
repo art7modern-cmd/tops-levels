@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>سرّ الصندوق: الحلقة 1</title>
+<title>سرّ الصندوق</title>
 <meta name="claude:search" content="لعبة ألغاز وتشويق مرسومة بأسلوب كرتوني: بيت مظلم وكشّاف وصندوق قديم عليه خمسة أقفال. اللاعب يبحث في الغرف، يجمع الأغراض ويحل القفل الأول. Escape room, spooky point-and-click mystery episode.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -69,6 +69,11 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:2px}
 .ph section img{width:100%;display:block;filter:sepia(1) contrast(.9) brightness(.92)}.ph svg{position:absolute;inset:-8% -10%;width:120%;height:116%}
 .ph section.k{transform:rotateY(180deg);align-items:center;color:#5a3417;font-size:30px;text-align:center;direction:rtl;background:#e6d3a8}
 .ex{border-radius:14px;background:#d8394b;font-size:22px;border:2px solid #1a1f3d}#ttl .ex{position:absolute;z-index:2;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);width:46px;height:46px}
+#eps{position:relative;display:flex;gap:10px;margin-top:-8px}#eps button{width:52px;height:52px;border-radius:50%;background:#26316a;border:3px solid #6b7bd0;font-size:22px;line-height:1}#eps .on{background:#ffd45e;color:#1a1f3d;border-color:#fff0b8;transform:scale(1.12)}#eps .lk{opacity:.72;font-size:18px}
+/* ep 2 */
+.strips{position:relative;display:flex;direction:ltr;height:min(54vh,470px);aspect-ratio:.5585;gap:3px;background:#1a0f08;outline:12px solid #4a2d17;box-shadow:0 0 0 16px #1a1f3d,0 20px 30px #000}.strips button{flex:1;height:100%;background-image:url(img/photo2.webp);background-size:400% 100%;transition:transform .45s}.strips button.up{transform:rotate(180deg)}.strips button.sel{outline:4px solid #ffd45e;z-index:2}.strips.done{gap:0}.strips.done button{pointer-events:none}
+.bk{height:min(54vh,470px);aspect-ratio:.5585;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;background:#e6d3a8;border:12px solid #f8efd8;color:#5a3417;font-size:46px;direction:rtl;text-align:center}.bk i{font-style:normal;border-inline-start:2px dashed #b99a66}.bk i:first-child{border:0}.bk small{grid-column:1/-1;font-size:17px;padding:26px 14px 0;line-height:1.6}
+.wr{position:relative;width:min(300px,80%);height:min(56vh,470px);background:#120a10;border:12px solid #4b2723;outline:4px solid #1a1f3d}.wr svg{width:100%;height:100%;display:block}
 /* title / end */
 #ttl{position:absolute;inset:0;z-index:80;background:#050817;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 6vh) 24px calc(env(safe-area-inset-bottom,0px) + 34px);text-align:center;overflow:hidden}
 #ttl .bg{position:absolute;inset:0;background:linear-gradient(#050817e8,#05081700 34%,#05081700 74%,#050817d9),url(img/door.webp) center/cover}
@@ -87,7 +92,7 @@ button:focus-visible{outline:3px solid #ffd45e;outline-offset:2px}
  <div id="ov" class="hide"></div>
  <button id="say" class="hide"></button>
  <div id="blk"></div>
- <div id="ttl"><div class="bg"></div><button class="ex hide" aria-label="خروج">✕</button><h1>سرّ الصندوق</h1><p>الحلقة 1: القفل الأول</p><button class="btn" id="go">ابدأ</button><small>🎧 أحلى مع الصوت وفي غرفة مظلمة</small></div>
+ <div id="ttl"><div class="bg"></div><button class="ex hide" aria-label="خروج">✕</button><h1>سرّ الصندوق</h1><p></p><div id="eps"></div><button class="btn" id="go">ابدأ</button><small>🎧 أحلى مع الصوت وفي غرفة مظلمة</small></div>
 </div>
 <script>{
 const $=s=>document.querySelector(s),app=$("#app"),stage=$("#stage"),rm=$("#rm"),ov=$("#ov"),st=$("#st");
@@ -95,6 +100,10 @@ let HOST=null;try{HOST=parent!==window&&parent.BXhost||null}catch(e){}
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* ===== الحل: مرآة 2 ثم درج 4 ثم ساعة 7 ===== */
 const CODE=[2,4,7],CREAK=[2,3,6,8],STEPS=10;
+const TT=["القفل الأول","الوجه الممحي","الغرفة المقفولة","أحدٌ من البيت يعرف","القفل الأخير"],READY=2;let ROOMS=["living","hall","kit"];
+const PG=HOST?HOST.prog():+(()=>{try{return localStorage.getItem("box_prog")}catch(e){}})()||0;let EP=Math.min(READY,PG+1);
+function eps(){$("#ttl p").textContent=`الحلقة ${EP}: ${TT[EP-1]}`;$("#go").textContent=PG>=EP?"العب مرة ثانية":"ابدأ";$("#eps").innerHTML=TT.map((_,i)=>{const n=i+1,op=n<=READY&&n<=PG+1;return`<button data-n="${n}" class="${n===EP?"on":op?"":"lk"}" aria-label="الحلقة ${n}">${op?(PG>=n&&n!==EP?"✓":n):"🔒"}</button>`}).join("");document.querySelectorAll("#eps button").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n>READY){$("#ttl p").textContent=`الحلقة ${n}: ${TT[n-1]} (قريبًا)`;return}if(n>PG+1){$("#ttl p").textContent="أكمل الحلقة السابقة أولًا 🔒";return}EP=n;eps()})}
+eps();
 const S={room:"hall",bag:[],sel:null,note:0,clock:0,drawer:0,mirror:0,fire:0,fog:0,climbed:0,wrong:0,hints:0,t0:0,open:0,strikes:0,dial:[0,0,0]};
 /* ===== الصوت: كله مولّد ===== */
 let AC,out,on=HOST?HOST.sound():true;
@@ -160,7 +169,7 @@ const R={
   do:{ket:kettle,frg:()=>say("انقطعت الكهرباء. البراد صامت تمامًا."),kwin:()=>say("المطر لا يتوقف. ولا أحد في الشارع."),ovn:()=>say("الفرن بارد. يهمّني ما فوقه.")}},
  door:{n:"",bg:"door",d:()=>ob("dbx",30,65,46,22,"","الصندوق"),do:{}}};
 function room(id){reset();S.room=id;const r=R[id];rm.innerHTML=`<div class="room" style="background-image:url(img/${r.bg}.webp)"></div>`+r.d();for(const k in r.do)$("#"+k).onclick=()=>{if(busy)return;FX.tap();r.do[k]()};
- $("#rooms").innerHTML=["living","hall","kit"].map(k=>`<button data-k="${k}" class="${k===id?"on":""}">${R[k].n}</button>`).join("");document.querySelectorAll("#rooms button").forEach(b=>b.onclick=()=>{if(busy||b.dataset.k===S.room)return;FX.step();if(cur)cur();closeOv();room(b.dataset.k)})}
+ $("#rooms").innerHTML=ROOMS.map(k=>`<button data-k="${k}" class="${k===id?"on":""}">${R[k].n}</button>`).join("");document.querySelectorAll("#rooms button").forEach(b=>b.onclick=()=>{if(busy||b.dataset.k===S.room)return;FX.step();if(cur)cur();closeOv();room(b.dataset.k)})}
 let busy=false;
 function bag(){const n=S.bag.map(k=>`<button data-k="${k}" class="${S.sel===k?"sel":""}" aria-label="${IT[k].n}">${IT[k].h}</button>`);while(n.length<4)n.push("<i></i>");$("#bag").innerHTML=n.join("");
  document.querySelectorAll("#bag button").forEach(b=>b.onclick=()=>{FX.tap();const k=b.dataset.k;if(S.sel===k){S.sel=null;bag();if(k==="mirror")seeMirror();return}S.sel=k;bag();say(IT[k].n+(k==="mirror"?". اضغط عليها مرة ثانية لتفحصها، أو اختر أين تستعملها.":". أين أستعملها؟"))})}
@@ -173,7 +182,7 @@ function seeClock(){S.clock=1;openOv(`<div style="width:min(230px,58%)">${CLOCK}
 function seeDrawer(){openOv(`<div class="box" style="width:min(330px,92%)"><img class="c" src="img/drawer.webp" alt="درج مفتوح">${S.drawer?"":`<button class="o" id="mt" aria-label="كبريت" style="left:15%;top:26%;width:27%;height:30%;transform:rotate(-14deg)">${img("o_matches")}</button>`}</div>`);FX.creak();
  if(S.drawer){say("أوراق جدّو القديمة، وريشة حبر جافة. لا شيء آخر.");return}
  $("#mt").onclick=()=>{S.drawer=1;give("matches");$("#mt").remove();say(["علبة كبريت! قد تنفعني.","وهنا أوراق جدّو القديمة وريشة حبر… خطّه جميل."])}}
-const LK=k=>`<div class="locks">${[0,1,2,3,4].map(i=>`<img src="img/i_lock.webp" alt="" class="${i===0?k:""}">`).join("")}</div>`;
+const LK=k=>`<div class="locks">${[0,1,2,3,4].slice(EP-1).map(i=>`<img src="img/i_lock.webp" alt="" class="${i===EP-1?k:""}">`).join("")}</div>`;
 function seeBox(){openOv(`${LK("a")}<div class="note"><b>لا تفتحوه من دون جدّو</b><span>قفلي الأول ثلاثة أرقام:<br>ابدأ بالتي <u>تقلب</u> كل شيء،<br>ثم بمن <u>يشتكي</u> حين تمشي عليه،<br>واختم بمن كان يمشي… <u>ومات واقفًا</u>.</span></div><button class="btn" id="try">جرّب القفل</button>`);$("#try").onclick=()=>{FX.tap();dial()};
  if(!S.note){S.note=1;say([["j","لا أحد في هذا البيت كتب هذه الورقة…"],["n","ثلاثة أرقام مخبّأة في البيت. والورقة تقول من يحملها، وبأي ترتيب."]])}}
 function dial(){openOv(`${LK("a")}<div class="box" style="width:min(220px,56%)"><img class="c" src="img/chest.webp" alt=""></div><div class="dial">${[0,1,2].map(i=>`<div><button data-i="${i}" data-d="1" aria-label="زيادة">▲</button><span>${S.dial[i]}</span><button data-i="${i}" data-d="9" aria-label="نقصان">▼</button></div>`).join("")}</div><button class="btn" id="ok">افتح</button>`);
@@ -215,10 +224,13 @@ async function opened(){busy=true;S.open=1;const T=Math.round((Date.now()-S.t0)/
  $("#dark").style.opacity=1;FX.heart();await wait(1000);FX.heart();await wait(1000);FX.knocks();$("#bx").classList.add("shake");await wait(1700);
  await say([["n","طَق… طَق… طَق…"],["j","الباب مرة ثانية؟!"]]);pose=2;$("#jid").innerHTML=img("j2");FX.knocks();$("#bx").classList.remove("shake");void $("#bx").offsetWidth;$("#bx").classList.add("shake");await wait(1700);
  await say([["n","لا. الصوت هذه المرة… من <b>داخل الصندوق</b>."]]);FX.sting();$("#blk").textContent="";$("#blk").classList.add("on");await wait(1500);
- const t=$("#ttl");t.querySelector("h1").textContent="يتبع…";t.querySelector("p").innerHTML=`من الولد الخامس؟<br><span style="color:#ffd45e">الحلقة 2: الوجه الممحي</span>`;t.querySelector("small").textContent=`وقتك ${Math.floor(T/60)}:${String(T%60).padStart(2,"0")} • التلميحات ${S.hints} • محاولات خاطئة ${S.wrong} • السر المخبّأ ${S.sec?"وجدته ⭐":"لم تجده!"}`;const g=$("#go");g.textContent="العب من جديد";g.onclick=()=>HOST?HOST.again():location.reload();if(HOST){const w=HOST.win(S.sec);if(w)t.querySelector("small").insertAdjacentHTML("beforebegin",`<b style="position:relative;margin-top:12px;font-size:20px;color:#ffd45e">+${w} 🪙</b>`)}t.classList.remove("hide");$("#blk").classList.remove("on");busy=false}
+ending(T,"من الولد الخامس؟");busy=false}
+function ending(T,q){const t=$("#ttl"),nx=EP<READY;t.querySelector("h1").textContent="يتبع…";$("#eps").remove();t.querySelector("p").innerHTML=`${q}<br><span style="color:#ffd45e">الحلقة ${EP+1}: ${TT[EP]}${nx?"":" (قريبًا)"}</span>`;t.querySelector("small").textContent=`وقتك ${Math.floor(T/60)}:${String(T%60).padStart(2,"0")} • التلميحات ${S.hints} • محاولات خاطئة ${S.wrong} • السر المخبّأ ${S.sec?"وجدته ⭐":"لم تجده!"}`;
+ const g=$("#go");g.textContent=nx?"الحلقة التالية ◀":"العب من جديد";g.onclick=()=>HOST?HOST.again():location.reload();if(HOST){const w=HOST.win(S.sec,EP);if(w)t.querySelector("small").insertAdjacentHTML("beforebegin",`<b style="position:relative;font-size:20px;color:#ffd45e">+${w} 🪙</b>`)}else try{localStorage.setItem("box_prog",Math.max(PG,EP))}catch(e){}
+ t.classList.remove("hide");$("#blk").classList.remove("on")}
 /* ===== التلميحات: من الأخف للأقوى ===== */
 const HL={};
-function hint(){let k,a;if(!S.note)[k,a]=["n",["ابدأ بالصندوق في الصالة."]];
+function hint(){let k,a;if(EP===2)[k,a]=hint2();else if(!S.note)[k,a]=["n",["ابدأ بالصندوق في الصالة."]];
  else if(!S.mirror)[k,a]=["m",["ما الشيء الذي «يشتكي» بصوت حين تمشي عليه؟","اذهب إلى الممر واصعد الدرج حتى آخره. وعُدّ كم مرة يزيّق."]];
  else if(!S.fog&&!S.drawer)[k,a]=["d",["المرآة تحتاج نفَسًا دافئًا… مثل البخار.","تحتاج نارًا أولًا. فتّش خزانة الصالة."]];
  else if(!S.fog&&S.fire<2)[k,a]=["f",["في المطبخ إبريق ماء بارد.","اختر الكبريت من الأسفل، ثم اضغط على الإبريق."]];
@@ -232,13 +244,92 @@ document.addEventListener("visibilitychange",()=>{if(AC)document.hidden?AC.suspe
 /* ===== جوّا التطبيق: خروج، مكافأة ===== */
 if(HOST){let ask=0;document.querySelectorAll(".ex").forEach(b=>{b.classList.remove("hide");b.onclick=()=>{if(!S.t0||S.open||Date.now()-ask<6000)return HOST.close();if(busy)return;ask=Date.now();say("اضغط على ✕ مرة ثانية للخروج. ستبدأ الحلقة من جديد عندما تعود.")}})}
 if(!on)$("#snd").classList.add("off");
-["living","hall","kitchen","stairs","door","photo","clock","mirror","kettle","drawer","chest","j1","j2","j3","paper","c_scared","o_matches"].forEach(n=>{new Image().src="img/"+n+".webp"});
+const IMGP=a=>a.forEach(n=>{new Image().src="img/"+n+".webp"});
+if(EP===1)IMGP(["living","hall","kitchen","stairs","door","photo","clock","mirror","kettle","drawer","chest","j1","j2","j3","paper","c_scared","o_matches"]);
 /* ===== البرق ===== */
 async function storm(){for(;;){await wait(11000+Math.random()*8000);if(document.hidden||busy||!S.t0||S.open||!st.classList.contains("hide"))continue;S.strikes++;const f=$("#flash"),k=$("#kid");
  if(k&&S.strikes>=2){k.style.opacity=1}
  if(!calm)f.animate([{opacity:0},{opacity:.42,offset:.12},{opacity:.12,offset:.4},{opacity:0}],{duration:900});FX.thunder();await wait(620);if($("#kid"))$("#kid").style.opacity=0}}
+
+/* ===================== الحلقة 2: الوجه الممحي ===================== */
+const LET=["ا","ب","ت","س","ل","م","ن","ي"],WORD=["ن","س","ي","ت"];
+const WK='<svg viewBox="0 0 60 60"><g fill="none" stroke="#1a1f3d" stroke-width="13" stroke-linecap="round"><circle cx="19" cy="20" r="9"/><circle cx="41" cy="20" r="9"/><path d="M30 24V52"/></g><g fill="none" stroke="#c9ced8" stroke-width="7" stroke-linecap="round"><circle cx="19" cy="20" r="9"/><circle cx="41" cy="20" r="9"/><path d="M30 24V52"/></g></svg>';
+const TALLY='<svg viewBox="0 0 130 60"><g stroke="#2a1a14" stroke-width="5" stroke-linecap="round" fill="none"><path d="M14 10l-3 38M30 9l1 40M46 11l-3 38M62 9l2 40M4 40 74 16M92 10l-2 38M110 9l3 40"/></g></svg>';
+const MEL=[659,587,523,587,659,784,880,784,659,587,523,494];
+Object.assign(FX,{chime(t=0){tone(220,t,1.6,"sine",.3);tone(554,t,1.1,"sine",.12);tone(885,t,.7,"sine",.06)},wind(){for(let i=0;i<9;i++){noise(i*.09,.03,2600,.25)}},note(i){const f=MEL[i%MEL.length];tone(f*2,0,.9,"sine",.14);tone(f*4,0,.4,"sine",.05);noise(0,.03,3200,.1)},paper(){noise(0,.18,4200,.25,"highpass");noise(.12,.2,3000,.18,"highpass")}});
+function setup2(){
+ ROOMS=["living","bed","hall"];pose=2;Object.assign(S,{note:0,wk:0,car:0,clk2:0,mbox:0,ward:0,diary:0,lamp:0,fr:0,pc:0,perm:[2,0,3,1],up:[0,1,0,1],word:0,dial:[0,0,0,0]});
+ Object.defineProperty(IT,"wk",{value:{n:"مفتاح تعبئة صغير",h:WK}});Object.defineProperty(IT,"pcs",{value:{n:"قطع الصورة",get h(){return`<span style="display:block;height:100%;background:url(img/photo2.webp) 30% 58%/260%;border-radius:8px;position:relative"><b style="position:absolute;inset-inline-end:-4px;bottom:-6px;background:#d8394b;border-radius:9px;padding:0 6px;font-size:14px">${S.pc}/4</b></span>`}}});
+ const L=R.living.do;L.clk=clock2;L.bx=box2;L.jid=()=>say(jid2(),"j");L.cab=()=>{FX.creak();say("أوراق جدّو وريشة الحبر. فتّشته من قبل.")};
+ R.hall.do.strs=()=>{FX.creak();say("الباب في أعلى الدرج موصد… لم ألاحظ من قبل أن له قفلًا.")};R.hall.do.lmp=lamp2;R.hall.do.dr=()=>say("الباب مقفل. والمطر أقوى من قبل.");
+ R.hall.do.sec=()=>say("رسمة الأولاد الخمسة ما زالت هنا.");
+ R.bed={n:"غرفة جدّو",bg:"bedroom",d:()=>ob("bwin",10,18,31,30,"","النافذة")+ob("frm",45,27,22,18,S.fr?`<span style="position:absolute;inset:11% 15%;background:url(img/photo2.webp) 50% 60%/115%;filter:brightness(.62)"></span>`:"","إطار فارغ")+ob("bedd",7,55,32,25,"","السرير")+ob("tbl",45,63,20,12,"","الطاولة")+ob("mbx",47.5,56.6,15,6.7,img("musicbox"),"علبة موسيقى")+ob("wrd",70,30,24,44,"","الخزانة")+ob("car",43,75.6,17,6,img(S.car?"car0":"car1"),"سيارة لعبة")+ob("sec",57.5,49.5,5,2.2,TALLY,"خدوش على الحائط"),
+  do:{bwin:()=>say("الأشجار تتحرّك مع الريح… أليس كذلك؟"),bedd:()=>say("لا شيء تحت الوسادة. ولا أريد أن أنظر تحت السرير."),tbl:()=>say("عليها علبة موسيقى قديمة."),frm:frame2,mbx:musicBox,wrd:wardrobe,car:car2,
+   sec(){if(V.z<1.7)return say("خدوش صغيرة تحت الإطار. لا تُرى جيدًا من هنا… قرّب الصورة.");if(!S.sec){S.sec=1;FX.pick()}say(["سبعة خطوط محفورة على الحائط.","سبعة مرة ثانية؟ ما قصة هذا الرقم في هذا البيت؟"])}}};
+ IMGP(["bedroom","musicbox","diary","bigkey","car1","car0","photo2","attic"])}
+function jid2(){if(!S.note)return"خرجت من الصندوق ورقة ثانية… اقرأها أنت، يداي ترتجفان.";if(!S.diary)return["كنّا خمسة لا نفترق أبدًا…","فكيف أتذكّر أربعة فقط؟"];if(S.pc<4)return["دفتر مغامرات؟ ليس لي… أظن.","الخط يشبه خطي وأنا صغير. لكن هذا مستحيل."];if(!S.word)return"في غرفتي إطار فارغ. لا أعرف لماذا أعلّقه منذ سنين.";return"كلمة من أربعة أحرف… جرّبها على الصندوق."}
+function gotPiece(t){S.pc++;if(!S.bag.includes("pcs"))S.bag.push("pcs");FX.paper();FX.pick();bag();return say([t,S.pc===4?"هذه آخر قطعة! أحتاج مكانًا أجمعها فيه… بحجم صورة.":`معي الآن ${["","قطعة واحدة","قطعتان","ثلاث قطع"][S.pc]} من أربع.`])}
+function box2(){openOv(`${LK("a")}<div class="note"><b>لي نسخة ثانية</b><span>مزّقوني أربع قطع، وخبّؤوني:<br>في قلب من <u>توقّف</u>،<br>وفي بطن من <u>يغنّي</u>،<br>وبين كلام من <u>لا ينطق</u>،<br>وفي بيت الضوء <u>المطفأ</u>.</span></div><button class="btn" id="try">جرّب القفل</button>`);$("#try").onclick=()=>{FX.tap();dial2()};
+ if(!S.note){S.note=1;say([["n","أربع قطع في أربعة أماكن. والقفل الثاني لا يقبل أرقامًا… بل حروفًا!"]])}}
+function dial2(){openOv(`${LK("a")}<div class="box" style="width:min(210px,54%)"><img class="c" src="img/chest.webp" alt=""></div><div class="dial" style="direction:rtl">${[0,1,2,3].map(i=>`<div style="width:66px"><button data-i="${i}" data-d="1" aria-label="التالي">▲</button><span>${LET[S.dial[i]]}</span><button data-i="${i}" data-d="7" aria-label="السابق">▼</button></div>`).join("")}</div><button class="btn" id="ok">افتح</button>`);
+ ov.querySelectorAll(".dial button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.dial[i]=(S.dial[i]+ +b.dataset.d)%8;FX.click();ov.querySelectorAll(".dial span")[i].textContent=LET[S.dial[i]]});
+ $("#ok").onclick=()=>{const w=S.dial.map(i=>LET[i]).join("");if(w===WORD.join(""))return opened2();S.wrong++;FX.bad();const b=ov.querySelector(".box");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+  say(w===[...WORD].reverse().join("")?"«تيسن»؟ هذه ليست كلمة… تذكّر المرآة: كانت تقلب كل شيء.":S.word?"الحروف صحيحة؟ والترتيب؟ انظر إلى ظهر الصورة مرة ثانية.":"كلمة من أربعة حروف… لا أستطيع أن أخمّنها. لنجمع القطع أولًا.","j")}}
+/* السيارة والساعة */
+async function car2(){if(S.car)return say("سيارة صفيح حمراء. أخذتُ مفتاحها، فلن تتحرّك وحدها بعد الآن.");
+ openOv(`<div class="box" style="width:min(320px,88%)"><img class="c" id="cr" src="img/car1.webp" alt="سيارة لعبة"><button class="o" id="wkb" aria-label="مفتاح التعبئة" style="left:58%;top:38%;width:20%;height:24%"></button></div>`);
+ const f=()=>{if(S.car)return;S.car=1;S.wk=1;$("#cr").src="img/car0.webp";give("wk");if(S.room==="bed")$("#car").innerHTML=img("car0");say("مفتاح تعبئة صغير! قد يشغّل شيئًا آخر توقّف في هذا البيت.")};$("#wkb").onclick=f;say("سيارة لعبة قديمة. كيف تحرّكت وحدها؟ في جانبها مفتاح تعبئة صغير.")}
+async function clock2(){if(S.clk2){openOv(`<div style="width:min(230px,58%)">${CLOCK}</div>`);return say("عادت الساعة إلى الصمت. ما زالت عند السابعة.")}
+ if(S.sel!=="wk"){openOv(`<div style="width:min(230px,58%)">${CLOCK}</div>`);return say(["قبل قليل دقّت سبع مرات، وهي متوقفة منذ سنين!","في جانبها ثقب صغير، كأنه لمفتاح تعبئة."])}
+ busy=true;S.sel=null;S.clk2=1;S.bag=S.bag.filter(k=>k!=="wk");bag();openOv(`<div id="cw" style="width:min(230px,58%)">${CLOCK}</div>`,false);FX.wind();await wait(900);
+ const h=$("#cw").querySelectorAll('g path');const a=h[h.length-1],b=h[h.length-2];if(!calm){b.animate([{transform:"rotate(0)"},{transform:"rotate(-2160deg)"}],{duration:3200,easing:"ease-in-out"});a.animate([{transform:"rotate(210deg)"},{transform:"rotate(30deg)"},{transform:"rotate(210deg)"}],{duration:3200,easing:"ease-in-out"})}
+ for(let i=0;i<7;i++){FX.chime();await wait(520)}FX.creak();busy=false;await gotPiece("انفتح باب البندول الصغير، وسقطت منه قطعة صورة ممزّقة!");closeOv()}
+/* علبة الموسيقى */
+let turns=0,tt;
+function musicBox(){turns=0;openOv(`<div class="box" style="width:min(310px,86%)"><img class="c" id="mb" src="img/musicbox.webp" alt="علبة موسيقى" style="transition:transform .12s"></div><p style="margin:0;font-size:17px;color:#ffe6a8">محفور على الغطاء:<br>«لُفّني بعدد الساعة التي توقّف عندها كل شيء… ثم اصمت.»</p>${S.mbox?"":'<button class="btn" id="cr">لُفّ المقبض لفّة 🔄</button>'}`);
+ if(S.mbox)return say("العلبة مفتوحة وفارغة. اللحن ما زال في رأسي.");
+ $("#cr").onclick=()=>{if(busy)return;if(cur)cur();FX.note(turns);turns++;const m=$("#mb");m.style.transform=`rotate(${turns%2?1.5:-1.5}deg)`;clearTimeout(tt);tt=setTimeout(async()=>{if(!$("#mb"))return;if(turns===7){S.mbox=1;busy=true;$("#cr").remove();FX.unlock();await wait(1300);busy=false;await gotPiece("انفتح الغطاء وحده… وفي داخله قطعة ثانية من الصورة!".replace("ثانية ",""));closeOv()}else{turns=0;FX.wind();say("طَقّ! عاد المقبض إلى أوله ولم يفتح شيء.")}},1700)}}
+/* الخزانة والدفتر */
+const COAT='<svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMid slice"><rect width="200" height="320" fill="#170d14"/><rect y="22" width="200" height="7" fill="#6b4a2a"/><g fill="#2f2a3a" stroke="#0c0a14" stroke-width="4" stroke-linejoin="round"><path d="M100 30v18" fill="none" stroke="#9a9aa8"/><path d="M100 84q-44 4-56 34l-14 130 28 4 6-40v96h72v-96l6 40 28-4-14-130q-12-30-56-34z"/><path d="M100 84v222M82 86l18 40 18-40" fill="none"/><path d="M56 62q44 16 88 0-6-6-16-7-2-24-28-24t-28 24q-10 1-16 7z" fill="#211d2b"/></g><path d="M118 206h30v34h-30z" fill="#3b3549" stroke="#0c0a14" stroke-width="3"/><path d="M122 206q4-14 22-12l2 12z" fill="#8a5a34" stroke="#0c0a14" stroke-width="3" class="dr"/></svg>';
+async function wardrobe(){if(S.ward){openOv(`<div class="wr">${COAT}<button class="o" id="pk" aria-label="جيب المعطف" style="left:54%;top:58%;width:26%;height:20%"></button></div>`);$("#pk").onclick=()=>S.diary?say("الجيب فارغ الآن."):diary();return say(S.diary?"معطف وقبعة. لا شيء آخر.":"شيء بنيّ يبرز من جيب المعطف.")}
+ busy=true;FX.creak();openOv(`<div class="wr" style="filter:brightness(.12)" id="wrd2">${COAT}<button class="o" id="pk" aria-label="جيب المعطف" style="left:54%;top:58%;width:26%;height:20%"></button></div>`);await wait(900);FX.sting();if(!calm)$("#wrd2").animate([{filter:"brightness(.12)"},{filter:"brightness(1.7)",offset:.15},{filter:"brightness(.2)"}],{duration:900});await wait(900);
+ await say("مَن هناك؟! هناك رجل في الخزانة!");FX.heart();if($("#wrd2"))$("#wrd2").style.filter="brightness(1.25)";S.ward=1;busy=false;$("#pk").onclick=()=>S.diary?0:diary();await say(["أوف… معطف قديم وقبعة فقط.","لكن شيئًا بنيًّا يبرز من جيبه."])}
+async function diary(){const P=["<b>دفتر مغامرات الخمسة</b><br>سليم، عمر، سلمى، هدى…<br>وأنا.","كل يوم في <u>السابعة</u> مساءً نلتقي عند البئر القديمة.<br>لا أحد يعرف سرّنا.","اليوم <u>كذبتُ</u> عليهم.<br>انتظروني في السابعة…<br>ولن يسامحوني أبدًا."];
+ openOv(`<div class="box" style="width:min(290px,80%)"><img class="c" src="img/diary.webp" alt="دفتر جلدي"></div><button class="btn" id="nx">افتح الدفتر</button>`,false);FX.pick();let i=0;
+ await new Promise(r=>$("#nx").onclick=function f(){if(i===3)return r();FX.paper();openOv(`<div class="note" style="text-align:center"><span>${P[i]}</span></div><button class="btn" id="nx">${i<2?"الصفحة التالية":"أغلق الدفتر"}</button>`,false);i++;$("#nx").onclick=f});
+ S.diary=1;await gotPiece("بين آخر صفحتين قطعة من الصورة! والصفحة التي بعدها مقطوعة…");closeOv()}
+/* الفانوس */
+function lamp2(){if(S.lamp)return say("الفانوس فارغ الآن.");if(V.z<1.7)return say("فانوس مطفأ. كأن شيئًا أبيض عالقًا داخله… قرّب الصورة لأرى.");S.lamp=1;gotPiece("مددتُ إصبعي بين الزخارف، وسحبتُ قطعة ورق… إنها من الصورة!")}
+/* الإطار: تركيب الصورة */
+function frame2(){if(S.fr){backs();return}if(S.pc<4)return say(S.pc?"إطار فارغ بحجم صورة قديمة. سأحتاجه عندما أجمع القطع الأربع.":"إطار فارغ. لماذا يعلّق أحد إطارًا بلا صورة؟");
+ let sel=-1;const dr=()=>{$(".strips").innerHTML=S.perm.map((p,i)=>`<button data-i="${i}" aria-label="قطعة ${i+1}" class="${S.up[i]?"up":""} ${sel===i?"sel":""}" style="background-position:${p*33.333}% 0"></button>`).join("");
+  document.querySelectorAll(".strips button").forEach(b=>b.onclick=async()=>{const i=+b.dataset.i;FX.paper();if(sel<0)sel=i;else if(sel===i){S.up[i]^=1;sel=-1}else{[S.perm[i],S.perm[sel]]=[S.perm[sel],S.perm[i]];[S.up[i],S.up[sel]]=[S.up[sel],S.up[i]];sel=-1}dr();
+   if(S.perm.every((v,k)=>v===k)&&!S.up.some(Boolean)){busy=true;S.fr=1;S.bag=S.bag.filter(k=>k!=="pcs");bag();room0("bed");$(".strips").classList.add("done");$("#tx").remove();const x=ov.querySelector(".x");if(x)x.remove();FX.unlock();await wait(1500);await say([["n","اكتملت الصورة… إلا الوجه. أحدهم مزّقه ولم يترك له أثرًا."],["j","هنا أيضًا! من يكره هذا الولد إلى هذا الحد؟"],["n","لحظة… على ظهر القطع حروف!"]]);busy=false;backs()}})};
+ openOv(`<div class="strips"></div><p id="tx" style="margin:14px 0 0;font-size:16px">اضغط قطعتين لتبديلهما.<br>واضغط القطعة نفسها مرتين لتقلبها.</p>`);dr()}
+function backs(){S.word=1;FX.paper();openOv(`<div class="bk">${[...WORD].reverse().map(l=>`<i>${l}</i>`).join("")}<small>كما تفعل المرآة…<br>اقرأني من الآخر.</small></div>`);say("أربعة حروف، حرف خلف كل قطعة. والقفل في الصالة ينتظر كلمة.")}
+/* النهاية */
+async function opened2(){busy=true;S.open=1;const T=Math.round((Date.now()-S.t0)/1000);FX.unlock();ov.querySelector(".x").remove();ov.querySelector(".locks img").className="f";ov.querySelector(".dial").style.visibility="hidden";$("#ok").style.visibility="hidden";await wait(1600);
+ await say([["n","«نسيت». انفتح القفل الثاني!"],["j","نسيتُ؟ ماذا نسيتُ؟ من يكلّمني؟"]]);pose=3;
+ openOv(`<div class="box" style="width:min(270px,72%)"><img class="c" src="img/bigkey.webp" alt="مفتاح حديدي"><b style="position:absolute;left:64%;top:60%;width:32%;text-align:center;font-size:46px;color:#a3222f;transform:rotate(-12deg);line-height:1">7</b></div>`,false);FX.pick();await wait(900);
+ await say([["n","مفتاح حديدي ثقيل، وعلى بطاقته رقم واحد: <b>7</b>."],["j","غرفة رقم سبعة؟"],["j","لكن بيتنا… فيه ست غرف فقط."]]);closeOv();room("living");$("#dark").style.opacity=1;await wait(1000);
+ for(let i=0;i<7;i++){FX.step();if(!calm&&i%2===0){rm.classList.remove("shake");void rm.offsetWidth;rm.classList.add("shake")}await wait(620)}
+ await say([["n","سبع خطوات. بطيئة…"],["j","من يمشي في الأعلى؟ كلّنا هنا!"],["n","ثم صوت مفتاح يدور في قفل… <b>من الداخل</b>."]]);FX.unlock();$("#blk").textContent="";$("#blk").classList.add("on");await wait(900);
+ $("#foot").classList.add("hide");$("#hud").style.opacity=0;rm.innerHTML='<div class="room" style="background-image:url(img/attic.webp)"></div>';$("#dark").style.opacity=.55;stage.style.setProperty("--x","24%");stage.style.setProperty("--y","66%");$("#blk").classList.remove("on");FX.creak();await wait(1300);FX.creak();rm.firstChild.animate([{transform:"none"},{transform:"scale(1.18)"}],{duration:2600,fill:"forwards"});await wait(1500);FX.heart();await wait(1100);FX.sting();$("#blk").classList.add("on");await wait(1500);ending(T,"من خلف الباب رقم 7؟");busy=false}
+function hint2(){if(!S.note)return["2n",["خرجت من الصندوق ورقة جديدة. اقرأها."]];
+ if(!S.clk2&&!S.car)return["2c",["من «توقّف» في الصالة؟ يحتاج مفتاح تعبئة.","في غرفة جدّو لعبة تتحرّك وحدها… انظر إلى جانبها."]];
+ if(!S.clk2)return["2k",["اختر مفتاح التعبئة من الأسفل، ثم اضغط على الساعة."]];
+ if(!S.mbox)return["2m",["من «يغنّي»؟ علبة الموسيقى في غرفة جدّو.","لُفّ المقبض 7 مرات بالضبط، ثم انتظر قليلًا."]];
+ if(!S.diary)return["2d",["«كلام من لا ينطق»… دفتر! أين يُخبّأ الدفتر؟","افتح خزانة جدّو، وانظر في جيب المعطف."]];
+ if(!S.lamp)return["2l",["«بيت الضوء المطفأ» معلّق على حائط الممر.","قرّب الصورة على الفانوس، ثم اضغط عليه."]];
+ if(!S.fr)return["2f",["في غرفة جدّو إطار فارغ بحجم الصورة.","رتّب القطع حتى يكتمل الأولاد: صاحب القبعة أول واحد من اليسار."]];
+ return["2w",["ظهر الصورة يقول: اقرأني من الآخر.","الكلمة: نون، ثم سين، ثم ياء، ثم تاء."]]}
+async function start2(){setup2();room("living");$("#foot").classList.add("hide");stage.style.setProperty("--x","50%");stage.style.setProperty("--y","62%");const b=$("#blk");b.innerHTML="الطَّرق…<br>من داخل الصندوق.";b.classList.add("on");await wait(500);$("#ttl").classList.add("hide");await wait(1300);FX.knocks();await wait(1900);b.innerHTML="ثم سكت كل شيء.";await wait(1700);b.classList.remove("on");await wait(700);
+ for(let i=0;i<7;i++){FX.chime();stage.style.setProperty("--x","64%");stage.style.setProperty("--y","38%");await wait(430)}
+ await say([["n","سبع دقات. من الساعة التي لا تعمل!"],["j","هذا مستحيل… هي ميتة منذ كنتُ صغيرًا."],["n","انزلقت ورقة ثانية من تحت الصندوق."]]);$("#foot").classList.remove("hide");bag();S.t0=Date.now();busy=false;storm()}
+let rolled=0;const room0=room;room=function(id){room0(id);if(id==="bed"&&!rolled&&!S.car){rolled=1;busy=true;setTimeout(async()=>{FX.wind();const c=$("#car");c.animate([{transform:"translateX(150%)"},{transform:"none"}],{duration:1300,easing:"ease-out"});stage.style.setProperty("--x","52%");stage.style.setProperty("--y","76%");await wait(1400);busy=false;say("تلك السيارة… تحرّكت وحدها!")},500)}};
 /* ===== البداية ===== */
-$("#go").onclick=async()=>{audio();AC.resume();busy=true;room("hall");$("#foot").classList.add("hide");stage.style.setProperty("--x","28%");stage.style.setProperty("--y","54%");const b=$("#blk");b.innerHTML="منتصف الليل.<br>الكل نائم.";b.classList.add("on");await wait(500);$("#ttl").classList.add("hide");await wait(2000);FX.knocks();await wait(1500);b.classList.remove("on");stage.style.setProperty("--x","24%");stage.style.setProperty("--y","46%");await wait(500);
+$("#go").onclick=()=>{audio();AC.resume();busy=true;EP===2?start2():start1()};
+async function start1(){room("hall");$("#foot").classList.add("hide");stage.style.setProperty("--x","28%");stage.style.setProperty("--y","54%");const b=$("#blk");b.innerHTML="منتصف الليل.<br>الكل نائم.";b.classList.add("on");await wait(500);$("#ttl").classList.add("hide");await wait(2000);FX.knocks();await wait(1500);b.classList.remove("on");stage.style.setProperty("--x","24%");stage.style.setProperty("--y","46%");await wait(500);
  await say("من يطرق الباب في هذا الوقت؟");FX.knocks();const d=$("#dr");rm.classList.add("shake");d.classList.add("call");
  say("اضغط على الباب لتفتحه.");
  await new Promise(r=>d.onclick=r);if(cur)cur();FX.creak();rm.classList.remove("shake");b.textContent="";b.classList.add("on");await wait(550);room("door");stage.style.setProperty("--x","52%");stage.style.setProperty("--y","62%");b.classList.remove("on");await wait(500);
@@ -246,6 +337,6 @@ $("#go").onclick=async()=>{audio();AC.resume();busy=true;room("hall");$("#foot")
  await say(["لا أحد في الخارج… المطر فقط.","لكن على العتبة صندوق قديم… وكأنه ينتظر أحدًا."]);
  $("#dbx").classList.add("call");say("اضغط على الصندوق لتدخله إلى البيت.");await new Promise(r=>$("#dbx").onclick=r);if(cur)cur();FX.step();
  b.textContent="";b.classList.add("on");await wait(600);room("living");stage.style.setProperty("--x","50%");stage.style.setProperty("--y","66%");$("#foot").classList.remove("hide");bag();b.classList.remove("on");await wait(500);
- await say([["j","من أين جاء هذا الصندوق في هذه الساعة؟"],["n","انقطعت الكهرباء. حرّك إصبعك لتوجّه الكشّاف، واضغط على الأشياء لتفحصها."],["n","قرّب الصورة بإصبعين أو بزر العدسة، فبعض الأسرار صغيرة جدًا."]]);S.t0=Date.now();busy=false;storm()};
+ await say([["j","من أين جاء هذا الصندوق في هذه الساعة؟"],["n","انقطعت الكهرباء. حرّك إصبعك لتوجّه الكشّاف، واضغط على الأشياء لتفحصها."],["n","قرّب الصورة بإصبعين أو بزر العدسة، فبعض الأسرار صغيرة جدًا."]]);S.t0=Date.now();busy=false;storm()}
 window.__S=S;
 }</script></body></html>

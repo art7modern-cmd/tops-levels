@@ -1443,7 +1443,7 @@ const jGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){r
 const LANGN=Object.assign({ar:"العربية",en:"English",de:"Deutsch"},jGet("tops_langs")||{});
 const LANGS=Object.keys(LANGN);
 const LANG=(()=>{const s=jGet("tops_players")||{},o=s.opts||{};
-  if(LANGS.includes(o.lang))return o.lang;return"ar"; /* اللاعبون القدامى يبقون على العربي */
+  if(LANGS.includes(o.lang))return o.lang;{const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q}return"ar"; /* الموقع: ?lang=en|de من الصفحات الأجنبية */ /* اللاعبون القدامى يبقون على العربي */
   const l=String(navigator.language||"en").slice(0,2).toLowerCase();return LANGS.includes(l)?l:"en"})();
 window.LANG=LANG;window.APPV=8; /* رقم النسخة: لتنبيه التحديث (رقعة ١١) */
 /* ===== باب الترجمة الأونلاين =====

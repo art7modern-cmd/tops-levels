@@ -11,9 +11,9 @@ T = {
    games=[("Family Riddles", "Move things, press buttons and solve puzzles around the house"), ("Family Cases", "Who did it? Read the clues and find out"), ("Teta's Juices", "Sort the juice colours into the bottles"), ("Guess the Country", "Flags, capitals and maps from all over the world"), ("Quiz Time", "Faith, science, history… four levels"), ("Family Kitchen", "Tried and tested home recipes"), ("Your Words Cards", "Write your words and share a pretty card"), ("Little Ones' Corner", "Learning wudu and prayer with Jiddo")],
    tags=("Play online", "Recipes", "In the app"),
    pill="Brain games • Stories • Fun facts", h1="Play and think with the Tops family", lead="Riddles, games, stories and recipes for the whole family. Free.",
-   note="The app and games are in Arabic for now. More languages are on the way!",
+   note="The app now speaks English, German and Arabic!",
    chips=["Totally free", "Brain games", "No account", "For all the family"], hql="Quick links",
-   hg="Our games", sg="Play some of them right here, and the rest in the app (in Arabic for now).", swipe="Swipe for more →",
+   hg="Our games", sg="Play some of them right here, and the rest in the app, now in English.", swipe="Swipe for more →",
    hd="Something new every day", sd="A riddle to test your family, and a fact to surprise your friends.",
    rd="Riddle of the day", show="Show answer", hide="Hide answer", another="Another riddle", ans="Answer: ", dyk="Did you know?", prev="← Previous", nxt="Next →", of=" of ",
    hs="Tops stories", ss="Short stories from the family home, each with a lesson at the end.", lead2b="Story time with Jiddo…", lead2="Read them with your children at bedtime, or let them read on their own.",
@@ -23,7 +23,7 @@ T = {
    title="Tops Quiz: brain games, riddles and stories for the whole family",
    desc="Tops Quiz: free family brain games, a riddle of the day, fun facts and short stories with a lesson. Play in your browser or get the app on Google Play.",
    allst="← All stories", lesson="The lesson", nexts="Next story", wait="The Tops family is waiting for you!", waits="More riddles and games in the app, for free.",
-   soon_t="Coming soon in English!", soon_p="Our games are in Arabic right now. We're busy translating them, and the English version is coming soon.", soon_go="Play in Arabic anyway", soon_ok="OK, I'll wait",
+   soon_t="Coming soon in English!", soon_p="This web version is in Arabic. The Tops Quiz app is already in English!", soon_go="Play in Arabic anyway", soon_ok="OK, I'll wait",
    stt="Tops stories", stdesc="A short story for children from the Tops family: {t}. The lesson: {l}", family_alt="The Tops family"),
  "de": dict(get="JETZT BEI", web="IM BROWSER SPIELEN", webb="auf dem iPhone", brand="Tops Quiz",
    nav=["Spiele", "Rätsel des Tages", "Geschichten", "Familie", "Fragen"], fdesc="Rätsel, Spiele, Geschichten und Rezepte für die ganze Familie. Kostenlos.",
@@ -32,9 +32,9 @@ T = {
    games=[("Familienrätsel", "Dinge verschieben, Knöpfe drücken und Rätsel im ganzen Haus lösen"), ("Familienfälle", "Wer war es? Lies die Hinweise und finde es heraus"), ("Tetas Säfte", "Sortiere die Saftfarben in die Flaschen"), ("Rate das Land", "Flaggen, Hauptstädte und Karten aus aller Welt"), ("Quiz-Zeit", "Glaube, Wissenschaft, Geschichte… vier Stufen"), ("Familienküche", "Erprobte Rezepte von zu Hause"), ("Deine Wortkarten", "Schreib deine Worte und teile eine schöne Karte"), ("Kinderecke", "Wudu und Gebet lernen mit Jiddo")],
    tags=("Online spielen", "Rezepte", "In der App"),
    pill="Denkspiele • Geschichten • Fakten", h1="Spielen und denken mit der Familie Tops", lead="Rätsel, Spiele, Geschichten und Rezepte für die ganze Familie. Kostenlos.",
-   note="Die App und die Spiele sind im Moment auf Arabisch. Weitere Sprachen kommen bald!",
+   note="Die App gibt es jetzt auf Deutsch, Englisch und Arabisch!",
    chips=["Ganz kostenlos", "Denkspiele", "Kein Konto", "Für die ganze Familie"], hql="Schnelle Links",
-   hg="Unsere Spiele", sg="Einige kannst du direkt hier spielen, den Rest in der App (im Moment auf Arabisch).", swipe="Wischen für mehr →",
+   hg="Unsere Spiele", sg="Einige kannst du direkt hier spielen, den Rest in der App, jetzt auch auf Deutsch.", swipe="Wischen für mehr →",
    hd="Jeden Tag etwas Neues", sd="Ein Rätsel für deine Familie und ein Fakt, der deine Freunde überrascht.",
    rd="Rätsel des Tages", show="Lösung zeigen", hide="Lösung verstecken", another="Neues Rätsel", ans="Lösung: ", dyk="Wusstest du?", prev="← Zurück", nxt="Weiter →", of=" von ",
    hs="Tops Geschichten", ss="Kurze Geschichten aus dem Familienhaus, jede mit einer Lehre am Ende.", lead2b="Geschichtenzeit mit Jiddo…", lead2="Lies sie deinen Kindern vor dem Schlafen vor, oder lass sie selbst lesen.",
@@ -44,7 +44,7 @@ T = {
    title="Tops Quiz: Denkspiele, Rätsel und Geschichten für die ganze Familie",
    desc="Tops Quiz: kostenlose Denkspiele für die Familie, ein Rätsel des Tages, spannende Fakten und kurze Geschichten mit einer Lehre. Im Browser spielen oder die App bei Google Play holen.",
    allst="← Alle Geschichten", lesson="Die Lehre", nexts="Nächste Geschichte", wait="Die Familie Tops wartet auf dich!", waits="Mehr Rätsel und Spiele in der App, kostenlos.",
-   soon_t="Bald auch auf Deutsch!", soon_p="Unsere Spiele sind im Moment auf Arabisch. Wir arbeiten gerade an der Übersetzung, die deutsche Version kommt bald.", soon_go="Trotzdem auf Arabisch spielen", soon_ok="OK, ich warte",
+   soon_t="Bald auch auf Deutsch!", soon_p="Diese Web-Version ist auf Arabisch. Die App Tops Quiz gibt es schon auf Deutsch!", soon_go="Trotzdem auf Arabisch spielen", soon_ok="OK, ich warte",
    stt="Tops Geschichten", stdesc="Eine kurze Kindergeschichte von der Familie Tops: {t}. Die Lehre: {l}", family_alt="Die Familie Tops"),
 }
 LN = {"ar": ("العربية", ""), "en": ("English", "en/"), "de": ("Deutsch", "de/")}
@@ -85,7 +85,8 @@ def foot(L, up, YT, IG, TT, FB):
 <div id="soon" role="dialog" aria-modal="true"><div class="sb"><img src="{up}img/new/sec_riddle.webp" alt=""><h3>{t['soon_t']}</h3><p>{t['soon_p']}</p>
 <button class="b dk" id="soonOk">{t['soon_ok']}</button><a id="soonGo" href="#">{t['soon_go']} ›</a></div></div>
 <script>{{const m=document.getElementById("soon"),go=document.getElementById("soonGo");
-document.querySelectorAll("a[href]").forEach(a=>{{const h=a.getAttribute("href");if(/(games[/]|play[/]|play[.]google[.]com|app[/]$)/.test(h)&&!a.closest("#soon"))a.addEventListener("click",ev=>{{ev.preventDefault();go.href=h;m.classList.add("on")}})}});
+const LG=document.documentElement.lang.slice(0,2),GP="https://play.google.com/store/apps/details?id=com.niotron.art7modern.tops&hl="+LG; /* التطبيق صار مترجم: رسالة «قريبًا» بس لألعاب الموقع العربية */
+document.querySelectorAll("a[href]").forEach(a=>{{const h=a.getAttribute("href");if(/play[/]$/.test(h))a.href=h+"?lang="+LG;else if(/app[/]$/.test(h)||/play[.]google[.]com/.test(h))a.href=GP;if(/games[/]/.test(h)&&!a.closest("#soon"))a.addEventListener("click",ev=>{{ev.preventDefault();go.href=h;m.classList.add("on")}})}});
 document.getElementById("soonOk").onclick=()=>m.classList.remove("on");m.addEventListener("click",ev=>{{if(ev.target===m)m.classList.remove("on")}});}}</script>
 </body></html>"""
 

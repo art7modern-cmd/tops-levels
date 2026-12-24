@@ -223,7 +223,7 @@ def main():
         shutil.copy(os.path.join(ROOT, "site/icon.png"), os.path.join(play, "icon.png"))
         # نسخة المتصفح تبقى عربية لحد ما تخلص ترجمة التطبيق كاملة؛ بعدها يُحذف هذا السطر
         i18 = os.path.join(play, "i18n.js"); tx = open(i18, encoding="utf-8").read(); k = 'if((s.players||[]).length)return"ar";'
-        assert k in tx; open(i18, "w", encoding="utf-8").write(tx.replace(k, 'return"ar";', 1))
+        assert k in tx; open(i18, "w", encoding="utf-8").write(tx.replace(k, '{const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q}return"ar"; /* الموقع: ?lang=en|de من الصفحات الأجنبية */', 1))
         ix = open(os.path.join(play, "index.html"), encoding="utf-8").read()
         if "manifest.webmanifest" not in ix:
             ix = ix.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ألغاز توبس"><meta name="theme-color" content="#2F8CF0">', 1)

@@ -394,11 +394,37 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
   <div id="fsnow"></div>
   <div class="top"><button class="ib" id="farmHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><span class="sp"></span>
   <div class="pill"><img src="img/pz_seeds.webp" alt=""><b id="seedN">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">0</b></div></div>
+  <button id="wxPill"></button>
   <div id="fhint" hidden></div>
   <button class="fbtn" id="ordBtn"><em style="--i:url(img/big_order.webp)"><img src="img/big_order.webp" alt=""></em><span></span></button>
   <button class="gb" id="arrBtn"></button>
   <button class="gb" id="shopBtn"><img src="img/t_basket.webp" alt=""><span></span></button>
 </section>
+<style>
+#wxPill{position:absolute;top:68px;left:50%;translate:-50% 0;z-index:6;border:2px solid #f3c552;border-radius:99px;padding:3px 14px;background:rgba(40,18,96,.82);color:#fff;font:800 16px inherit;font-family:inherit;direction:ltr;white-space:nowrap}
+#wxPill[hidden]{display:none}
+#fsnow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fsnow i{display:block}
+#fsnow .rn{position:absolute;top:-8%;width:2.2px;border-radius:2px;background:linear-gradient(transparent,#dcecff);rotate:-9deg;animation:rnf linear infinite}
+@keyframes rnf{to{transform:translate(var(--dx),118vh)}}
+#fsnow .spl{position:absolute;background:none;width:12px;height:5px;border:1.5px solid rgba(220,238,255,.75);border-radius:50%;animation:spl 1.4s ease-out infinite}
+@keyframes spl{0%{scale:.2;opacity:.9}35%,100%{scale:1.5;opacity:0}}
+#fsnow .flash{position:absolute;inset:0;border-radius:0;background:#eef2ff;opacity:0;animation:fls 7s linear infinite}
+@keyframes fls{0%,88%,92%,100%{opacity:0}89%{opacity:.75}91%{opacity:.1}91.5%{opacity:.5}}
+#fsnow .fg{position:absolute;left:-60%;width:220%;height:34%;background:radial-gradient(closest-side,rgba(238,242,248,.72),rgba(238,242,248,0));animation:fgm 26s ease-in-out infinite alternate}
+@keyframes fgm{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+#fsnow .cld{position:absolute;left:0;width:75%;height:24%;background:radial-gradient(closest-side,rgba(10,20,50,.3),rgba(10,20,50,0));animation:cldm linear infinite}
+@keyframes cldm{from{transform:translateX(-110%)}to{transform:translateX(150vw)}}
+#fsnow .leaf{position:absolute;left:-5%;width:11px;height:7px;background:var(--c);border-radius:0 80% 0 80%;animation:lfm linear infinite}
+@keyframes lfm{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(55vw,-30px) rotate(460deg)}100%{transform:translate(115vw,50px) rotate(900deg)}}
+#fsnow .gust{position:absolute;left:-30%;width:26%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65));animation:gst 3s ease-in infinite}
+@keyframes gst{0%{transform:translateX(0);opacity:0}30%{opacity:1}60%,100%{transform:translateX(160vw);opacity:0}}
+#landbg{transition:filter .6s}
+#farm[data-wx=cloud] #landbg{filter:brightness(.92) saturate(.85)}
+#farm[data-wx=rain] #landbg{filter:brightness(.76) saturate(.8)}
+#farm[data-wx=storm] #landbg{filter:brightness(.6) saturate(.7)}
+#farm[data-wx=fog] #landbg{filter:saturate(.7) brightness(1.05)}
+</style>
 <section id="shop" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="shopT"></h2><div id="shopG"></div></div></section>
 <section id="pick" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="pickT"></h2><div id="pickG"></div></div></section>
 <section id="wheel" class="scr ov hide"><div class="sheet wsheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="wT"></h2><p id="wP"></p>
@@ -1055,8 +1081,8 @@ const ITEMS=[["bed",BED_P],["fence",50,255,995,135],["path",50,390,1095,170],["j
 ["swing",220,145,1190,165],["bridge",220,500,1085,135],["fountain",300,160,1045,155],["stall",350,635,600,130],["tractor",600,370,1200,150],["mill",700,678,715,165],];
 const BEDS=[[384,650],[250,735],[518,735],[384,820],[250,905],[518,905]];
 const FRUITS=["lemon","straw","orange","grape"];
-function season(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,w=[11,0,1].includes(d.getMonth());
-  const t=h>=(w?7.5:6)&&h<(w?15.5:18)?"day":h>=(w?15.5:18)&&h<(w?17.5:20.5)?"eve":h>=5&&h<7.5?"eve":"night";return{t,w}}
+function season(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,w=[11,0,1].includes(d.getMonth()),snow=wx().k=="snow";
+  const t=h>=(w?7.5:6)&&h<(w?15.5:18)?"day":h>=(w?15.5:18)&&h<(w?17.5:20.5)?"eve":h>=5&&h<7.5?"eve":"night";return{t,w:snow}}
 let farmK=1,cam={z:1,x:0,y:0};
 function camApply(){const sc=$("#farm"),l=$("#land"),W=sc.clientWidth,H=sc.clientHeight,L=parseFloat(l.style.left)||0,T=parseFloat(l.style.top)||0,bw=parseFloat(l.style.width)||W,bh=parseFloat(l.style.height)||H;
   cam.z=Math.max(1,Math.min(3,cam.z));cam.x=Math.min(-L,Math.max(W-L-bw*cam.z,cam.x));cam.y=Math.min(-T,Math.max(H-T-bh*cam.z,cam.y));
@@ -1112,7 +1138,7 @@ function drawFarm(fresh){const{t:tm,w}=season(),F=S.farm;placeLand();
     if(c){const st=Math.min(3,S.wins-c.at);top=sprite("pl_"+c.p+st,x,y-22,[70,105,128,140][st],st==3?"plant ripe":"plant");top.style.zIndex=Math.round(y);top.dataset.id="bed"+k;
       if(st==3){const bk=sprite("t_basket",x+45,y-10,62,"bk");bk.style.zIndex=Math.round(y)+1;bk.dataset.id="bed"+k;bk.onclick=()=>bedTap(k)}}
     b.onclick=top.onclick=()=>{if(!arranging)bedTap(k)}}
-  liven();coinsUI();$("#seedN").textContent=S.seeds;
+  liven();sky();getWeather();coinsUI();$("#seedN").textContent=S.seeds;
   if(!S.order)newOrder();$("#ordBtn span").textContent=fstr("order");$("#ordBtn").classList.toggle("new",canGive());
   const beds=F.own.bed||0,hint=$("#fhint"),msg=!beds?fstr("empty"):F.beds.slice(0,beds).filter(Boolean).length==0?fstr("tapBed"):"";
   const m2=arranging?fstr("dragHint"):msg;hint.textContent=m2;hint.hidden=!m2;$("#arrBtn").textContent=arranging?fstr("arrDone"):fstr("arr");$("#shopBtn span").textContent=fstr("shop")}
@@ -1141,7 +1167,7 @@ function drawShop(){const F=S.farm,g=$("#shopG");$("#shopT").textContent=fstr("s
     else{S.farm.pos=S.farm.pos||{};S.farm.pos[g.id]=freeSpot(g.id,g.nx,g.ny).map(Math.round)}g=null;save();SND.tap();drawFarm()};
   sc.addEventListener("pointerup",end,true);sc.addEventListener("pointercancel",end,true);
   $("#arrBtn").addEventListener("click",()=>{arranging=!arranging;ac();SND.tap();drawFarm()})}
-function toFarm(){arranging=false;showScr("farm");cam={z:1,x:0,y:0};const{w}=season();flakes($("#fsnow"),w,45);drawFarm()}
+function toFarm(){arranging=false;showScr("farm");cam={z:1,x:0,y:0};drawFarm()}
 /* wheel: 8 slices, the first one just right of the top */
 const PRIZES=[["coins",10,"pz_coins",25],["seeds",1,"pz_seeds",18],["hint",1,"pz_bulb",14],["coins",25,"pz_coins",14],["shuffle",1,"pz_shuf",12],["coins",100,"pz_chest",3],["add",1,"pz_bottle",8],["seeds",2,"pz_seeds",6]];
 let wRot=0,spinning=false;
@@ -1246,15 +1272,40 @@ $("#ordBtn").addEventListener("click",()=>{ac();SND.tap();drawOrder();ov("order"
 $("#giveBtn").addEventListener("click",()=>{if(!canGive())return;Object.entries(S.order.need).forEach(([c,q])=>S.stock[c]-=q);const pay=S.order.pay;S.coins+=pay;S.seeds++;newOrder();cl("order");SND.coin();setTimeout(()=>SND.done(),250);vib([30,40,60]);confetti();drawFarm();toast(fstr("thanks")+" \u200e+"+pay)});
 $("#otherBtn").addEventListener("click",()=>{if(S.coins<10){SND.bad();return}S.coins-=10;newOrder();SND.tap();drawOrder();drawFarm()});
 /* the farm is alive */
+/* the farm follows the real weather where the player is */
+const WXT=[null,["clear",24,1],["cloud",17,2],["rain",11,3],["storm",14,7],["snow",-2,2],["clear",15,11],["fog",6,1]];
+let wxTest=0;
+function wx(){if(wxTest){const[k,temp,ms]=WXT[wxTest];return{k,temp,wind:ms>=8}}const c=S.wx;return c&&Date.now()-c.ts<3*36e5?c:{k:"clear"}}
+// rough spot from the time zone, used when location is not allowed
+const TZ={"Europe/Berlin":[52.5,13.4],"Europe/Vienna":[48.2,16.4],"Europe/Zurich":[47.4,8.5],"Europe/Paris":[48.9,2.4],"Europe/London":[51.5,-.1],"Europe/Istanbul":[41,29],"Europe/Stockholm":[59.3,18.1],"Europe/Amsterdam":[52.4,4.9],"Europe/Brussels":[50.8,4.4],"Europe/Madrid":[40.4,-3.7],"Asia/Damascus":[33.5,36.3],"Asia/Beirut":[33.9,35.5],"Asia/Amman":[31.9,35.9],"Asia/Baghdad":[33.3,44.4],"Asia/Riyadh":[24.7,46.7],"Asia/Dubai":[25.2,55.3],"Asia/Qatar":[25.3,51.5],"Asia/Kuwait":[29.4,48],"Asia/Jerusalem":[31.8,35.2],"Asia/Gaza":[31.5,34.5],"Asia/Hebron":[31.5,35.1],"Africa/Cairo":[30,31.2],"Africa/Tripoli":[32.9,13.2],"Africa/Tunis":[36.8,10.2],"Africa/Algiers":[36.8,3.1],"Africa/Casablanca":[33.6,-7.6],"Africa/Khartoum":[15.6,32.5],"America/New_York":[40.7,-74],"America/Chicago":[41.9,-87.6],"America/Los_Angeles":[34,-118.2],"America/Toronto":[43.7,-79.4]};
+let wxAsked=0;
+function getWeather(){if(!window.TetaNative||Date.now()-wxAsked<6e4||(S.wx&&Date.now()-S.wx.ts<36e5))return;wxAsked=Date.now();
+  let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}const g=TZ[z];TetaNative.weather(g?g[0]:999,g?g[1]:999)}
+window.onWeather=(sym,temp,ms)=>{const k=/thunder/.test(sym)?"storm":/snow|sleet/.test(sym)?"snow":/rain/.test(sym)?"rain":/fog/.test(sym)?"fog":/^(cloudy|partlycloudy)/.test(sym)?"cloud":"clear";
+  S.wx={k,temp,wind:ms>=8,ts:Date.now()};save();if(!$("#farm").classList.contains("hide")&&!arranging)drawFarm()};
+function sky(){const c=wx(),el=$("#fsnow"),f=$("#farm");f.dataset.wx=c.k;const sig=c.k+!!c.wind;
+  if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML="";const R=Math.random,add=(cls,n,fn)=>{for(let k=0;k<n;k++){const i=document.createElement("i");i.className=cls;i.style.cssText=fn(k);el.appendChild(i)}};
+    if(c.k=="snow")add("flk",46,()=>{const z=3+R()*5;return`left:${R()*100}%;width:${z}px;height:${z}px;animation-duration:${(c.wind?3:6)+R()*(c.wind?4:8)}s;animation-delay:${-R()*14}s;--dx:${c.wind?120+R()*120:(R()-.5)*90}px`});
+    if(c.k=="rain"||c.k=="storm"){add("rn",c.k=="storm"?110:70,()=>`left:${R()*130-25}%;height:${14+R()*16}px;opacity:${.35+R()*.45};animation-duration:${.55+R()*.4}s;animation-delay:${-R()*2}s;--dx:${c.wind?140:45}px`);
+      add("spl",18,()=>`left:${R()*96}%;top:${30+R()*66}%;animation-delay:${-R()*1.4}s`)}
+    if(c.k=="storm")add("flash",1,()=>"");
+    if(c.k=="fog")add("fg",3,k=>`top:${8+k*30}%;animation-delay:${-k*9}s`);
+    if(c.k=="cloud"||c.k=="rain"||c.k=="storm")add("cld",3,k=>`top:${4+k*31}%;animation-duration:${(c.wind?18:46)+k*9}s;animation-delay:${-k*17}s`);
+    if(c.wind){add("leaf",16,()=>`top:${R()*92}%;animation-duration:${2.4+R()*2.6}s;animation-delay:${-R()*5}s;--c:${["#8fbf3a","#e0a12c","#c8702a"][R()*3|0]}`);add("gust",7,()=>`top:${8+R()*80}%;animation-delay:${-R()*3}s`)}}
+  const ic=c.k=="clear"?(c.wind?"🌬️":season().t=="night"?"🌙":"☀️"):{cloud:"☁️",rain:"🌧️",storm:"⛈️",snow:"❄️",fog:"🌫️"}[c.k],b=$("#wxPill");
+  b.textContent=ic+(c.temp==null?"":" "+Math.round(c.temp)+"°");b.hidden=c.temp==null&&!!HOST}
+// test build only: tap the badge to preview every kind of weather
+$("#wxPill").onclick=()=>{if(HOST)return;wxTest=(wxTest+1)%WXT.length;drawFarm()};
 function liven(){const box=$("#items"),{t:tm,w}=season(),add=(cls,x,y,style="")=>{const e=document.createElement("i");e.className=cls;e.style.cssText=`left:${x/7.68}%;top:${y/13.76}%;${style}`;box.appendChild(e)};
   const at=(id,dx,dy)=>{const e=box.querySelector(`img[data-id="${id}"]`);if(!e)return null;const it=ITEMS.find(t=>t[0]===id),[x,y]=POS(id,it[2],it[3]);return[384+(x-384+dx)*farmK,y+dy*farmK]};
   box.querySelectorAll('img[data-id="lemontree"],img[data-id="olive"],img[data-id="bush"],img[data-id="pergola"]').forEach((e,k)=>{e.classList.add("swy");e.style.animationDelay=-k*.9+"s"});
   let p=[297,62];for(let k=0;k<3;k++)add("smoke",p[0],p[1],`animation-delay:${k*1.3}s`);
   p=at("fountain",0,-105);if(p)for(let k=0;k<10;k++)add("drip",p[0],p[1],`--dx:${(k%2?1:-1)*(8+k*3)}px;animation-delay:${k*.14}s`);
   p=at("pond",0,-62);if(p)for(let k=0;k<2;k++)add("ripple",p[0]-30+k*60,p[1]+k*14,`animation-delay:${k*1.4}s`);
-  if(!w&&tm!="night")for(let k=0;k<4;k++)add("bfly",[170,560,330,640][k],[560,800,980,480][k],`--c:${["#ffd23c","#ff7ab8","#7ad1ff","#fff"][k]};animation-delay:${-k*3}s`);
-  if(tm=="night")for(let k=0;k<14;k++)add("fire",90+Math.random()*590,420+Math.random()*700,`animation-delay:${-Math.random()*6}s`);
-  if(tm!="night")add("birds",0,330)}
+  const bad=["rain","storm","snow"].includes(wx().k)||wx().wind;
+  if(!bad&&tm!="night")for(let k=0;k<4;k++)add("bfly",[170,560,330,640][k],[560,800,980,480][k],`--c:${["#ffd23c","#ff7ab8","#7ad1ff","#fff"][k]};animation-delay:${-k*3}s`);
+  if(tm=="night"&&!bad)for(let k=0;k<14;k++)add("fire",90+Math.random()*590,420+Math.random()*700,`animation-delay:${-Math.random()*6}s`);
+  if(tm!="night"&&!bad)add("birds",0,330)}
 /* soft music-box tune and farm sounds, made on the fly (no files) */
 let musT=0,musN=0;
 function note(f,t,d,vol,type){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
@@ -1262,7 +1313,7 @@ function musicStep(){if(!AC||AC.state!=="running"||document.hidden)return;const 
   if(S.mus!==false){const bar=Math.floor(musN/4)%16,c=CH[bar%4],i=musN%4,m=MEL[(bar>>2)%4][i];
     if(i==0){note(c[0]/2,t,1.9,.035,"triangle");note(c[1],t,1.7,.012)}note(c[m]*2,t,.75,.028);if(i==2&&bar%2)note(c[(m+1)%3]*4,t+.2,.5,.012)}
   musN++;
-  if(S.snd&&!$("#farm").classList.contains("hide")&&!season().w&&Math.random()<.22){
+  if(S.snd&&!$("#farm").classList.contains("hide")&&!["rain","storm","snow"].includes(wx().k)&&Math.random()<.22){
     if(season().t=="night")for(let k=0;k<5;k++)note(4200,t+k*.06,.04,.012);
     else{const f=2300+Math.random()*900;for(let k=0;k<3;k++){note(f+k*220,t+k*.11,.08,.018)}}}}
 document.addEventListener("pointerdown",()=>{ac();if(!musT)musT=setInterval(musicStep,420)},true);

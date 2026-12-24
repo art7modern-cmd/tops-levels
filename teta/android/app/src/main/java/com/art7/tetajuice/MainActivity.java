@@ -1,6 +1,20 @@
 package com.art7.tetajuice;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.Build;
+import android.webkit.JavascriptInterface;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import org.json.JSONObject;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -21,6 +35,11 @@ import androidx.core.view.WindowInsetsControllerCompat;
 /** «عصاير تيتا»: the whole game is one HTML page inside assets. */
 public class MainActivity extends ComponentActivity {
     private WebView web;
+    private double fallbackLat = 999, fallbackLon = 999;
+
+    // the answer (yes or no) to the location question leads to the same place
+    private final ActivityResultLauncher<String> askPlace =
+        registerForActivityResult(new ActivityResultContracts.RequestPermission(), ok -> locate());
 
     // Back button: close an open panel, else leave the level, else exit.
     private static final String BACK_JS =
@@ -69,8 +88,78 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void weather(double lat, double lon) { runOnUiThread(() -> startWeather(lat, lon)); }
+        }, "TetaNative");
+
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    // Weather for the farm. Asks for the approximate location once; if refused, uses the time-zone city.
+    private void startWeather(double lat, double lon) {
+        fallbackLat = lat;
+        fallbackLon = lon;
+        boolean asked = getPreferences(MODE_PRIVATE).getBoolean("askedPlace", false);
+        if (!hasPlace() && !asked) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("askedPlace", true).apply();
+            askPlace.launch(Manifest.permission.ACCESS_COARSE_LOCATION);
+        } else locate();
+    }
+
+    private boolean hasPlace() {
+        return checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @SuppressLint("MissingPermission")
+    private void locate() {
+        if (hasPlace()) {
+            try {
+                LocationManager m = (LocationManager) getSystemService(LOCATION_SERVICE);
+                Location best = null;
+                for (String p : m.getProviders(true)) {
+                    Location l = m.getLastKnownLocation(p);
+                    if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+                }
+                if (best != null) { fetch(best.getLatitude(), best.getLongitude()); return; }
+                if (Build.VERSION.SDK_INT >= 30 && m.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                    m.getCurrentLocation(LocationManager.NETWORK_PROVIDER, null, getMainExecutor(), l -> {
+                        if (l != null) fetch(l.getLatitude(), l.getLongitude());
+                        else fetch(fallbackLat, fallbackLon);
+                    });
+                    return;
+                }
+            } catch (Exception ignored) {}
+        }
+        fetch(fallbackLat, fallbackLon);
+    }
+
+    // MET Norway: free, also for commercial use (CC BY 4.0), wants an identifying User-Agent.
+    private void fetch(double lat, double lon) {
+        if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+        new Thread(() -> {
+            try {
+                // one decimal (about 10 km) is enough for weather and keeps the player's place private
+                URL url = new URL(String.format(java.util.Locale.US,
+                    "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=%.1f&lon=%.1f", lat, lon));
+                HttpURLConnection c = (HttpURLConnection) url.openConnection();
+                c.setRequestProperty("User-Agent", "TetaJuiceSort/1.0 https://github.com/art7modern-cmd/tops-levels");
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(8000);
+                StringBuilder b = new StringBuilder();
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
+                    for (String line; (line = r.readLine()) != null; ) b.append(line);
+                }
+                JSONObject d = new JSONObject(b.toString()).getJSONObject("properties")
+                    .getJSONArray("timeseries").getJSONObject(0).getJSONObject("data");
+                JSONObject now = d.getJSONObject("instant").getJSONObject("details");
+                String sym = d.getJSONObject("next_1_hours").getJSONObject("summary").getString("symbol_code");
+                String js = "window.onWeather&&onWeather(" + JSONObject.quote(sym) + ","
+                    + now.getDouble("air_temperature") + "," + now.getDouble("wind_speed") + ")";
+                runOnUiThread(() -> web.evaluateJavascript(js, null));
+            } catch (Exception ignored) {}   // no internet: the farm keeps the last known weather
+        }).start();
     }
 
     private void hideBars() {

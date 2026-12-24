@@ -162,6 +162,7 @@
 
 /* رقعة ١٢: بانر «سرّ الصندوق 📦» أول شي بالرئيسية (بيفتح القسم الأونلاين box) */
 (function(){
+ return; /* مخفي مؤقتًا بطلب أحمد (24 ديسمبر 2026). للرجوع: شيل هالسطر، وbox بـ config.json يصير state open، وكبّر patchV */
  if(window.__bxBan)return;window.__bxBan=1;
  var st=document.createElement("style"),T=window.tL||String;
  st.textContent='#soonBox .sc[onclick*="\'box\'"]{display:none}'

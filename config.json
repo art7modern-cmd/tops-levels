@@ -24,7 +24,7 @@
    "t": "سرّ الصندوق",
    "d": "لغز غامض بحلقات… من طرق الباب ليلًا؟",
    "c": "#38468a,#0b1230",
-   "state": "open",
+   "state": "hide",
    "js": "modules/box.js",
    "v": 2
   },
@@ -102,7 +102,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 24,
+ "patchV": 25,
  "msg": null,
  "hero": []
 }

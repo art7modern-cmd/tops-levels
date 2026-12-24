@@ -5,12 +5,12 @@
  var X={go:["أكمل اللعب","Keep playing","Weiterspielen"],st:["ابدأ اللعب","Start playing","Jetzt spielen"],q:["ألعاب المعلومات","Quiz games","Quizspiele"],t:["للعيلة والبيت","For home & family","Für Zuhause & Familie"],
   money:["مصروف البيت","Budget","Haushalt"],mak:["مكتبتي","My library","Bibliothek"],kids:["ركن الصغار","Kids corner","Kinderecke"],cards:["بطاقاتي","My cards","Karten"]};
  function x(k){return X[k][I]}
- var IC=window.__homeIcons||{}; /* اسم: رابط الصورة لما توصل */
- function ic(k,e){return IC[k]?'<img src="'+IC[k]+'" alt="">':e}
+ var IC={};"g1 g2 g3 gar kids cards money mak ramadan msg".split(" ").forEach(function(k){IC[k]=B+k+".webp?v=1"});
+ function ic(k,e){return '<img src="'+IC[k]+'" alt="" data-e="'+(e.length<9?e:"")+'" onerror="this.replaceWith(this.dataset.e)">'}
  var st=document.createElement("style");
  st.textContent='#home .mailb.moneyb,#home .mailb.makb,#home .mailb.cdr{display:none!important}'
  +'#home .greet{min-height:0;padding-top:0!important;margin-top:4px}#home .greet img{height:96px}#home .greet .mailb{top:4px}'
- +'#home .game.gar{background:linear-gradient(135deg,#3fd6cf,#149c9f)}'
+ +'#home .game.gar{background:linear-gradient(135deg,#ff8fc0,#e0468c)}'
  +'#hGo{width:94%;display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:9px 14px;border:3px solid var(--navy);border-radius:26px;background:linear-gradient(#ffe66e,#ffd23c 50%,#ffb81c);box-shadow:0 5px 0 var(--navy),inset 0 3px 0 #ffffff99;color:var(--navy);font:inherit;cursor:pointer;text-align:start}'
  +'#hGo:active{transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}#hGo img{width:50px;flex:none;animation:bob 1.6s ease-in-out infinite}[dir=ltr] #hGo img{scale:-1 1}'
  +'#hGo b{display:block;font-weight:900;font-size:24px;line-height:1.25}#hGo span{display:block;font-weight:700;font-size:15px;line-height:1.3;opacity:.85}'
@@ -18,10 +18,11 @@
  +'.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}'
  +'.hgrid .game{flex-direction:column;gap:6px;padding:12px 10px 13px;text-align:center;border-radius:26px}.hgrid .game>div:last-child{width:100%;flex:none!important}'
  +'.hgrid .game h3{font-size:min(21px,5.2vw);white-space:nowrap}.hgrid .game p{display:none}.hgrid .game .bar{margin:7px 8px 0}'
- +'.hgrid .ic{width:84px;height:84px;font-size:50px}.hgrid .ic img{width:112%;max-width:none;display:block}'
+ +'.hgrid .ic{width:104px;height:104px;font-size:60px;background:radial-gradient(#ffffff59,#fff0 68%);border:0}.hgrid .ic img,.htools i img,.sc.lk img.hr{display:block;filter:drop-shadow(0 3px 0 #16204838)}.hgrid .ic img{width:100%}'
+ +'#home .mailb img.hm{width:34px;height:34px;display:block}#soonBox .sc img.hr{height:84px;margin:0 auto}'
  +'.htools{width:94%;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}'
  +'.htools button{position:relative;border:2.5px solid var(--navy);border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--navy);padding:8px 2px 7px;font:inherit;font-weight:900;font-size:min(13.5px,3.4vw);line-height:1.2;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}'
- +'.htools button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}.htools i{font-style:normal;height:46px;font-size:36px;line-height:46px}.htools i img{height:46px;display:block}'
+ +'.htools button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}.htools i{font-style:normal;height:54px;font-size:40px;line-height:54px}.htools i img{height:54px}'
  +'#home .momk{margin:0 0 2px}#home .card.lg{margin-top:20px}'
  +'#soonBox .sc.op,#soonBox .sc[onclick*="\'liar\'"],#soonBox .sc[onclick*="\'online\'"]{display:none!important}#soonBox .sgrid{grid-template-columns:1fr}'
  +'#home .game.csb{margin-top:26px}';
@@ -29,7 +30,7 @@
  var N={g1:"خمّن البلد",g2:"سؤال وجواب",g3:"خمّن الإيموجي",g4:"ألغاز عيلتنا",arcade:"ألعاب سريعة",juice:"عصاير تيتا",cases:"قضايا عيلتنا"};
  function P(){try{return players[cur]}catch(e){}}
  function note(id){var p=P();if(p&&N[id]){p.lastG=id;try{persist()}catch(e){}}}
- var g0=window.go;window.go=function(id){note(id);var r=g0.apply(this,arguments);if(id==="home")upd();return r};
+ var g0=window.go;window.go=function(id){note(id);var r=g0.apply(this,arguments);if(id==="home"){lay();setTimeout(lay,60)}return r};
  var s0=window.soonTap;if(s0)window.soonTap=function(id){note(id);return s0.apply(this,arguments)};
  function open(id){if(id==="juice"||id==="cases")soonTap(id);else{tap();go(id)}}
  function upd(){var b=document.getElementById("hGo"),p=P();if(!b||!p)return;var l=p.lastG&&N[p.lastG]?p.lastG:"";
@@ -40,7 +41,7 @@
   if(has("kids"))h+='<button onclick="soonTap(\'kids\')"><i>'+ic("kids","🕌")+'</i>'+x("kids")+'</button>';
   if(document.querySelector("#home .cdr"))h+='<button onclick="soonTap(\'cards\')"><i>'+ic("cards","✍️")+'</i>'+x("cards")+'</button>';
   if(window.moneyOpen)h+='<button onclick="moneyOpen()"><i>'+ic("money","💰")+'</i>'+x("money")+'</button>';
-  if(window.openMak)h+='<button onclick="tap();openMak()"><i>'+ic("mak",'<img src="f2_key.webp" alt="">')+'</i>'+x("mak")+'</button>';
+  if(window.openMak)h+='<button onclick="tap();openMak()"><i>'+ic("mak","🔑")+'</i>'+x("mak")+'</button>';
   if(d.__h!==h){d.__h=h;d.innerHTML=h;d.style.gridTemplateColumns="repeat("+d.children.length+",1fr)"}
   var s=document.getElementById("soonBox");if(s)s.style.display=has2()?"":"none"}
  function has2(){return [].some.call(document.querySelectorAll("#soonBox .sc"),function(e){return getComputedStyle(e).display!=="none"})}
@@ -49,7 +50,7 @@
   if(!document.getElementById("hGo")){
    var b=document.createElement("button");b.id="hGo";b.innerHTML='<img src="b_play.webp" alt=""><div><b></b><span></span></div>';b.onclick=function(){var p=P();open(p&&p.lastG&&N[p.lastG]?p.lastG:"g4")};
    gr.parentNode.insertBefore(b,g);
-   var q=document.createElement("div");q.className="hgrid";q.id="hGrid";["g1","g2","g3","gar"].forEach(function(k){var e=g.querySelector(".game."+k);if(e){q.appendChild(e);if(IC[k])e.querySelector(".ic").innerHTML=ic(k)}});
+   var q=document.createElement("div");q.className="hgrid";q.id="hGrid";["g1","g2","g3","gar"].forEach(function(k){var e=g.querySelector(".game."+k);if(e){q.appendChild(e);e.querySelector(".ic").innerHTML=ic(k,e.querySelector(".ic").textContent)}});
    var s=sec(x("q"));s.style.width="100%";s.style.margin="8px 0 -4px";g.appendChild(s);g.appendChild(q);
    var a=so||g.nextSibling,pa=g.parentNode,t=document.createElement("div");t.className="htools";t.id="hTools";
    if(lg)pa.insertBefore(lg,a);pa.insertBefore(sec(x("t")),a);if(mk)pa.insertBefore(mk,a);pa.insertBefore(t,a);
@@ -58,6 +59,8 @@
   if(jz&&hero.nextElementSibling!==jz)g.insertBefore(jz,hero.nextSibling);
   if(cs&&g.lastElementChild!==cs)g.appendChild(cs);
   if(I===0){var f=function(e,t){e=e&&e.querySelector("p");if(e&&e.textContent!==t)e.textContent=t};f(jz,"رتّب كل لون في قارورة! 🧃");f(cs,"من أكل الكنافة؟ اكتشف الفاعل! 🕵️")}
+  var m=gr.querySelector(".mailb:not(.moneyb):not(.makb):not(.cdr)");if(m&&!m.querySelector("img")){m.innerHTML=ic("msg","📩");m.firstChild.className="hm"}
+  var ra=document.querySelector('#soonBox .sc[onclick*="\'ramadan\'"]');if(ra&&!ra.querySelector("img.hr")){var w=document.createTreeWalker(ra,4),n;while(n=w.nextNode())if(n.nodeValue.trim()==="🌙"){var z=document.createElement("span");z.innerHTML=ic("ramadan","🌙");z.firstChild.className="hr";n.replaceWith(z.firstChild);break}}
   tools();upd()}
  lay();[400,1600,3500,6100].forEach(function(t){setTimeout(lay,t)});
 })();

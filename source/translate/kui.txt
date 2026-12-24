@@ -1,0 +1,117 @@
+0|tbsp|EL
+1|tsp|TL
+2|I’ve got a new recipe for you! 😋|Ich habe ein neues Rezept für dich! 😋
+3|Not sure what to cook? Come in 🍲|Keine Idee fürs Essen? Komm rein 🍲
+4|Today’s dish is ready! 👩‍🍳|Das Gericht des Tages ist da! 👩‍🍳
+5|Shall we cook together? 🥘|Wollen wir zusammen kochen? 🥘
+6|Welcome to my kitchen! Pick a dish and I’ll guide you step by step 👩‍🍳|Willkommen in meiner Küche! Such dir ein Gericht aus, ich erkläre dir jeden Schritt 👩‍🍳
+7|These are the dishes we love at home. The amounts are all worked out for you 😉|Das sind die Gerichte, die wir zu Hause lieben. Die Mengen sind schon ausgerechnet 😉
+8|Can’t decide? Tap “Help me choose” and I’ll suggest something 💡|Unentschlossen? Tippe auf „Hilf mir wählen“, dann schlage ich dir etwas vor 💡
+9|2 h|2 Std.
+10| h| Std.
+11| min| Min.
+12| 30 min| 30 Min.
+13| 15 min| 15 Min.
+14| | 
+15|Dish of the day|Gericht des Tages
+16|Open recipe ▶|Zum Rezept ▶
+17|All|Alle
+18|You haven’t saved any recipes yet. Tap 🤍 in a recipe to find it here.|Du hast noch keine Rezepte gespeichert. Tippe im Rezept auf 🤍, dann findest du es hier.
+19|No recipe with that name 🤔|Kein Rezept mit diesem Namen 🤔
+20|ⓘ We adjusted the amounts for {0} people. The numbers inside the steps are for the original amount ({1} people). Larger amounts may need a little more cooking time.|ⓘ Die Mengen sind jetzt für {0} Personen. Die Zahlen in den Schritten gelten für die Originalmenge ({1} Personen). Größere Mengen brauchen oft etwas länger.
+21|(as needed)|(nach Bedarf)
+22|Add selected ({0}) to shopping list|Ausgewählte ({0}) auf die Einkaufsliste
+23|Add all to shopping list|Alles auf die Einkaufsliste
+24|⏱ Timer {0}|⏱ Timer {0}
+25|✅ Cooked it|✅ Gekocht
+26|I cooked it! ✅|Gekocht! ✅
+27|<b>👥 Servings</b>|<b>👥 Personen</b>
+28|🧺 Ingredients|🧺 Zutaten
+29|1 cup = 240 ml • 1 tbsp = 15 ml • 1 tsp = 5 ml<br>✔️ Tick what you’re missing, or tick nothing to add everything|1 Tasse = 240 ml • 1 EL = 15 ml • 1 TL = 5 ml<br>✔️ Hake an, was dir fehlt. Ohne Haken kommt alles auf die Liste
+30|👩‍🍳 Method|👩‍🍳 Zubereitung
+31|<b>Mama’s tip 💡</b>|<b>Mamas Tipp 💡</b>
+32|📤 Share|📤 Teilen
+33|Saved to your recipes ❤️|In deinen Rezepten gespeichert ❤️
+34|Enjoy your meal! 😋|Guten Appetit! 😋
+35|Enjoy your meal! +10 🪙|Guten Appetit! +10 🪙
+36|🍲 {0} ({1})\n👥 Serves {2} • ⏱ {3}\n\n🧺 Ingredients (1 cup = 240 ml):\n{4}\n\n👩‍🍳 Method:\n{5}\n\n💡 Mama’s tip: {6}\n\nFrom “Family Kitchen” in Tops Quiz|🍲 {0} ({1})\n👥 Für {2} Personen • ⏱ {3}\n\n🧺 Zutaten (1 Tasse = 240 ml):\n{4}\n\n👩‍🍳 Zubereitung:\n{5}\n\n💡 Mamas Tipp: {6}\n\nAus der „Familienküche“ in Tops Quiz
+37|🍲 Family Kitchen|🍲 Familienküche
+38|📍 {0}   ⏱ {1}   👥 {2}   🥛 1 cup = 240 ml|📍 {0}   ⏱ {1}   👥 {2}   🥛 1 Tasse = 240 ml
+39| (as needed)| (nach Bedarf)
+40|Mama’s tip 💡|Mamas Tipp 💡
+41|Our family recipes 🍲|Unsere Familienrezepte 🍲
+42|From “Family Kitchen” in the Tops Quiz app|Aus der „Familienküche“ in der App Tops Quiz
+43|Get the free app on Google Play ▶|Kostenlos bei Google Play laden ▶
+44|Preparing the card… 🍲|Karte wird erstellt … 🍲
+45|The picture didn’t work. Share the recipe as text instead|Das Bild hat nicht geklappt. Teile das Rezept als Text
+46|Recipe card 📸|Rezeptkarte 📸
+47|📤 Share picture|📤 Bild teilen
+48|📝 As text|📝 Als Text
+49|🍲 {0} from “Family Kitchen” in the Tops Quiz app\n{1}|🍲 {0} aus der „Familienküche“ in der App Tops Quiz\n{1}
+50|recipe-{0}.jpg|rezept-{0}.jpg
+51|Picture saved 📥|Bild gespeichert 📥
+52|Timer started ⏱|Timer läuft ⏱
+53|<small>Step {0} • tap to stop</small>|<small>Schritt {0} • Tippen zum Stoppen</small>
+54|⏰ Time’s up!|⏰ Zeit abgelaufen!
+55|This step is done. Check your dish 👩‍🍳|Dieser Schritt ist fertig. Schau nach dem Essen 👩‍🍳
+56|Stop the timer?|Timer stoppen?
+57|Yes, stop|Ja, stoppen
+58|🎲 Anything|🎲 Egal
+59|What shall we cook?|Was kochen wir?
+60|1 of 3: type of dish|1 von 3: Art des Gerichts
+61|⚡ Under half an hour|⚡ Unter einer halben Stunde
+62|🙂 About an hour|🙂 Etwa eine Stunde
+63|😌 No rush|😌 Egal, ich habe Zeit
+64|How much time do you have? ⏱|Wie viel Zeit hast du? ⏱
+65|2 of 3|2 von 3
+66|8 or more|8 oder mehr
+67|For how many people? 👥|Für wie viele Personen? 👥
+68|3 of 3|3 von 3
+69|Nothing fits that time exactly. Here are the quickest options 👇|In dieser Zeit klappt nichts genau. Das sind die schnellsten 👇
+70|Mama suggests 😋|Mamas Vorschläge 😋
+71|🔄 Start again|🔄 Neu anfangen
+72|🥬 Fruit and vegetables|🥬 Obst und Gemüse
+73|🍗 Meat and chicken|🍗 Fleisch und Hähnchen
+74|🥛 Dairy and eggs|🥛 Milchprodukte und Eier
+75|🍞 Bread|🍞 Brot
+76|🌾 Pantry|🌾 Vorräte
+77|🧂 Herbs and spices|🧂 Kräuter und Gewürze
+78|pieces|Stück
+79|heads|Knollen
+80|bunches|Bund
+81|tins|Dosen
+82|loaves|Fladen
+83|stalks|Stangen
+84|sheets|Blätter
+85|cloves|Zehen
+86|Added {0} ingredients to your shopping list 🛒|{0} Zutaten auf der Einkaufsliste 🛒
+87|All ingredients added to your shopping list 🛒|Alle Zutaten auf der Einkaufsliste 🛒
+88|Your shopping list is empty|Deine Einkaufsliste ist leer
+89|Open a recipe and tap “Add to shopping list”. We’ll work out what you need to buy.|Öffne ein Rezept und setze die Zutaten auf die Liste. Wir rechnen aus, was du einkaufen musst.
+90|• {0} items|• {0} Zutaten
+91|🛒 Shopping list|🛒 Einkaufsliste
+92|Amounts are approximate and added up from all your dishes. Spices and oil have no amount because you probably have them at home.|Die Mengen sind ungefähr und aus allen Gerichten zusammengezählt. Gewürze und Öl stehen ohne Menge da, weil du sie wahrscheinlich zu Hause hast.
+93|📤 Send|📤 Senden
+94|🗑️ Clear list|🗑️ Liste leeren
+95|Groceries|Lebensmittel
+96|💰 Add to home budget|💰 In die Haushaltskasse
+97|Clear the whole list? 🗑️|Die ganze Liste leeren? 🗑️
+98|Yes|Ja
+99|List cleared 🧹|Liste geleert 🧹
+100|You’ve got everything! 👏|Alles eingekauft! 👏
+101|🛒 Shopping list\n(for: |🛒 Einkaufsliste\n(für: 
+مطبخ العيلة 🍲 ◀|Family Kitchen 🍲 ▶|Familienküche 🍲 ▶
+ماذا نطبخ اليوم؟ 🤔|What shall we cook today? 🤔|Was kochen wir heute? 🤔
+ساعديني أختار|Help me choose|Hilf mir wählen
+وصفاتي ❤️|My recipes ❤️|Meine Rezepte ❤️
+ابحثي عن وصفة… 🔎|Search for a recipe… 🔎|Rezept suchen … 🔎
+مكتبتي|My Room|Mein Zimmer
+رسالة اليوم|Message of the day|Nachricht des Tages
+فطور|Breakfast|Frühstück
+غداء|Main dishes|Hauptgerichte
+شوربات|Soups|Suppen
+سلطات ومقبلات|Salads & starters|Salate & Vorspeisen
+حلويات|Desserts|Desserts
+من حول العالم|Around the world|Aus aller Welt
+سهلة|Easy|Einfach
+متوسطة|Medium|Mittel

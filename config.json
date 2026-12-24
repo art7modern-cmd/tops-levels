@@ -1,5 +1,9 @@
 {
  "v": 1,
+ "langs": {
+  "en": {"p": "lang/en.json", "v": 1},
+  "de": {"p": "lang/de.json", "v": 1}
+ },
  "soon": [
   {
    "id": "juice",

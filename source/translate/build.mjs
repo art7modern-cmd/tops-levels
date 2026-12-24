@@ -49,3 +49,4 @@ for(const f in out)fs.writeFileSync(D+f,out[f]);
 fs.writeFileSync(D+'extra.css',(fs.existsSync('orig/extra.css')?'':fs.copyFileSync(D+'extra.css','orig/extra.css')||'')+fs.readFileSync('orig/extra.css','utf8').trimEnd()+'\n'+fs.readFileSync('logo.css','utf8')+fs.readFileSync('ltr.css','utf8'));
 
 const miss=[...keys].filter(([k])=>!M[k]);console.log('بلا ترجمة:',miss.length,miss.filter(([,w])=>{const n=+w.slice(2);return w[0]!=='i'||n<1383||n>1600}).map(x=>x.join('@')));
+if(process.env.MISS)fs.writeFileSync('miss.json',JSON.stringify(miss.map(([k])=>k),null,0));

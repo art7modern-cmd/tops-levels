@@ -1,0 +1,5 @@
+[dir=ltr] .rsv{flex-direction:row-reverse}
+[dir=ltr] .krow .kbtn{font-size:17px}
+[dir=ltr] .ract .btn{font-size:18px}
+[dir=ltr] #rtitle{font-size:19px!important;white-space:normal;line-height:1.15!important}
+[dir=ltr] .shr{max-height:92px;overflow-y:auto}

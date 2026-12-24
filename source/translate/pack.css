@@ -3,3 +3,7 @@
 [dir=ltr] .ract .btn{font-size:18px}
 [dir=ltr] #rtitle{font-size:19px!important;white-space:normal;line-height:1.15!important}
 [dir=ltr] .shr{max-height:92px;overflow-y:auto}
+[dir=ltr] #home .mailb.cdr{left:auto;right:52px}
+[dir=ltr] .cdr i{right:auto;left:-10px}
+[dir=ltr] #home .greet .bubble{margin-top:40px}
+[dir=ltr] #home .makb span{left:auto;right:0;transform:none}

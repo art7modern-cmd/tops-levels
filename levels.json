@@ -5,7 +5,8 @@
   {
    "id": "ice",
    "path": "levels/l7_ice",
-   "v": "2",
+   "v": "3",
+   "langs": ["en", "de"],
    "imgs": [
     "ice"
    ]

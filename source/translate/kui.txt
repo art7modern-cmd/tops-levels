@@ -115,3 +115,5 @@
 من حول العالم|Around the world|Aus aller Welt
 سهلة|Easy|Einfach
 متوسطة|Medium|Mittel
+بطاقاتي|My Cards|Meine Karten
+جديد|New|Neu

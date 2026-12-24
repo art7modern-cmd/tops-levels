@@ -1,8 +1,8 @@
 {
  "v": 1,
  "langs": {
-  "en": {"p": "lang/en.json", "v": 2},
-  "de": {"p": "lang/de.json", "v": 2}
+  "en": {"p": "lang/en.json", "v": 3},
+  "de": {"p": "lang/de.json", "v": 3}
  },
  "soon": [
   {
@@ -33,10 +33,13 @@
    "e": "✍️",
    "t": "بطاقاتي",
    "d": "اكتب جملتك وشاركها",
+   "ar": {"t": "بطاقاتي", "d": "اكتب جملتك وشاركها"},
+   "en": {"t": "My Cards", "d": "Write your own card and share it"},
+   "de": {"t": "Meine Karten", "d": "Schreib deine Karte und teile sie"},
    "c": "#ffd1e0,#ef4f78",
    "state": "open",
    "js": "modules/cards.js",
-   "v": 3
+   "v": 4
   },
   {
    "id": "quiz",

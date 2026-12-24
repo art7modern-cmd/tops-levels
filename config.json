@@ -19,6 +19,19 @@
    "v": 33
   },
   {
+   "id": "bayti",
+   "e": "🏡",
+   "t": "بيتي",
+   "d": "بيتك وحديقتك: ازرع ورودًا واسقِها كل يوم",
+   "c": "#8fd64a,#3f9a35",
+   "ar": {"t": "بيتي", "d": "بيتك وحديقتك: ازرع ورودًا واسقِها كل يوم"},
+   "en": {"t": "My Home", "d": "Your house and garden: grow flowers every day"},
+   "de": {"t": "Mein Zuhause", "d": "Dein Haus und Garten: züchte jeden Tag Blumen"},
+   "state": "hide",
+   "js": "modules/bayti.js",
+   "v": 1
+  },
+  {
    "id": "box",
    "e": "📦",
    "t": "سرّ الصندوق",
@@ -102,7 +115,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 27,
+ "patchV": 28,
  "msg": null,
  "hero": []
 }

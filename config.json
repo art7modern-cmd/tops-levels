@@ -19,6 +19,16 @@
    "v": 33
   },
   {
+   "id": "fokha",
+   "e": "🔩",
+   "t": "فُكّها!",
+   "d": "فك البراغي واكتشف المفاجأة",
+   "c": "#ff9fb4,#e0476f",
+   "state": "open",
+   "js": "modules/fokha.js",
+   "v": 1
+  },
+  {
    "id": "bayti",
    "e": "🏡",
    "t": "بيتي",
@@ -128,7 +138,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 29,
+ "patchV": 30,
  "msg": null,
  "hero": []
 }

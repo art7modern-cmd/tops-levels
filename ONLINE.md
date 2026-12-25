@@ -37,3 +37,6 @@
 - ألعاب بتنلعب من الموقع: site/games/{juice,cases,cards} (نسخ مستقلة، منحدّثها بـ /home/claude/seats_tools/site_games.py بعد أي تعديل عاللعبة).
 - الأرقام إنجليزية، والخط Baloo من site/fonts.
 - كود الـ QR على البطاقات صار يفتح الموقع (الصورة القديمة تبع Google Play: /home/claude/cards/img/qr_play.webp).
+
+## فُكّها! 🔩 (modules/fokha.js)
+- لعبة البراغي بالألعاب السريعة (كرتها رقعة ١٥ بـ patch.js). المصدر والشرح: source/fokha. لإخفائها: state تبع fokha بـ config.json يصير hide.

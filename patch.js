@@ -263,3 +263,25 @@
    return Promise.resolve(soonTap("road")).then(function(){if(!document.getElementById("rdWrap"))g.call(me,"g4")})}
   return g.apply(this,a)};
 })();
+
+/* رقعة ١٥: كرت «فُكّها! 🔩» العريض أول الألعاب السريعة (بيفتح القسم الأونلاين fokha) */
+(function(){
+ if(window.__fkCard)return;window.__fkCard=1;
+ var st=document.createElement("style");st.id="fkCardCss";
+ st.textContent='#soonBox .sc[onclick*="\'fokha\'"]{display:none!important}'
+ +'#agrid .agc.fkc{grid-column:1/-1;flex-direction:row;gap:14px;text-align:start;padding:12px 16px;margin-top:10px;background:linear-gradient(135deg,#ffb3c4,#e8557f)}'
+ +'.agc.fkc svg{width:92px;height:92px;flex:none;display:block}.agc.fkc>div{flex:1}.agc.fkc b{display:block;font-size:25px;line-height:1.3}.agc.fkc small{display:block;font-size:15px}'
+ +'.agc.fkc .fkn{position:absolute;top:10px;inset-inline-end:14px;margin:0;background:linear-gradient(#ff6b5a,#e0352a);color:#fff;font-size:15px;border:2.5px solid var(--navy);border-radius:14px;padding:0 11px;transform:rotate(4deg);box-shadow:0 3px 0 var(--navy)}';
+ document.head.appendChild(st);
+ function sc(x,y,c,d,k){return '<circle cx="'+x+'" cy="'+(y+2)+'" r="11" fill="'+d+'"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="'+c+'"/><path d="M'+(x-6)+' '+y+'h12M'+x+' '+(y-6)+'v12" stroke="'+k+'" stroke-width="4.5" stroke-linecap="round"/>'}
+ var ART='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 42L22 10L46 24M80 42L78 10L54 24" fill="#ff9f70" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="55" rx="42" ry="36" fill="#ffd7a3" stroke="#fff" stroke-width="4"/><path d="M29 50q5-7 10 0M61 50q5-7 10 0M44 64q6 7 12 0" fill="none" stroke="#5a2f1c" stroke-width="3.5" stroke-linecap="round"/>'+sc(50,32,"#ad5cff","#7a2fd0","#4d1795")+sc(22,66,"#ff4156","#c91f38","#8f0f26")+sc(78,66,"#17d873","#0a9e4e","#046332")+'</svg>';
+ function add(){var g=document.getElementById("agrid");if(!g||!g.children.length||document.getElementById("fkCard"))return;
+  if(window.LANG&&LANG!=="ar"&&!(window.TOPS&&TOPS.has&&TOPS.has("fokha")))return;
+  if(!document.querySelector('#soonBox .sc.op[onclick*="\'fokha\'"]'))return;
+  var p={};try{p=players[cur].fk||{}}catch(e){}
+  var d=document.createElement("div");d.id="fkCard";d.className="agc fkc";d.onclick=function(){soonTap("fokha")};
+  d.innerHTML=ART+'<div><b>فُكّها!</b><small>فك البراغي واكتشف المفاجأة</small>'+(p.mx?'<i>'+Math.min(12,p.mx)+' / 12</i>':'')+'</div><i class="fkn">جديد!</i>';
+  g.insertBefore(d,g.firstChild)}
+ var g0=window.go;window.go=function(id){var r=g0.apply(this,arguments);if(id==="arcade")add();return r};
+ if(window.curScr==="arcade")add();
+})();

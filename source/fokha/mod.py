@@ -11,7 +11,7 @@ function open(){off();const a=document.getElementById("app")||document.body,m=do
  const z=m&&parseInt(getComputedStyle(m).zIndex)||20;w.style.cssText="position:absolute;inset:0;z-index:"+(z-1)+";background:#efd3d6";
  const f=document.createElement("iframe");f.title="فُكّها!";f.style.cssText="width:100%;height:100%;border:0;display:block";f.srcdoc=HTML;w.appendChild(f);a.appendChild(w)}
 const P=()=>players[cur]||{};
-window.FKhost={sound:()=>!!opts.sound,get:()=>P().fk?JSON.parse(JSON.stringify(P().fk)):null,set:s=>{P().fk=JSON.parse(JSON.stringify(s));persist()},
+window.FKhost={lang:window.LANG||"ar",sound:()=>!!opts.sound,get:()=>P().fk?JSON.parse(JSON.stringify(P().fk)):null,set:s=>{P().fk=JSON.parse(JSON.stringify(s));persist()},
  win:()=>{const p=P();try{syncWeek(p)}catch(e){}p.coins=(p.coins||0)+10;p.pts=(p.pts||0)+15;p.wp=(p.wp||0)+15;persist()},
  close:()=>go("arcade")};
 if(!window.__fkGo){window.__fkGo=1;const g=window.go,b=window.goBack;

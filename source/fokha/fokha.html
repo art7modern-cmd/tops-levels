@@ -23,7 +23,7 @@ body{background:linear-gradient(#efd3d6,#eedfe0);color:var(--ink);font:700 18px/
 #c p{margin:8px 0 18px;font-size:18px}
 #c button{display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:18px;font:800 20px "Baloo Bhaijaan 2",system-ui,sans-serif;color:#fff;background:#1fae63;box-shadow:inset 0 3px 0 #ffffff66,0 5px 0 #12804a;cursor:pointer}
 #c button.o{background:#ef7f1a;box-shadow:inset 0 3px 0 #ffffff66,0 5px 0 #b75a08}
-#lv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}#c #lv button{margin:0}
+#lv{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0 6px}#c #lv button{margin:0}
 #c button:disabled{background:#cfc4c6;box-shadow:inset 0 3px 0 #ffffff66,0 5px 0 #a99b9e}#c .co{display:inline-flex;align-items:center;gap:6px;font-size:24px;color:#b75a08;margin:0 0 10px}#c .co img{width:30px}
 #c button:active{transform:translateY(3px)}
 </style></head><body>
@@ -276,8 +276,167 @@ p:[
 ['M16 414Q50 390 84 414T152 414T220 414T288 414T384 414V460H16Z','#6cc7ee',[[50,436],[186,436],[336,436]]]
 ]}
 );
+const bear=(x,y,c,e,ear)=>`<circle cx="${x-38}" cy="${y-38}" r="19" fill="${e}" ${W}/><circle cx="${x+38}" cy="${y-38}" r="19" fill="${e}" ${W}/><ellipse cx="${x}" cy="${y}" rx="56" ry="50" fill="${c}" ${W}/>${ear||''}${face(x,y-4)}`;
+LV.push(
+{name:'السلحفاة',
+gift:`<ellipse cx="190" cy="262" rx="58" ry="48" fill="#ff6f7f" ${W}/><path d="M190 216V230" stroke="#4a2a1a" stroke-width="5"/><circle cx="152" cy="236" r="8" fill="#4a2a1a"/><circle cx="228" cy="236" r="8" fill="#4a2a1a"/><circle cx="150" cy="284" r="7" fill="#4a2a1a"/><circle cx="230" cy="284" r="7" fill="#4a2a1a"/>${face(190,256)}`,
+p:[
+[E(62,70,35,35),'#ffe282',[[62,70]]],
+[E(200,430,178,28),'#b8e6a0',[[78,430],[322,430],[200,434]]],
+['M84 340H146V412Q115 424 84 412Z','#8fdc8a',[[115,394]]],
+['M244 340H306V412Q275 424 244 412Z','#8fdc8a',[[275,394]]],
+[E(336,262,52,50),'#8fdc8a',[[347,293],[350,244]],ln('M368 268q7 1 10-7','#2f6b34',5)],
+[E(350,244,22,22),'#fff3dd',[[350,244]]],
+['M46 350Q46 160 186 150Q326 160 326 350Z','#ffc98c',[[106,240],[270,290],[166,226],[148,306]]],
+['M186 172L240 203V265L186 296L132 265V203Z','#7fe0b0',[[166,226],[206,242]]],
+['M62 324Q62 236 104 186L128 208V270L112 324Z','#ffe282',[[100,238],[90,292]]],
+['M310 324Q310 236 268 186L244 208V270L260 324Z','#ffe282',[[272,238],[282,292]]],
+['M122 324L136 276L186 304L236 276L250 324Z','#8cc9ff',[[148,306],[224,306]]],
+['M34 330H338Q350 330 350 342V362Q350 374 338 374H34Q22 374 22 362V342Q22 330 34 330Z','#ff9f70',[[48,352],[117,352],[186,352],[255,352],[324,352]]],
+[flower(330,196,27),'#ff9fb4',[[330,196]]]
+]},
+{name:'القطار',
+gift:`<g transform="translate(110 176) scale(.76)">${bear(200,200,'#d9a06a','#c98a5e')}</g>`,
+p:[
+['M14 408H386V448H14Z','#d6a988',[[40,428],[136,428],[262,428],[360,428]]],
+[E(56,244,33,33),'#ff8f9d',[[56,234]]],
+[E(116,240,35,35),'#ffe282',[[116,228]]],
+['M22 266H152V394H22Z','#8cc9ff',[[46,292],[128,292],[56,375],[118,375]]],
+[E(350,72,27,27),'#dfe6fb',[[350,72]]],
+[E(324,128,34,30),'#dfe6fb',[[324,128]]],
+['M174 138H264V290H174Z','#ffe282',[[219,188],[196,246],[242,246]]],
+['M296 196H346L340 290H302Z','#9db0f0',[[321,238]]],
+['M284 164H358V206H284Z','#ffae70',[[321,185]]],
+['M192 156H246V220H192Z','#a6ecff',[[219,188]]],
+['M156 100H282V144H156Z','#caa8ff',[[182,122],[256,122]]],
+['M174 270H350Q368 270 368 290V388H174Z','#ff8496',[[232,304],[338,304],[212,370],[312,370]]],
+[E(56,386,29,29),'#9d8ed0',[[56,386]]],
+[E(118,386,29,29),'#9d8ed0',[[118,386]]],
+[E(212,378,40,40),'#9d8ed0',[[212,378]]],
+[E(312,378,40,40),'#9d8ed0',[[312,378]]],
+[E(212,378,21,21),'#fff3dd',[[212,378]]],
+[E(312,378,21,21),'#fff3dd',[[312,378]]]
+]},
+{name:'البوظة',
+gift:`<ellipse cx="200" cy="200" rx="54" ry="62" fill="#4d5f94" ${W}/><ellipse cx="200" cy="212" rx="38" ry="46" fill="#fff"/>${face(200,192)}<path d="M190 200h20l-10 13Z" fill="#ffb01f"/>${ln('M178 264h14M208 264h14','#ff8a1f',9)}`,
+p:[
+[star(58,110,38),'#ffe282',[[58,111]]],
+[E(66,352,30,30),'#a6ecff',[[66,352]]],
+[star(340,322,38),'#caa8ff',[[340,323]]],
+[flower(334,420,30),'#ffb0c8',[[334,420]]],
+['M118 268H282L200 456Z','#ffc98c',[[172,346],[228,346],[200,392],[200,297]],ln('M150 330L172 382M250 330L228 382','#e8a562',4)],
+['M272 48L322 60L290 170L236 158Z','#ffd08a',[[290,84]]],
+[E(140,222,64,58),'#ff9fb4',[[104,214],[174,236]]],
+[E(260,222,64,58),'#a5e8d0',[[296,214],[226,236]]],
+[E(200,236,56,48),'#caa8ff',[[180,238],[220,238]]],
+[E(200,152,70,62),'#fff3dd',[[200,186],[200,122]]],
+['M134 142Q136 84 200 82Q264 84 266 142Q244 164 222 142Q200 168 178 142Q156 162 134 142Z','#c98f66',[[162,120],[238,120],[200,124]]],
+['M104 262Q200 290 296 262L290 300Q264 322 240 300Q220 336 200 320Q180 336 160 300Q136 320 110 300Z','#ff8f9d',[[132,289],[200,297],[268,289]]],
+[E(200,60,26,26),'#ff8496',[[200,60]],ln('M204 36q4-14 18-16','#6b8f3a',4)]
+]},
+{name:'الروبوت',
+gift:`<path d="M200 340Q130 296 138 252Q148 222 176 230Q194 236 200 252Q206 236 224 230Q252 222 262 252Q270 296 200 340Z" fill="#ff7f9b" ${W}/>${face(200,272)}`,
+p:[
+[E(200,40,25,25),'#ff8496',[[200,40]],ln('M200 66V76','#fff',6)],
+['M56 104H112V158H56Z','#ffae70',[[75,131]]],
+['M288 104H344V158H288Z','#ffae70',[[325,131]]],
+['M112 72H288Q304 72 304 88V182Q304 198 288 198H112Q96 198 96 182V88Q96 72 112 72Z','#8cc9ff',[[148,126],[252,126],[200,100]]],
+['M154 150H246V190H154Z','#ff9fb4',[[178,171],[222,171]]],
+[E(148,122,34,34),'#fff3dd',[[148,122]]],
+[E(252,122,34,34),'#fff3dd',[[252,122]]],
+[E(148,122,20,20),'#7fe0b0',[[148,122]]],
+[E(252,122,20,20),'#7fe0b0',[[252,122]]],
+['M130 352H182V420H130Z','#8cc9ff',[[156,388]]],
+['M218 352H270V420H218Z','#8cc9ff',[[244,388]]],
+['M104 206H296V366H104Z','#ffe282',[[126,228],[274,228],[126,344],[274,344],[200,274],[200,331]]],
+['M129 249H271V303H129Z','#a5e8d0',[[149,276],[251,276],[200,274]]],
+['M146 310H254V353H146Z','#caa8ff',[[168,332],[232,332]]],
+[flower(200,274,27),'#ff8496',[[200,274]]],
+['M56 212H102V322H56Z','#8cc9ff',[[79,236],[79,290]]],
+['M298 212H344V322H298Z','#8cc9ff',[[321,236],[321,290]]],
+[E(79,342,28,28),'#ffae70',[[79,342]]],
+[E(321,342,28,28),'#ffae70',[[321,342]]],
+['M104 408H188V452H104Z','#ff8f9d',[[128,430],[165,430]]],
+['M212 408H296V452H212Z','#ff8f9d',[[235,430],[272,430]]]
+]},
+{name:'الجمل',
+gift:`<path d="M140 270q-6-34 10-34 14 0 12 24l12 4M250 256q8-30 22-24 12 6 0 34l-20 14" fill="none" stroke="#6fcf62" stroke-width="16" stroke-linecap="round"/><path d="M160 326V230Q162 196 200 194Q238 196 240 230V326Z" fill="#8fdc8a" ${W}/>${face(200,250,'#1f4a22')}<path d="${flower(200,196,17)}" fill="#ff8fb0"/>`,
+p:[
+[E(60,66,36,36),'#ffe282',[[60,66]]],
+[cloud(112,74),'#cfe6ff',[[145,68],[190,70]]],
+['M14 458Q60 402 200 402Q340 402 386 458Z','#ffe08a',[[110,438],[290,438],[200,434]]],
+['M92 318H132V420H92Z','#eebd86',[[112,338],[112,398]]],
+['M150 318H190V420H150Z','#ffd8a4',[[170,398]]],
+['M206 318H246V420H206Z','#eebd86',[[226,398]]],
+['M262 298H302V420H262Z','#ffd8a4',[[282,318],[282,398]]],
+['M56 290Q60 186 130 200Q180 80 236 200Q300 190 310 280Q312 356 270 358H110Q56 356 56 290Z','#ffd8a4',[[186,190],[134,300],[246,300],[80,276]]],
+['M268 306Q318 292 312 200V110H362V204Q366 336 288 352Z','#ffd8a4',[[338,184],[334,240]]],
+[E(334,98,52,40),'#ffe3bb',[[312,102],[356,102]],ln('M326 78q8-9 16 0','#5a2f1c',5)],
+[flower(304,54,28),'#ff8496',[[304,54]]],
+['M112 218Q186 176 262 218L278 326H98Z','#ff8f9d',[[128,300],[250,300],[188,271]]],
+['M132 214Q180 84 242 214Q188 240 132 214Z','#86adff',[[187,171],[162,206],[212,206]]],
+[star(188,270,40),'#ffe282',[[188,271]]],
+[flower(42,400,29),'#8fdc8a',[[42,400]]],
+[flower(362,400,29),'#8fdc8a',[[362,400]]]
+]},
+{name:'القلعة',
+gift:`<circle cx="172" cy="290" r="18" fill="#9be88f" ${W}/><circle cx="228" cy="290" r="18" fill="#9be88f" ${W}/><ellipse cx="200" cy="332" rx="58" ry="46" fill="#9be88f" ${W}/><circle cx="172" cy="289" r="7" fill="#1f4a22"/><circle cx="228" cy="289" r="7" fill="#1f4a22"/>${ln('M174 330q26 24 52 0','#1f4a22',5)}<path d="M178 284L176 256L190 268L200 252L210 268L224 256L222 284Z" fill="#ffd23f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`,
+p:[
+['M14 412Q200 396 386 412V458H14Z','#9be3ae',[[92,438],[308,438],[200,434]]],
+['M146 112H254V300H146Z','#caa8ff',[[200,184],[200,274]]],
+['M130 122L200 18L270 122Z','#ff8496',[[200,68],[172,102],[228,102]]],
+['M172 220V178Q174 150 200 148Q226 150 228 178V220Z','#ffe282',[[200,186]]],
+['M98 252H128V232H160V252H184V232H216V252H240V232H272V252H302V420H98Z','#ffd9b5',[[134,282],[266,282],[172,372],[228,372],[200,322]]],
+['M142 420V350Q146 298 200 294Q254 298 258 350V420Z','#d6a988',[[172,372],[228,372],[200,322]]],
+['M28 186H112V420H28Z','#8cc9ff',[[70,250],[70,322],[70,372]]],
+['M288 186H372V420H288Z','#8cc9ff',[[330,250],[330,322],[330,372]]],
+['M14 198L70 88L126 198Z','#ff9f70',[[70,138],[47,178],[93,178]]],
+['M274 198L330 88L386 198Z','#ff9f70',[[330,138],[307,178],[353,178]]],
+[E(70,250,25,30),'#ffe282',[[70,250]]],
+[E(330,250,25,30),'#ffe282',[[330,250]]],
+[E(42,424,32,25),'#7fe0b0',[[42,424]]],
+[E(358,424,32,25),'#7fe0b0',[[358,424]]]
+]},
+{name:'كعكة العيد',
+gift:`<rect x="148" y="222" width="104" height="82" rx="10" fill="#8cc9ff" ${W}/><path d="M192 222h16v82h-16Z" fill="#ffe282" opacity=".55"/>${face(200,262)}<rect x="140" y="204" width="120" height="28" rx="8" fill="#6bb2f5" ${W}/><path d="M200 204Q160 168 160 192Q164 206 200 204Q240 168 240 192Q236 206 200 204Z" fill="#ff8496" ${W}/>`,
+p:[
+[star(48,88,37),'#ffe282',[[48,89]]],
+[E(200,426,172,30),'#cdbdf2',[[66,426],[334,426]]],
+['M58 306H342V398Q200 438 58 398Z','#ffb0c8',[[84,384],[316,384],[142,392],[258,392],[200,396],[110,328]]],
+['M50 302Q50 284 68 284H332Q350 284 350 302V340Q332 364 312 342Q290 370 268 342Q245 370 222 342Q200 370 178 342Q155 370 132 342Q110 370 88 342Q68 364 50 340Z','#fff3dd',[[78,318],[139,322],[200,322],[261,322],[322,318]]],
+['M103 194H297V290H103Z','#caa8ff',[[128,264],[272,264],[200,266],[182,211]]],
+['M138 108H180V184H138Z','#8cc9ff',[[159,146]]],
+['M220 108H262V184H220Z','#8cc9ff',[[241,146]]],
+['M179 88H221V184H179Z','#ffe282',[[200,140]]],
+[E(159,86,20,24),'#ffae70',[[159,88]]],
+[E(241,86,20,24),'#ffae70',[[241,88]]],
+[E(200,62,21,27),'#ffae70',[[200,65]]],
+['M95 188Q95 172 112 172H288Q305 172 305 188V222Q288 246 271 224Q253 248 235 224Q217 248 200 224Q182 248 165 224Q147 248 129 224Q112 246 95 222Z','#ff8f9d',[[122,202],[200,204],[278,202]]]
+]},
+{name:'صندوق الكنز',
+gift:`<path d="M132 310L118 212L162 250L200 186L238 250L282 212L268 310Z" fill="#ffd23f" ${W}/><circle cx="118" cy="208" r="10" fill="#ff7f9b"/><circle cx="200" cy="184" r="11" fill="#6bb2f5"/><circle cx="282" cy="208" r="10" fill="#7fdc8a"/>${face(200,272)}`,
+p:[
+['M14 458Q60 398 200 398Q340 398 386 458Z','#ffe08a',[[106,438],[294,438],[200,434]]],
+['M52 240Q52 108 140 102H260Q348 108 348 240Z','#deab80',[[200,172],[114,170],[286,170],[166,126],[234,126]]],
+['M90 240V136Q108 108 138 102V240Z','#ffd36e',[[114,164],[114,204]]],
+['M310 240V136Q292 108 262 102V240Z','#ffd36e',[[286,164],[286,204]]],
+[E(200,176,36,32),'#8cc9ff',[[200,176]]],
+['M58 262H342V410H58Z','#deab80',[[114,306],[286,306],[200,310],[164,386],[236,386]]],
+['M90 262H138V410H90Z','#ffd36e',[[114,304],[114,382]]],
+['M310 262H262V410H310Z','#ffd36e',[[286,304],[286,382]]],
+['M44 224H356V270H44Z','#ffc65c',[[66,247],[132,247],[268,247],[334,247],[200,247]]],
+['M156 228H244V302Q242 344 200 354Q158 344 156 302Z','#ff8f9d',[[180,258],[220,258],[200,312]]],
+[E(50,410,33,33),'#ffe282',[[50,410]]],
+[E(350,410,33,33),'#ffe282',[[350,410]]],
+[star(44,66,38),'#a5e8d0',[[44,67]]],
+[star(356,66,38),'#a5e8d0',[[356,67]]],
+[E(140,54,28,28),'#ff9fb4',[[140,54]]],
+[E(260,54,28,28),'#caa8ff',[[260,54]]]
+]}
+);
 // play order: [name, colours, boxes, arrangement, "?" screws, rusty screws]
-const ORDER=[['إبريق الشاي',6,4,1,0,0],['السمكة',8,3,285,0,0],['طيارة الورق',8,3,22,0,0],['القطة',8,3,85,0,3],['دلة القهوة',8,3,215,4,0],['السيارة',8,3,104,4,4],['صينية الكنافة',8,3,292,7,0],['البومة',8,3,75,8,4],['الصاروخ',8,3,259,6,5],['البيت الشامي',8,3,185,10,4],['الفانوس',8,3,123,10,5],['المركب',8,3,303,12,6]];
+const ORDER=[['إبريق الشاي',6,4,1,0,0],['السمكة',8,3,285,0,0],['طيارة الورق',8,3,22,0,0],['القطة',8,3,85,0,3],['دلة القهوة',8,3,215,4,0],['السيارة',8,3,104,4,4],['صينية الكنافة',8,3,292,7,0],['البومة',8,3,75,8,4],['الصاروخ',8,3,259,6,5],['البيت الشامي',8,3,185,10,4],['الفانوس',8,3,123,10,5],['المركب',8,3,303,12,6],
+['السلحفاة',8,3,1,8,4],['القطار',8,3,1,10,6],['البوظة',8,3,1,6,6],['الروبوت',8,3,1,12,8],['الجمل',8,3,1,10,8],['القلعة',8,3,1,14,7],['كعكة العيد',8,3,1,10,6],['صندوق الكنز',8,3,1,15,9]];
 const DEALS=[null,
 ['105742134150327327450','1042357'],
 ['025427175645231736001364','53174602'],
@@ -289,10 +448,18 @@ const DEALS=[null,
 ['564217201131220445361673012752','4013275612'],
 ['141762671603425074322234454250','1450732624'],
 ['753116337533254547072517763056420','16342075573'],
-['621263101034374044272234356347525','17203645234']];
+['621263101034374044272234356347525','17203645234'],
+['105377422666452113400153117','621740531'],
+['032443057640515515244467125763','7604351245'],
+['516020673736244125571043','21753604'],
+['736001774031671631225423611437653675','024153673176'],
+['045064127214717535632062322555','1762503425'],
+['460115206253437271714125552615023','13240576215'],
+['301216277236417255346540220','572306412'],
+['452107434063736655272540231253124435','104536273245']];
 LV.splice(0,99,...ORDER.map(([n,cols,bx,seed,ask,rust],i)=>({...LV.find(l=>l.name===n),cols,bx,seed,ask,rust,deal:DEALS[i],keep:bx>3?.6:0})));
 const R=15,screw=(c,x=0,y=0)=>{const[a,b,d]=COL[c];return `<g class="s" transform="translate(${x} ${y})"><circle r="22" fill="transparent"/><g class="r"><circle cy="2.4" r="${R}" fill="${b}"/><circle r="${R}" fill="${a}" stroke="${b}" stroke-width="1.6"/><circle r="${R-1}" fill="url(#gl)"/><path d="M-2.6-8.5h5.2v5.9h5.9v5.2h-5.9v5.9h-5.2v-5.9h-5.9v-5.2h5.9Z" fill="${d}" stroke="${d}" stroke-width="1.6" stroke-linejoin="round"/></g></g>`};
-const rustArt='<g class="ru"><circle r="15" fill="#a8683c" opacity=".78"/><path d="M-9-6a4 4 0 1 0 5-4M6 7a4 4 0 1 0 4-6M-6 8a3 3 0 1 0 3 2" fill="#6e3d1c"/><path d="M-8 0h16M0-8v16" stroke="#4d2812" stroke-width="5" stroke-linecap="round"/></g>',askArt='<g class="as"><circle cy="2.4" r="15" fill="#6d5f86"/><circle r="15" fill="#9687b5" stroke="#6d5f86" stroke-width="1.6"/><circle r="14" fill="url(#gl)"/><text y="8" text-anchor="middle" font-size="23" fill="#fff">؟</text></g>';
+const rustArt='<g class="ru"><circle r="15" fill="#a8683c" opacity=".78"/><path d="M-9-6a4 4 0 1 0 5-4M6 7a4 4 0 1 0 4-6M-6 8a3 3 0 1 0 3 2" fill="#6e3d1c"/><path d="M-8 0h16M0-8v16" stroke="#4d2812" stroke-width="5" stroke-linecap="round"/></g>',askArt='<g class="as"><circle cy="2.4" r="15" fill="#6d5f86"/><circle r="15" fill="#9687b5" stroke="#6d5f86" stroke-width="1.6"/><circle r="14" fill="url(#gl)"/><text y="8" text-anchor="middle" font-size="23" fill="#fff">QM</text></g>';
 // sound
 let ac,out,mute=false;const buf={};
 // natural sounds, modelled as struck wood, metal clicks and moving card (no beeps)
@@ -321,6 +488,14 @@ const S=Object.fromEntries(Object.keys(MAKE).map(k=>[k,()=>play(k)]));
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 let lv=0,mx=0,G,host=null;
 try{host=parent!==window&&parent.FKhost||null}catch(e){}
+const LG=host&&host.lang||'ar',ltr=LG!=='ar',L3={
+lvl:['المستوى','Level','Level'],all:['المستويات','Levels','Level'],close:['إغلاق','Close','Schließen'],good:['أحسنت!','Well done!','Super!'],gift:['وجدت المفاجأة المخبأة','You found the hidden surprise','Du hast die Überraschung gefunden'],
+end:['أنهيت كل المستويات! مستويات جديدة قريبًا','You finished every level! New ones are coming soon','Alle Level geschafft! Neue kommen bald'],next:['المستوى التالي','Next level','Nächstes Level'],start:['العب من البداية','Play from the start','Von vorne spielen'],
+full:['امتلأت الفتحات','No holes left','Alle Löcher voll'],think:['فكّر في ترتيب البراغي وحاول من جديد','Think about the order of the screws and try again','Überlege dir die Reihenfolge und versuche es noch einmal'],more:['فتحة إضافية','One extra hole','Ein Loch extra'],again:['أعد المحاولة','Try again','Noch einmal'],
+tip:['اضغط على البرغي لينتقل إلى علبة لونه','Tap a screw to send it to its colour box','Tippe auf eine Schraube: ab in ihre Farbbox'],ask:['في المستوى التالي: برغي «؟» يظهر لونه عندما تفك جاره','Next level: a “?” screw shows its colour when you undo its neighbour','Nächstes Level: Eine „?“-Schraube zeigt ihre Farbe, wenn du die Nachbarschraube löst'],rust:['في المستوى التالي: برغي صدئ يحتاج إلى ضغطتين','Next level: rusty screws need two taps','Nächstes Level: Rostige Schrauben brauchen zwei Tipps'],
+re:['إعادة المستوى','Restart level','Level neu starten'],back:['رجوع','Back','Zurück'],snd:['الصوت','Sound','Ton']},T=k=>L3[k][LG==='ar'?0:LG==='de'?2:1];
+const NM={'إبريق الشاي':['Teapot','Teekanne'],'السمكة':['Fish','Fisch'],'طيارة الورق':['Kite','Drachen'],'القطة':['Cat','Katze'],'دلة القهوة':['Coffee pot','Kaffeekanne'],'السيارة':['Car','Auto'],'صينية الكنافة':['Kunafa tray','Kunafa-Blech'],'البومة':['Owl','Eule'],'الصاروخ':['Rocket','Rakete'],'البيت الشامي':['Damascus house','Haus in Damaskus'],'الفانوس':['Lantern','Laterne'],'المركب':['Sailing boat','Segelboot'],'السلحفاة':['Turtle','Schildkröte'],'القطار':['Train','Zug'],'البوظة':['Ice cream','Eis'],'الروبوت':['Robot','Roboter'],'الجمل':['Camel','Kamel'],'القلعة':['Castle','Burg'],'كعكة العيد':['Birthday cake','Geburtstagstorte'],'صندوق الكنز':['Treasure chest','Schatzkiste']},nm=l=>ltr?NM[l.name][LG==='de'?1:0]:l.name;
+if(ltr){document.documentElement.lang=LG;document.documentElement.dir='ltr';$('g').setAttribute('direction','ltr')}
 const saved=()=>{try{return host?host.get():JSON.parse(localStorage.getItem('fokha')||'null')}catch(e){return null}};
 const save=()=>{try{host?host.set({lv,mx}):localStorage.setItem('fokha',JSON.stringify({lv,mx}))}catch(e){}};
 {const p=saved()||{};mx=Math.min(LV.length,+p.mx||0);lv=Math.min(LV.length-1,mx,+p.lv||0);if(host)mute=!host.sound()}
@@ -352,11 +527,11 @@ function drawBox(i){
 function drawHoles(){$('holes').innerHTML=G.hold.map((_,i)=>`<g transform="translate(${HX(i,G.hold.length)} ${HY})"><circle r="16" fill="#fff"/><circle r="12.500" fill="#a3948f"/><path d="M-12.500 0a12.500 12.500 0 0 1 25 0a13 10 0 0 0-25 0Z" fill="#7d6f6b"/></g>`).join('')}
 function drawTop(){
   const pc=Math.round(G.out/G.scr.length*100);
-  $('top').innerHTML=`<g class="btn" id="li" role="button" tabindex="0" aria-label="قائمة المستويات"><rect x="118" y="8" width="164" height="58" rx="16" fill="#fff" opacity=".35"/><text x="200" y="38" text-anchor="middle" font-size="25" fill="#fff" stroke="#8a4a50" stroke-width="6" stroke-linejoin="round" paint-order="stroke">المستوى ${lv+1}</text><text x="200" y="60" text-anchor="middle" font-size="15" fill="#8a4a50">${LV[lv].name} ▾</text></g>
-  <g class="btn" id="re" role="button" tabindex="0" aria-label="إعادة المستوى"><rect x="292" y="13" width="44" height="46" rx="14" fill="#d46a00"/><rect x="292" y="11" width="44" height="44" rx="14" fill="#ffab33"/><path d="M323 27a11 11 0 1 0 2 9M324 20v8h-8" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g class="btn" id="mu" role="button" tabindex="0" aria-label="${host?'رجوع':'الصوت'}"><rect x="344" y="13" width="44" height="46" rx="14" fill="#d46a00"/><rect x="344" y="11" width="44" height="44" rx="14" fill="#ffab33"/>${host?ln('M356 33H376M368 24l9 9-9 9','#fff',5):`<path d="M355 29h5l8-7v22l-8-7h-5Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>${mute?ln('M373 28l8 10M381 28l-8 10','#fff',3.5):ln('M373 28q4 5 0 10M378 24q8 9 0 18','#fff',3.5)}`}</g>
-  <clipPath id="sc"><rect x="9" y="${68-56*pc/100}" width="66" height="60"/></clipPath><path d="${star(42,40,31,5,.6)}" fill="#d8cdd0" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="${star(42,40,31,5,.6)}" fill="#ffc21f" clip-path="url(#sc)"/><text direction="ltr" x="42" y="46" text-anchor="middle" font-size="15" fill="#fff" stroke="#8a4a50" stroke-width="4" paint-order="stroke">${pc}%</text>
-  ${lv===0&&!mx?'<text x="200" y="684" text-anchor="middle" font-size="17" fill="#8a4a50">اضغط على البرغي لينتقل إلى علبة لونه</text>':''}`;
+  $('top').innerHTML=`<g class="btn" id="li" role="button" tabindex="0" aria-label="قائمة المستويات"><rect x="118" y="8" width="164" height="58" rx="16" fill="#fff" opacity=".35"/><text x="200" y="38" text-anchor="middle" font-size="25" fill="#fff" stroke="#8a4a50" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${T('lvl')} ${lv+1}</text><text x="200" y="60" text-anchor="middle" font-size="15" fill="#8a4a50">${nm(LV[lv])} ▾</text></g>
+  <g class="btn" id="re" role="button" tabindex="0" aria-label="${T('re')}" transform="translate(${ltr?-228:0} 0)"><rect x="292" y="13" width="44" height="46" rx="14" fill="#d46a00"/><rect x="292" y="11" width="44" height="44" rx="14" fill="#ffab33"/><path d="M323 27a11 11 0 1 0 2 9M324 20v8h-8" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g class="btn" id="mu" role="button" tabindex="0" aria-label="${T(host?'back':'snd')}" transform="${ltr?'translate(400 0) scale(-1 1)':''}"><rect x="344" y="13" width="44" height="46" rx="14" fill="#d46a00"/><rect x="344" y="11" width="44" height="44" rx="14" fill="#ffab33"/>${host?ln('M356 33H376M368 24l9 9-9 9','#fff',5):`<path d="M355 29h5l8-7v22l-8-7h-5Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>${mute?ln('M373 28l8 10M381 28l-8 10','#fff',3.5):ln('M373 28q4 5 0 10M378 24q8 9 0 18','#fff',3.5)}`}</g>
+  <g transform="translate(${ltr?316:0} 0)"><clipPath id="sc"><rect x="9" y="${68-56*pc/100}" width="66" height="60"/></clipPath><path d="${star(42,40,31,5,.6)}" fill="#d8cdd0" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="${star(42,40,31,5,.6)}" fill="#ffc21f" clip-path="url(#sc)"/><text direction="ltr" x="42" y="46" text-anchor="middle" font-size="15" fill="#fff" stroke="#8a4a50" stroke-width="4" paint-order="stroke">${pc}%</text></g>
+  ${lv===0&&!mx?`<text x="200" y="684" text-anchor="middle" font-size="17" fill="#8a4a50">${T('tip')}</text>`:''}`;
   const on=(id,f)=>{$(id).onclick=f;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' ')f()}};
   on('re',()=>start());on('li',list);on('mu',()=>{if(host)return host.close();mute=!mute;drawTop()});
 }
@@ -375,7 +550,7 @@ function start(){
       if(G.pc[j].path.isPointInFill(pt)){s.by.push(j);break}}}});
   const D=L.deal?{cols:[...L.deal[0]].map(c=>Object.keys(COL)[c]),q:[...L.deal[1]].map(c=>Object.keys(COL)[c])}:deal(L,G.scr,L.seed);
   G.scr.forEach(s=>{s.c=D.cols[s.i];s.g=el(screw(s.c,s.x,s.y),G.pc[s.p].g);s.g.addEventListener('pointerdown',e=>{e.preventDefault();tap(s)})});
-  const rr=rng(L.seed+77),pool=G.scr.slice().sort((a,b)=>a.by.length-b.by.length||a.i-b.i).filter(()=>rr()<.62),pick=(n,k)=>pool.splice(0,n).forEach(s=>{s[k]=true;s.g.querySelector('.r').append(el(k==='ask'?askArt:rustArt))});
+  const rr=rng(L.seed+77),pool=G.scr.slice().sort((a,b)=>a.by.length-b.by.length||a.i-b.i).filter(()=>rr()<.62),pick=(n,k)=>pool.splice(0,n).forEach(s=>{s[k]=true;s.g.querySelector('.r').append(el(k==='ask'?askArt.replace('QM',ltr?'?':'؟'):rustArt))});
   pick(L.ask,'ask');pick(L.rust,'rust');
   G.scr.forEach(s=>{if(s.ask)s.nb=G.scr.filter(o=>o!==s&&!o.ask).sort((a,b)=>Math.hypot(a.x-s.x,a.y-s.y)-Math.hypot(b.x-s.x,b.y-s.y))[0]});
   G.queue=D.q.slice(L.bx);G.act=D.q.slice(0,L.bx).map(c=>({c,n:0,land:0}));
@@ -451,7 +626,7 @@ async function win(st){
   await wait(2300);if(st===G)card('win');
 }
 function list(){
-  $('c').innerHTML=`<h2>المستويات</h2><div id="lv">${LV.map((l,i)=>`<button data-i="${i}" ${i>mx?'disabled':''} class="${i===lv?'o':''}" aria-label="${l.name}">${i+1}</button>`).join('')}</div><button id="ok" class="o">إغلاق</button>`;
+  $('c').innerHTML=`<h2>${T('all')}</h2><div id="lv">${LV.map((l,i)=>`<button data-i="${i}" ${i>mx?'disabled':''} class="${i===lv?'o':''}" aria-label="${nm(l)}">${i+1}</button>`).join('')}</div><button id="ok" class="o">${T('close')}</button>`;
   $('m').className='on';$('ok').onclick=()=>$('m').className='';
   $('lv').onclick=e=>{const i=e.target.dataset.i;if(i!=null)go(+i)};
 }
@@ -459,8 +634,8 @@ function go(i){lv=i;save();start()}
 window.FKback=()=>{if($('m').className&&$('lv')){$('m').className='';return true}return false};
 function card(k){
   const last=lv===LV.length-1,C=$('c');
-  C.innerHTML=k==='win'?`<h2>أحسنت!</h2><p>${last?'أنهيت كل المستويات! مستويات جديدة قريبًا':LV[lv+1].ask&&!LV[lv].ask?'في المستوى التالي: برغي «؟» يظهر لونه عندما تفك جاره':LV[lv+1].rust&&!LV[lv].rust?'في المستوى التالي: برغي صدئ يحتاج إلى ضغطتين':'وجدت المفاجأة المخبأة'}</p>${host&&G.first?'<p class="co" dir="ltr">+10 <img src="i_coin.webp" alt="عملة"></p>':''}<button id="ok">${last?'العب من البداية':'المستوى التالي'}</button>`
-  :`<h2>امتلأت الفتحات</h2><p>فكّر في ترتيب البراغي وحاول من جديد</p>${G.more?'<button id="ad" class="o">فتحة إضافية</button>':''}<button id="ok">أعد المحاولة</button>`;
+  C.innerHTML=k==='win'?`<h2>${T('good')}</h2><p>${last?T('end'):LV[lv+1].ask&&!LV[lv].ask?T('ask'):LV[lv+1].rust&&!LV[lv].rust?T('rust'):T('gift')}</p>${host&&G.first?'<p class="co" dir="ltr">+10 <img src="i_coin.webp" alt="عملة"></p>':''}<button id="ok">${last?T('start'):T('next')}</button>`
+  :`<h2>${T('full')}</h2><p>${T('think')}</p>${G.more?`<button id="ad" class="o">${T('more')}</button>`:''}<button id="ok">${T('again')}</button>`;
   $('m').className='on';
   $('ok').onclick=()=>{if(k==='win'){return go(last?0:lv+1)}start()};
   if($('ad'))$('ad').onclick=()=>{G.more=false;G.end=false;G.hold.push(null);drawHoles();G.hold.forEach((s,i)=>s&&(s.g.style.transform=`translate(${HX(i,G.hold.length)}px,${HY}px) scale(.82)`));$('m').className=''};

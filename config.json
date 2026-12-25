@@ -23,10 +23,13 @@
    "e": "🔩",
    "t": "فُكّها!",
    "d": "فك البراغي واكتشف المفاجأة",
+   "ar": {"t": "فُكّها!", "d": "فك البراغي واكتشف المفاجأة"},
+   "en": {"t": "Unscrew It!", "d": "Undo the screws and find the surprise"},
+   "de": {"t": "Schraub los!", "d": "Löse die Schrauben und finde die Überraschung"},
    "c": "#ff9fb4,#e0476f",
    "state": "open",
    "js": "modules/fokha.js",
-   "v": 1
+   "v": 2
   },
   {
    "id": "bayti",
@@ -138,7 +141,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 30,
+ "patchV": 31,
  "msg": null,
  "hero": []
 }

@@ -269,7 +269,7 @@
  if(window.__fkCard)return;window.__fkCard=1;
  var st=document.createElement("style");st.id="fkCardCss";
  st.textContent='#soonBox .sc[onclick*="\'fokha\'"]{display:none!important}'
- +'#agrid .agc.fkc{grid-column:1/-1;flex-direction:row;gap:14px;text-align:start;padding:12px 16px;margin-top:10px;background:linear-gradient(135deg,#ffb3c4,#e8557f)}'
+ +'#agrid .agc.fkc{grid-column:1/-1;flex-direction:row;gap:14px;text-align:start;padding:16px 16px 12px;margin-top:10px;background:linear-gradient(135deg,#ffb3c4,#e8557f)}'
  +'.agc.fkc svg{width:92px;height:92px;flex:none;display:block}.agc.fkc>div{flex:1}.agc.fkc b{display:block;font-size:25px;line-height:1.3}.agc.fkc small{display:block;font-size:15px}'
  +'.agc.fkc .fkn{position:absolute;top:10px;inset-inline-end:14px;margin:0;background:linear-gradient(#ff6b5a,#e0352a);color:#fff;font-size:15px;border:2.5px solid var(--navy);border-radius:14px;padding:0 11px;transform:rotate(4deg);box-shadow:0 3px 0 var(--navy)}';
  document.head.appendChild(st);
@@ -280,7 +280,8 @@
   if(!document.querySelector('#soonBox .sc.op[onclick*="\'fokha\'"]'))return;
   var p={};try{p=players[cur].fk||{}}catch(e){}
   var d=document.createElement("div");d.id="fkCard";d.className="agc fkc";d.onclick=function(){soonTap("fokha")};
-  d.innerHTML=ART+'<div><b>فُكّها!</b><small>فك البراغي واكتشف المفاجأة</small>'+(p.mx?'<i>'+Math.min(12,p.mx)+' / 12</i>':'')+'</div><i class="fkn">جديد!</i>';
+  var x={ar:["فُكّها!","فك البراغي واكتشف المفاجأة","جديد!"],de:["Schraub los!","Löse die Schrauben und finde die Überraschung","Neu!"]}[window.LANG||"ar"]||["Unscrew It!","Undo the screws and find the surprise","New!"];
+  d.innerHTML=ART+'<div><b>'+x[0]+'</b><small>'+x[1]+'</small>'+(p.mx?'<i dir="ltr">'+Math.min(20,p.mx)+' / 20</i>':'')+'</div><i class="fkn">'+x[2]+'</i>';
   g.insertBefore(d,g.firstChild)}
  var g0=window.go;window.go=function(id){var r=g0.apply(this,arguments);if(id==="arcade")add();return r};
  if(window.curScr==="arcade")add();

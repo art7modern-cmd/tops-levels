@@ -1,5 +1,5 @@
 /* وصل التلفزيون بالموبايلات: MQTT صغير فوق WebSocket، والرسائل مشفّرة بمفتاح من رمز الغرفة (الرمز بالـ QR بس) */
-var BK=window.TV_BK||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
+var BK=window.TV_BK||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt","wss://test.mosquitto.org:8081/mqtt"];
 function rnd32(){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]}catch(e){return Math.random()*4294967296>>>0}}
 function newCode(b){var s="",c="abcdefghjkmnpqrstuvwxyz23456789";for(var i=0;i<12;i++)s+=c.charAt(rnd32()%c.length);return b+s}
 function keyOf(code){var k=[],h=2166136261;for(var r=0;r<9;r++){for(var i=0;i<code.length;i++){h^=code.charCodeAt(i)+r*131;h=Math.imul(h,16777619);h^=h>>>13}h=Math.imul(h^h>>>16,2246822507);k.push((h^h>>>15)>>>0)}return k}

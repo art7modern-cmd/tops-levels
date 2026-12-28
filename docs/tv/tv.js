@@ -26,7 +26,7 @@
  function lobby(){clearInterval(tick);clearTimeout(TM);PL.forEach(function(p){p.sc=0;p.an=null});played=0;state("lobby",{});
   S.innerHTML='<img class="ab" src="../img/logo_tops.webp" style="right:70px;top:34px;height:120px"><div class="ab st" style="right:70px;top:164px;font-size:62px;line-height:1.2">العب مع العائلة</div><div class="ab" style="right:70px;top:256px;width:600px;font-size:29px;line-height:1.75;color:#fff;text-shadow:0 2px 0 #162048"><div>1. افتح كاميرا جوالك ووجّهها إلى المربع</div><div>2. اختر شخصيتك من العائلة</div><div>3. عندما يجتمع الكل، اضغط «ابدأ»</div></div><div class="ab pan" id="qr" style="left:70px;top:46px;width:470px;height:470px;padding:26px"></div><div class="ab ce" id="jn" style="right:70px;top:432px;width:600px;font-size:30px;color:#fff;text-shadow:0 2px 0 #162048"></div><div id="pl"></div>';
   var q=qrcode(0,"M");q.addData(BASE+"#"+CODE);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$("qr").firstChild.style.cssText="width:100%;height:100%;display:block";lob()}
- function lob(){if(st!=="lobby")return;bar();$("jn").innerHTML=net&&net.ok?PL.length?'<div class="pop">انضمّ '+PL.length+(PL.length>1?" لاعبين":" لاعب")+'</div>':'<div class="bob">بانتظار اللاعبين…</div>':"عم نجهّز الغرفة…"}
+ function lob(){if(st!=="lobby")return;bar();$("jn").innerHTML=net&&net.ok?PL.length?'<div class="pop">انضمّ '+PL.length+(PL.length>1?" لاعبين":" لاعب")+'</div>':'<div class="bob">بانتظار اللاعبين…</div>':"نجهّز الغرفة…"}
  /* ---- ترتيب السهرة ---- */
  function start(){if(st!=="lobby"&&st!=="end")return;if(!PL.length)return;ctx();PL.forEach(function(p){p.sc=0});bi=0;steps=["q1","q1","q1","q2","g","g","g","d","q2","q3","q3"];si=-1;
   intro("الجولة الأولى","سؤال وجواب","الأسرع يأخذ نقاطًا أكثر",next)}
@@ -74,9 +74,9 @@
   if(m.k==="v"&&st==="v"&&p.an==null&&m.v!==p.id&&P(m.v)){p.an=m.v;SN.lock();if(allIn())later(350,voted)}}
  function dmsg(m){var p=P(m.i);if(!p||!p.dr||(st!=="d"&&st!=="de"))return;p.t=Date.now();if(m.full)p.dr=m.full.slice(0,400);else if(m.l)p.dr=p.dr.concat(m.l).slice(0,400);if(m.l&&!m.full){var d=$("d_"+p.id);d&&ink(d.firstChild,m.l)}else redraw(p)}
  /* ---- الوصل: أول خادم بيرد ---- */
- function open(b){CODE=newCode(b);if(net)net.close();var done=0;net=new Net(CODE,"h",function(m){m.k==="dr"?dmsg(m):msg(m)},function(ok){$("net").style.display=ok||!done?"none":"block";if(ok){if(!done){done=1;clearTimeout(w);lobby()}else send()}});var w=setTimeout(function(){if(!done){net.close();open((b+1)%BK.length)}},7000)}
+ function open(b){CODE=newCode(b);if(net)net.close();var done=0;net=new Net(CODE,"h",function(m){m.k==="dr"?dmsg(m):msg(m)},function(ok){$("net").style.display=ok||!done?"none":"block";if(ok){if(!done){done=1;clearTimeout(w);lobby()}else send()}});var w=setTimeout(function(){if(!done){net.close();open((b+1)%BK.length)}},5000)}
  document.addEventListener("keydown",function(e){if(e.keyCode===13||e.keyCode===32){ctx();if(st==="lobby")start();else if(st==="end")lobby()}});document.addEventListener("click",function(){ctx()});
- S.innerHTML='<div class="ab st ce" style="left:0;right:0;top:300px;font-size:52px">عم نجهّز الغرفة…</div>';open(0);
+ S.innerHTML='<div class="ab st ce" style="left:0;right:0;top:300px;font-size:52px">نجهّز الغرفة…</div>';open(0);
  try{navigator.wakeLock&&navigator.wakeLock.request("screen")["catch"](function(){})}catch(e){}
  window.TVT={st:function(){return st},pl:PL,q:function(){return Q},skip:function(){DUR=1},code:function(){return CODE}};
 })();

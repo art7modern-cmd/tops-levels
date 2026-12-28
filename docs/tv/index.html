@@ -37,6 +37,6 @@ var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","
 function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin="round";L.forEach(function(l){x.strokeStyle=COL[l[0]];x.lineWidth=l[1]*s;x.beginPath();x.moveTo(l[2]*s,l[3]*s);if(l.length<6)x.lineTo(l[2]*s+.1,l[3]*s);for(var i=4;i<l.length;i+=2)x.lineTo(l[i]*s,l[i+1]*s);x.stroke()})}
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
-if(CODE.length===13)sc("pad.js?2");else{sc("qr.js");sc("q.js");sc("tv.js?2")}
+if(CODE.length===13)sc("pad.js?2");else{sc("qr.js");sc("q.js");sc("tv.js?3")}
 window.onhashchange=function(){location.reload()};
 </script></body></html>

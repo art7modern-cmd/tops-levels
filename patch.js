@@ -345,3 +345,14 @@
   else try{var r=await fetch(LV_BASE+"modules/arcade.js?v="+V,{cache:"no-store"});if(!r.ok)throw 0;js=await r.text();try{await dbPut(K,{v:V,js:js})}catch(e){}}catch(e){js=o&&o.js}
   if(js)try{new Function(js)()}catch(e){console.warn("arcade",e)}})();
 })();
+
+/* رقعة ١٩: «العب مع العائلة» عالتلفزيون (modules/tvplay.js). بتبيّن بس بالنسخ يلي فيها دعم التلفزيون (canTv، من النسخة 8) وبالعربي. لتحديثها: كبّر V و patchV */
+(function(){
+ if(window.__tvL||(window.LANG&&LANG!=="ar"))return;
+ try{if(!window.AppInventor||typeof AppInventor.canTv!=="function"||!AppInventor.canTv())return}catch(e){return}
+ window.__tvL=1;var V=1,K="M:modules/tvplay.js";
+ (async function(){var o=null,js;try{o=await dbGet(K)}catch(e){}
+  if(o&&o.v===V)js=o.js;
+  else try{var r=await fetch(LV_BASE+"modules/tvplay.js?v="+V,{cache:"no-store"});if(!r.ok)throw 0;js=await r.text();try{await dbPut(K,{v:V,js:js})}catch(e){}}catch(e){js=o&&o.js}
+  if(js)try{new Function(js)()}catch(e){console.warn("tvplay",e)}})();
+})();

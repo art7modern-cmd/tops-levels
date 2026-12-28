@@ -44,6 +44,7 @@ public class MainActivity extends ComponentActivity {
     private String lastMsg = "";
     private ValueCallback<Uri[]> pending;
     private ActivityResultLauncher<Intent> picker;
+    private TvShow tv;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -92,6 +93,7 @@ public class MainActivity extends ComponentActivity {
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
                 Uri u = req.getUrl();
                 if ("file".equals(u.getScheme())) return false;
+                if (!req.isForMainFrame() && TvShow.ours(u)) return false; // يد اللاعب داخل إطار (العب مع العائلة)
                 openUrl(u.toString());
                 return true;
             }
@@ -113,6 +115,7 @@ public class MainActivity extends ComponentActivity {
             }
         });
         web.addJavascriptInterface(new Bridge(), "AppInventor");
+        tv = new TvShow(this, this::js);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -187,6 +190,9 @@ public class MainActivity extends ComponentActivity {
         if (m == null || m.isEmpty()) return;
         if (m.startsWith("url:")) openUrl(m.substring(4));
         else if (m.equals("exit")) finishAndRemoveTask();
+        else if (m.startsWith("tv:start|")) tv.start(m.substring(9));
+        else if (m.startsWith("tv:msg|")) tv.msg(m.substring(7));
+        else if (m.equals("tv:stop")) tv.stop();
         else if (m.startsWith("shareimg:")) shareImage(m.substring(9));
         else if (m.startsWith("share:")) shareText(m.substring(6));
         else if (m.startsWith("ad:")) js("window.adDone&&adDone(0)"); // لا إعلانات في هذه النسخة
@@ -214,6 +220,10 @@ public class MainActivity extends ComponentActivity {
 
         @JavascriptInterface
         public String getWebViewString() { return lastMsg; }
+
+        /** الصفحة تعرف من هنا أن النسخة تدعم التلفزيون */
+        @JavascriptInterface
+        public int canTv() { return 1; }
     }
 
     @Override
@@ -229,6 +239,7 @@ public class MainActivity extends ComponentActivity {
         if (web != null) { web.onResume(); js("window.musicResume&&musicResume()"); }
         Notif.prefs(this).edit().putInt(Notif.KEY_DAY, Notif.today()).apply();
         if (Notif.prefs(this).getBoolean(Notif.KEY_ON, false)) Notif.schedule(this);
+        if (tv != null) tv.onResume();
         hideBars();
     }
 
@@ -240,6 +251,7 @@ public class MainActivity extends ComponentActivity {
 
     @Override
     protected void onDestroy() {
+        if (tv != null) { tv.destroy(); tv = null; }
         if (web != null) { web.destroy(); web = null; }
         super.onDestroy();
     }

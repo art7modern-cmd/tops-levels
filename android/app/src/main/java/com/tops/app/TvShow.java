@@ -9,6 +9,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
@@ -42,6 +44,39 @@ class TvShow implements DisplayManager.DisplayListener {
         out = o;
         dm = (DisplayManager) a.getSystemService(Context.DISPLAY_SERVICE);
         dm.registerDisplayListener(this, h);
+    }
+
+    /* ---- القارئ الصوتي (مجاني، من الموبايل): صوته يخرج من التلفزيون مع باقي أصوات العرض ---- */
+    private TextToSpeech tts;
+    private volatile boolean ttsOk;
+
+    private void voice() {
+        if (tts != null) return;
+        String g = "com.google.android.tts";
+        try { act.getPackageManager().getPackageInfo(g, 0); } catch (Exception e) { g = null; }
+        tts = new TextToSpeech(act.getApplicationContext(), s -> {
+            ttsOk = s == TextToSpeech.SUCCESS;
+            if (!ttsOk || tts == null) return;
+            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String id) { }
+                @Override public void onDone(String id) { said(id); }
+                @Override public void onError(String id) { said(id); }
+            });
+            if (!speaks("ar")) ev("novoice");
+        }, g);
+    }
+
+    private boolean speaks(String lang) {
+        try { return ttsOk && tts != null && tts.isLanguageAvailable(new java.util.Locale(lang)) >= TextToSpeech.LANG_AVAILABLE; } catch (Exception e) { return false; }
+    }
+
+    private void said(String id) {
+        h.post(() -> { if (show != null && show.web != null) show.web.evaluateJavascript("window.sayDone&&sayDone(" + Integer.parseInt(id) + ")", null); });
+    }
+
+    private void unvoice() {
+        ttsOk = false;
+        if (tts != null) { try { tts.stop(); tts.shutdown(); } catch (Exception ignored) { } tts = null; }
     }
 
     static boolean ours(Uri u) {
@@ -83,6 +118,7 @@ class TvShow implements DisplayManager.DisplayListener {
             s.show();
             show = s;
             wait = false;
+            voice();
             act.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             ev("on");
             return true;
@@ -105,6 +141,7 @@ class TvShow implements DisplayManager.DisplayListener {
         if (s == null) return;
         try { s.dismiss(); } catch (Exception ignored) { }
         if (s.web != null) { s.web.destroy(); s.web = null; }
+        unvoice();
         act.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ev(e);
     }
@@ -117,6 +154,7 @@ class TvShow implements DisplayManager.DisplayListener {
         dm.unregisterDisplayListener(this);
         h.removeCallbacksAndMessages(null);
         wait = false;
+        unvoice();
         Screen s = show;
         show = null;
         if (s != null) {
@@ -176,6 +214,22 @@ class TvShow implements DisplayManager.DisplayListener {
                 public void toPhone(String m) {
                     if (m != null && m.length() < 4000) h.post(() -> out.js("window.tvMsg&&tvMsg(" + org.json.JSONObject.quote(m) + ")"));
                 }
+
+                @JavascriptInterface
+                public boolean canSay(String lang) { return lang != null && speaks(lang); }
+
+                @JavascriptInterface
+                public void say(String text, String lang, int id) {
+                    if (text == null || text.length() > 400) return;
+                    h.post(() -> {
+                        if (!speaks(lang)) { said(String.valueOf(id)); return; }
+                        tts.setLanguage(new java.util.Locale(lang));
+                        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, String.valueOf(id));
+                    });
+                }
+
+                @JavascriptInterface
+                public void hush() { h.post(() -> { if (tts != null) tts.stop(); }); }
             }, "TopsTV");
             setContentView(web);
             web.loadUrl(url);

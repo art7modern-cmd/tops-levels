@@ -1,28 +1,34 @@
 /* الموبايل: يد اللاعب. بلا أسماء ولا بيانات، بس شخصية */
 (function(){
- $("ph").style.display="flex";var ID,AV=null,C={s:-1,k:"",pl:[]},mine=null,B=$("bd"),net;
+ $("ph").style.display="flex";var HOST=/[?&]host=1/.test(location.search)?1:0,RD=0,ID,AV=null,C={s:-1,k:"",pl:[]},mine=null,B=$("bd"),net;
  try{ID=sessionStorage.getItem("tv_id")||"";AV=sessionStorage.getItem("tv_av_"+CODE)}catch(e){}if(!ID){ID="u"+rnd32().toString(36);try{sessionStorage.setItem("tv_id",ID)}catch(e){}}
  function tx(k,o){o=o||{};o.k=k;o.i=ID;o.s=C.s;net.pub("h",o)}
  function me(){for(var i=0;i<C.pl.length;i++)if(C.pl[i][0]===ID)return C.pl[i]}
  function buzz(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
  function txt(a,b){return'<div class="st t1">'+a+'</div>'+(b?'<div class="t2">'+b+'</div>':"")}
  function bar(){var m=me();$("bar").innerHTML=m?'<img class="av" src="'+avI(m[1])+'"><b>'+AN[m[1]]+'</b><span>'+m[2]+'</span>':'<b style="text-align:center">العب مع العائلة</b>'}
- function pick(){var t={};C.pl.forEach(function(p){if(p[0]!==ID)t[p[1]]=1});B.innerHTML=txt("اختر شخصيتك")+'<div class="gr">'+AVN.map(function(a){return'<button data-a="'+a[0]+'"'+(t[a[0]]?" disabled":"")+'><img src="'+avI(a[0])+'">'+a[1]+'</button>'}).join("")+'</div>';
-  [].forEach.call(B.querySelectorAll("button"),function(b){b.onclick=function(){AV=b.getAttribute("data-a");try{sessionStorage.setItem("tv_av_"+CODE,AV)}catch(e){}buzz(20);tx("j",{av:AV});wake()}})}
+ var WT=null,wt,NOTE="";
+ function pick(){var t={};C.pl.forEach(function(p){if(p[0]!==ID)t[p[1]]=1});B.innerHTML=(NOTE?'<div class="gl" style="background:linear-gradient(#ff9488,#de3f33);border-radius:22px;padding:8px 18px;font-size:20px;line-height:1.5;margin-bottom:10px">'+NOTE+'</div>':"")+txt("اختر شخصيتك")+'<div class="gr g4">'+AVN.map(function(a){return'<button data-a="'+a[0]+'"'+(t[a[0]]?" disabled":"")+'><img src="'+avI(a[0])+'">'+(t[a[0]]?"محجوزة 🔒":a[1])+'</button>'}).join("")+'</div>';
+  [].forEach.call(B.querySelectorAll("button"),function(b){b.onclick=function(){if(WT)return;WT=AV=b.getAttribute("data-a");NOTE="";b.style.background="#ffe27a";b.lastChild.nodeValue="لحظة…";[].forEach.call(B.querySelectorAll("button"),function(x){if(x!==b)x.disabled=true});clearTimeout(wt);wt=setTimeout(function(){if(WT&&!me()){WT=null;NOTE="لم يصل اختيارك. جرّب مرة أخرى";pick()}},4500);try{sessionStorage.setItem("tv_av_"+CODE,AV)}catch(e){}buzz(20);tx("j",{av:AV,h:HOST});wake()}})}
  function wake(){try{navigator.wakeLock&&navigator.wakeLock.request("screen")["catch"](function(){})}catch(e){}}
  var vw="";
- function got(m){var ns=m.s!==C.s;C=m;bar();if(!me()){if(vw!=="pick"+C.pl.length){vw="pick"+C.pl.length;pick()}if(AV&&ns&&!C.pl.some(function(p){return p[1]===AV}))tx("j",{av:AV});return}
-  if(vw.indexOf("pick")===0||ns){vw="g";show()}else if(C.k==="lobby")show()}
+ function got(m){var ns=m.s!==C.s,ch=ns||m.ad!==C.ad||m.pz!==C.pz||m.vo!==C.vo||m.rd!==C.rd;C=m;if(ns)RD=0;bar();if(!me()){if(WT){var o=C.pl.some(function(p){return p[1]===WT});if(!o)return;NOTE="سبقك أحد إلى شخصية «"+AN[WT]+"»! اختر شخصية أخرى 😊";WT=null;AV=null;clearTimeout(wt);buzz([60,60,60]);vw="pick"+C.pl.length;return pick()}if(vw!=="pick"+C.pl.length){vw="pick"+C.pl.length;pick()}if(AV&&ns&&!C.pl.some(function(p){return p[1]===AV}))tx("j",{av:AV,h:HOST});return}
+  if(WT){WT=null;clearTimeout(wt);buzz([25,40,25])}if(vw.indexOf("pick")===0||ns){vw="g";show()}else if(C.k==="lobby"||ch&&(C.k==="i"||C.k==="end"||C.k==="b"||C.k==="r"))show()}
  function show(){var k=C.k;if(k!=="d"&&k!=="de")stop();
-  if(k==="lobby"){B.innerHTML=txt("أنت جاهز! 🎉","عددكم الآن: "+C.pl.length+"<br>انتظر الباقي، ثم اضغط ابدأ")+'<button class="big gl">ابدأ اللعب</button>';B.querySelector("button").onclick=function(){buzz(30);tx("go")}}
-  else if(k==="i")B.innerHTML=txt(C.b,"انظر إلى الشاشة الكبيرة 📺");
+  var A=C.ad===ID,an=C.pl.filter(function(p){return p[0]===C.ad})[0],boss=an?AN[an[1]]:"المضيف";
+  function rdB(){return'<button class="big gl" data-r="1" style="'+(RD?"":"background:linear-gradient(#ffd76a,#f59a1c)")+'">'+(RD?"✅ جاهز":"✋ أنا جاهز")+'</button>'}
+  function on(q,f){var b=B.querySelector(q);if(b)b.onclick=function(){buzz(30);f()}}
+  function ctl(){on("[data-r]",function(){RD=RD?0:1;tx("rd",{v:RD});show()});on("[data-g]",function(){tx("go")});on("[data-v]",function(){tx("vo",{v:C.vo?0:1})});on("[data-n]",function(){tx("nx")});on("[data-p]",function(){tx("ps")})}
+  function nav(){return A?'<div style="display:flex;gap:12px;margin-top:20px">'+(C.pz?"":'<button class="big gl c0" style="margin:0;padding:10px 22px;font-size:22px" data-p="1">⏸ استراحة</button>')+'<button class="big gl" style="margin:0;padding:10px 22px;font-size:22px" data-n="1">'+(C.pz?"نكمل ▶":"التالي ⏭")+'</button></div>':C.pz?'<div class="t2">استراحة قصيرة ☕</div>':""}
+  if(k==="lobby"||k==="i"){var n=Math.min(C.pl.length,(C.rd||0)+1),all=n===C.pl.length;B.innerHTML=(k==="i"?txt(C.b,A?(all?"الكل جاهز! ✅":"جاهزون: "+n+" من "+C.pl.length):"اضغط عندما تكون جاهزًا"):'<img class="av" src="'+avI(me()[1])+'" style="width:120px;height:120px;border-width:5px;animation:pop .45s ease-out">'+txt("أنت "+AN[me()[1]]+" ✅"+(A?" 👑":""),"عددكم الآن: "+C.pl.length+(A?"<br>"+(all&&n>1?"الكل جاهز! ✅":"جاهزون: "+n):"<br>"+boss+" 👑 يبدأ اللعبة عندما تجهزون")))+(A?'<button class="big gl" data-g="1">'+(k==="i"?"هيّا نبدأ ▶":"ابدأ اللعب ▶")+'</button>'+(k==="lobby"?'<button class="big gl c1" style="font-size:20px;padding:8px 24px" data-v="1">'+(C.vo?"🔊 القارئ يعمل":"🔇 القارئ متوقف")+'</button>':""):rdB());ctl()}
+  else if(k==="cd")B.innerHTML=txt("استعد! 🔥","انظر إلى الشاشة الكبيرة 📺");
   else if(k==="q"||k==="g"){mine=null;B.innerHTML='<div class="an">'+C.o.map(function(t,i){return'<button class="gl c'+i+'">'+t+'</button>'}).join("")+'</div>';var A=B.firstChild;[].forEach.call(A.children,function(b,i){b.onclick=function(){if(mine!=null)return;mine=i;b.className+=" sel";A.className+=" dn";buzz(25);tx("a",{v:i});var s=C.s;setTimeout(function(){if(C.s===s)tx("a",{v:i})},900)}})}
-  else if(k==="r"){var g=C.g&&C.g[ID]||0;B.innerHTML=C.a<0?txt("+"+g+" نقطة 🎨"):g?txt("صحيح! ✅","+"+g+" نقطة"):txt(mine==null?"انتهى الوقت ⏰":"ليست هذه! ❌","الجولة القادمة لك 💪");buzz(g?[30,40,60]:120)}
+  else if(k==="r"){var g=C.g&&C.g[ID]||0;B.innerHTML=C.a<0?txt("+"+g+" نقطة 🎨"):g?txt("صحيح! ✅","+"+g+" نقطة"):txt(mine==null?"انتهى الوقت ⏰":"ليست هذه! ❌","الجولة القادمة لك 💪");B.innerHTML+=nav();ctl();if(vw!=="r"+C.s){vw="r"+C.s;buzz(g?[30,40,60]:120)}}
   else if(k==="d")draw();
   else if(k==="de"){full();stop();B.innerHTML=txt("انتهى الوقت! 🎨","لنرَ ماذا رسمتم")}
   else if(k==="v"){mine=null;B.innerHTML=txt("من الأجمل؟","انظر إلى الشاشة وصوّت")+'<div class="gr">'+C.l.map(function(p){return'<button data-a="'+p[0]+'"'+(p[0]===ID?" disabled":"")+'><img src="'+avI(p[1])+'">'+(p[0]===ID?"رسمتك":AN[p[1]])+'</button>'}).join("")+'</div>';[].forEach.call(B.querySelectorAll("button"),function(b){b.onclick=function(){if(mine)return;mine=b.getAttribute("data-a");buzz(25);tx("v",{v:mine});B.innerHTML=txt("وصل صوتك! 🗳️","ننتظر الباقي")}})}
-  else if(k==="vr"||k==="b"){var s=C.pl.slice().sort(function(a,b){return b[2]-a[2]}),n=0;s.forEach(function(p,i){if(p[0]===ID)n=i+1});B.innerHTML=k==="b"?txt("ترتيبك: "+n,n===1?"أنت في الصدارة! 👑":"الأول قريب منك 😏"):txt("نعدّ الأصوات… 🥁")}
-  else if(k==="end"){var w=C.w.indexOf(ID)+1;B.innerHTML=txt(w===1?"أنت البطل! 🏆":w<4?"أحسنت! المركز "+w+" 🎉":"المركز "+w+" 💪","سهرة جميلة!")+'<button class="big gl">من جديد 🔄</button><a class="t2" style="margin-top:22px" href="../app" target="_blank">حمّل «ألغاز توبس» والعب كل يوم</a>';B.querySelector("button").onclick=function(){buzz(30);tx("again")}}}
+  else if(k==="vr"||k==="b"){var s=C.pl.slice().sort(function(a,b){return b[2]-a[2]}),n=0;s.forEach(function(p,i){if(p[0]===ID)n=i+1});B.innerHTML=k==="b"?txt("ترتيبك: "+n,n===1?"أنت في الصدارة! 👑":"الأول قريب منك 😏")+nav():txt("نعدّ الأصوات… 🥁");ctl()}
+  else if(k==="end"){var w=C.w.indexOf(ID)+1;B.innerHTML=txt(w===1?"أنت البطل! 🏆":w<4?"أحسنت! المركز "+w+" 🎉":"المركز "+w+" 💪","سهرة جميلة!")+(A?'<button class="big gl">من جديد 🔄</button>':'<div class="t2">'+boss+' 👑 يعيد اللعبة من جواله</div>')+'<a class="t2" style="margin-top:22px" href="../app" target="_blank">حمّل «ألغاز توبس» والعب كل يوم</a>';on("button",function(){tx("again")})}}
  /* ---- الرسم ---- */
  var L=[],Pd=[],pt=0,col=0,wd=7,iv,dt;
  function stop(){clearInterval(iv);clearInterval(dt);iv=dt=0}

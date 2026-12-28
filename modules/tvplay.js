@@ -15,7 +15,7 @@
  function ai(m){try{AppInventor.setWebViewString(m)}catch(e){}}
  function draw(){if(!w)return;clearTimeout(tm);
   var hd='<div class="tvh"><div class="xbtn x" onclick="tvX()">✕</div><b>'+(st==="on"?"📺 أنت على التلفزيون":"العب مع العائلة")+'</b><i></i></div>';
-  if(st==="on"&&code){w.innerHTML=hd+'<iframe src="'+U+'#'+code+'" allow="autoplay"></iframe>';return}
+  if(st==="on"&&code){w.innerHTML=hd+'<iframe src="'+U+'?host=1#'+code+'" allow="autoplay"></iframe>';return}
   var b;
   if(st==="on")b='<div class="tvb">'+art()+'<h2>وصلنا! 🎉</h2><p>نجهّز الغرفة على الشاشة…</p></div>';
   else if(st==="wait"){b='<div class="tvb">'+art()+'<h2>ننتظر شاشتك…</h2><p>اختر اسم التلفزيون من القائمة.<br>قد يسألك التلفزيون: هل تسمح؟ اضغط «سماح».</p><button class="btn" onclick="tvGo()">افتح القائمة من جديد</button><small>لم تجد شاشتك؟ تأكد أن التلفزيون يعمل، وأنه على شبكة الواي فاي نفسها.</small></div>'}
@@ -27,7 +27,7 @@
  function shut(){if(w){w.remove();w=null}st="";code="";ai("tv:stop");window.musicResume&&musicResume()}
  window.tvShut=function(){closeM();shut()};
  window.tvX=function(){tap();if(st!=="on")return shut();modal('<div style="font-size:50px">📺</div><h2>إيقاف السهرة؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">ستتوقف اللعبة على التلفزيون عند الجميع.</p><div style="display:flex;gap:8px"><button class="btn white" style="flex:1" onclick="tap();closeM()">نكمل</button><button class="btn pink" style="flex:1" onclick="tvShut()">أوقف</button></div>')};
- window.tvEv=function(e){if(!w)return;if(e==="off"){if(st==="on"){st="";code="";draw();toast("انقطع الاتصال بالشاشة 📺")}return}if(st===e&&e==="on")return;st=e;draw()};
+ window.tvEv=function(e){if(!w)return;if(e==="novoice")return toast("القارئ العربي غير موجود على هذا الجوال. أضفه من إعدادات «تحويل النص إلى كلام» 🔊");if(e==="off"){if(st==="on"){st="";code="";draw();toast("انقطع الاتصال بالشاشة 📺")}return}if(st===e&&e==="on")return;st=e;draw()};
  window.tvMsg=function(m){try{m=JSON.parse(m)}catch(e){return}if(m.k==="code"&&/^[a-z0-9]{13}$/.test(m.c)&&m.c!==code&&w){code=m.c;st="on";draw()}};
  var gb=window.goBack;window.goBack=function(){var mo=document.getElementById("modal");if(w&&!(mo&&mo.classList.contains("on")))return tvX();return gb.apply(this,arguments)};
  function card(){var g=document.querySelector("#home .games"),h=g&&g.querySelector(".g4");if(!h||document.getElementById("tvCard"))return;var d=document.createElement("div");d.className="game";d.id="tvCard";d.onclick=tvOpen;d.innerHTML=art()+'<div style="flex:1"><h3>العب مع العائلة</h3><p>على شاشة التلفزيون 📺</p></div><i class="nw">جديد!</i>';h.parentNode.insertBefore(d,h)}

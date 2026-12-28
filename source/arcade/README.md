@@ -1,4 +1,4 @@
 # ألعاب سريعة بالرسم الجديد (البالونات + صيد الجواب)
 - `cut.py` بيقص صور أحمد لـ `modules/arcade/`، `balloon.js` و`math.js` الكود، `try.py` نسخة تجربة لحالها.
 - إذا الصور ما نزلت (بلا نت) بترجع اللعبة القديمة لحالها.
-- ⚠️ مو منشور: للنشر اجمع balloon.js + math.js بـ `modules/arcade.js` وحمّله من رقعة بـ patch.js (متل رقعة ١٦) وكبّر patchV.
+- ✅ منشور من 28 ديسمبر 2026: `cat balloon.js math.js > modules/arcade.js` وكبّر `V` برقعة ١٨ و`patchV`.

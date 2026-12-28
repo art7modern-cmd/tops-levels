@@ -28,7 +28,7 @@
  var WG=["50% 48%,20% -5%,60% -5%","50% 48%,60% -5%,105% 10%","50% 48%,105% 10%,105% 60%","50% 48%,105% 60%,70% 90%","50% 48%,70% 90%,30% 90%","50% 48%,30% 90%,-5% 60%","50% 48%,-5% 60%,-5% 10%","50% 48%,-5% 10%,20% -5%"],DR=[[-.2,-1],[.55,-.9],[1,-.1],[.8,.6],[0,1],[-.8,.6],[-1,-.1],[-.55,-.9]];
  GPLAY.balloon=function(A){if(!document.getElementById("ag").classList.contains("bq"))return old(A);
   var p=players[cur],dbl=0,slow=0,list=[],n=0,combo=0;
-  A.innerHTML='<div class="bfr"></div><div class="bme"><div class="bmeav">'+pav(p.av,p.fr)+'<span class="splat"></span></div></div><div class="bx2">'+tL("⭐ نقاط مضاعفة!")+'</div>';
+  A.innerHTML='<div class="bfr"></div><div class="bme"><div class="bmeav">'+pav(p.av,p.fr)+'<span class="splat"></span></div></div><div class="bx2">'+(window.tL||String)("⭐ نقاط مضاعفة!")+'</div>';
   var off=function(){return !AG||AG.stop},el=function(c,css){var d=document.createElement("div");d.className=c;d.style.cssText=css;A.appendChild(d);return d};
   var T=[["coin",52,1],["gem",9,5],["star",7,0],["egg",17,-5],["candy",8,3],["gift",7,0]];
   function spawn(){if(off())return;n++;var r=xrnd(100),t=T[0],i,k="b"+xrnd(6);for(i=0;i<T.length;i++){if(r<T[i][1]){t=T[i];break}r-=T[i][1]}

@@ -3,7 +3,7 @@
  if(window.__tvPlay)return;window.__tvPlay=1;
  var U="https://topstobe.com/tv/",st="",code="",w=null,tm=0;
  var css=document.createElement("style");css.textContent=
-  '#tvW{position:absolute;inset:0;z-index:44;display:flex;flex-direction:column;background:radial-gradient(90% 60% at 50% 40%,#e9f7ff,#bfe8ff);color:var(--navy)}'
+  '#tvW{position:absolute;inset:0;z-index:44;display:flex;flex-direction:column;background:#cfeaff url(https://topstobe.com/picks/img/hero_bg.webp) center/cover no-repeat;color:var(--navy)}'
  +'#tvW .tvh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 34px) 14px 6px;flex:none}#tvW .tvh b{flex:1;text-align:center;font-weight:900;font-size:22px}#tvW .tvh i{width:46px}'
  +'#tvW iframe{flex:1;width:100%;border:0;min-height:0;display:block}'
  +'#tvW .tvb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 20px 30px;gap:14px}#tvW .tvb h2{margin:0;font-weight:900;font-size:32px;line-height:1.3}#tvW .tvb p{margin:0;font-weight:700;font-size:18px;line-height:1.6;color:#3c4770}'

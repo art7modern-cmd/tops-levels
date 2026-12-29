@@ -350,7 +350,7 @@
 (function(){
  if(window.__tvL||(window.LANG&&LANG!=="ar"))return;
  try{if(!window.AppInventor||typeof AppInventor.canTv!=="function"||!AppInventor.canTv())return}catch(e){return}
- window.__tvL=1;var V=3,K="M:modules/tvplay.js";
+ window.__tvL=1;var V=4,K="M:modules/tvplay.js";
  (async function(){var o=null,js;try{o=await dbGet(K)}catch(e){}
   if(o&&o.v===V)js=o.js;
   else try{var r=await fetch(LV_BASE+"modules/tvplay.js?v="+V,{cache:"no-store"});if(!r.ok)throw 0;js=await r.text();try{await dbPut(K,{v:V,js:js})}catch(e){}}catch(e){js=o&&o.js}

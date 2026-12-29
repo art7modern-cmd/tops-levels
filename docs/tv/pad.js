@@ -16,7 +16,7 @@
   if(WT){WT=null;clearTimeout(wt);buzz([25,40,25])}if(vw.indexOf("pick")===0||ns){vw="g";show()}else if(C.k==="lobby"||ch&&(C.k==="i"||C.k==="end"||C.k==="b"||C.k==="r"))show()}
  function show(){var k=C.k;if(k!=="d"&&k!=="de"&&k!=="cheer")stop();
   var A=C.ad===ID,an=C.pl.filter(function(p){return p[0]===C.ad})[0],boss=an?AN[an[1]]:"المضيف";
-  function rdB(){return'<button class="big gl" data-r="1" style="'+(RD?"":"background:linear-gradient(#ffd76a,#f59a1c)")+'">'+(RD?"✅ جاهز":"✋ أنا جاهز")+'</button>'}
+  function rdB(){return'<button class="big gl" data-r="1" style="'+(RD?"background:linear-gradient(#9be8a4,#3dbb62)":"")+'">'+(RD?"✅ جاهز":"✋ أنا جاهز")+'</button>'}
   function on(q,f){var b=B.querySelector(q);if(b)b.onclick=function(){buzz(30);f()}}
   function ctl(){on("[data-r]",function(){RD=RD?0:1;tx("rd",{v:RD});show()});on("[data-g]",function(){tx("go")});on("[data-v]",function(){tx("vo",{v:C.vo?0:1})});on("[data-n]",function(){tx("nx")});on("[data-p]",function(){tx("ps")})}
   function nav(){return A?'<div style="display:flex;gap:12px;margin-top:20px">'+(C.pz?"":'<button class="big gl c0" style="margin:0;padding:10px 22px;font-size:22px" data-p="1">⏸ استراحة</button>')+'<button class="big gl" style="margin:0;padding:10px 22px;font-size:22px" data-n="1">'+(C.pz?"نكمل ▶":"التالي ⏭")+'</button></div>':C.pz?'<div class="t2">استراحة قصيرة ☕</div>':""}
@@ -36,7 +36,7 @@
  function stop(){clearInterval(iv);clearInterval(dt);iv=dt=0}
  function flush(){if(Pd.length){net.pub("h",{k:"dr",i:ID,l:Pd});Pd=[]}}
  function full(){if(iv||L.length)net.pub("h",{k:"dr",i:ID,full:L.slice(-400)})}
- function draw(){stop();L=[];Pd=[];col=0;B.innerHTML='<div class="t2" style="margin:4px 0;font-size:25px">ارسم: <b style="color:#ffe066">'+C.w+'</b> <span id="dt"></span></div><div id="cvw"><canvas id="cv"></canvas></div><div class="pt">'+COL.map(function(c,i){return'<button data-c="'+i+'" style="background:'+c+'"'+(i?"":' class="on"')+'>'+(i===7?"🧽":"")+'</button>'}).join("")+'<button data-w="1">✏️</button><button data-x="1">🗑️</button></div>';
+ function draw(){stop();L=[];Pd=[];col=0;B.innerHTML='<div class="t2" style="margin:4px 0;font-size:25px">ارسم: <b style="color:#f26b1d">'+C.w+'</b> <span id="dt"></span></div><div id="cvw"><canvas id="cv"></canvas></div><div class="pt">'+COL.map(function(c,i){return'<button data-c="'+i+'" style="background:'+c+'"'+(i?"":' class="on"')+'>'+(i===7?"🧽":"")+'</button>'}).join("")+'<button data-w="1">✏️</button><button data-x="1">🗑️</button></div>';
   var c=$("cv"),w=$("cvw"),W=Math.min(w.clientWidth-4,(w.clientHeight-8)*4/3),d=Math.min(2,window.devicePixelRatio||1);c.width=W*d;c.height=W*.75*d;c.style.width=W+"px";c.style.height=W*.75+"px";var left=C.t;dt=setInterval(function(){left--;var e=$("dt");if(e)e.textContent=left>0?"⏱️ "+left:""},1000);
   function xy(e){var r=c.getBoundingClientRect();return[Math.max(0,Math.min(400,Math.round((e.clientX-r.left-4)/(r.width-8)*400))),Math.max(0,Math.min(300,Math.round((e.clientY-r.top-4)/(r.height-8)*300)))]}
   var a=null;c.onpointerdown=function(e){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}var p=xy(e);a=[col,col===7?26:wd,p[0],p[1]];ink(c,[a])};

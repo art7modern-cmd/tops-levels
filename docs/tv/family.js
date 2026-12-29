@@ -9,7 +9,7 @@ function family(S){
   an(d,[{transform:"scale(.2)",opacity:1,easing:"cubic-bezier(.1,.75,.3,1)"},{transform:"translate("+X+"px,"+Y+"px) rotate("+z+"deg)",opacity:1,offset:.36,easing:"cubic-bezier(.4,0,.8,.6)"},{transform:"translate("+X*1.2+"px,"+(Y+(big?420:170))+"px) rotate("+z*2+"deg) scale(.7)",opacity:0}],{delay:at,duration:big?2300:1100,fill:"forwards"})}}
  function hop(e,at,h,d){an(e,[{transform:"none"},{transform:"scale(1.09,.9)",offset:.16},{transform:"translateY(-"+h+"px) scale(.95,1.07)",offset:.48,easing:"ease-in"},{transform:"scale(1.09,.9)",offset:.82},{transform:"none"}],{delay:at,duration:d||460,easing:"ease-out",fill:"none"})}
  /* الشعار بيطلع لفوق وبيصغر */
- var lg=document.getElementById("lg");an(lg,[{transform:"none"},{transform:"scale(1.05,.93)",offset:.2,easing:"cubic-bezier(.3,0,.2,1)"},{transform:"translateY(-60px) scale(.6)"}],{delay:2150,duration:560});
+ var lg=document.getElementById("lg");an(lg,[{transform:"none"},{transform:"scale(1.05,.93)",offset:.2,easing:"cubic-bezier(.3,0,.2,1)"},{transform:"translateY(-128px) scale(.56)"}],{delay:2150,duration:560});
  var u=lg.querySelector("u");u&&an(u,[{opacity:1},{opacity:0}],{delay:2150,duration:200,fill:"forwards"});
  /* العيلة: كل واحد بدخلة شكل */
  FAM.forEach(function(f,i){var at=B[i]-330,w=el("fmp",'<div><img src="ch/'+f[0]+'.webp" style="height:'+f[2]+'px"></div>',"left:"+(f[1]-150)+"px;opacity:0"),c=w.firstChild,s=el("fms","","left:"+(f[1]-70)+"px;opacity:0"),k;

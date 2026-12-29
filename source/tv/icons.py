@@ -32,9 +32,9 @@ def cut(f,names,cols,rows,H,skip=''):
         if not nm:continue
         A=al*np.isin(lab,cell[i])
         C=c.copy()
-        G={'r_q':(255,226,96),'c0':(255,196,70),'r_g':(255,255,255),'i_tea':(255,255,255)}.get(nm)
+        G={'r_q':(255,226,96),'c0':(255,196,70),'r_b':(255,206,80),'r_g':(255,255,255),'i_tea':(255,255,255)}.get(nm)
         if G:
-            C[pk]=G;A=np.where(pk&(A>0),np.minimum(A,tr*(.75 if nm in('r_q','c0') else 1.1)),A).clip(0,1)
+            C[pk]=G;A=np.where(pk&(A>0),np.minimum(A,tr*(.75 if nm in('r_q','c0','r_b') else 1.1)),A).clip(0,1)
         if nm=='cup':A[:,:]=np.where(((mg>.3)&(np.arange(h)[:,None]>300)),0,A)   # ظل تحت الكاس
         o=Image.fromarray(np.dstack([C,A*255]).clip(0,255).astype(np.uint8));o=o.crop(o.getchannel('A').point(lambda v:255*(v>12)).getbbox())
         q=min(1,H/max(o.size));o=o.resize((round(o.width*q),round(o.height*q)),Image.LANCZOS);o.save(O+nm+'.webp',quality=90,method=6);print(nm,o.size)
@@ -43,3 +43,5 @@ if __name__=='__main__':
     cut('b9649cb2-image.jpg',['cup','crown','party','m1','m2','m3',None,None,None],3,3,300)
     cut('f86014f8-image.jpg',['c0','c1','c2',None,'c4','c5','c3',None,None],3,3,200)
     cut('e04569a2-image.jpg',['i_hand','i_play','i_tea','i_next','i_snd','i_again'],3,2,150)
+    cut('c5dec98b-image.jpg',['r_s','r_l','r_t','r_m'],2,2,400)
+    cut('88aab5a3-image.jpg',['r_a','r_n','r_b'],3,1,400)

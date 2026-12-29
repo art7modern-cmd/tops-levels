@@ -11,12 +11,12 @@ with sync_playwright() as p:
     tv=pg(1280,720);tv.goto('http://127.0.0.1:8140/tv/index.html');tv.wait_for_timeout(1500);code=tv.evaluate("TVT.code()");tv.screenshot(path=W+'1.png')
     ph=[pg(390,780,1) for _ in range(4)];av=['tops','teta','sami','lulu']
     for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
-    tv.wait_for_timeout(700);tv.screenshot(path=W+'2.png');ph[0].screenshot(path=W+'p1.png');ph[1].click('[data-r]');tv.wait_for_timeout(400);tv.screenshot(path=W+'2.png');ph[1].screenshot(path=W+'p_w.png');ph[0].screenshot(path=W+'p1.png');print('غير الأدمن عنده ابدأ؟',ph[1].locator('[data-g]').count());ph[0].click('[data-g]');n=3;seen=set();t=time.time();last=0
+    tv.wait_for_timeout(700);tv.screenshot(path=W+'2.png');ph[0].screenshot(path=W+'p1.png');ph[1].click('[data-r]');tv.wait_for_timeout(400);tv.screenshot(path=W+'2.png');ph[1].screenshot(path=W+'p_w.png');ph[0].screenshot(path=W+'p1.png');print('غير الأدمن عنده ابدأ؟',ph[1].locator('[data-g]').count());ph[0].click('[data-g]');tv.wait_for_timeout(2500);ph[0].click('[data-n]');n=3;seen=set();t=time.time();last=0
     while time.time()-t<100:
         st=tv.evaluate("TVT.st()");sq=tv.evaluate("TVT.pl.map(p=>p.sc).join()+TVT.st()")
         if st=='i':
             tv.wait_for_timeout(300)
-            if 'i' not in seen:tv.screenshot(path=W+'i.png');ph[0].screenshot(path=W+'p_i.png');ph[0].click('[data-g]')
+            if 'i' not in seen:pass  # أول جولة بتبلّش لحالها بعد الافتتاح
             else:
                 for g in ph[1:]:g.click('[data-r]')
                 tv.wait_for_timeout(200);ph[0].screenshot(path=W+'p_i.png');tv.screenshot(path=W+'i.png');ph[0].click('[data-g]')

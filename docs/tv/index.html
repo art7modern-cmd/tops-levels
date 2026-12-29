@@ -29,7 +29,7 @@
 .pt{display:flex;gap:8px;margin:14px 0 4px;align-items:center;justify-content:center;flex-wrap:wrap}.pt button{width:42px;height:42px;border-radius:50%;border:3px solid #162048;cursor:pointer;padding:0;font-size:19px;background:#fff}.pt button.on{transform:scale(1.18);box-shadow:0 0 0 3px #fff}
 #net{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#e8463a;color:#fff;padding:3px 18px;border-radius:0 0 14px 14px;font-size:16px;z-index:9;display:none;white-space:nowrap}
 </style></head><body class="dots"><div id="net">نعيد الاتصال…</div><div id="tv"><div id="sg" class="dots"></div></div><div id="ph" class="dots"><div id="bar"></div><div id="bd"></div></div>
-<script src="net.js?6"></script><script>
+<script src="net.js?7"></script><script>
 var AVN=[["tops","توبس"],["jiddo","جدو"],["teta","تيتا"],["mom","ماما"],["dad","بابا"],["sami","سامي"],["lulu","لولو"],["ziad","زياد"],["uncle","عمو"],["neighbor","الجارة"],["abu","أبو صالح"],["delivery","التوصيل"]],AN={};AVN.forEach(function(a){AN[a[0]]=a[1]});
 function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","#ffffff"];
@@ -37,6 +37,6 @@ var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","
 function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin="round";L.forEach(function(l){x.strokeStyle=COL[l[0]];x.lineWidth=l[1]*s;x.beginPath();x.moveTo(l[2]*s,l[3]*s);if(l.length<6)x.lineTo(l[2]*s+.1,l[3]*s);for(var i=4;i<l.length;i+=2)x.lineTo(l[i]*s,l[i+1]*s);x.stroke()})}
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
-if(CODE.length===13)sc("pad.js?6");else{sc("qr.js");sc("q.js");sc("tv.js?6")}
+if(CODE.length===13)sc("pad.js?7");else{sc("qr.js");sc("q.js");sc("tv.js?7")}
 window.onhashchange=function(){location.reload()};
 </script></body></html>

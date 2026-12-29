@@ -15,7 +15,7 @@
  function ai(m){try{AppInventor.setWebViewString(m)}catch(e){}}
  function draw(){if(!w)return;clearTimeout(tm);
   var hd='<div class="tvh"><div class="xbtn x" onclick="tvX()">✕</div><b>'+(st==="on"?"📺 أنت على التلفزيون":"العب مع العائلة")+'</b><i></i></div>';
-  if(st==="on"&&code){w.innerHTML=hd+'<iframe src="'+U+'?host=1#'+code+'" allow="autoplay"></iframe>';return}
+  if(st==="on"&&code){w.innerHTML=hd+'<iframe src="'+U+'?host=1&t='+Date.now()+'#'+code+'" allow="autoplay"></iframe>';return}
   var b;
   if(st==="on")b='<div class="tvb">'+art()+'<h2>وصلنا! 🎉</h2><p>نجهّز الغرفة على الشاشة…</p></div>';
   else if(st==="wait"){b='<div class="tvb">'+art()+'<h2>ننتظر شاشتك…</h2><p>اختر اسم التلفزيون من القائمة.<br>قد يسألك التلفزيون: هل تسمح؟ اضغط «سماح».</p><button class="btn" onclick="tvGo()">افتح القائمة من جديد</button><small>لم تجد شاشتك؟ تأكد أن التلفزيون يعمل، وأنه على شبكة الواي فاي نفسها.</small></div>'}
@@ -23,7 +23,7 @@
   else b='<div class="tvb">'+art()+'<h2>السهرة على التلفزيون!</h2><div class="tvs"><div><u>1</u>شغّل التلفزيون، على نفس الواي فاي</div><div><u>2</u>اضغط الزر واختر شاشتك</div><div><u>3</u>الباقون يمسحون المربع بكاميراتهم ويلعبون معك، بلا تحميل</div></div><button class="btn green" style="font-size:24px" onclick="tvGo()">📺 اختر الشاشة</button><small>أسئلة، تخمين، ورسم… حتى 10 لاعبين</small></div>';
   w.innerHTML=hd+b}
  window.tvOpen=function(){tap();window.musicPause&&musicPause();if(!w){w=document.createElement("div");w.id="tvW";(document.getElementById("app")||document.body).appendChild(w);st="";code=""}draw()};
- window.tvGo=function(){tap();ai("tv:start|"+U+"?app=1")};
+ window.tvGo=function(){tap();ai("tv:start|"+U+"?app=1&t="+Date.now())};
  function shut(){if(w){w.remove();w=null}st="";code="";ai("tv:stop");window.musicResume&&musicResume()}
  window.tvShut=function(){closeM();shut()};
  window.tvX=function(){tap();if(st!=="on")return shut();modal('<div style="font-size:50px">📺</div><h2>إيقاف السهرة؟</h2><p style="font-weight:600;color:#6a7395;margin:6px 0 12px">ستتوقف اللعبة على التلفزيون عند الجميع.</p><div style="display:flex;gap:8px"><button class="btn white" style="flex:1" onclick="tap();closeM()">نكمل</button><button class="btn pink" style="flex:1" onclick="tvShut()">أوقف</button></div>')};

@@ -73,13 +73,18 @@
  function showEnd(){crowdOff();SH++;S.classList.remove("sw");hush();next();setTimeout(function(){goR()},3000)}
  /* السهرة: قائمة جولات. صاحب التاج بيختار، أو تشكيلة عشوائية بتتغيّر كل مرة */
  var SEL=[],RI=-1,ORD=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"],CNT={q:["q1","q1","q1","q2"],g:["g","g","g"],s:["s","s","s","s"],l:["l","l"],t:["t","t"],m:["m","m","m","m"],a:["a","a","a"],n:["n","n","n"],b:["b","b","b"],d:["d"],x:["q2","q3","q3"]};
+ function selOk(v){return v[0]==="w"?["w"]:v.filter(function(i,k){return RDi(i)&&v.indexOf(i)===k})}
  function RDi(i){for(var k=0;k<RDS.length;k++)if(RDS[k][0]===i)return RDS[k]}
- function plan(){var n=live().length||PL.length,ok=RDS.filter(function(r){return n>=r[4]}).map(function(r){return r[0]}),R0=SEL.filter(function(i){return ok.indexOf(i)>=0});if(!R0.length){var l=[];try{l=JSON.parse(localStorage.getItem("tv_last")||"[]")}catch(e){}var o=shuf(ok.filter(function(i){return i!=="q"}));o.sort(function(a,b){return(l.indexOf(a)>=0?1:0)-(l.indexOf(b)>=0?1:0)});o=o.slice(0,3);try{localStorage.setItem("tv_last",JSON.stringify(o))}catch(e){}R0=["q"].concat(o)}if(R0.length>1&&R0.indexOf("q")>=0)R0=R0.concat(["x"]);
+ /* خليط: واحد من كل لعبة وفوقهم أسئلة، ملخبطين وبلا نفس اللعبة مرتين ورا بعض */
+ function mix(ok){var L=[["q","q1"],["q","q2"],["q","q1"],["g","g"],["g","g"],["s","s"],["s","s"],["n","n"],["m","m"],["l","l"],["t","t"],["a","a"],["b","b"],["d","d"]].filter(function(x){return ok.indexOf(x[0])>=0}),o,b,t=0;do{o=shuf(L);b=0;for(var i=1;i<o.length;i++)if(o[i][0]===o[i-1][0])b=1}while(b&&t++<200);steps=[{i:"w",o:0}];o.forEach(function(x,j){steps.push({k:x[1],r:x[0],j:j+1,n:o.length,w:1,z:j===Math.floor(o.length/2)-1})});pickS()}
+ function plan(){var n=live().length||PL.length,ok=RDS.filter(function(r){return n>=r[4]}).map(function(r){return r[0]}),R0=SEL.filter(function(i){return ok.indexOf(i)>=0});if(SEL[0]==="w")return mix(ok);var au=!R0.length;if(au){var l=[];try{l=JSON.parse(localStorage.getItem("tv_last")||"[]")}catch(e){}var o=shuf(ok.filter(function(i){return i!=="q"}));o.sort(function(a,b){return(l.indexOf(a)>=0?1:0)-(l.indexOf(b)>=0?1:0)});o=o.slice(0,3);try{localStorage.setItem("tv_last",JSON.stringify(o))}catch(e){}R0=["q"].concat(o)}if(au&&R0.length>1)R0=R0.concat(["x"]);
   steps=[];R0.forEach(function(r,i){steps.push({i:r,o:i});CNT[r].forEach(function(k,j){steps.push({k:k,r:r,j:j+1,n:CNT[r].length,z:j===CNT[r].length-1&&i<R0.length-1})})})}
  function start(){if(st!=="lobby"&&st!=="end")return;if(!PL.length)return;ctx();PL.forEach(function(p){p.sc=0;p.an=null;p.gn=0});bi=0;plan();si=-1;show()}
  function done(){steps[si]&&steps[si].z?board():next()}
- function next(){si++;var s=steps[si];if(!s)return podium();if(s.i){bi=s.i==="x"?1:0;var r=RDi(s.i);if(s.i==="s")pickS();return r?intro(steps.length<9&&!s.o&&steps.filter(function(x){return x.i}).length<2?"جولة الليلة":"الجولة "+ORD[s.o],r[1],r[2],next,r[3]):intro("الجولة الأخيرة","النقاط مضاعفة!","كل شيء يمكن أن يتغيّر الآن",next,"r_x")}
+ function next(){si++;var s=steps[si];if(!s)return podium();if(s.i==="w"){bi=0;return intro("سهرة الليلة","خليط من كل شيء!","لعبة بعد لعبة… استعدوا لأي شيء",next,"r_x")}if(s.w&&!s.sh){s.sh=1;si--;return card(RDi(s.r),next)}if(s.i){bi=s.i==="x"?1:0;var r=RDi(s.i);if(s.i==="s")pickS();return r?intro(steps.length<9&&!s.o&&steps.filter(function(x){return x.i}).length<2?"جولة الليلة":"الجولة "+ORD[s.o],r[1],r[2],next,r[3]):intro("الجولة الأخيرة","النقاط مضاعفة!","كل شيء يمكن أن يتغيّر الآن",next,"r_x")}
   ({g:guess,d:draw,s:sound,l:liar,t:tug,m:most,a:act,n:num,b:bomb}[s.k]||function(){ask(s.k)})()}
+ /* بطاقة سريعة بالخليط: اسم اللعبة وشرحها، وبتبدأ لحالها */
+ function card(r,f){state("qk",{b:r[1],c:r[2],ic:r[3]});(SN[r[3]]||SN.sw)();say(r[1].replace(/[!؟]$/,""));S.innerHTML='<img class="ab ri" style="top:120px" src="ch/'+r[3]+'.webp"><div class="ab ce" style="left:0;right:0;top:330px"><div class="st pop" style="font-size:96px;line-height:1.3">'+r[1]+'</div><div style="font-size:36px;color:#2b3561">'+r[2]+'</div></div>';later(2900,f)}
  var IF=null;function intro(a,b,c,f,ri){PL.forEach(function(p){p.rd=0});IF=f;state("i",{a:a,b:b});(SN[ri]||SN.r_q)()||SN.sw();say(b.replace(/[!؟]$/,"")+". "+c);S.innerHTML='<img class="ab ri" src="ch/'+ri+'.webp"><div class="ab ce" style="left:0;right:0;top:228px"><div style="font-size:38px;color:#f26b1d">'+a+'</div><div class="st pop" style="font-size:96px;line-height:1.3">'+b+'</div><div style="font-size:36px;color:#2b3561">'+c+'</div></div><div class="ab ce" id="cd" style="left:0;right:0;top:482px;font-size:32px;color:#2b3561"><span class="bob" style="display:inline-block">اضغطوا «جاهز» من هواتفكم</span></div><div id="pl"></div>';bar()}
  function goR(){if(st!=="i"||!IF)return;var f=IF,n=3;IF=null;state("cd",{});(function t(){if(!n)return f();var e=$("cd");if(e)e.innerHTML='<div class="st pop" style="font-size:110px;line-height:1">'+n+'</div>';wood([0,784,659,523][n],.3);n--;setTimeout(t,620)})()}
  function pickQ(d){var L=[];QB.forEach(function(q,i){if(q[0]===d&&!used[i])L.push(i)});if(!L.length){used={};return pickQ(d)}var i=L[R(L.length)];used[i]=1;try{localStorage.setItem("tv_used",JSON.stringify(used))}catch(e){}return QB[i]}
@@ -169,11 +174,11 @@
   if(!p)return;
   var A=p.id===adm();
   if(m.k==="rd"){if(st==="lobby"||st==="i"){if(m.v&&!p.rd)SN.lock();p.rd=m.v?1:0;bar();cur.rd=PL.filter(function(x){return x.rd}).length;send()}return}
-  if(m.k==="go"){if(!A)return;hush();if(st==="lobby")start();else if(st==="i")goR();return}
+  if(m.k==="go"){if(!A)return;hush();if(st==="lobby"){if(m.v&&m.v.filter)SEL=selOk(m.v);start()}else if(st==="i")goR();return}
   if(m.k==="again"){if(A&&st==="end")lobby();return}
   if(m.k==="vo"){if(A){VO=m.v?1:0;VO||hush();cur.vo=VO;send();VO&&say("الصوت يعمل")}return}
   if(m.k==="ch"){st==="tug"?tugN(p,m.v):tapN(p,m.v);return}
-  if(m.k==="sel"){if(A&&(st==="lobby"||st==="end")&&m.v&&m.v.filter){SEL=m.v.filter(RDi);cur.sel=SEL;send()}return}
+  if(m.k==="sel"){if(A&&(st==="lobby"||st==="end")&&m.v&&m.v.filter){SEL=selOk(m.v);cur.sel=SEL;send()}return}
   if(m.k==="aw"&&st==="ac"&&p.id===cur.by&&m.v!==p.id&&P(m.v)){actE(P(m.v));return}
   if(m.k==="as"&&st==="ac"&&p.id===cur.by&&!AC1.sw){AC1.sw=1;AC1.w=aw();cur.w=AC1.w;cur.sw=1;state("ac",{by:p.id,w:AC1.w,sw:1});return}
   if(m.k==="a"&&st==="nu"&&m.s===seq&&p.an==null&&m.v>=0&&m.v<1e8){p.an=Math.round(m.v);SN.lock();bar();var k9=$("k_"+p.id);if(k9)k9.lastChild.innerHTML=ic("c2");if(allIn())later(400,numE);return}
@@ -194,5 +199,5 @@
  "r_q r_g r_d r_x r_s r_l r_t r_m r_a r_n r_b c0 c1 c2 c3 c4 c5 crown cup party m1 m2 m3 i_tea".split(" ").forEach(function(n){new Image().src="ch/"+n+".webp"});
  S.innerHTML='<div class="ab st ce" style="left:0;right:0;top:300px;font-size:52px">نجهّز الغرفة…</div>';open(0);
  try{navigator.wakeLock&&navigator.wakeLock.request("screen")["catch"](function(){})}catch(e){}
- window.TVT={r:function(){return steps&&steps[si]?steps[si].r||steps[si].i:""},c:function(){return cur},st:function(){return st},pl:PL,q:function(){return Q},skip:function(){DUR=1},code:function(){return CODE}};
+ window.TVT={fast:function(){steps=steps.filter(function(s){return!/[bdl]/.test(s.r||"")})},plan:function(){return steps.map(function(s){return s.i?"["+s.i+"]":s.r}).join(" ")},r:function(){return steps&&steps[si]?steps[si].r||steps[si].i:""},c:function(){return cur},st:function(){return st},pl:PL,q:function(){return Q},skip:function(){DUR=1},code:function(){return CODE}};
 })();

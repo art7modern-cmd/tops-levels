@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8140),functools.partial(H,directory='/home/claude/tops-levels/docs'));threading.Thread(target=s.serve_forever,daemon=True).start()
-W='/home/claude/w/tvs4/';import os;os.makedirs(W,exist_ok=True)
+W='/home/claude/w/tvs5/';import os;os.makedirs(W,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch();E=[]
     def pg(w,h,tch=0):
@@ -13,8 +13,9 @@ with sync_playwright() as p:
     ph=[pg(390,780,1) for _ in range(4)];av=['tops','teta','sami','lulu']
     for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
     tv.wait_for_timeout(700);tv.screenshot(path=W+'2.png');ph[0].screenshot(path=W+'p1.png');ph[1].click('[data-r]');tv.wait_for_timeout(400);tv.screenshot(path=W+'2.png');ph[1].screenshot(path=W+'p_w.png');ph[0].screenshot(path=W+'p1.png');print('غير الأدمن عنده ابدأ؟',ph[1].locator('[data-g]').count());ph[0].click('[data-m]');ph[0].wait_for_timeout(200)
-    for r in RS:ph[0].click(f'[data-r0={r}]')
-    ph[0].screenshot(path=W+'p_menu.png');ph[0].click('[data-ok]');ph[0].wait_for_timeout(200);ph[0].screenshot(path=W+'p_lob.png');ph[0].click('[data-g]');tv.wait_for_timeout(1500);ph[0].click('[data-n]')
+    for r in RS:
+        ph[0].locator('[data-md=w]' if r=='w' else f'[data-r0={r}]').dispatch_event('click')
+    ph[0].screenshot(path=W+'p_menu.png');ph[0].click('[data-ok]');ph[0].wait_for_timeout(200);ph[0].screenshot(path=W+'p_lob.png');ph[0].click('[data-g]');tv.wait_for_timeout(900);ph[0].click('[data-n]');tv.wait_for_timeout(700);ph[0].click('[data-n]');tv.wait_for_timeout(300);PLN=tv.evaluate('TVT.plan()');print('الخطة',PLN);sys.argv[1]=='w' and tv.evaluate('TVT.fast()')
     t=time.time();SH={};LOG=[];last=None
     def sh(n,g):
         if n not in SH:SH[n]=1;g.screenshot(path=W+n+'.png')
@@ -24,12 +25,14 @@ with sync_playwright() as p:
         if st=='i':
             tv.wait_for_timeout(500);sh('i_'+R,tv);
             if ph[0].locator('[data-g]').count():ph[0].click('[data-g]')
-        elif st=='q':
+        elif st in('q','g'):
             tv.wait_for_timeout(1200);sh('T_'+tag,tv);a=tv.evaluate("TVT.q().a")
             for k,g in enumerate(ph):
                 try:g.locator('.an button').nth(a if k<3 else (a+1)%4).click(timeout=800)
                 except Exception as e:E.append(tag+' click')
             tv.wait_for_timeout(900)
+        elif st=='qk':
+            sh('T_qk',tv);sh('P_qk',ph[1]);tv.wait_for_timeout(500)
         elif st=='lt':
             tu=tv.evaluate("TVT.c().tu");li=tv.evaluate("TVT.c().li")
             if tu:

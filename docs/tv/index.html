@@ -107,16 +107,24 @@ body,.dots,#tv,.sw{background:#cfeaff url(../picks/img/hero_bg.webp) center/cove
 .ans:after{width:24px;height:24px;left:12px;top:10px}
 .op.ans.yes{box-shadow:0 4px 0 var(--d),0 0 0 6px #fff,0 0 30px 14px rgba(255,220,90,.85)!important}.an button.sel{box-shadow:0 4px 0 var(--d),0 0 0 5px #fff,0 0 20px 8px rgba(255,220,90,.8)!important}
 .op .sh4,.op.sq .sh4,.g22 .sh4{filter:drop-shadow(0 3px 4px rgba(22,32,72,.2))}.an button,.big{margin-bottom:5px}
+
+/* ===== أيقونات أحمد ===== */
+.ic{display:inline-block;height:1.25em;width:auto;vertical-align:-.3em;margin:0 0 0 .35em;border:0;box-shadow:none;background:none}.ic.off{opacity:.45}.ic.md{height:1.75em;vertical-align:middle;margin:-.6em 0 -.4em .45em}
+.hr{height:150px;width:auto;max-width:200px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 8px 12px rgba(22,32,72,.18));animation:pop .5s ease-out both}
+.ri{left:50%;top:22px;height:200px;width:240px;margin-left:-120px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(22,32,72,.2));animation:pop .55s ease-out both}
+.pp img.kg{border:0;box-shadow:none!important;background:none!important;border-radius:0;width:46px;height:auto;margin-left:-23px;top:-24px}
+.hh img{width:58px;height:58px;object-fit:contain;display:block}
+.pod .mm{display:block;height:104px;margin:10px auto 6px}.pod .cr{position:absolute;left:50%;margin-left:-50px;top:-224px;width:100px;z-index:2;animation:bob 1.6s ease-in-out infinite}
 </style></head><body class="dots"><div id="net">نعيد الاتصال…</div><div id="tv"><div id="sg" class="dots"></div></div><div id="ph" class="dots"><div id="bar"></div><div id="bd"></div></div>
-<script src="net.js?17"></script><script>
+<script src="net.js?18"></script><script>
 var AVN=[["tops","توبس"],["jiddo","جدو"],["teta","تيتا"],["mom","ماما"],["dad","بابا"],["sami","سامي"],["lulu","لولو"],["ziad","زياد"],["uncle","عمو"],["neighbor","الجارة"],["abu","أبو صالح"],["delivery","التوصيل"]],AN={};AVN.forEach(function(a){AN[a[0]]=a[1]});
-function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
+function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function ic(n,c){return'<img class="ic '+(c||"")+'" src="ch/'+n+'.webp" alt="">'}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","#ffffff"];
 /* رسمة = [لون,سماكة,x,y,x,y…] بإحداثيات 0-400 × 0-300 */
 function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin="round";L.forEach(function(l){x.strokeStyle=COL[l[0]];x.lineWidth=l[1]*s;x.beginPath();x.moveTo(l[2]*s,l[3]*s);if(l.length<6)x.lineTo(l[2]*s+.1,l[3]*s);for(var i=4;i<l.length;i+=2)x.lineTo(l[i]*s,l[i+1]*s);x.stroke()})}
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
-if(CODE.length===13)sc("pad.js?17");else{sc("qr.js");sc("q.js");sc("tv.js?17")}
+if(CODE.length===13)sc("pad.js?18");else{sc("qr.js");sc("q.js");sc("tv.js?18")}
 window.onhashchange=function(){location.reload()};
 </script></body></html>

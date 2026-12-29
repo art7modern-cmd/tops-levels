@@ -100,8 +100,15 @@ body,.dots,#tv,.sw{background:#cfeaff url(../picks/img/hero_bg.webp) center/cove
 .op.ans.yes{box-shadow:0 9px 0 var(--d),0 0 0 9px #fff,0 0 34px 18px rgba(255,220,90,.95)!important}.op.ans.dim{opacity:.32}.op .ck,.op.sq .ck{left:-14px;top:-14px;width:68px;height:68px}.op.ans.yes:after{display:none}
 .an button{border-radius:22px;margin-bottom:9px}.an.g22{gap:20px 16px;padding-top:14px}.g22 button{padding:10px 14px;font-size:27px}.g22 .sh4{position:absolute;right:-8px;top:-12px;width:62px;height:62px;margin:0;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(22,32,72,.3));transform:rotate(7deg)}.an button.sel{box-shadow:0 9px 0 var(--d),0 0 0 7px #fff,0 0 24px 10px rgba(255,220,90,.9)!important}
 .big{padding:11px 34px 12px;margin-bottom:9px}#bd{padding:0 12px}
+
+/* ===== أنعم وأفخم: خط رفيع حاد، وحافة وظل أخف ===== */
+.ans,.big,.big.c0,.big[style]{border-width:2px!important;box-shadow:0 4px 0 var(--d),0 9px 16px rgba(22,32,72,.13)!important;text-shadow:0 1px 0 var(--d),0 1px 3px rgba(22,32,72,.35)!important}
+.ans:before,.big:before{left:5px;right:5px;top:5px;bottom:5px;border:1.5px solid var(--l);border-radius:14px;box-shadow:none;background:radial-gradient(ellipse 78% 62% at 50% -6%,rgba(255,255,255,.3) 99.6%,rgba(255,255,255,0) 100%)}
+.ans:after{width:24px;height:24px;left:12px;top:10px}
+.op.ans.yes{box-shadow:0 4px 0 var(--d),0 0 0 6px #fff,0 0 30px 14px rgba(255,220,90,.85)!important}.an button.sel{box-shadow:0 4px 0 var(--d),0 0 0 5px #fff,0 0 20px 8px rgba(255,220,90,.8)!important}
+.op .sh4,.op.sq .sh4,.g22 .sh4{filter:drop-shadow(0 3px 4px rgba(22,32,72,.2))}.an button,.big{margin-bottom:5px}
 </style></head><body class="dots"><div id="net">نعيد الاتصال…</div><div id="tv"><div id="sg" class="dots"></div></div><div id="ph" class="dots"><div id="bar"></div><div id="bd"></div></div>
-<script src="net.js?16"></script><script>
+<script src="net.js?17"></script><script>
 var AVN=[["tops","توبس"],["jiddo","جدو"],["teta","تيتا"],["mom","ماما"],["dad","بابا"],["sami","سامي"],["lulu","لولو"],["ziad","زياد"],["uncle","عمو"],["neighbor","الجارة"],["abu","أبو صالح"],["delivery","التوصيل"]],AN={};AVN.forEach(function(a){AN[a[0]]=a[1]});
 function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -110,6 +117,6 @@ var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","
 function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin="round";L.forEach(function(l){x.strokeStyle=COL[l[0]];x.lineWidth=l[1]*s;x.beginPath();x.moveTo(l[2]*s,l[3]*s);if(l.length<6)x.lineTo(l[2]*s+.1,l[3]*s);for(var i=4;i<l.length;i+=2)x.lineTo(l[i]*s,l[i+1]*s);x.stroke()})}
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
-if(CODE.length===13)sc("pad.js?16");else{sc("qr.js");sc("q.js");sc("tv.js?16")}
+if(CODE.length===13)sc("pad.js?17");else{sc("qr.js");sc("q.js");sc("tv.js?17")}
 window.onhashchange=function(){location.reload()};
 </script></body></html>

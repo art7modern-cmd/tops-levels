@@ -157,10 +157,12 @@ body,.dots,#tv,.sw{background:#cfeaff url(bg.webp) center/cover no-repeat!import
 .md{display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:8px 0 0}.md button{display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:18px;border:2px solid #9cc7f2;background:linear-gradient(#fff,#e9f4ff);box-shadow:0 4px 0 #9cc7f2;font:inherit;font-weight:800;font-size:20px;color:#162048;text-align:right}.md img{width:46px;height:46px;object-fit:contain}.md small{display:block;font-size:13px;font-weight:700;color:#5b6a96}.md .on{border-color:#157038;background:#dcf8df;box-shadow:0 4px 0 #157038}
 .gms{gap:7px}.gms button{min-height:48px;padding:3px 9px;font-size:15.5px}.gms img{width:34px;height:34px}.gms i{position:absolute;left:8px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:#27ad50;color:#fff;font-style:normal;font-size:15px;line-height:26px;text-align:center}
 #vr{position:fixed;left:8px;bottom:4px;font-size:12px;font-weight:700;color:#5b6a96;opacity:.6;z-index:3;direction:ltr}
+#hm{width:52px;height:52px;padding:7px;border-radius:16px;border:2px solid #5a2094;background:linear-gradient(#cf7cf0,#8a3be0);box-shadow:0 4px 0 #5a2094;flex:none}#hm svg{width:100%;height:100%;display:block}#hm:active{transform:translateY(3px)}
+#ho2{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:rgba(22,32,72,.55);display:flex;align-items:center;justify-content:center;padding:18px}#ho2>div{background:#fff;border-radius:26px;padding:20px 16px 24px;width:100%;max-width:400px;text-align:center;box-shadow:0 18px 40px rgba(22,32,72,.35)}#ho2 .t1{font-size:25px}#ho2 .big{display:block;width:100%;font-size:20px;padding:13px 10px;margin-top:14px}.big.kq{--a:#86e08a;--b:#27ad50;--d:#157038;--l:#c9ffc4}
 </style></head><body class="dots"><div id="net">نعيد الاتصال…</div><div id="tv"><div id="sg" class="dots"></div></div><div id="ph" class="dots"><div id="bar"></div><div id="bd"></div></div>
 <div id="vr"></div><script>
 /* رقم النسخة: مع كل تغيير source/tv/bump.sh بيكبّرو هون وبـver.txt. الصفحة بتسأل عن آخر نسخة أول ما تفتح */
-var V=33;
+var V=34;
 var AVN=[["tops","توبس"],["jiddo","جدو"],["teta","تيتا"],["mom","ماما"],["dad","بابا"],["sami","سامي"],["lulu","لولو"],["ziad","زياد"],["uncle","عمو"],["neighbor","الجارة"],["abu","أبو صالح"],["delivery","التوصيل"]],AN={};AVN.forEach(function(a){AN[a[0]]=a[1]});
 function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function ic(n,c){return'<img class="ic '+(c||"")+'" src="ch/'+n+'.webp" alt="">'}function lt(t){return/^[-+−]\d/.test(t)?'<bdi dir="ltr">'+t+"</bdi>":t}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -170,7 +172,7 @@ function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
 $("vr").textContent=V;
-var BT=0;function boot(){if(BT)return;BT=1;["net.js","rounds.js"].concat(CODE.length===13?["pad.js"]:["qr.js","q.js","snd/list.js","family.js","tv.js"]).forEach(function(u){sc(u+"?"+V)})}
+var BT=0;function boot(){if(BT)return;BT=1;["net.js","rounds.js"].concat(CODE.length===13?["pad.js"]:["qr.js","voice.js","q.js","snd/list.js","family.js","tv.js"]).forEach(function(u){sc(u+"?"+V)})}
 (function(){var x=new XMLHttpRequest();try{x.open("GET","ver.txt?"+Date.now());x.timeout=2500;x.onload=function(){var n=parseInt(x.responseText,10);if(x.status===200&&n>V&&location.search.indexOf("v="+n)<0){BT=1;location.replace(location.pathname+"?"+location.search.replace(/^\?/,"").replace(/&?v=\d+/,"").replace(/^&/,"").replace(/(.)$/,"$1&")+"v="+n+location.hash)}else boot()};x.onerror=x.ontimeout=boot;x.send()}catch(e){boot()}setTimeout(boot,3000)})();
 window.onhashchange=function(){location.reload()};
 </script></body></html>

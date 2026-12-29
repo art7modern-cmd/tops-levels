@@ -25,7 +25,7 @@
   else if(k==="show")B.innerHTML=hr(C.end?"party":"c4")+(C.end?txt("يا له من حماس!","انظر إلى الشاشة الكبيرة"):txt("العرض يبدأ!","انظر إلى الشاشة الكبيرة"))+(A&&!C.end?'<button class="big gl" style="font-size:20px;padding:8px 24px" data-n="1">'+ic("i_next")+'تخطَّ الافتتاح</button>':""),ctl();
   else if(k==="cheer"){var c=0,all=0;B.innerHTML='<div class="st t1">اضغط بسرعة!</div><button id="tp"><img src="ch/'+me()[1]+'.webp"></button><div class="t2" id="tn" style="font-size:30px">0</div>';var T=$("tp");T.onpointerdown=function(e){e.preventDefault();c++;all++;$("tn").textContent=all;T.className="";T.offsetWidth;T.className="hit";buzz(12)};clearInterval(iv);iv=setInterval(function(){if(C.k!=="cheer"){clearInterval(iv);iv=0;return}if(c){tx("ch",{v:c});c=0}},260)}
   else if(k==="cd")B.innerHTML=hr("c0")+txt("استعد!","انظر إلى الشاشة الكبيرة");
-  else if(k==="q"||k==="g"){mine=null;B.innerHTML='<div class="an g22">'+C.o.map(function(t,i){return'<button class="ans q'+i+'"'+(t.length>16?' style="font-size:20px"':"")+'>'+shp(i)+'<span>'+t+'</span></button>'}).join("")+'</div>';var A=B.firstChild;[].forEach.call(A.children,function(b,i){b.onclick=function(){if(mine!=null)return;mine=i;b.className+=" sel";A.className+=" dn";buzz(25);tx("a",{v:i});var s=C.s;setTimeout(function(){if(C.s===s)tx("a",{v:i})},900)}})}
+  else if(k==="q"||k==="g"){mine=null;B.innerHTML='<div class="an g22">'+C.o.map(function(t,i){return'<button class="ans q'+i+'"'+(t.length>16?' style="font-size:20px"':"")+'>'+shp(i)+'<span>'+lt(t)+'</span></button>'}).join("")+'</div>';var A=B.firstChild;[].forEach.call(A.children,function(b,i){b.onclick=function(){if(mine!=null)return;mine=i;b.className+=" sel";A.className+=" dn";buzz(25);tx("a",{v:i});var s=C.s;setTimeout(function(){if(C.s===s)tx("a",{v:i})},900)}})}
   else if(k==="r"){var g=C.g&&C.g[ID]||0;B.innerHTML=hr(C.a<0?"r_d":g?"c2":"c1")+(C.a<0?txt("+"+g+" نقطة"):g?txt("صحيح!","+"+g+" نقطة"):txt(mine==null?"انتهى الوقت":"ليست هذه!","الجولة القادمة لك"));B.innerHTML+=nav();ctl();if(vw!=="r"+C.s){vw="r"+C.s;buzz(g?[30,40,60]:120)}}
   else if(k==="d")draw();
   else if(k==="de"){full();stop();B.innerHTML=hr("r_d")+txt("انتهى الوقت!","لنرَ ماذا رسمتم")}
@@ -33,7 +33,7 @@
   else if(k==="vr"||k==="b"){var s=C.pl.slice().sort(function(a,b){return b[2]-a[2]}),n=0;s.forEach(function(p,i){if(p[0]===ID)n=i+1});B.innerHTML=k==="b"?hr(n===1?"crown":n<4?"m"+n:"c0")+txt("ترتيبك: "+n,n===1?"أنت في الصدارة!":n<4?"الأول قريب منك":"ما زال الفوز ممكنًا")+nav():hr("party")+txt("نعدّ الأصوات…");ctl()}
   else if(k==="end"){var w=C.w.indexOf(ID)+1;B.innerHTML=hr(w===1?"cup":w<4?"m"+w:"party")+txt(w===1?"أنت البطل!":w<4?"أحسنت! المركز "+w:"المركز "+w,"سهرة جميلة!")+(A?'<button class="big gl">'+ic("i_again")+'من جديد</button>':'<div class="t2">'+boss+' '+ic("crown")+' يعيد اللعبة من هاتفه</div>')+'<a class="t2" style="margin-top:22px" href="../app" target="_blank">حمّل «ألغاز توبس» والعب كل يوم</a>';on("button",function(){tx("again")})}}
  /* ---- الرسم ---- */
- var L=[],Pd=[],pt=0,col=0,wd=7,iv,dt;
+ var L=[],Pd=[],pt=0,col=0,wd=4,iv,dt;
  function stop(){clearInterval(iv);clearInterval(dt);iv=dt=0}
  function flush(){if(Pd.length){net.pub("h",{k:"dr",i:ID,l:Pd});Pd=[]}}
  function full(){if(iv||L.length)net.pub("h",{k:"dr",i:ID,full:L.slice(-400)})}
@@ -43,7 +43,7 @@
   var a=null;c.onpointerdown=function(e){e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}var p=xy(e);a=[col,col===7?26:wd,p[0],p[1]];ink(c,[a])};
   c.onpointermove=function(e){if(!a)return;e.preventDefault();var p=xy(e),n=a.length,x=a[n-2],y=a[n-1];if(Math.abs(p[0]-x)+Math.abs(p[1]-y)<4)return;a.push(p[0],p[1]);ink(c,[[a[0],a[1],x,y,p[0],p[1]]]);if(a.length>62){L.push(a);Pd.push(a);a=[a[0],a[1],p[0],p[1]]}};
   c.onpointerup=c.onpointercancel=function(){if(a){L.push(a);Pd.push(a);a=null}};
-  [].forEach.call(B.querySelectorAll(".pt button"),function(b){b.onclick=function(){if(b.getAttribute("data-x")){L=[];Pd=[];c.getContext("2d").clearRect(0,0,c.width,c.height);net.pub("h",{k:"dr",i:ID,full:[]});return}if(b.getAttribute("data-w")){wd=wd===7?16:7;b.textContent=wd===7?"✏️":"🖌️";return}col=+b.getAttribute("data-c");[].forEach.call(B.querySelectorAll("[data-c]"),function(x){x.className=x===b?"on":""})}});iv=setInterval(flush,350)}
+  [].forEach.call(B.querySelectorAll(".pt button"),function(b){b.onclick=function(){if(b.getAttribute("data-x")){L=[];Pd=[];c.getContext("2d").clearRect(0,0,c.width,c.height);net.pub("h",{k:"dr",i:ID,full:[]});return}if(b.getAttribute("data-w")){wd=wd===4?9:4;b.textContent=wd===4?"✏️":"🖌️";return}col=+b.getAttribute("data-c");[].forEach.call(B.querySelectorAll("[data-c]"),function(x){x.className=x===b?"on":""})}});iv=setInterval(flush,350)}
  bar();B.innerHTML=txt("لحظة…","نتصل بالشاشة");
  net=new Net(CODE,"p",got,function(ok){$("net").style.display=ok?"none":"block";if(ok)net.pub("h",{k:"hi",i:ID})});setTimeout(function(){if(C.s<0)B.innerHTML=txt("لا نجد الشاشة","تأكد أن الصفحة ما زالت مفتوحة على التلفزيون، ثم امسح المربع من جديد")},12000);
  setInterval(function(){if(net.ok)net.pub("h",{k:"hb",i:ID})},4000);

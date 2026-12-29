@@ -115,16 +115,30 @@ body,.dots,#tv,.sw{background:#cfeaff url(../picks/img/hero_bg.webp) center/cove
 .pp img.kg{border:0;box-shadow:none!important;background:none!important;border-radius:0;width:46px;height:auto;margin-left:-23px;top:-24px}
 .hh img{width:58px;height:58px;object-fit:contain;display:block}
 .pod .mm{display:block;height:104px;margin:10px auto 6px}.pod .cr{position:absolute;left:50%;margin-left:-50px;top:-224px;width:100px;z-index:2;animation:bob 1.6s ease-in-out infinite}
+
+/* ===== خلفية صافية، ستروك ناعم فوق، ودخول الشعار ===== */
+body,.dots,#tv,.sw{background:#cfeaff url(bg.webp) center/cover no-repeat!important}@media (orientation:portrait){body,.dots,#tv,.sw{background-image:url(bgp.webp)!important}}#sg.dots,#sg.sw{background:none!important}
+#top .rw{position:absolute;right:0;top:0;display:flex;align-items:center}#top .rn,#top .qn{position:relative;top:0;height:60px;line-height:54px;box-sizing:border-box;border-radius:18px;font-weight:800;border:2px solid #c98a00;box-shadow:0 4px 0 #c98a00,0 9px 16px rgba(22,32,72,.13);white-space:nowrap}
+#top .rn{right:0;padding:0 22px;font-size:28px;background:linear-gradient(#ffe066,#ffbe1c);color:#162048}#top .rn:before,#top .qn:before{content:"";position:absolute;left:4px;right:4px;top:4px;bottom:4px;border:1.5px solid #fff3b8;border-radius:12px}
+#top .qn{margin-right:12px;padding:0 20px;font-size:28px;background:linear-gradient(#fff,#e9f4ff);color:#1c5fae;border-color:#2f8ff0;box-shadow:0 4px 0 #1c5fae,0 9px 16px rgba(22,32,72,.13)}#top .qn:before{border-color:#bfe0ff}#top .qn small{font-size:19px;color:#5b6a96;margin:0 3px}
+#top .tm{box-sizing:border-box;width:66px;height:66px;line-height:60px;border:2px solid #2f8ff0;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #bfe0ff,0 4px 0 #1c5fae,0 9px 16px rgba(22,32,72,.13)}.hot #top .tm{border-color:#a3142b;box-shadow:inset 0 0 0 3px rgba(255,255,255,0),inset 0 0 0 4.5px #ffc4c0,0 4px 0 #a3142b,0 9px 16px rgba(22,32,72,.13)}
+#top .tb{right:auto;width:560px;top:22px;height:20px;box-sizing:border-box;border:2px solid #2f8ff0;box-shadow:0 3px 8px rgba(22,32,72,.1)}.hot #top .tb{border-color:#a3142b}
+#lg .lw{position:relative;animation:lgD 1.05s .535s both;transform-origin:50% 100%}#lg .lw img,#lg img{animation:none}#lg u{animation:shd .2s .535s both!important}#lg.up u{animation:none!important}@keyframes shd{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:none}}
+#lg .lw s{position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(104deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.55) 53%,rgba(255,255,255,0) 57%) no-repeat;background-size:300% 100%;background-position:110% 0;animation:shn 1.2s 1.95s ease-in-out both}@keyframes shn{0%{background-position:85% 0}100%{background-position:15% 0}}
+@keyframes lgD{0%{transform:translateY(-660px) scale(.86,1.16);animation-timing-function:cubic-bezier(.5,0,1,.8)}19%{transform:translateY(0) scale(.84,1.18);animation-timing-function:ease-out}26%{transform:scale(1.38,.6);animation-timing-function:ease-in-out}45%{transform:translateY(-26px) scale(.82,1.2);animation-timing-function:ease-in-out}62%{transform:translateY(0) scale(1.13,.89)}78%{transform:translateY(-4px) scale(.95,1.05)}90%{transform:scale(1.02,.98)}100%{transform:none}}
+#fw{left:-400px;top:-400px;width:2080px;height:1520px;background:#fff;z-index:0;pointer-events:none;animation:fwo .5s ease-out both}@keyframes fwo{0%{opacity:.85}100%{opacity:0}}
+.bf{position:absolute;z-index:5;width:17px;height:12px;margin:-6px -8px;border-radius:2px;pointer-events:none}
+#lr{left:140px;top:-230px;width:1000px;height:1000px;opacity:0;transform:scale(.3);transition:all .6s cubic-bezier(.2,1.2,.4,1);z-index:1}#lr i{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.75) 0 9deg,rgba(255,255,255,0) 13deg 26deg,rgba(255,255,255,.75) 30deg);-webkit-mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,0) 66%);mask-image:radial-gradient(circle,#000 18%,rgba(0,0,0,0) 66%);animation:rt 26s linear infinite}#lr.on{opacity:1;transform:none}#lr.off{opacity:0;transform:scale(.6)}
 </style></head><body class="dots"><div id="net">نعيد الاتصال…</div><div id="tv"><div id="sg" class="dots"></div></div><div id="ph" class="dots"><div id="bar"></div><div id="bd"></div></div>
-<script src="net.js?18"></script><script>
+<script src="net.js?22"></script><script>
 var AVN=[["tops","توبس"],["jiddo","جدو"],["teta","تيتا"],["mom","ماما"],["dad","بابا"],["sami","سامي"],["lulu","لولو"],["ziad","زياد"],["uncle","عمو"],["neighbor","الجارة"],["abu","أبو صالح"],["delivery","التوصيل"]],AN={};AVN.forEach(function(a){AN[a[0]]=a[1]});
-function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function ic(n,c){return'<img class="ic '+(c||"")+'" src="ch/'+n+'.webp" alt="">'}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
+function $(i){return document.getElementById(i)}function avI(a){return"../img/av/av_"+a+".webp"}function R(n){return Math.floor(Math.random()*n)}function ic(n,c){return'<img class="ic '+(c||"")+'" src="ch/'+n+'.webp" alt="">'}function lt(t){return/^[-+−]\d/.test(t)?'<bdi dir="ltr">'+t+"</bdi>":t}function shp(i){return'<img class="sh4" src="ch/s'+i+'.webp" alt="">'}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 var COL=["#162048","#e8263a","#ff8a1c","#ffd23c","#2fbf4a","#2f8cf0","#8a4a22","#ffffff"];
 /* رسمة = [لون,سماكة,x,y,x,y…] بإحداثيات 0-400 × 0-300 */
 function ink(cv,L){var x=cv.getContext("2d"),s=cv.width/400;x.lineCap=x.lineJoin="round";L.forEach(function(l){x.strokeStyle=COL[l[0]];x.lineWidth=l[1]*s;x.beginPath();x.moveTo(l[2]*s,l[3]*s);if(l.length<6)x.lineTo(l[2]*s+.1,l[3]*s);for(var i=4;i<l.length;i+=2)x.lineTo(l[i]*s,l[i+1]*s);x.stroke()})}
 function sc(u){var s=document.createElement("script");s.src=u;s.async=false;document.body.appendChild(s)}
 var CODE=location.hash.replace(/[^a-z0-9]/g,"");
-if(CODE.length===13)sc("pad.js?18");else{sc("qr.js");sc("q.js");sc("tv.js?18")}
+if(CODE.length===13)sc("pad.js?22");else{sc("qr.js");sc("q.js");sc("tv.js?22")}
 window.onhashchange=function(){location.reload()};
 </script></body></html>

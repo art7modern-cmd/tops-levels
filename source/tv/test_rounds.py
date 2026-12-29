@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8140),functools.partial(H,directory='/home/claude/tops-levels/docs'));threading.Thread(target=s.serve_forever,daemon=True).start()
-W='/home/claude/w/tvs3/';import os;os.makedirs(W,exist_ok=True)
+W='/home/claude/w/tvs4/';import os;os.makedirs(W,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch();E=[]
     def pg(w,h,tch=0):
@@ -59,6 +59,27 @@ with sync_playwright() as p:
                         for _ in range(8 if k==1 else 0):g.dispatch_event('#tp','pointerdown') if tv.evaluate("TVT.st()")=='tug' and g.locator('#tp').count() else 0
                 sh('T_tug',tv);sh('P_tug',ph[1])
             else:tv.wait_for_timeout(200)
+        elif st=='ac':
+            tv.wait_for_timeout(700);sh('T_ac',tv);by=tv.evaluate("TVT.c().by")
+            for g in ph:
+                if g.locator('[data-sw]').count():sh('P_ac',g);g.locator('[data-a]').nth(1).click()
+                else:sh('P_ac2',g)
+            tv.wait_for_timeout(400)
+        elif st=='nu':
+            tv.wait_for_timeout(400)
+            for k,g in enumerate(ph):
+                for d in str([180,365,20,2100][k]):g.click(f'[data-k="{d}"]')
+                if k==1:sh('P_nu',g);sh('T_nu',tv)
+                g.click('[data-k=ok]')
+            tv.wait_for_timeout(600)
+        elif st=='bm':
+            for g in ph:
+                if g.locator('[data-bp]').count():
+                    sh('P_bm',g);tv.wait_for_timeout(1000);sh('T_bm',tv)
+                    try:g.click('[data-bp]',timeout=300)
+                    except Exception:pass
+                    break
+                else:sh('P_bm2',g)
         elif st=='r':
             tv.wait_for_timeout(500);sh('T_r_'+R,tv);sh('P_r_'+R,ph[0]);tv.wait_for_timeout(300)
             if ph[0].locator('[data-n]').count():ph[0].click('[data-n]')

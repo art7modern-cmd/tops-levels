@@ -29,7 +29,9 @@
  var VC={},VS=[];function nz(t){return t.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[^\u0621-\u064A0-9 ]/g," ").replace(/[أإآ]/g,"ا").replace(/\s+/g," ").trim()}
  function seg(t){var w=nz(t).split(" "),o=[],i=0;while(i<w.length){var n=Math.min(w.length-i,30);for(;n>0;n--){var k=w.slice(i,i+n).join(" ");if(VP[k]){o.push(VP[k]);break}}i+=n||1}return o}
  function vclip(n,cb){if(VC[n])return cb(VC[n]);var a=ctx(),x=new XMLHttpRequest();if(!a)return cb(null);x.open("GET","voice/"+n+".mp3");x.responseType="arraybuffer";x.onload=function(){try{a.decodeAudioData(x.response,function(b){VC[n]=b;cb(b)},function(){cb(null)})}catch(e){cb(null)}};x.onerror=function(){cb(null)};x.send()}
- function talk(t,n){var L=seg(t),B=[],k=L.length;if(!k)return sayDone(n);L.forEach(function(c,i){vclip(c,function(b){B[i]=b;if(--k===0&&n===sayN){var a=ctx(),at=a.currentTime+.03;B.forEach(function(b){if(!b)return;var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(at);VS.push(s);at+=b.duration+.05});setTimeout(function(){sayDone(n)},(at-a.currentTime)*1000)}})})}
+ /* تحميل مسبق لكل الجمل القصيرة أول ما يدخل لاعب */
+ var VPR=0;function vpre(){if(VPR||!window.VP)return;VPR=1;var L=[];for(var k in VP)if(/^[1-58]_/.test(VP[k]))L.push(VP[k]);function go(){var c=L.shift();c&&vclip(c,go)}go();go();go()}
+ function talk(t,n){var L=seg(t),B=[],k=L.length;if(!k){setTimeout(function(){sayDone(n)},900);return}L.forEach(function(c,i){vclip(c,function(b){B[i]=b;if(--k===0&&n===sayN){var a=ctx(),at=a.currentTime+.03;B.forEach(function(b){if(!b)return;var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(at);VS.push(s);at+=b.duration+.05});setTimeout(function(){sayDone(n)},(at-a.currentTime)*1000)}})})}
  function hush(){sayN++;sayF=null;clearTimeout(sayT);VS.forEach(function(s){try{s.stop()}catch(e){}});VS=[];try{window.TopsTV&&TopsTV.hush?TopsTV.hush():speechSynthesis.cancel()}catch(e){}}
  window.sayDone=function(n){if(+n!==sayN)return;clearTimeout(sayT);var f=sayF;sayF=null;f&&f(1)};
  function nm(a){return AN[a]}function pk(a){return a[R(a.length)]}
@@ -176,7 +178,7 @@
  function home(again){SH++;SH++;FILM=null;if(FV){try{FV.pause()}catch(e){}}hush();crowdOff();clearTimeout(CT);clearInterval(tick);clearTimeout(TM);TF=IF=LN=null;PZ=0;if(Q){Q.dn=1;if(Q.h)try{Q.h.s.stop()}catch(e){}}Q=null;if(TG)TG.on=0;TG=null;BM={};DN=0;S.className="dots";if(!FD||st==="show"||st==="cheer")shown=1;lobby();if(again)setTimeout(function(){st==="lobby"&&start()},250)}
  /* ---- رسائل الموبايلات ---- */
  function msg(m){var p=P(m.i);if(p)p.t=Date.now();
-  if(m.k==="hi"){send();return}
+  if(m.k==="hi"){send();vpre();return}
   if(m.k==="j"){if(!AN[m.av])return;if(p){if(!PL.some(function(x){return x!==p&&x.av===m.av}))p.av=m.av}else{if(PL.length>=10||PL.some(function(x){return x.av===m.av})){send();return}PL.push({id:String(m.i).replace(/\W/g,""),av:m.av,sc:0,t:Date.now(),an:null,h:m.h?1:0,rd:0});if(m.h)AD=null;SN.join();filmLoad();st==="lobby"&&say("أهلًا "+nm(m.av)+"!")}cur.ad=adm();cur.pl=PL.map(function(x){return[x.id,x.av,x.sc]});send();st==="lobby"?lob():bar();return}
   if(!p)return;
   var A=p.id===adm();

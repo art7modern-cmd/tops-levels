@@ -98,6 +98,13 @@ public class MainActivity extends ComponentActivity {
                 return true;
             }
 
+            /** ملفات لعبة التلفزيون من نسختنا المحفوظة (تعمل بلا إنترنت)، وإلا من الموقع */
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                TvShow t = tv;
+                return t == null ? null : t.file(r);
+            }
+
             /** النظام أوقف محرّك الصفحة (ذاكرة قليلة مثلًا): بلا هذا يتعطّل التطبيق كله (SIGTRAP). نفتح الصفحة من جديد. */
             @android.annotation.TargetApi(26)
             @Override
@@ -191,6 +198,8 @@ public class MainActivity extends ComponentActivity {
         if (m.startsWith("url:")) openUrl(m.substring(4));
         else if (m.equals("exit")) finishAndRemoveTask();
         else if (m.startsWith("tv:start|")) tv.start(m.substring(9));
+        else if (m.equals("tv:prep")) tv.prep();
+        else if (m.startsWith("tv:net|")) tv.fromHost(m.substring(7));
         else if (m.startsWith("tv:msg|")) tv.msg(m.substring(7));
         else if (m.equals("tv:stop")) tv.stop();
         else if (m.startsWith("shareimg:")) shareImage(m.substring(9));
@@ -224,6 +233,10 @@ public class MainActivity extends ComponentActivity {
         /** الصفحة تعرف من هنا أن النسخة تدعم التلفزيون */
         @JavascriptInterface
         public int canTv() { return 1; }
+
+        /** وأن فيها سيرفر البيت (LanServer) */
+        @JavascriptInterface
+        public int tvLan() { return 1; }
     }
 
     @Override

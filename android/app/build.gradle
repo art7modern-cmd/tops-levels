@@ -40,6 +40,28 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     androidResources { noCompress += ['mp3', 'webp', 'js', 'html'] }
 }
+/* نسخة من ملفات لعبة التلفزيون داخل التطبيق (الدرجتان 0 و1 من docs/tv/files.txt)، حتى لا تتكرر في الريبو */
+def tvb = layout.buildDirectory.dir('tvb')
+def tvFiles = tasks.register('tvFiles') {
+    def docs = file('../../docs')
+    inputs.file(new File(docs, 'tv/files.txt'))
+    outputs.dir(tvb)
+    doLast {
+        def out = new File(tvb.get().asFile, 'tvb')
+        out.deleteDir()
+        new File(docs, 'tv/files.txt').readLines().each {
+            def p = it.split(' ')
+            if (p.length == 4 && p[0] != '2') {
+                def t = new File(out, p[3].substring(1))
+                t.parentFile.mkdirs()
+                t.bytes = new File(docs, p[3].substring(1)).bytes
+            }
+        }
+        new File(out, 'files.txt').bytes = new File(docs, 'tv/files.txt').bytes
+    }
+}
+android.sourceSets.main.assets.srcDir(tvb)
+tasks.named('preBuild') { dependsOn tvFiles }
 dependencies {
     implementation 'androidx.activity:activity:1.10.1'
     implementation 'androidx.core:core:1.16.0'

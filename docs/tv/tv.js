@@ -48,8 +48,15 @@
  function allIn(){var L=live();return L.length&&L.every(function(p){return p.an!=null})}
  /* ---- اللوبي ---- */
  function lobby(){clearInterval(tick);clearTimeout(TM);PL.forEach(function(p){p.sc=0;p.an=null;p.rd=p.bot?1:0});played=0;PZ=0;state("lobby",{sel:SEL});if(!PL.length)setTimeout(function(){if(st==="lobby"&&!PL.length)say("أهلًا بكم! وجّهوا كاميرا الهاتف إلى المربع، واختاروا شخصياتكم.")},1500);
-  S.innerHTML='<div class="ab ce" style="right:70px;width:600px;top:34px"><img src="ch/logo_'+(LNG==="ar"?"ar":"en")+'.webp" style="height:140px;filter:drop-shadow(0 8px 12px rgba(22,32,72,.2))"></div><div class="ab st" style="right:70px;top:186px;width:600px;text-align:center;font-size:58px;line-height:1.2">العب مع العائلة</div><div class="ab" style="right:70px;top:272px;width:600px;font-size:28px;line-height:1.7;color:#2b3561"><div>1. افتح كاميرا هاتفك ووجّهها إلى المربع</div><div>2. اختر شخصيتك</div><div>3. عندما يجتمع الجميع، يبدأ صاحب التاج</div></div><div class="ab pan" id="qr" style="left:70px;top:46px;width:470px;height:470px;padding:26px"></div><div class="ab ce" id="jn" style="right:70px;top:432px;width:600px;font-size:30px;color:#2b3561"></div><div id="pl"></div>';
-  var q=qrcode(0,"M");q.addData(BASE.split("?")[0]+"#"+CODE);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$("qr").firstChild.style.cssText="width:100%;height:100%;display:block";try{window.TopsTV&&TopsTV.toPhone(JSON.stringify({k:"code",c:CODE}))}catch(e){}lob()}
+  S.innerHTML='<div class="ab ce" style="right:70px;width:600px;top:34px"><img src="ch/logo_'+(LNG==="ar"?"ar":"en")+'.webp" style="height:140px;filter:drop-shadow(0 8px 12px rgba(22,32,72,.2))"></div><div class="ab st" style="right:70px;top:186px;width:600px;text-align:center;font-size:58px;line-height:1.2">العب مع العائلة</div><div class="ab" style="right:70px;top:272px;width:600px;font-size:28px;line-height:1.7;color:#2b3561"><div>1. افتح كاميرا هاتفك ووجّهها إلى المربع</div><div>2. اختر شخصيتك</div><div>3. عندما يجتمع الجميع، يبدأ صاحب التاج</div></div><div class="ab pan" id="qr" style="left:70px;top:46px;width:470px;height:470px;padding:26px"></div><div class="ab ce" id="qh" style="left:50px;top:521px;width:510px;font-size:19px;line-height:1.35;color:#2b3561"></div><div class="ab ce" id="jn" style="right:70px;top:432px;width:600px;font-size:30px;color:#2b3561"></div><div id="pl"></div>';
+  qrD();try{window.TopsTV&&TopsTV.toPhone(JSON.stringify({k:"code",c:CODE}))}catch(e){}lob()}
+ /* رمز شبكة البيت (من التطبيق)، أو رمز الطريقة القديمة إذا المضيف كبس «لم يفتح معك؟» أو ما في واي فاي */
+ var QM=0,LU="";function lan(){try{return net&&net.lan&&TopsTV.lan()||""}catch(e){return""}}
+ function qrS(u){if(!$("qr"))return;if(!u){$("qr").innerHTML='<div class="ce" style="font-size:34px;padding-top:180px;color:#2b3561">لحظة، نجهّز الرمز…</div>';return}var q=qrcode(0,"M");q.addData(u);q.make();$("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$("qr").firstChild.style.cssText="width:100%;height:100%;display:block"}
+ function qrD(){if(st!=="lobby"||!$("qr"))return;var h=$("qh"),B0=BASE.split("?")[0]+"#";if(!net||!net.lan)return qrS(B0+CODE);LU=lan();var o=QM||!LU,q=LU?QM?2:1:0;if(cur.q!==q){cur.q=q;send()}
+  if(o){qrS("");net.old(function(c){if(st==="lobby"&&(QM||!LU))qrS(B0+c)})}else qrS(LU+"tv/#"+CODE);
+  h.innerHTML=o?"":'كونوا على شبكة الواي فاي نفسها. لم يفتح؟ صاحب التاج يضغط «لم يفتح معك؟»'}
+ setInterval(function(){if(st==="lobby"&&net&&net.lan&&lan()!==LU)qrD()},3000);
  function lob(){if(st!=="lobby")return;bar();$("jn").innerHTML=net&&net.ok?PL.length?'<div class="pop">انضمّ '+PL.length+(PL.length>1?" لاعبين":" لاعب")+'</div>':'<div class="bob">بانتظار اللاعبين…</div>':"نجهّز الغرفة…"}
  /* ---- ترتيب السهرة ---- */
 /* ---- افتتاح السهرة: اللوغو بينزل، توبس بيقدّم حاله، اللاعبين بيطلعوا ورا طاولاتهم، وبعدها عدّاد الحماس ---- */
@@ -209,6 +216,7 @@
   if(m.k==="rd"){if(st==="lobby"||st==="i"){if(m.v&&!p.rd)SN.lock();p.rd=m.v?1:0;bar();cur.rd=PL.filter(function(x){return x.rd}).length;send()}return}
   if(m.k==="go"){if(!A)return;hush();if(st==="lobby"){if(m.v&&m.v.filter)SEL=selOk(m.v);start()}else if(st==="i")goR();return}
   if(m.k==="bots"){if(A&&st==="lobby")botSet(m.v|0);return}
+  if(m.k==="qr"){if(A&&st==="lobby"){QM=m.v?1:0;qrD()}return}
   if(m.k==="home"){if(A&&st!=="lobby"&&st!=="load")home(m.r);return}
   if(m.k==="again"){if(A&&st==="end")lobby();return}
   if(m.k==="vo"){if(A){VO=m.v?1:0;VO||hush();cur.vo=VO;send();VO&&say("الصوت يعمل")}return}

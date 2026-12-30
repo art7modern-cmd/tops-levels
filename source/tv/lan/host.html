@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><iframe id="f" style="border:0;width:100vw;height:100vh"></iframe><script>
+var f=document.getElementById("f"),w=new WebSocket("ws://"+location.host+"/ws?c=bridgebridge1");w.onmessage=function(e){if(e.data[1]==="N")f.contentWindow.postMessage(e.data.slice(2,-1),"*")};
+w.onopen=function(){f.src="/tv/?host=1&lan=1"+location.hash};onmessage=function(e){if(e.source===f.contentWindow&&e.data.tvn)w.send("{H"+e.data.tvn+"}")}</script>

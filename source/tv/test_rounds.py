@@ -6,12 +6,15 @@ class H(http.server.SimpleHTTPRequestHandler):
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8140),functools.partial(H,directory='/home/claude/tops-levels/docs'));threading.Thread(target=s.serve_forever,daemon=True).start()
 W='/home/claude/w/tvs5/';import os;os.makedirs(W,exist_ok=True)
 with sync_playwright() as p:
-    b=p.chromium.launch();E=[]
+    b=p.chromium.launch(args=['--no-proxy-server']);E=[]
     def pg(w,h,tch=0):
         c=b.new_context(viewport={'width':w,'height':h},has_touch=bool(tch),device_scale_factor=1);c.add_init_script("if(!location.hash)window.TopsTV={toPhone(){},canSay(){return true},hush(){},say(t,l,n){(window.__say=window.__say||[]).push(t);setTimeout(()=>sayDone(n),900)}};window.TV_BK=['ws://127.0.0.1:8899']");g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)[:250]));return g
-    tv=pg(1280,720);tv.goto('http://127.0.0.1:8140/tv/index.html');tv.wait_for_timeout(1500);code=tv.evaluate("TVT.code()");tv.screenshot(path=W+'1.png')
-    ph=[pg(390,780,1) for _ in range(4)];av=['tops','teta','sami','lulu']
-    for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
+    av=['tops','teta','sami','lulu']
+    if 'lan' in sys.argv:sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/lan');import phones;tv,ph=phones.join(b,E,W,av)
+    else:
+        tv=pg(1280,720);tv.goto('http://127.0.0.1:8140/tv/index.html');tv.wait_for_timeout(1500);code=tv.evaluate("TVT.code()");tv.screenshot(path=W+'1.png')
+        ph=[pg(390,780,1) for _ in range(4)]
+        for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
     tv.wait_for_timeout(700);tv.screenshot(path=W+'2.png');ph[0].screenshot(path=W+'p1.png');ph[1].click('[data-r]');tv.wait_for_timeout(400);tv.screenshot(path=W+'2.png');ph[1].screenshot(path=W+'p_w.png');ph[0].screenshot(path=W+'p1.png');print('غير الأدمن عنده ابدأ؟',ph[1].locator('[data-g]').count());ph[0].click('[data-m]');ph[0].wait_for_timeout(200)
     for r in RS:
         ph[0].locator('[data-md=w]' if r=='w' else f'[data-r0={r}]').dispatch_event('click')

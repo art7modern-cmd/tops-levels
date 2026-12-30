@@ -24,7 +24,8 @@ import android.webkit.WebViewClient;
 
 /**
  * «العب مع العائلة»: يعرض صفحة من موقعنا على التلفزيون في نافذة مستقلة (Presentation) والموبايل يبقى يدًا للّعب.
- * الصفحة نفسها أونلاين (topstobe.com/tv) فكل الجولات تتغيّر بلا تحديث للتطبيق.
+ * الصفحة من topstobe.com/tv فكل الجولات تتغيّر بلا تحديث للتطبيق؛ TvFiles يحفظ آخر نسخة ويقدّمها بلا إنترنت.
+ * اللاعبون يتصلون بهذا الموبايل مباشرة على شبكة البيت (LanServer)، من بداية العرض حتى نهايته فقط.
  * أحداث للصفحة: tvEv('wait'|'on'|'off'|'none'|'fail'|'net') · رسائل: التلفزيون ← TopsTV.toPhone(نص) ← tvMsg(نص) · الموبايل ← tv:msg|نص ← phoneMsg(نص)
  */
 class TvShow implements DisplayManager.DisplayListener {
@@ -37,6 +38,8 @@ class TvShow implements DisplayManager.DisplayListener {
     private final Handler h = new Handler(Looper.getMainLooper());
     private Screen show;
     private String url;
+    private final TvFiles files;
+    private final LanServer lan;
     private boolean wait;
 
     TvShow(android.app.Activity a, Out o) {
@@ -44,7 +47,29 @@ class TvShow implements DisplayManager.DisplayListener {
         out = o;
         dm = (DisplayManager) a.getSystemService(Context.DISPLAY_SERVICE);
         dm.registerDisplayListener(this, h);
+        files = new TvFiles(p -> a.getAssets().open("tvb/" + p), new java.io.File(a.getFilesDir(), "tv"), "https://" + HOST);
+        lan = new LanServer(files::pad, m -> toTv(m, false));
     }
+
+    /** ملف من نسختنا المحفوظة بدل الإنترنت. null = اطلبه من الموقع */
+    android.webkit.WebResourceResponse file(WebResourceRequest r) {
+        Uri u = r.getUrl();
+        if (!ours(u) || !"GET".equals(r.getMethod()) || u.getPath() == null) return null;
+        java.io.InputStream i = files.open(u.getPath(), 2);
+        if (i == null) return null;
+        String[] t = LanServer.type(u.getPath().endsWith("/") ? "a.html" : u.getPath()).split("; charset=");
+        return new android.webkit.WebResourceResponse(t[0], t.length > 1 ? t[1] : null, i);
+    }
+
+    /** فتح شاشة «العب مع العائلة»: نجلب آخر نسخة (ملفات صغيرة) بينما يختار الشاشة */
+    void prep() { files.sync(false); }
+
+    /** رسالة من لاعب (host = موبايل المضيف نفسه) إلى التلفزيون */
+    private void toTv(String m, boolean host) {
+        h.post(() -> { if (show != null && show.web != null) show.web.evaluateJavascript("window.lanMsg&&lanMsg(" + org.json.JSONObject.quote(m) + "," + (host ? 1 : 0) + ")", null); });
+    }
+
+    void fromHost(String m) { if (m.length() < LanServer.MAX_MSG) toTv(m, true); }
 
     /* ---- القارئ الصوتي (مجاني، من الموبايل): صوته يخرج من التلفزيون مع باقي أصوات العرض ---- */
     private TextToSpeech tts;
@@ -114,20 +139,29 @@ class TvShow implements DisplayManager.DisplayListener {
         Display[] d = dm.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION);
         if (d.length == 0) return false;
         try {
+            files.lock(true);
+            lan.start();
             Screen s = new Screen(act, d[0]);
             s.show();
             show = s;
             wait = false;
             voice();
+            files.sync(true);
             act.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             ev("on");
             return true;
         } catch (Exception e) {
             show = null;
             wait = false;
+            unlan();
             ev("fail");
             return true;
         }
+    }
+
+    private void unlan() {
+        lan.stop();
+        files.lock(false);
     }
 
     void stop() {
@@ -142,6 +176,7 @@ class TvShow implements DisplayManager.DisplayListener {
         try { s.dismiss(); } catch (Exception ignored) { }
         if (s.web != null) { s.web.destroy(); s.web = null; }
         unvoice();
+        unlan();
         act.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ev(e);
     }
@@ -155,6 +190,7 @@ class TvShow implements DisplayManager.DisplayListener {
         h.removeCallbacksAndMessages(null);
         wait = false;
         unvoice();
+        unlan();
         Screen s = show;
         show = null;
         if (s != null) {
@@ -198,6 +234,9 @@ class TvShow implements DisplayManager.DisplayListener {
                 public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !ours(r.getUrl()); }
 
                 @Override
+                public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return file(r); }
+
+                @Override
                 public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                     if (r.isForMainFrame()) { v.loadUrl("about:blank"); h.post(() -> close("net")); }
                 }
@@ -213,6 +252,24 @@ class TvShow implements DisplayManager.DisplayListener {
                 @JavascriptInterface
                 public void toPhone(String m) {
                     if (m != null && m.length() < 4000) h.post(() -> out.js("window.tvMsg&&tvMsg(" + org.json.JSONObject.quote(m) + ")"));
+                }
+
+                /** سيرفر البيت: رمز الغرفة، ثم بث الحالة لكل اللاعبين وللمضيف */
+                @JavascriptInterface
+                public void lanOpen(String c) { lan.room(c); }
+
+                @JavascriptInterface
+                public void lanSend(String m) {
+                    if (m == null || m.length() > LanServer.MAX_MSG) return;
+                    lan.broadcast(m);
+                    h.post(() -> out.js("window.tvNet&&tvNet(" + org.json.JSONObject.quote(m) + ")"));
+                }
+
+                /** عنوان الموبايل على شبكة البيت، أو فارغ */
+                @JavascriptInterface
+                public String lan() {
+                    String ip = lan.port() == 0 ? null : LanServer.ip();
+                    return ip == null ? "" : "http://" + ip + ":" + lan.port() + "/";
                 }
 
                 @JavascriptInterface

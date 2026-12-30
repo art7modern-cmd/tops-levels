@@ -1,18 +1,22 @@
-import http.server,functools,threading,time
+import sys,os,http.server,functools,threading,time
 from playwright.sync_api import sync_playwright
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8140),functools.partial(H,directory='/home/claude/tops-levels/docs'));threading.Thread(target=s.serve_forever,daemon=True).start()
 W='/home/claude/w/tvs/';import os;os.makedirs(W,exist_ok=True)
 with sync_playwright() as p:
-    b=p.chromium.launch();E=[]
+    b=p.chromium.launch(args=['--no-proxy-server']);E=[]
     def pg(w,h,tch=0):
         c=b.new_context(viewport={'width':w,'height':h},has_touch=bool(tch),device_scale_factor=1);c.add_init_script("if(!location.hash)window.TopsTV={toPhone(){},canSay(){return true},hush(){},say(t,l,n){(window.__say=window.__say||[]).push(t);setTimeout(()=>sayDone(n),900)}};window.TV_BK=['ws://127.0.0.1:8899']");g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)[:250]));return g
-    tv=pg(1280,720);tv.goto('http://127.0.0.1:8140/tv/index.html');tv.wait_for_timeout(1500);code=tv.evaluate("TVT.code()");tv.screenshot(path=W+'1.png')
-    ph=[pg(390,780,1) for _ in range(4)];av=['tops','teta','sami','lulu']
-    for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
+    av=['tops','teta','sami','lulu']
+    if 'lan' in sys.argv: # السيرفر الحقيقي (lan/run.sh): المضيف بإطار التطبيق، اتنين من شبكة البيت، والرابع بالطريقة القديمة
+        sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/lan');import phones;tv,ph=phones.join(b,E,W,av)
+    else:
+        tv=pg(1280,720);tv.goto('http://127.0.0.1:8140/tv/index.html');tv.wait_for_timeout(1500);code=tv.evaluate("TVT.code()");tv.screenshot(path=W+'1.png')
+        ph=[pg(390,780,1) for _ in range(4)]
+        for g,a in zip(ph,av):g.goto('http://127.0.0.1:8140/tv/index.html#'+code);g.wait_for_selector('[data-a]');g.click(f'[data-a={a}]')
     tv.wait_for_timeout(700);tv.screenshot(path=W+'2.png');ph[0].screenshot(path=W+'p1.png');ph[1].click('[data-r]');tv.wait_for_timeout(400);tv.screenshot(path=W+'2.png');ph[1].screenshot(path=W+'p_w.png');ph[0].screenshot(path=W+'p1.png');print('غير الأدمن عنده ابدأ؟',ph[1].locator('[data-g]').count());ph[0].click('[data-g]');tv.wait_for_timeout(2500);ph[0].click('[data-n]');n=3;seen=set();t=time.time();last=0
-    while time.time()-t<100:
+    while time.time()-t<(170 if "lan" in sys.argv else 100):
         st=tv.evaluate("TVT.st()");sq=tv.evaluate("TVT.pl.map(p=>p.sc).join()+TVT.st()")
         if st=='i':
             tv.wait_for_timeout(300)
@@ -48,7 +52,7 @@ with sync_playwright() as p:
         seen.add(st)
         if st=='end':break
         tv.wait_for_timeout(150)
-    ph[0].screenshot(path=W+'p_end.png');print(tv.evaluate('__say'));print(sorted(seen),tv.evaluate("TVT.pl.map(p=>p.av+p.sc)"),E)
+    ph[0].screenshot(path=W+'p_end.png');print(tv.evaluate('window.__say'));print(sorted(seen),tv.evaluate("TVT.pl.map(p=>p.av+p.sc)"),E)
 from PIL import Image
 def mont(L,w,h,c,o):
     m=Image.new('RGB',(c*(w+8),((len(L)+c-1)//c)*(h+8)))

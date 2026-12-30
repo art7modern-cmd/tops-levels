@@ -12,11 +12,13 @@ P=[('1','الافتتاح والترحيب','ابدأ بهالملف. توبس �
 ('6','أسئلة «من الأكثر؟»',f'{len(MQ)} سؤال',MQ),('7','أسئلة «خمّن الرقم»',f'{len(NQ)} سؤال',[q[0] for q in NQ]),('8','أنواع «القنبلة»',f'{len(BC)} نوع. كلمات قصيرة',[b+'!' for b in BC])]
 old=json.load(open(R+'source/tv/voice/q60.json'))
 P+=[(str(9+i),'سؤال وجواب: '+n,'20 سؤال',old[i]) for i,n in enumerate(['سهل','متوسط','صعب'])]
+HW=js('HOW','rounds.js')
+P+=[('12','شرح الألعاب','جديد: توبس بيشرح كل لعبة بـ3 خطوات',[t.rstrip('!')+('' if t[-1] in '؟' else '!' if t.endswith('!') else '.') for r in RD for t in HW[r[0]]])]
 json.dump([[p[0],p[3]] for p in P],open(R+'source/tv/voice/lines.json','w'),ensure_ascii=False,indent=0)
 D='Cheerful young Middle Eastern man, energetic TV game show host for an evening with friends, warm friendly smiling voice, clear Modern Standard Arabic, lively and playful but not shouting, natural and human, close microphone, no music, no echo, no robotic tone.'
-A=[['★','وصف الصوت','نفس الصوت لكل الملفات',D]]+[[p[0],p[1],p[2]+f' · {len(p[3])} جملة · {sum(map(len,p[3]))} حرف','\n\n'.join(p[3])] for p in P]
+A=[[p[0],p[1],p[2]+f' · {len(p[3])} جملة · {sum(map(len,p[3]))} حرف','\n\n'.join(p[3])] for p in P if p[0]=='12']
 if len(sys.argv)>1:
     h=open(sys.argv[1]).read();i=h.index('const A=');j=h.index('\nm.innerHTML',i);h=h[:i]+'const A='+json.dumps(A,ensure_ascii=False)+';'+h[j:]
-    h=re.sub(r'<header>.*?</header>','<header><h1>🎙️ صوت المقدّم: <b>11 ملف</b></h1><p>النصوص كلها جديدة. اعمل <b>★ وصف الصوت</b> أول شي، وبعدها الملفات من 1 لـ 8. انسخ الملف كامل وولّده مرة وحدة، و<b>خلّي سكوت ثانية ونص بين كل سطر والتاني</b>، وأنا بقصّه. الملفات 9 و10 و11 إضافية، خليها للآخر.</p></header>',h,flags=re.S)
+    h=re.sub(r'<header>.*?</header>','<header><h1>🎙️ صوت المقدّم: <b>شرح الألعاب</b></h1><p>ملف واحد جديد بس. نفس صوت «توبس معدل سريع»، انسخه وولّده مرة وحدة وابعته. الملفات القديمة كلها وصلت ومركّبة.</p></header>',h,flags=re.S)
     open(sys.argv[2],'w').write(h)
 print([(a[0],len(a[3])) for a in A],sum(len(a[3]) for a in A[1:]))

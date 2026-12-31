@@ -658,6 +658,8 @@ button:active{scale:.93}
 #start .play,#mapPlay{animation:none!important;background:none!important;isolation:isolate}
 #start .play::before,#mapPlay::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/pl_btn.webp) center/100% 100% no-repeat;animation:pulse 1.6s ease-in-out infinite}
 #start .play b,#mapPlay b{animation:pulse 1.6s ease-in-out infinite}
+.rib{flex-direction:column;align-items:center}
+#rnds{display:flex;gap:9px;margin-top:5px}#rnds i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #ffd54a;box-sizing:border-box}#rnds i.ok{background:#ffd54a}#rnds i.cur{background:#fff}
 </style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
@@ -823,13 +825,18 @@ Object.defineProperty(window,"busy",{get:()=>active>0,configurable:true});
 function coinsUI(){if(typeof updBar==="function")try{updBar()}catch(e){}document.querySelectorAll(".cn").forEach(e=>e.textContent=S.coins);document.querySelectorAll(".sn").forEach(e=>e.textContent=S.stars||0)}
 const THEMES=[["#1d3170","#0a1230"],["#33236b","#110a2c"],["#103f4f","#051820"],["#4b2248","#1a0a1c"],["#1a4a3a","#06180f"]]; // dark, so the glass shows
 function setTheme(L,ice){const t=ice?["#1f5f96","#08243f"]:THEMES[Math.floor((L-1)/10)%THEMES.length];stage.style.setProperty("--g1",t[0]);stage.style.setProperty("--g2",t[1])}
+/* every new level is three rounds; replays and the daily challenge stay single */
+const ROUNDS=3,roundOf=(L,daily)=>!daily&&L>=S.lvl&&S.r&&S.r.l===L?S.r.n:0;
+const RT={ar:n=>`الجولة ${n} من ${ROUNDS}`,en:n=>`Round ${n} of ${ROUNDS}`,de:n=>`Runde ${n} von ${ROUNDS}`,tr:n=>`Tur ${n} / ${ROUNDS}`,fr:n=>`Manche ${n} sur ${ROUNDS}`};
+function drawRounds(){let e=$("#rnds");if(!e){e=document.createElement("div");e.id="rnds";$(".rib").appendChild(e)}
+  e.innerHTML=G.daily||G.L<S.lvl?"":Array.from({length:ROUNDS},(_,k)=>`<i class="${k<G.rnd?"ok":k===G.rnd?"cur":""}"></i>`).join("")}
 function startLevel(L,daily){unNudge();$("#restartBtn").classList.remove("pulse");
-  const lv=daily?makeLevel(L,today()):makeLevel(L);setTheme(L,!!lv.ice);
-  G={L,daily:!!daily,shape:lv.shape,usedHint:0,added:false};applyLevel(lv);
+  const rnd=roundOf(L,daily);const lv=daily?makeLevel(L,today()):makeLevel(L,rnd);setTheme(L,!!lv.ice);
+  G={L,daily:!!daily,rnd,shape:lv.shape,usedHint:0,added:false};applyLevel(lv);
   sel=-1;active=0;lock.clear();
   $("#lvLabel").textContent=daily?t("daily"):t("level",L);
-  build();updBar();
-  const w=worldOf(L),bn=$("#banner");bn.textContent=G.boss&&!daily?wt().boss:daily?t("daily"):(L-1)%6===0?wt().names[w]:t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
+  drawRounds();build();updBar();
+  const w=worldOf(L),bn=$("#banner");bn.textContent=rnd?RT[LANG](rnd+1):G.boss&&!daily?wt().boss:daily?t("daily"):(L-1)%6===0?wt().names[w]:t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
   setTimeout(()=>{say(G.type?"think":"jug",G.type?wt()[G.type]:L===1?TXT.tut:TXT.start[L%TXT.start.length],L===1||G.type?5500:3200);},900);
 }
 
@@ -837,14 +844,14 @@ function startLevel(L,daily){unNudge();$("#restartBtn").classList.remove("pulse"
 function layout(){
   const W=stage.clientWidth,H=stage.clientHeight,sr=stage.getBoundingClientRect();
   const n=G.st.length,a=SHAPES[G.shape].a;
-  const two=n>5&&!(W>H*1.15&&n<=10), top=two?Math.ceil(n/2):n, bot=two?n-top:0;
+  const three=n>=10&&G.L>=25&&!(W>H*1.15), two=!three&&n>5&&!(W>H*1.15&&n<=10), top=three?Math.ceil(n/3):two?Math.ceil(n/2):n, bot=three?0:two?n-top:0;
   const y0=Math.max($("#hud").getBoundingClientRect().bottom,$(".rib").getBoundingClientRect().bottom)-sr.top+10+(G.order?70:0), y1=$("#bar").getBoundingClientRect().top-sr.top-16;
   const avail=y1-y0, perRow=Math.max(top,bot);
-  let h=two?avail/2.7:avail/1.5;
-  h=Math.min(h,(W*0.94)/(perRow*a*1.28),300)*(two?.92:.84); // Ahmad: bottles a bit smaller
-  const w=a*h, gapR=h*(two?0.3:0.4), pad=h*0.14, block=two?2*h+gapR:h;
-  const by=y0+pad+Math.max(0,(avail-pad-block)*(two?0.12:0.22));
-  const rows=two?[{k:top,y:by},{k:bot,y:by+h+gapR}]:[{k:n,y:by}];
+  let h=three?avail/3.75:two?avail/2.7:avail/1.5;
+  h=Math.min(h,(W*0.94)/(perRow*a*1.28),300)*(three?.95:two?.92:.84); // Ahmad: bottles a bit smaller
+  const w=a*h, gapR=h*(three?0.2:two?0.3:0.4), pad=h*0.14, block=three?3*h+2*gapR:two?2*h+gapR:h;
+  const by=y0+pad+Math.max(0,(avail-pad-block)*(three?0.1:two?0.12:0.22));
+  const mid=Math.ceil((n-top)/2);const rows=three?[{k:top,y:by},{k:mid,y:by+h+gapR},{k:n-top-mid,y:by+2*(h+gapR)}]:two?[{k:top,y:by},{k:bot,y:by+h+gapR}]:[{k:n,y:by}];
   const pos=[];
   rows.forEach(r=>{const gap=(W-r.k*w)/(r.k+1);for(let i=0;i<r.k;i++)pos.push({x:gap+i*(w+gap),y:r.y})});
   geo={W,H,h,w,pos,rows,two};
@@ -912,15 +919,23 @@ function stoneWall(w,h){const p=document.createElement("div");p.className="pile"
   return p}
 /* wind: every leaf is blown away on its own */
 function blow(e){[...e.children].forEach((m,k)=>{const side=k%5===0?-1:1;m.animate([{translate:"0 0",opacity:1},{translate:`${side*(30+k*3)}px ${-12-(k%4)*9}px`,rotate:`${side*120}deg`,opacity:1,offset:.45},{translate:`${side*(150+(k%6)*20)}px ${-60-(k%5)*26}px`,rotate:`${side*(300+k*20)}deg`,opacity:0}],{duration:1000+(k%4)*140,delay:(k*53)%380,easing:"cubic-bezier(.45,.05,.6,1)",fill:"forwards"})});setTimeout(()=>e.remove(),1900)}
-/* the wall breaks: top stones tumble first */
-function fall(list,fast){[...list].reverse().forEach((m,k)=>{const side=k%2?1:-1;m.animate([{translate:"0 0",opacity:1},{translate:`${side*(8+(k%4)*7)}px -10px`,rotate:`${side*14}deg`,opacity:1,offset:.2},{translate:`${side*(20+(k%5)*11)}px ${fast?90:geo.h*.75}px`,rotate:`${side*(70+k*9)}deg`,opacity:0}],{duration:fast?520:850,delay:k*(fast?40:65),easing:"cubic-bezier(.5,0,.9,.6)",fill:"forwards"}).onfinish=()=>m.remove()})}
+/* the wall breaks: top stones tumble first and drop to the ground. Ropes of flowers (fast) just slip off */
+function fall(list,fast){[...list].reverse().forEach((m,k)=>{m.classList.add("go");const side=k%2?1:-1,drop=fast?90:Math.max(0,parseFloat(m.style.bottom)||0)-((k*5)%9);
+  const f=fast?[{translate:"0 0",opacity:1},{translate:`${side*(20+(k%5)*11)}px ${drop}px`,rotate:`${side*70}deg`,opacity:0}]
+   :[{translate:"0 0",opacity:1},{translate:`${side*(6+(k%3)*6)}px -7px`,rotate:`${side*12}deg`,offset:.12},{translate:`${side*(14+(k%5)*8)}px ${drop}px`,rotate:`${side*(60+k*11)}deg`,offset:.55,easing:"ease-out"},{translate:`${side*(18+(k%5)*9)}px ${drop-9}px`,rotate:`${side*(75+k*11)}deg`,offset:.66,easing:"ease-in"},{translate:`${side*(21+(k%5)*9)}px ${drop}px`,rotate:`${side*(84+k*11)}deg`,opacity:1,offset:.78},{translate:`${side*(21+(k%5)*9)}px ${drop}px`,rotate:`${side*(84+k*11)}deg`,opacity:0}];
+  m.animate(f,{duration:fast?520:1500,delay:k*(fast?40:70),easing:fast?"ease-in":"cubic-bezier(.4,0,.8,.6)",fill:"forwards"}).onfinish=()=>m.remove()})}
 function covers(i,d,b){
   let c=d.querySelector(".cover");
   if(G.type==="clay"){
     if(!G.cov.includes(i))return;
-    if(!b.length||full(b)){G.cov.splice(G.cov.indexOf(i),1);G.hd[i]=G.hd[i].map(()=>false);if(c){c.classList.remove("cover");c.querySelector(".dot").remove();SND.crack();fall(c.querySelectorAll(".pc"));setTimeout(()=>c.remove(),2200)}return}
-    if(!c){c=document.createElement("div");c.className="cover clay";c.appendChild(stoneWall(geo.w,geo.h));c.insertAdjacentHTML("beforeend","<span class='dot' style='z-index:6'><img alt=''></span>");d.appendChild(c)}
-    const p=PAL[b[b.length-1]],dt=c.querySelector(".dot");dt.style.background=p[1];dt.firstChild.src=`img/f_${p[0]}.webp`;return}
+    let n=0;while(G.hd[i][n])n++;
+    if(!b.length||full(b))n=0;
+    if(!c){if(!n)return;c=document.createElement("div");c.className="cover clay";c.appendChild(stoneWall(geo.w,geo.h));c.insertAdjacentHTML("beforeend","<span class='dot' style='z-index:6'><img alt=''></span>");c.dataset.n0=n;d.appendChild(c)}
+    const all=[...c.querySelectorAll(".pc:not(.go)")],n0=+c.dataset.n0,total=c.firstChild.children.length,keep=Math.ceil(total/2*n/n0)*2,dt=c.querySelector(".dot");
+    if(all.length>keep){SND.crack();fall(all.slice(keep))}
+    if(dt){if(n<n0)dt.remove();else{const p=PAL[b[b.length-1]];dt.style.background=p[1];dt.firstChild.src=`img/f_${p[0]}.webp`}}
+    if(!n){G.cov.splice(G.cov.indexOf(i),1);G.hd[i]=G.hd[i].map(()=>false);c.classList.remove("cover");setTimeout(()=>c.remove(),2200)}
+    return}
   if(G.type!=="blossom"&&G.type!=="night")return;
   let n=0;while(G.hd[i][n])n++;
   if(G.type==="night"){
@@ -1286,7 +1301,11 @@ document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest
 $("#loseAd").addEventListener("click",()=>watchAd(()=>{hideLose();if(G.added)reshuffle(true);else{window.__freeAdd=true;$("#addBtn").click()}}));
 /* ---------- win ---------- */
 function win(){
-  const used=(G.usedHint?1:0)+(G.added?1:0);
+  if(!G.daily&&G.L>=S.lvl&&G.rnd<ROUNDS-1){const L=G.L,used={h:G.usedHint,a:G.added};S.r={l:L,n:G.rnd+1};save();
+    $("#rnds").children[G.rnd].className="ok";SND.done();confetti();vib(30);
+    const g=G;setTimeout(()=>{if(G!==g||$("#game").classList.contains("hide"))return;startLevel(L);G.usedHint=used.h;G.carried=used.a},900);return}
+  S.r=null;
+  const used=(G.usedHint?1:0)+(G.added||G.carried?1:0);
   const stars=used===0?3:used===1?2:1, rew=stars===3?15:10;
   const dl=G.daily,old=!dl&&G.L<S.lvl,got=old?2:rew+(dl?50:0)+(isBoss(G.L)&&!dl?30:0)+(G.order&&G.order.n===G.order.c.length?20:0);G.replay=old;
   S.ls=S.ls||{};if(!old){S.wins=(S.wins||0)+1;S.seeds=(S.seeds||0)+1}

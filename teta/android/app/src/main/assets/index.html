@@ -461,7 +461,7 @@ button:active{scale:.93}
 @keyframes ring{from{scale:.9;opacity:1}to{scale:1.45;opacity:0}}
 .node.new{animation:pop .7s .25s cubic-bezier(.3,1.8,.5,1) both,cur 1.3s 1s ease-in-out infinite}
 @keyframes pop{from{scale:0}}
-#mapPlay{position:absolute;left:50%;translate:-50% 0;bottom:22px;z-index:5;min-width:210px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+#mapPlay{position:absolute;left:50%;translate:-50% 0;bottom:14px;z-index:5;min-width:210px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
 #mapPlay b{font-size:26px}#mapPlay small{font-size:15px}
 #win .bank{position:absolute;top:14px;left:50%;translate:-50% 0;z-index:3}
 #win .stars .sx{width:74px;height:74px;object-fit:contain}#win .stars .sx:nth-child(2){width:92px;height:92px;translate:0 -10px}
@@ -580,6 +580,10 @@ button:active{scale:.93}
 #start .fbtn span{white-space:nowrap;font-size:13px}
 .fbtn .ok{position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;background:#2fae3f;border:2px solid #fff;display:grid;place-items:center;font-size:14px}.fbtn .ok[hidden]{display:none}
 #start .play{margin-bottom:max(7vh,calc(env(safe-area-inset-bottom) + 30px))}
+/* one big clean play button (home + map): the level sits on a tag above, never inside */
+#start .play,#mapPlay{width:min(60vw,240px)!important;height:84px!important;aspect-ratio:auto!important;min-width:0;padding:0!important;border:0!important;border-image:none!important;background:url(img/ui_play.webp) center/100% 100% no-repeat!important;display:flex;align-items:center;justify-content:center;overflow:visible}
+#start .play b,#mapPlay b{font-size:34px!important;line-height:1;margin:-6px 0 0!important;white-space:nowrap;color:#fff;text-shadow:var(--ol2)}
+#start .play small,#mapPlay small{position:absolute;left:50%;top:-13px;transform:translateX(-50%);margin:0!important;padding:3px 14px!important;white-space:nowrap;font-size:14px!important;font-weight:800;line-height:1.3;color:#fff;background:#4a1d8f;border:2px solid #ffd54a;border-radius:99px;box-shadow:0 3px 6px rgba(30,42,90,.35)}
 </style>
 <style>
 /* big corner buttons: the drawing spills out of the tile, and a soft shine runs across instead of hopping */
@@ -1109,7 +1113,7 @@ function toMap(fresh){showScr("map");coinsUI();const land=$("#mapLand"),sc=$("#m
     ct=Math.floor((cur-1)/6),t0=Math.max(0,ct-5),t1=ct+2,H=((t1-t0)*MSTEP+MH)*k;
   land.style.height=H+"px";let h="",curY=0;
   for(let q=t0;q<=t1;q++){h+=`<img class="mtile${q==t0?" base":""}" src="img/map${q%8}.webp" alt="" style="top:${H-((q-t0)*MSTEP+MH)*k}px;z-index:${q-t0}">`;
-    for(let i=0;i<6;i++){const n=q*6+i+1,y=MNY[i],x=pathX(y),top=H-((q-t0)*MSTEP+MH-y)*k,st=(S.ls||{})[n]||0,
+    for(let i=0;i<6;i++){const n=q*6+i+1,y=q==0&&i<3?[1085,945,805][i]:MNY[i],x=pathX(y),top=H-((q-t0)*MSTEP+MH-y)*k,st=(S.ls||{})[n]||0,
         kind=n==cur?"cur":n<cur?(n%10?"done":"gift"):(n%10?"lock":"gift");
       if(n==cur)curY=top;
       h+=`<button class="node${n==cur?" cur":""}${n==cur&&fresh?" new":""}" data-n="${n}" style="left:${x/7.68}%;top:${top}px;z-index:${n==cur?90:80}"><img src="img/nd_${kind}.webp" alt="">`+

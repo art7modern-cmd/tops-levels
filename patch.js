@@ -372,16 +372,22 @@
  window.closeM=function(){var r=cl.apply(this,arguments);setTimeout(function(){if(!dead()||m.classList.contains("on"))return;try{if(BR){BR.i--;return brainNext()}}catch(e){}last?window.modal(last):go("arcade")},60);return r};
 })();
 
-/* رقعة ٢١: «أوجد المختلف» بتعبّي الشاشة كلها (كانت نصها). تجربة بالنسخ من 8 لحد موافقة أحمد. الرسمات الجديدة بتجي هون بدل ODD */
+/* رقعة ٢١: «أوجد المختلف» بتعبّي الشاشة كلها (كانت نصها). تجربة بالنسخ من 8 لحد موافقة أحمد. الرسمات من modules/odd.js (source/odd/cut.py)، وإذا ما نزلت بعد بيضل الإيموجي. لتحديثها: كبّر V و patchV */
 (function(){
  if(window.__oddL)return;
  try{if(!window.AppInventor||typeof AppInventor.canTv!=="function"||!AppInventor.canTv())return;GPLAY.odd}catch(e){return}
  window.__oddL=1;var st=document.createElement("style");
- st.textContent=".ogrid.of{width:calc(100% - 20px);max-width:none;margin:12px 0 0;padding:6px;gap:3px;height:100%;border-radius:24px;box-sizing:border-box;align-content:stretch}.ogrid.of span{aspect-ratio:auto;min-width:0;min-height:0;border-radius:14px}";document.head.appendChild(st);
- GPLAY.odd=function(A){var found=0,off=function(){return!AG||AG.stop};
-  function round(){var n=Math.min(6,3+Math.floor(found/2)),pair=ODD[Math.min(ODD.length-1,xrnd(4)+Math.floor(found/2))],sw=xrnd(2),W=A.clientWidth-32,H=Math.min(A.clientHeight,innerHeight-A.getBoundingClientRect().top-6)-20,s=W/n,r=Math.max(n,Math.round((H-12)/s)),k=xrnd(n*r),h="";
-   for(var i=0;i<n*r;i++)h+='<span data-o="'+(i===k?1:0)+'">'+(i===k?pair[1-sw]:pair[sw])+"</span>";
-   A.innerHTML='<div class="ogrid of" style="height:'+H+"px;grid-template-columns:repeat("+n+",1fr);grid-template-rows:repeat("+r+",1fr);font-size:"+Math.floor(Math.min(s,(H-12)/r)*.72)+'px">'+h+"</div>";
+ st.textContent=".ogrid.of{width:calc(100% - 20px);max-width:none;margin:12px 0 0;padding:6px;gap:3px;height:100%;border-radius:24px;box-sizing:border-box;align-content:stretch}.ogrid.of span{aspect-ratio:auto;min-width:0;min-height:0;border-radius:14px;background-origin:content-box}.ogrid.of.im span{padding:3.5%;background:center/contain no-repeat content-box}.ogrid.of.im span.no{box-shadow:inset 0 0 0 40px #ffd6d688;background-color:#ffd6d6;background-clip:border-box}.ogrid.of.im span.hit{box-shadow:0 0 0 4px #43cf5f;transform:scale(1.15);background-color:#e3ffe0;background-clip:border-box}";document.head.appendChild(st);
+ var V=1,K="M:modules/odd.js";
+ (async function(){var o=null,js;try{o=await dbGet(K)}catch(e){}
+  if(o&&o.v===V)js=o.js;
+  else try{var r=await fetch(LV_BASE+"modules/odd.js?v="+V,{cache:"no-store"});if(!r.ok)throw 0;js=await r.text();try{await dbPut(K,{v:V,js:js})}catch(e){}}catch(e){js=o&&o.js}
+  if(js)try{new Function(js)();if(!window.LANG||LANG==="ar")GAMES.odd.d="رسمة واحدة مختلفة… ابحث عنها بسرعة!";ODDI.forEach(function(t){t.forEach(function(p){p.forEach(function(u){(new Image).src=u})})})}catch(e){console.warn("odd",e)}})();
+ function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=xrnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+ GPLAY.odd=function(A){var I=window.ODDI?sh(ODDI[0]).slice(0,5).concat(sh(ODDI[1]).slice(0,5),sh(ODDI[2].concat(ODDI[1]))):null,found=0,off=function(){return!AG||AG.stop};
+  function round(){var n=Math.min(6,3+Math.floor(found/2)),pair=I?I[found<I.length?found:5+(found-5)%(I.length-5)]:ODD[Math.min(ODD.length-1,xrnd(4)+Math.floor(found/2))],sw=xrnd(2),W=A.clientWidth-32,H=Math.min(A.clientHeight,innerHeight-A.getBoundingClientRect().top-6)-20,s=W/n,r=Math.max(n,Math.round((H-12)/s)),k=xrnd(n*r),h="";
+   for(var i=0;i<n*r;i++){var c=i===k?pair[1-sw]:pair[sw];h+='<span data-o="'+(i===k?1:0)+'"'+(I?' style="background-image:var(--'+(i===k?"b":"a")+')">':">"+c)+"</span>"}
+   A.innerHTML='<div class="ogrid of'+(I?" im":"")+'" style="'+(I?"--a:url("+pair[sw]+");--b:url("+pair[1-sw]+");":"")+"height:"+H+"px;grid-template-columns:repeat("+n+",1fr);grid-template-rows:repeat("+r+",1fr);font-size:"+Math.floor(Math.min(s,(H-12)/r)*.72)+'px">'+h+"</div>";
    A.querySelectorAll(".ogrid span").forEach(function(e){e.addEventListener("pointerdown",function(){if(off()||e.classList.contains("hit")||e.classList.contains("no"))return;var q=e.getBoundingClientRect(),a=A.getBoundingClientRect();
     if(e.dataset.o==="1"){found++;agAdd(1+Math.floor(found/4));beep(880,.08,"sine");e.classList.add("hit");setTimeout(function(){off()||round()},220)}
     else{boo();e.classList.add("no");AG.end-=2000;agFx(q.left-a.left,q.top-a.top,tL("-2 ث"),"bad")}})})}

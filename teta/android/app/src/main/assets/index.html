@@ -301,14 +301,17 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #lang .bd2{justify-content:center;gap:10px}#lang .gb{height:50px!important;font-size:19px}
 </style>
 <section id="win" class="scr ov hide">
+  <div class="pill bank"><img src="img/ui_coin.webp" alt=""><b id="winBank">0</b></div>
   <div class="pz"><h2 id="winT">أحسنت!</h2><div class="bd2">
-    <div class="stars"><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""><img class="sx" src="img/star_y.webp" alt=""></div>
+    <div class="stars"><img class="sx" src="img/star_off.webp" alt=""><img class="sx" src="img/star_off.webp" alt=""><img class="sx" src="img/star_off.webp" alt=""></div>
     <p id="winMsg">العصير صار مرتّبًا</p><div class="rew"><img src="img/ui_coin.webp" alt=""><span id="winCoins">+10</span></div>
+    <button class="gb y vid" id="winX2"></button>
     <div class="row"><button class="ib" id="winHome" aria-label="الرئيسية"><img src="img/btn_home.webp" alt=""></button><button class="gb" id="nextBtn" data-t="next">التالي</button></div></div></div>
 </section>
 <section id="lose" class="scr ov hide" role="dialog">
   <div class="pz"><h2 data-t="outTitle">انتهت الحركات</h2><div class="bd2"><p class="sm" data-t="outText"></p>
   <button class="gb" id="loseFree"></button>
+  <button class="gb vid" id="loseAd"></button>
   <button class="gb y" id="loseRetry"><span data-t="now">خربط الآن</span><i class="cc"><img src="img/ui_coin.webp" alt="">10</i></button>
   <div class="row"><button class="ib" id="loseHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><button class="gb y" id="loseAdd"><span data-t="add">قارورة زيادة</span><i class="cc"><img src="img/ui_coin.webp" alt="">30</i></button></div></div></div>
 </section>
@@ -425,6 +428,67 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 #farm[data-wx=storm] #landbg{filter:brightness(.6) saturate(.7)}
 #farm[data-wx=fog] #landbg{filter:saturate(.7) brightness(1.05)}
 </style>
+<section id="map" class="scr hide">
+  <div id="mapScroll"><div id="mapLand"></div></div>
+  <div class="top"><button class="ib" id="mapHome" aria-label="home"><img src="img/btn_home.webp" alt=""></button><span class="sp"></span>
+  <div class="pill st"><img src="img/star_on.webp" alt=""><b class="sn">0</b></div><div class="pill"><img src="img/ui_coin.webp" alt=""><b class="cn">0</b></div></div>
+  <button class="gb" id="mapPlay"><b></b><small></small></button>
+</section>
+<section id="chest" class="scr ov hide"><div class="cwrap"><div class="rays"></div><img id="chestImg" src="img/chest_c.webp" alt=""><div id="chestR"></div><button class="gb" id="chestBtn"></button></div></section>
+<style>
+button:active{scale:.93}
+#start:not(.hide),#map:not(.hide),#farm:not(.hide),#game:not(.hide){animation:scrin .35s ease-out}
+@keyframes scrin{from{opacity:0;transform:scale(1.04)}}
+#map{overflow:hidden;background:#6fae2c}
+#map .top{position:absolute;left:0;right:0;top:0;z-index:6;padding-top:max(16px,calc(var(--sa) + 10px))}
+#mapScroll{position:absolute;inset:0;z-index:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y}
+#mapLand{position:relative;width:100%}
+.mtile{position:absolute;left:0;width:100%;display:block;-webkit-mask-image:linear-gradient(#000 94.5%,transparent);mask-image:linear-gradient(#000 94.5%,transparent)}
+.mtile.base{-webkit-mask-image:none;mask-image:none}
+.mtile.flip{scale:-1 1}
+.node{position:absolute;width:19%;aspect-ratio:1;translate:-50% -50%;border:0;background:none;padding:0;display:grid;place-items:center}
+.node>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(40,20,0,.45))}
+.node b{position:relative;font-size:23px;color:#fff;text-shadow:var(--ol2);line-height:1}
+.node .nst{position:absolute;bottom:-11px;left:0;right:0;display:flex;justify-content:center;direction:ltr}
+.node .nst img{width:31%;margin:0 -1%}.node .nst img:nth-child(2){translate:0 5px}
+.node .side{position:absolute;width:74%;left:88%;top:-26%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.node.cur{width:23%;animation:cur 1.3s ease-in-out infinite}
+.node.cur::before{content:"";position:absolute;inset:-6%;border-radius:50%;border:4px solid #fff;animation:ring 1.3s ease-out infinite}
+@keyframes cur{50%{scale:1.1}}
+@keyframes ring{from{scale:.9;opacity:1}to{scale:1.45;opacity:0}}
+.node.new{animation:pop .7s .25s cubic-bezier(.3,1.8,.5,1) both,cur 1.3s 1s ease-in-out infinite}
+@keyframes pop{from{scale:0}}
+#mapPlay{position:absolute;left:50%;translate:-50% 0;bottom:22px;z-index:5;min-width:210px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+#mapPlay b{font-size:26px}#mapPlay small{font-size:15px}
+#win .bank{position:absolute;top:14px;left:50%;translate:-50% 0;z-index:3}
+#win .stars .sx{width:74px;height:74px;object-fit:contain}#win .stars .sx:nth-child(2){width:92px;height:92px;translate:0 -10px}
+#win .stars .sx[src*=off]{opacity:1;transform:none;filter:none}
+.fly{position:absolute;width:30px;z-index:60;pointer-events:none}
+.cwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.cwrap .rays{position:absolute;width:460px;height:460px;top:-110px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,90,.34) 0 10deg,transparent 10deg 24deg);-webkit-mask-image:radial-gradient(#000 20%,transparent 68%);mask-image:radial-gradient(#000 20%,transparent 68%);animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#chestImg{position:relative;width:64%}
+#chestImg.shake{animation:shk 1.4s ease-in-out infinite}
+@keyframes shk{0%,55%,100%{rotate:0deg}62%,78%{rotate:-6deg}70%,86%{rotate:6deg}}
+#chestImg.open{animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+#chestR{display:flex;gap:10px;min-height:58px;position:relative;direction:ltr}
+#chestR span{display:flex;align-items:center;gap:4px;background:rgba(40,18,96,.9);border:2px solid #f3c552;border-radius:99px;padding:6px 12px;color:#fff;font-weight:800;animation:pop .5s backwards}
+#chestR img{width:30px;height:30px;object-fit:contain}
+#chestBtn{min-width:180px;position:relative}
+</style>
+<section id="bank" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="bkT"></h2><div class="bd2" id="bkG"></div></div></section>
+<style>
+.pill:has(.cn){cursor:pointer;position:relative}
+.pill:has(.cn)::after{content:"+";position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#35b83f;border:2px solid #fff;color:#fff;font:900 17px/19px sans-serif;text-align:center;text-shadow:none}
+#win .bank::after{display:none}
+.vid{animation:vidp 1.6s ease-in-out infinite}.vid[hidden]{display:none}
+@keyframes vidp{50%{scale:1.05}}
+.bk{position:relative;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+.bk>img{width:42px;height:42px;object-fit:contain}.bk b{flex:1;text-align:start;text-shadow:var(--ol)}
+.bk .gb{font-size:14px;min-width:104px;padding:6px 8px}.bk .gb.off{filter:grayscale(.85);pointer-events:none;animation:none}
+.bk.hot{border:2px solid #ffd23c}.bk i{position:absolute;top:-9px;inset-inline-start:10px;background:#e8364f;border-radius:99px;padding:0 8px;font-size:11px;font-style:normal;font-weight:800}
+#bank,#adv{z-index:45}
+</style>
 <section id="shop" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="shopT"></h2><div id="shopG"></div></div></section>
 <section id="pick" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="pickT"></h2><div id="pickG"></div></div></section>
 <section id="wheel" class="scr ov hide"><div class="sheet wsheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="wT"></h2><p id="wP"></p>
@@ -462,9 +526,9 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 </style>
 <section id="fridge" class="scr ov hide"><div class="frs"><div class="frw"><img src="img/fr_big.webp" alt=""><h2 id="frT"></h2><div id="frB"></div><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button></div><button class="gb" id="sellBtn"></button></div></section>
 <style>
-#start .top,#farm .top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto;direction:ltr;align-items:center;gap:6px;padding-left:10px;padding-right:10px;box-sizing:border-box;width:100%}
+#start .top,#farm .top,#map .top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto;direction:ltr;align-items:center;gap:6px;padding-left:10px;padding-right:10px;box-sizing:border-box;width:100%}
 #start .top>*,#farm .top>*{grid-row:1;margin:0!important}
-#start .top .sp,#farm .top .sp{display:none}
+#start .top .sp,#farm .top .sp,#map .top .sp{display:none}
 #start .top>.pill:not(.st),#farm .top>.pill:last-child{grid-column:1;justify-self:start;margin-left:10px!important}
 #start .top>.pill.st,#farm .top>.pill:not(:last-child){grid-column:2;justify-self:center}
 #setBtn,#farmHome{grid-column:3;justify-self:end}
@@ -998,6 +1062,7 @@ $("#sndBtn").addEventListener("click",()=>{S.snd=!S.snd;save();setSnd();ac();SND
 let loseT=0;
 function lose(){if(busy||anyMove()||solvedState(G.st))return;hideSay();clearHint();
   $("#loseAdd").style.display=G.added?"none":"";
+  $("#loseAd").textContent="▶ "+ad(G.added?"mix":"jar");
   const sec=Math.min(300,60+15*Math.floor((G.L-1)/10)),end=Date.now()+sec*1000,fb=$("#loseFree");
   const tick=()=>{const r=Math.ceil((end-Date.now())/1000);
     if(r>0){fb.classList.add("wait");fb.innerHTML=t("freeNow")+' <b class="tm">⏳'+Math.floor(r/60)+":"+String(r%60).padStart(2,"0")+"</b>"}
@@ -1009,24 +1074,79 @@ $("#loseFree").addEventListener("click",e=>{if(e.currentTarget.classList.contain
 $("#loseRetry").addEventListener("click",()=>{if(S.coins<10&&!S.fr.shuffle){offer("shuffle");return}hideLose();reshuffle(false)});
 $("#loseAdd").addEventListener("click",()=>{if(S.coins<30&&!S.fr.add){offer("add");return}hideLose();$("#addBtn").click()});
 $("#loseHome").addEventListener("click",()=>{hideLose();toStart()});
-function showScr(id){["start","game","win","farm"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id&&!(id==="win"&&s==="game")))}
-$("#playBtn").addEventListener("click",()=>{ac();SND.tap();showScr("game");startLevel(S.lvl)});
-$("#homeBtn").addEventListener("click",()=>{if(busy||packing)return;hideSay();toStart()});
+function showScr(id){["start","map","game","win","farm"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id&&!(id==="win"&&s==="game")))}
+$("#playBtn").addEventListener("click",()=>{ac();SND.tap();toMap()});
+$("#homeBtn").addEventListener("click",()=>{if(busy||packing)return;hideSay();G&&!G.daily?toMap():toStart()});
 $("#winHome").addEventListener("click",()=>{toStart()});
-$("#nextBtn").addEventListener("click",()=>{SND.tap();showScr("game");startLevel(S.lvl)});
+$("#nextBtn").addEventListener("click",()=>{SND.tap();const up=!G.replay;toMap(up);if(S.chest)setTimeout(openChest,900)});
 function toStart(){$("#startLv").textContent=t("level",S.lvl);coinsUI();$("#dailyOk").hidden=S.daily!=today();$("#giftBtn").classList.toggle("new",S.gift!=today());showScr("start");startExtras()}
 
+/* ---------- level map: one orchard picture stacked, every other copy mirrored ---------- */
+const MW=768,MH=1376,MSTEP=1300,MNY=[1200,1000,830,540,360,160],
+  MPATH=[[0,395],[100,370],[200,270],[300,345],[400,475],[500,345],[600,310],[700,388],[800,430],[900,340],[1000,330],[1100,455],[1200,462],[1300,360],[1376,350]];
+const pathX=y=>{const i=Math.max(1,MPATH.findIndex(p=>p[0]>=y)),[a,u]=MPATH[i-1],[b,v]=MPATH[i];return u+(v-u)*(y-a)/(b-a)};
+function toMap(fresh){showScr("map");coinsUI();const land=$("#mapLand"),sc=$("#mapScroll"),W=sc.clientWidth,k=W/MW,cur=S.lvl,
+    ct=Math.floor((cur-1)/6),t0=Math.max(0,ct-5),t1=ct+2,H=((t1-t0)*MSTEP+MH)*k;
+  land.style.height=H+"px";let h="",curY=0;
+  for(let q=t0;q<=t1;q++){h+=`<img class="mtile${q==t0?" base":""}${q%2?" flip":""}" src="img/map.webp" alt="" style="top:${H-((q-t0)*MSTEP+MH)*k}px;z-index:${q-t0}">`;
+    for(let i=0;i<6;i++){const n=q*6+i+1,y=MNY[i],x=q%2?MW-pathX(y):pathX(y),top=H-((q-t0)*MSTEP+MH-y)*k,st=(S.ls||{})[n]||0,
+        kind=n==cur?"cur":n<cur?(n%10?"done":"gift"):(n%10?"lock":"gift");
+      if(n==cur)curY=top;
+      h+=`<button class="node${n==cur?" cur":""}${n==cur&&fresh?" new":""}" data-n="${n}" style="left:${x/7.68}%;top:${top}px;z-index:${n==cur?90:80}"><img src="img/nd_${kind}.webp" alt="">`+
+        (kind=="lock"?"":`<b>${n}</b>`)+(n<cur&&st?`<span class="nst">${[1,2,3].map(j=>`<img src="img/star_${j<=st?"on":"off"}.webp" alt="">`).join("")}</span>`:"")+
+        (n%10==0&&n>=cur?'<img class="side" src="img/chest_c.webp" alt="">':"")+"</button>"}}
+  land.innerHTML=h;const to=curY-sc.clientHeight*.58;
+  if(fresh){sc.scrollTop=to+110;setTimeout(()=>sc.scrollTo({top:to,behavior:"smooth"}),150);setTimeout(()=>{SND.done();vib(30)},500)}else sc.scrollTop=to;
+  const b=$("#mapPlay");b.firstElementChild.textContent=t("play");b.lastElementChild.textContent=t("level",cur)}
+const playLevel=n=>{ac();SND.tap();showScr("game");startLevel(n)};
+$("#mapPlay").addEventListener("click",()=>playLevel(S.lvl));
+$("#mapHome").addEventListener("click",()=>{SND.tap();toStart()});
+$("#mapLand").addEventListener("click",e=>{const b=e.target.closest(".node");if(!b)return;const n=+b.dataset.n;if(n<=S.lvl)playLevel(n);else{SND.bad();b.animate([{rotate:"0deg"},{rotate:"-12deg"},{rotate:"12deg"},{rotate:"0deg"}],{duration:300})}});
+/* the gift chest on every tenth level */
+const CH={open:{ar:"افتح الصندوق",en:"Open",de:"Öffnen",tr:"Aç",fr:"Ouvrir"},ok:{ar:"رائع!",en:"Great!",de:"Super!",tr:"Harika!",fr:"Super !"}};
+function openChest(){if(!S.chest||$("#map").classList.contains("hide"))return;const im=$("#chestImg");im.src="img/chest_c.webp";im.className="shake";$("#chestR").innerHTML="";$("#chestBtn").textContent=CH.open[LANG]||CH.open.ar;$("#chest").classList.remove("hide");SND.done()}
+const openIt=()=>{const im=$("#chestImg");if(!S.chest){$("#chest").classList.add("hide");coinsUI();return}
+  delete S.chest;S.coins+=50;S.seeds+=2;S.fr.hint++;S.fr.shuffle++;save();
+  im.src="img/chest_o.webp";im.className="";void im.offsetWidth;im.className="open";SND.win();confetti();vib([30,60,30,60,90]);
+  $("#chestR").innerHTML=[["ui_coin","+50"],["pz_seeds","+2"],["pz_bulb","+1"],["pz_shuf","+1"]].map(([i,v],k)=>`<span style="animation-delay:${.35+k*.18}s"><img src="img/${i}.webp" alt="">${v}</span>`).join("");
+  $("#chestBtn").textContent=CH.ok[LANG]||CH.ok.ar};
+$("#chestBtn").addEventListener("click",openIt);$("#chestImg").addEventListener("click",()=>{if(S.chest)openIt()});
+function flyCoins(from,to,start,got){if($("#win").classList.contains("hide")){coinsUI();return}
+  const sr=stage.getBoundingClientRect(),z=stage.offsetWidth/sr.width,at=e=>{const r=e.getBoundingClientRect();return[(r.left-sr.left+r.width/2)*z-15,(r.top-sr.top+r.height/2)*z-15]},[x0,y0]=at(from),[x1,y1]=at(to),n=9;
+  for(let k=0;k<n;k++){const c=document.createElement("img");c.src="img/ui_coin.webp";c.className="fly";c.style.left=x0+"px";c.style.top=y0+"px";stage.appendChild(c);
+    const a=c.animate([{transform:"translate(0,0) scale(.5)"},{transform:`translate(${(Math.random()-.5)*140}px,${30+Math.random()*50}px) scale(1.1)`,offset:.35},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.8)`}],{duration:750,delay:k*70,easing:"ease-in-out",fill:"both"});
+    a.onfinish=()=>{c.remove();to.textContent=Math.round(start+got*(k+1)/n);tone(1300+k*90,0,.09,"triangle",.1);if(k==n-1)coinsUI()}}}
+/* rewarded videos and the coin shop (test build: the video is a countdown, packs are not on sale yet) */
+const AD={x2:{ar:"فيديو",en:"Video",de:"Video",tr:"Video",fr:"Vidéo"},
+  jar:{ar:"فيديو: قارورة مجانية",en:"Video: free bottle",de:"Video: Gratisflasche",tr:"Video: bedava şişe",fr:"Vidéo : bouteille offerte"},
+  mix:{ar:"فيديو: خلط مجاني",en:"Video: free shuffle",de:"Video: gratis mischen",tr:"Video: bedava karıştır",fr:"Vidéo : mélange offert"},
+  shop:{ar:"متجر العملات",en:"Coin shop",de:"Münzladen",tr:"Altın mağazası",fr:"Boutique"},
+  free:{ar:"مجاناً بفيديو",en:"Free video",de:"Gratis-Video",tr:"Bedava video",fr:"Vidéo gratuite"},
+  soon:{ar:"قريباً",en:"Soon",de:"Bald",tr:"Yakında",fr:"Bientôt"},
+  best:{ar:"الأوفر",en:"Best value",de:"Top-Angebot",tr:"En avantajlı",fr:"Meilleure offre"},
+  noads:{ar:"بدون إعلانات",en:"No ads",de:"Keine Werbung",tr:"Reklamsız",fr:"Sans pub"}};
+const ad=k=>AD[k][LANG]||AD[k].en;
+function watchAd(done){ac();ov("adv");let n=3;$("#adN").textContent=n;const iv=setInterval(()=>{n--;$("#adN").textContent=n;if(n<=0){clearInterval(iv);cl("adv");done()}},1000)}
+function drawBank(){$("#bkT").textContent=ad("shop");
+  const row=(id,icon,title,btn,cls)=>`<div class="bk ${cls||""}"><img src="img/${icon}.webp" alt=""><b>${title}</b><button class="gb${id?"":" off"}" ${id?`id="${id}"`:""}>${btn}</button>${cls?`<i>${ad("best")}</i>`:""}</div>`;
+  $("#bkG").innerHTML=row("bkFree","ui_coin","+30","▶ "+ad("free"))+row("","pz_coins","500",ad("soon"))+row("","pz_chest","1500",ad("soon"),"hot")+row("","chest_o","5000",ad("soon"))+row("","star_on",ad("noads"),ad("soon"));
+  $("#bkFree").onclick=()=>watchAd(()=>{S.coins+=30;save();coinsUI();SND.coin();confetti()})}
+document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest(".pill");if(!p||HOST||!p.querySelector(".cn")||p.closest("#win"))return;ac();SND.tap();drawBank();ov("bank")});
+$("#loseAd").addEventListener("click",()=>watchAd(()=>{hideLose();if(G.added)reshuffle(true);else{window.__freeAdd=true;$("#addBtn").click()}}));
 /* ---------- win ---------- */
 function win(){
   const used=(G.usedHint?1:0)+(G.added?1:0);
   const stars=used===0?3:used===1?2:1, rew=stars===3?15:10;
-  S.wins=(S.wins||0)+1;S.seeds=(S.seeds||0)+1;
-  const dl=G.daily;S.coins+=rew+(dl?50:0);if(dl)S.daily=today();else{S.lvl=G.L+1;S.stars=(S.stars||0)+stars}save();addPoints(stars*10);vib([30,60,30,60,60]);
-  $("#winCoins").textContent="+"+(rew+(dl?50:0));$("#winMsg").textContent=dl?t("dailyDone"):TXT.win[G.L%TXT.win.length];$("#winT").textContent=["",t("w1"),t("w2"),t("w3")][stars];$("#nextBtn").style.display=dl?"none":"";
-  const ss=document.querySelectorAll("#win .sx");ss.forEach(im=>im.classList.remove("in"));
+  const dl=G.daily,old=!dl&&G.L<S.lvl,got=old?2:rew+(dl?50:0);G.replay=old;
+  S.ls=S.ls||{};if(!old){S.wins=(S.wins||0)+1;S.seeds=(S.seeds||0)+1}
+  const coins0=S.coins;S.coins+=got;
+  if(dl)S.daily=today();else{S.stars=(S.stars||0)+Math.max(0,stars-(S.ls[G.L]||(old?stars:0)));S.ls[G.L]=Math.max(stars,S.ls[G.L]||0);if(!old){S.lvl=G.L+1;if(G.L%10===0)S.chest=G.L}}save();addPoints(stars*10);vib([30,60,30,60,60]);
+  $("#winCoins").textContent="+"+got;$("#winBank").textContent=coins0;$("#winMsg").textContent=dl?t("dailyDone"):TXT.win[G.L%TXT.win.length];$("#winT").textContent=["",t("w1"),t("w2"),t("w3")][stars];$("#nextBtn").style.display=dl?"none":"";
+  const ss=document.querySelectorAll("#win .sx");ss.forEach(im=>{im.classList.remove("in");im.src="img/star_off.webp"});
   showScr("win");SND.win();confetti();
-  ss.forEach((im,k)=>{if(k<stars)setTimeout(()=>{im.classList.add("in");tone(880+k*220,0,.15,"triangle",.15)},450+k*300)});
-  setTimeout(()=>{coinsUI();SND.coin()},1200);
+  ss.forEach((im,k)=>{if(k<stars)setTimeout(()=>{im.src="img/star_on.webp";im.classList.add("in");tone(880+k*220,0,.15,"triangle",.15)},450+k*300)});
+  setTimeout(()=>flyCoins($("#winCoins"),$("#winBank"),coins0,got),1300);
+  {const b=$("#winX2");b.hidden=!!HOST||old;b.textContent="▶ "+ad("x2")+" ×2";b.onclick=()=>watchAd(()=>{const c=S.coins;S.coins+=got;save();b.hidden=true;$("#winCoins").textContent="+"+got*2;$("#winBank").textContent=c;SND.coin();flyCoins($("#winCoins"),$("#winBank"),c,got)})}
 }
 
 addEventListener("resize",()=>{if(G&&!busy&&!$("#game").classList.contains("hide"))build()});
@@ -1325,6 +1445,7 @@ function tutTarget(){const F=S.farm,beds=F.own.bed||0;
   if(shown("fridge"))return $(stockCount()&&!S.sold?"#sellBtn":"#fridge .x");
   if(shown("shop"))return beds?$("#shop .x"):document.querySelector('#shopG img[src="img/it_bed.webp"]');
   if(shown("game")||shown("win"))return null;
+  if(shown("map"))return S.wins?null:$("#mapPlay");
   if(shown("farm")){if(arranging)return null;if(stockCount()&&!S.sold)return $("#items .frg");if(!beds)return $("#shopBtn");
     if(!F.beds.slice(0,beds).some(Boolean)&&S.seeds>0)return $("#items .bed");S.tutF=1;save();return null}
   return shown("start")?$(S.wins?"#farmBtn":"#playBtn"):null}
@@ -1332,7 +1453,7 @@ setInterval(()=>{let h=$("#tut");const t=S.tutF?null:tutTarget();if(!t){if(h)h.r
   if(!h){h=document.createElement("div");h.id="tut";h.textContent="👆";stage.appendChild(h)}
   const r=t.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=stage.offsetWidth/sr.width;
   h.style.left=(r.left-sr.left+r.width/2)*k-20+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
-const PRE=["teta_bg","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
+const PRE=["teta_bg","map","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
 function play(n,v){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.connect(g).connect(a.destination);b.start()}catch(e){return false}return true}
 ["click","cash","done"].forEach(n=>fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{}));

@@ -44,6 +44,7 @@ public class MainActivity extends ComponentActivity {
     // Back button: close an open panel, else leave the level, else exit.
     private static final String BACK_JS =
         "(function(){var o=document.querySelector('.ov:not(.hide) [data-close]');if(o){o.click();return 'ok'}" +
+        "var m=document.querySelector('#map:not(.hide) #mapHome,#farm:not(.hide) #farmHome');if(m){m.click();return 'ok'}" +
         "var g=document.getElementById('game');if(g&&!g.classList.contains('hide')&&g.offsetParent!==null){var h=document.getElementById('homeBtn');if(h){h.click();return 'ok'}}" +
         "return 'exit'})()";
 

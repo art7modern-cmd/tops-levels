@@ -1234,17 +1234,25 @@ function placeLand(){const sc=$("#farm"),W=sc.clientWidth,H=sc.clientHeight,s=Ma
   l.style.width=768*s+"px";l.style.height=1376*s+"px";l.style.left=(W-768*s)/2+"px";l.style.top=(H-1376*s)/2+"px";l.style.transformOrigin="0 0";camApply();farmK=Math.min(1,W/(768*s)*1.02)}
 let arranging=false;
 const POS=(id,x,y)=>(S.farm.pos&&S.farm.pos[id])||[x,y];
-const CELL0=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]];
-const cellPos=([i,j])=>[400+i*130-j*83,650+(i*49+j*76)*farmK];
-function freeCell(x,y,skip){const used=[];for(let k=0;k<(S.farm.own.bed||0);k++)if(k!==skip)used.push(String(S.farm.cell[k]));
-  let best=null,bd=1e9;for(let i=-4;i<=7;i++)for(let j=-4;j<=7;j++){const[a,b]=cellPos([i,j]);if(a<110||a>660||b<600||b>1130||used.includes(String([i,j])))continue;const d=Math.hypot(a-x,b-y);if(d<bd){bd=d;best=[i,j]}}return best||CELL0[skip]}
-function bedCells(){const F=S.farm;F.cell=F.cell||[];for(let k=0;k<(F.own.bed||0);k++)if(!F.cell[k]){const old=F.pos&&F.pos["bed"+k];
-  F.cell[k]=old?freeCell(old[0],old[1],k):CELL0[k];if(F.cell.some((c,n)=>n<k&&String(c)===String(F.cell[k])))F.cell[k]=freeCell(...cellPos(F.cell[k]),k)}return F.cell}
+/* beds move freely and click together edge to edge, following the slant of the bed picture.
+   (u,v) counts beds along the two edges: a touching neighbour is one step away on one of them */
+const CELL0=[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],BW=107.5,BH=64.5;
+const cellPos=([i,j])=>[400+(i-j)*BW,690+(i+j)*BH*farmK];
+const uv=(a,b)=>{const x=(a[0]-b[0])/BW,y=(a[1]-b[1])/(BH*farmK);return[(x+y)/2,(y-x)/2]};
+const clear=(q,others)=>others.every(o=>{const[u,v]=uv(q,o);return Math.abs(u)>.97||Math.abs(v)>.97});
+const inField=([x,y])=>x>=108&&x<=660&&y>=600&&y<=1180;
+function placeBed(x,y,others){const q=[x,y],slots=[];
+  others.forEach(o=>[[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>{const c=[o[0]+(u-v)*BW,o[1]+(u+v)*BH*farmK];if(inField(c)&&clear(c,others))slots.push(c)}));
+  const d=c=>Math.hypot((c[0]-x)*farmK,c[1]-y);slots.sort((a,b)=>d(a)-d(b));
+  // close to a neighbour: stick to it; far from all: stay where dropped; on top of one: slide off to the nearest side
+  if(slots.length&&d(slots[0])<60)return slots[0];if(clear(q,others)&&inField(q))return q;return slots[0]||q}
+function bedCells(){const F=S.farm,n=F.own.bed||0;F.bp=F.bp||[];
+  for(let k=0;k<n;k++)if(!F.bp[k]){const c=(F.cell&&F.cell[k])||CELL0[k];F.bp[k]=placeBed(...cellPos(c),F.bp.slice(0,k))}return F.bp}
 function freeSpot(id,x,y){const wid=i=>i==="fridge"?104:ITEMS.find(t=>t[0]===i)[4],solid=i=>i!=="path",others=[];
   if(!solid(id))return[x,y];
   ITEMS.forEach(([i,,ix,iy,w])=>{if(i!=="bed"&&i!==id&&solid(i)&&S.farm.own[i])others.push([...POS(i,ix,iy),w*.42])});
   if(id!=="fridge")others.push([...POS("fridge",672,1120),38]);
-  bedCells().slice(0,S.farm.own.bed||0).forEach(c=>others.push([...cellPos(c),92]));
+  bedCells().slice(0,S.farm.own.bed||0).forEach(c=>others.push([...c,92]));
   const r=wid(id)*.42,ok=(a,b)=>others.every(([ox,oy,or])=>Math.hypot(a-ox,(b-oy)*1.35)>=(r+or));
   for(let d=0;d<=420;d+=12)for(let n=0;n<(d?24:1);n++){const t=n/24*2*Math.PI,a=x+Math.cos(t)*d,b=y+Math.sin(t)*d*.7;if(a>=50&&a<=718&&b>=540&&b<=1240&&ok(a,b))return[a,b]}
   return[x,y]}
@@ -1259,7 +1267,7 @@ function drawFarm(fresh){const{t:tm,w}=season(),F=S.farm;placeLand();
   const box=$("#items");box.innerHTML="";
   {const[fx,fy]=POS("fridge",672,1120),fr=sprite("it_fridge",fx,fy,104,"itm frg");fr.dataset.id="fridge";fr.onclick=()=>{if(!arranging)openFridge()};const q=stockCount();if(q){const bd=document.createElement("span");bd.className="fq";bd.textContent=q;bd.dataset.id="fridge";bd.style.cssText=`left:${(384+(fx-384)*farmK)/7.68+2}%;bottom:${(1376-fy+145)/13.76}%`;bd.onclick=openFridge;box.appendChild(bd)}}
   ITEMS.forEach(([id,p,x,y,wd])=>{if(id!="bed"&&F.own[id]){const[px,py]=POS(id,x,y),e=sprite("it_"+id,px,py,wd,"itm");e.dataset.id=id;if(id=="path")e.style.zIndex=2;if(fresh==id)e.classList.add("drop1")}});
-  for(let k=0;k<(F.own.bed||0);k++){const[x,y]=cellPos(bedCells()[k]),b=sprite("it_bed",x,y,215,"bed");b.style.zIndex=1;b.dataset.id="bed"+k;if(fresh=="bed"&&k==F.own.bed-1)b.classList.add("drop1");
+  for(let k=0;k<(F.own.bed||0);k++){const[x,y]=bedCells()[k],b=sprite("it_bed",x,y,215,"bed");b.style.zIndex=Math.round(y/50);b.dataset.id="bed"+k;if(fresh=="bed"&&k==F.own.bed-1)b.classList.add("drop1");
     const c=F.beds[k];let top=b;
     if(c){const st=Math.min(3,S.wins-c.at);top=sprite("pl_"+c.p+st,x,y-22,[70,105,128,140][st],st==3?"plant ripe":"plant");top.style.zIndex=Math.round(y);top.dataset.id="bed"+k;
       if(st==3){const bk=sprite("t_basket",x+45,y-10,62,"bk");bk.style.zIndex=Math.round(y)+1;bk.dataset.id="bed"+k;bk.onclick=()=>bedTap(k)}}
@@ -1283,13 +1291,13 @@ function drawShop(){const F=S.farm,g=$("#shopG");$("#shopT").textContent=fstr("s
 {const sc=$("#farm");let g=null;
   const home=id=>id=="fridge"?[672,1120]:id.startsWith("bed")?BEDS[+id.slice(3)]:ITEMS.find(i=>i[0]==id).slice(2,4);
   sc.addEventListener("pointerdown",e=>{const t=e.target.closest("#items [data-id]");if(!arranging||!t)return;e.stopPropagation();e.preventDefault();
-    const id=t.dataset.id,[x,y]=id.startsWith("bed")?cellPos(bedCells()[+id.slice(3)]):POS(id,...home(id));
+    const id=t.dataset.id,[x,y]=id.startsWith("bed")?bedCells()[+id.slice(3)]:POS(id,...home(id));
     g={id,x,y,sx:e.clientX,sy:e.clientY,els:[...document.querySelectorAll(`#items [data-id="${id}"]`)],p:e.pointerId,nx:x,ny:y};t.setPointerCapture&&t.setPointerCapture(e.pointerId);vib(12)},true);
   sc.addEventListener("pointermove",e=>{if(!g||e.pointerId!=g.p)return;e.stopPropagation();
     const l=$("#land"),r=sc.getBoundingClientRect(),z=r.width/sc.clientWidth*cam.z,ux=parseFloat(l.style.width)/768,uy=parseFloat(l.style.height)/1376;
     g.nx=Math.max(40,Math.min(728,g.x+(e.clientX-g.sx)/z/ux/farmK));g.ny=Math.max(540,Math.min(1250,g.y+(e.clientY-g.sy)/z/uy));
     g.els.forEach(n=>n.style.translate=`${(g.nx-g.x)*farmK*ux}px ${(g.ny-g.y)*uy}px`)},true);
-  const end=e=>{if(!g||e.pointerId!=g.p)return;if(g.id.startsWith("bed")){const k=+g.id.slice(3);S.farm.cell[k]=freeCell(g.nx,g.ny,k)}
+  const end=e=>{if(!g||e.pointerId!=g.p)return;if(g.id.startsWith("bed")){const k=+g.id.slice(3);S.farm.bp[k]=placeBed(g.nx,g.ny,bedCells().slice(0,S.farm.own.bed).filter((_,n)=>n!==k))}
     else{S.farm.pos=S.farm.pos||{};S.farm.pos[g.id]=freeSpot(g.id,g.nx,g.ny).map(Math.round)}g=null;save();SND.tap();drawFarm()};
   sc.addEventListener("pointerup",end,true);sc.addEventListener("pointercancel",end,true);
   $("#arrBtn").addEventListener("click",()=>{arranging=!arranging;ac();SND.tap();drawFarm()})}

@@ -243,6 +243,7 @@ public class MainActivity extends ComponentActivity {
     protected void onPause() {
         js("window.musicPause&&musicPause()");
         if (web != null) web.onPause();
+        if (tv != null) tv.onPause();
         super.onPause();
     }
 

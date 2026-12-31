@@ -117,7 +117,28 @@ class TvShow implements DisplayManager.DisplayListener {
         wait = true;
         if (open()) return;
         ev("wait");
+        tries = 0;
+        h.removeCallbacks(poll);
+        h.postDelayed(poll, 1500);
         pick();
+    }
+
+    /** الشاشة قد تحتاج ثواني لتجهز بعد اختيارها: نعيد المحاولة كل ثانية (حتى 3 دقائق) بدل انتظار رجوع المستخدم */
+    private int tries;
+    private boolean front = true;
+    private final Runnable poll = new Runnable() {
+        @Override public void run() {
+            h.removeCallbacks(this);
+            if (wait && !open() && ++tries < 180) h.postDelayed(this, 1000);
+        }
+    };
+
+    void onPause() { front = false; }
+
+    /** اتصلت الشاشة وقائمة النظام ما زالت فوقنا: نرجع إلى التطبيق وحدنا (إن سمح النظام) */
+    private void back() {
+        if (front) return;
+        try { act.startActivity(new Intent(act, act.getClass()).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)); } catch (Exception ignored) { }
     }
 
     /** قائمة الشاشات: Smart View بسامسونج، وإلا شاشة البث في إعدادات أندرويد */
@@ -149,9 +170,11 @@ class TvShow implements DisplayManager.DisplayListener {
             files.sync(true);
             act.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             ev("on");
+            back();
             return true;
         } catch (Exception e) {
             show = null;
+            if (!front && tries < 170) return false; // التطبيق في الخلفية: نجرّب من جديد
             wait = false;
             unlan();
             ev("fail");
@@ -182,7 +205,8 @@ class TvShow implements DisplayManager.DisplayListener {
     }
 
     void onResume() {
-        if (wait) h.postDelayed(this::open, 600);
+        front = true;
+        if (wait) h.postDelayed(poll, 600);
     }
 
     void destroy() {
@@ -199,7 +223,7 @@ class TvShow implements DisplayManager.DisplayListener {
         }
     }
 
-    @Override public void onDisplayAdded(int id) { if (wait) h.postDelayed(this::open, 1200); }
+    @Override public void onDisplayAdded(int id) { if (wait) h.postDelayed(poll, 1200); }
     @Override public void onDisplayChanged(int id) { }
     @Override public void onDisplayRemoved(int id) {
         if (show != null && show.getDisplay().getDisplayId() == id) close("off");

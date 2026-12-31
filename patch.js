@@ -356,3 +356,18 @@
   else try{var r=await fetch(LV_BASE+"modules/tvplay.js?v="+V,{cache:"no-store"});if(!r.ok)throw 0;js=await r.text();try{await dbPut(K,{v:V,js:js})}catch(e){}}catch(e){js=o&&o.js}
   if(js)try{new Function(js)()}catch(e){console.warn("tvplay",e)}})();
 })();
+
+/* رقعة ٢٠: ألعاب السرعة ما عاد تعلق بعد انتهاء الوقت. كانت نافذة النتيجة بتتسكّر بكبسة برّاها (أو نافذة «مستوى جديد» بتاخد محلّها)، وبيضل اللاعب بلعبة واقفة.
+   حاليًا بس بالنسخ من 8 (canTv) لحد ما يجرّبها أحمد؛ للكل: شيل سطر الشرط وكبّر patchV */
+(function(){
+ if(window.__agFix)return;
+ try{if(!window.AppInventor||typeof AppInventor.canTv!=="function"||!AppInventor.canTv())return}catch(e){return}
+ var m=document.getElementById("modal");if(!m||!window.modal||!window.closeM)return;window.__agFix=1;
+ var last="",md=window.modal,cl=window.closeM,gt;
+ function dead(){try{return window.curScr==="ag"&&(!AG||AG.stop)}catch(e){return false}}
+ /* النتيجة بتطلع والإصبع لسا عم تكبس: نص ثانية بلا أزرار */
+ window.modal=function(h){var r=md.apply(this,arguments);if(dead()){if(String(h).indexOf("agres")>=0)last=h;else if(String(h).indexOf("bage")>=0)last="";m.style.pointerEvents="none";clearTimeout(gt);gt=setTimeout(function(){m.style.pointerEvents=""},500)}return r};
+ m.onclick=function(e){if(e.target===m&&!dead())window.closeM()};
+ /* تسكّرت نافذة تانية واللعبة خالصة: منرجّع النتيجة، أو خطوة «تمرين العقل» */
+ window.closeM=function(){var r=cl.apply(this,arguments);setTimeout(function(){if(!dead()||m.classList.contains("on"))return;try{if(BR){BR.i--;return brainNext()}}catch(e){}last?window.modal(last):go("arcade")},60);return r};
+})();

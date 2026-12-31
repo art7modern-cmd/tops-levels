@@ -141,7 +141,7 @@
  "theme": null,
  "css": "",
  "patch": "patch.js",
- "patchV": 39,
+ "patchV": 40,
  "msg": null,
  "hero": []
 }

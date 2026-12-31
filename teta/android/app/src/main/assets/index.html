@@ -456,7 +456,6 @@ button:active{scale:.93}
 .node>img.far{filter:saturate(.55) brightness(.8)}
 /* long words (German, French) stay inside the button: it grows instead of overflowing */
 .gb:not(#mapPlay){height:auto!important;min-height:56px;line-height:1.15;padding-top:7px;padding-bottom:10px}
-.bot .neck{position:absolute;left:var(--ckx);translate:-50% 0;pointer-events:none;max-width:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,30,.35))}
 .bot .obst{position:absolute;pointer-events:none;max-width:none;z-index:4;left:50%;translate:-50% 0;filter:drop-shadow(0 3px 4px rgba(0,0,30,.4))}
 .bot .obst.vine{width:165%;top:42%}
 .bot .need{position:absolute;left:50%;top:58%;translate:-50% 0;width:56%;z-index:5;pointer-events:none;background:rgba(255,255,255,.92);border-radius:50%;padding:3px;box-sizing:border-box}
@@ -868,10 +867,7 @@ function build(){
     const d=document.createElement("div");d.className="bot";d.dataset.i=i;
     d.style.cssText=`left:${pos[i].x}px;top:${pos[i].y}px;width:${w}px;height:${h}px;--h:${h}px;--ckw:${SHAPES[G.shape].ck*w}px;--ckt:${SHAPES[G.shape].ct*h}px;--ckx:${SHAPES[G.shape].cx*100}%;z-index:${2+i}`;
     const bm=MASKS["b"+(G.shape+1)],SH=SHAPES[G.shape];d.innerHTML=`<div class="back" style="-webkit-mask-image:url(${bm});mask-image:url(${bm})"></div><img class="glass" src="img/glass${G.shape+1}.webp" alt="" style="left:${SH.gl}%;top:${SH.gt}%;width:${SH.gw}%;height:${SH.gh}%"><div class="cork${SH.kl!==undefined?" ci":""}"${SH.kl!==undefined?` style="left:${SH.kl}%;top:${SH.kt}%;width:${SH.kw}%;height:${SH.kh}%;background-image:url(img/cork${G.shape+1}.webp)"`:""}></div><div class="flash"></div><img class="tag" alt="">`;
-    const wn=worldOf(G.L),nk=document.createElement("img");nk.className="neck";nk.alt="";nk.src=`img/nk${wn}.webp`;
-    /* a collar hugging the neck: [height on the bottle, neck width] for each of the six bottle drawings */
-    const[ny,nW]=({23:[.105,.50],24:[.14,.56],25:[.14,.80],26:[.17,.43],27:[.125,.50],28:[.175,.86]})[G.shape]||[.14,.55];
-    const nw=w*nW*[1.14,1.14,1.45,1.18,1.14,1.14,1.16,1.14][wn];nk.style.cssText=`width:${nw}px;top:${ny*h-nw*.04}px`;d.appendChild(nk);
+
     if(isFrozen(i)){d.style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));const ic=document.createElement("div");ic.className="ice";d.appendChild(ic);iceLook(ic);
       const bd=document.createElement("div");bd.className="icn";bd.innerHTML=`<b>❄</b><span>${G.ice.n}</span>`;d.appendChild(bd);d.classList.add("frozen")}
     if(isLocked(i)){if(G.ob.type==="leaves")d.appendChild(leafPile(w,h));else{const o=document.createElement("img");o.className="obst "+G.ob.type;o.alt="";o.src=`img/ob_${G.ob.type}.webp`;d.appendChild(o)}

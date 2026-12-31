@@ -82,7 +82,9 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .lbar span{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(#ffe066,#ffc928 50%,#f2a900);transition:width .25s}
 .lbar span::after{content:"";position:absolute;inset:4px 10px auto;height:6px;border-radius:9px;background:#fff8}
 .lbar em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#0b3566}
-#start{display:flex;flex-direction:column;align-items:center;background:url(img/teta_bg.webp) center/cover}
+#start{display:flex;flex-direction:column;align-items:center;background:url(img/teta_bg.webp) center/cover;isolation:isolate}
+#tetaVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s}
+#tetaVid.on{opacity:1}
 #start .top{width:100%;display:flex;align-items:center;gap:8px;padding:max(16px,calc(var(--sa) + 10px)) 12px 0}
 #start .top .sp{flex:1}
 .play{position:relative;width:min(62vw,270px);aspect-ratio:560/248;background:url(img/ui_green.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;animation:pulse 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(30,42,90,.35))}
@@ -1082,7 +1084,14 @@ $("#loseFree").addEventListener("click",e=>{if(e.currentTarget.classList.contain
 $("#loseRetry").addEventListener("click",()=>{if(S.coins<10&&!S.fr.shuffle){offer("shuffle");return}hideLose();reshuffle(false)});
 $("#loseAdd").addEventListener("click",()=>{if(S.coins<30&&!S.fr.add){offer("add");return}hideLose();$("#addBtn").click()});
 $("#loseHome").addEventListener("click",()=>{hideLose();toStart()});
-function showScr(id){["start","map","game","win","farm"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id&&!(id==="win"&&s==="game")))}
+let tetaV=null;
+function tetaVideo(show){
+ if(!tetaV){if(!show)return;const v=tetaV=document.createElement("video");v.id="tetaVid";v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.disablePictureInPicture=true;
+  v.onplaying=()=>v.classList.add("on");const F="media/teta.mp4",play=u=>{v.src=u;if(!$("#start").classList.contains("hide"))v.play().catch(()=>{})};
+  v.onerror=()=>{if(v.src.startsWith("blob:"))play(F)};$("#start").prepend(v);
+  fetch(F).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>play(URL.createObjectURL(new Blob([b],{type:"video/mp4"})))).catch(()=>play(F));return}
+ if(show)tetaV.play().catch(()=>{});else tetaV.pause()}
+function showScr(id){tetaVideo(id==="start");["start","map","game","win","farm"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id&&!(id==="win"&&s==="game")))}
 $("#playBtn").addEventListener("click",()=>{ac();SND.tap();toMap()});
 $("#homeBtn").addEventListener("click",()=>{if(busy||packing)return;hideSay();G&&!G.daily?toMap():toStart()});
 $("#winHome").addEventListener("click",()=>{toStart()});

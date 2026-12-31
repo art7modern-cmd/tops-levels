@@ -148,7 +148,7 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 .qm{position:absolute;left:50%;transform:translate(-50%,-46%);font-family:system-ui,Arial,sans-serif;font-weight:900;font-size:calc(var(--fs) * 1.05);line-height:1;color:#fff;text-shadow:0 1px 2px rgba(10,20,60,.6)}
 .qc{position:absolute;inset:0;background:linear-gradient(90deg,#2c375f 40%,#4b5889 44%,#64729f 50%,#4b5889 56%,#2c375f 60%);animation:qout .7s .15s ease-in forwards}
 @keyframes qout{to{opacity:0}}
-.bot .ice{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none;background:center/100% 100% no-repeat;opacity:calc(.62 + var(--melt,1) * .33);transition:opacity .4s}
+.bot .ice{position:absolute;left:-12%;width:124%;top:0;height:101%;pointer-events:none;z-index:4;background:center/100% 100% no-repeat;opacity:calc(.5 + var(--melt,1) * .28);transition:opacity .4s}
 .bot .snow{position:absolute;left:var(--ckx);top:var(--ckt);transform:translate(-50%,-30%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,20,60,.35))}
 .bot.melt .snow{animation:snowoff .6s ease-in forwards}@keyframes snowoff{to{transform:translate(-50%,10%) scale(.6);opacity:0}}
 .bot.melt .ice{animation:melt .6s ease-in forwards}
@@ -449,6 +449,24 @@ button:active{scale:.93}
 #mapLand{position:relative;width:100%}
 .mtile{position:absolute;left:0;width:100%;display:block;-webkit-mask-image:linear-gradient(#000 94.5%,transparent);mask-image:linear-gradient(#000 94.5%,transparent)}
 .mtile.base{-webkit-mask-image:none;mask-image:none}
+.gate{position:absolute;left:0;width:100%;translate:0 -52%;z-index:70;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(20,30,10,.4))}
+.node>img.far{filter:saturate(.55) brightness(.8)}
+/* long words (German, French) stay inside the button: it grows instead of overflowing */
+.gb:not(#mapPlay){height:auto!important;min-height:56px;line-height:1.15;padding-top:7px;padding-bottom:10px}
+.bot .neck{position:absolute;left:var(--ckx);translate:-50% 0;pointer-events:none;max-width:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,30,.35))}
+.bot .obst{position:absolute;pointer-events:none;max-width:none;z-index:4;left:50%;translate:-50% 0;filter:drop-shadow(0 3px 4px rgba(0,0,30,.4))}
+.bot .obst.leaves{width:122%;height:101%;top:0}.bot .obst.vine{width:165%;top:42%}
+.bot .need{position:absolute;left:50%;top:58%;translate:-50% 0;width:56%;z-index:5;pointer-events:none;background:rgba(255,255,255,.92);border-radius:50%;padding:3px;box-sizing:border-box}
+.bot .cover{position:absolute;pointer-events:none;z-index:4}
+.bot .sleeve{left:-7%;width:114%;bottom:-1%;background:center/100% 100% no-repeat;transition:height .3s}
+.bot .clay{inset:0}.bot .clay .jar{position:absolute;left:-6%;width:112%;top:0;height:102%}
+.bot .clay .dot{position:absolute;left:50%;top:44%;translate:-50% 0;width:58%;aspect-ratio:1;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4);display:grid;place-items:center}
+.bot .clay .dot img{width:66%}
+#mktOrd{position:absolute;left:50%;translate:-50% 0;width:170px;height:92px;z-index:30;pointer-events:none}
+#mktOrd .bd{position:absolute;inset:0;width:100%;height:100%}
+#mktOrd span{position:absolute;top:50%;width:21%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,244,214,.92)}
+#mktOrd span img{width:78%}#mktOrd span.ok{background:#3fc14d;box-shadow:0 0 0 2px #fff}#mktOrd span.no{filter:grayscale(1);opacity:.6}
+#mktOrd b{position:absolute;right:-30px;top:40%;background:#ffd54a;color:#4a2a00;border-radius:99px;padding:1px 8px;font-size:14px}
 .node{position:absolute;width:15%;aspect-ratio:1;translate:-50% -50%;border:0;background:none;padding:0;display:grid;place-items:center}
 .node>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(40,20,0,.45))}
 .node b{position:relative;font-size:19px;color:#fff;text-shadow:var(--ol2);line-height:1}
@@ -691,12 +709,12 @@ const full=b=>b.length===CAP&&b.every(x=>x===b[0]);
 const solvedState=s=>s.every(b=>b.length===0||full(b));
 function topRun(b){let n=0;const c=b[b.length-1];for(let i=b.length-1;i>=0&&b[i]===c;i--)n++;return n}
 function canPour(s,i,j){if(i===j)return 0;const a=s[i],b=s[j];if(!a.length||b.length>=CAP)return 0;if(full(a))return 0;const c=a[a.length-1];if(b.length&&b[b.length-1]!==c)return 0;return Math.min(topRun(a),CAP-b.length)}
-function solve(st,limit,ban=-1,banN=0){
+function solve(st,limit,ban=-1,banN=0,open=null){
   const seen=new Set();let nodes=0;const path=[];
   const key=s=>s.map(b=>b.join("")).sort().join("|");
   function dfs(s){
     if(solvedState(s))return true;if(++nodes>limit)return null;
-    const fz=path.length<banN,k=fz?s.map(b=>b.join("")).join("|")+"@"+path.length:key(s);if(seen.has(k))return false;seen.add(k);
+    const fz=open?!open(s):path.length<banN,k=fz?s.map(b=>b.join("")).join("|")+(open?"@L":"@"+path.length):key(s);if(seen.has(k))return false;seen.add(k);
     const ms=[];
     for(let i=0;i<s.length;i++)for(let j=0;j<s.length;j++){
       if(fz&&(i===ban||j===ban))continue;const n=canPour(s,i,j);if(!n)continue;
@@ -712,19 +730,24 @@ function solve(st,limit,ban=-1,banN=0){
   }
   const r=dfs(st);return r===true?path.slice():r===null?"limit":null;
 }
-const isMys=L=>L>=8&&L%3===2;
-const isIce=L=>L>=5&&L%4===1&&!isMys(L);
+/* every 6 levels is one world (one map picture) with its own bottle decoration and challenge */
+const WORLDS=[null,"market","vine","blossom","leaves","ice","clay","night"];
+const worldOf=L=>Math.floor((L-1)/6)%8;
+const isBoss=L=>L%6===0;
+const OPEN={vine:s=>s.some(b=>full(b)&&b[0]===5),leaves:s=>s.some(full)};
 // colours per level: a ramp, then a wave (not harder every time)
 const WAVE=[7,8,6,9,7,5,8,10,6,8];
 const kOf=L=>L<=12?KS[L-1]:WAVE[(L-13)%WAVE.length];
 function makeLevel(L,salt=0){
-  const ice=isIce(L), mys=isMys(L), k=ice?Math.max(3,kOf(L)-2):kOf(L);
-  // one empty bottle (harder); levels 2-3 get two to learn; mystery levels get two; fall back to two if needed
-  for(const empt of (L===1?[1]:L<=3||mys||ice?[2]:[1,2]))
-  for(let tries=0;tries<(empt===1&&L>3?400:60);tries++){
+  const type=WORLDS[worldOf(L)],boss=isBoss(L),ice=type==="ice",mys=type==="night",lk=OPEN[type];
+  let k=kOf(L)-(ice?2:lk||mys?1:0)+(boss?1:0);k=Math.max(3,Math.min(k,mys?8:10));
+  // one empty bottle (harder); levels 2-3 get two to learn; locked / hidden levels get two; fall back to two if needed
+  for(const empt of (L===1?[1]:L<=3||mys||ice||lk?[2]:[1,2]))
+  for(let tries=0;tries<(empt===1&&L>3?400:80);tries++){
     const R=rng(L*7919+tries*104729+13+salt*1000003);
     const cols=PAL.map((_,i)=>i).filter(i=>i!==8);for(let i=cols.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cols[i],cols[j]]=[cols[j],cols[i]]}
     cols.push(8); // coconut (white) only when all 10 colours are needed
+    if(type==="vine"){cols.splice(cols.indexOf(5),1);cols.unshift(5)} // the vine opens with a grape bottle
     const use=cols.slice(0,k),pool=[];use.forEach(c=>{for(let q=0;q<CAP;q++)pool.push(c)});
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
     // no empty bottle: the colours are spread over every bottle, leaving free room equal to `empt` bottles
@@ -732,19 +755,48 @@ function makeLevel(L,salt=0){
     while(f>0&&guard++<999){const q=Math.floor(R()*nb);if(sizes[q]>1){sizes[q]--;f--}}
     const st=[];let at=0;for(let q=0;q<nb;q++){st.push(pool.slice(at,at+sizes[q]));at+=sizes[q]}
     if(st.some(b=>topRun(b)>=3||(b.length>=2&&topRun(b)===b.length)))continue; // too easy
-    const sol=solve(st.map(b=>b.slice()),250000);
-    if(Array.isArray(sol)&&sol.length>=Math.min(3+k,12)){
-      let fr=null;
-      if(ice){ // freeze a filled bottle the solution does not need for its first N moves
-        const N=4+Math.floor(R()*3),cand=[];
-        st.forEach((b,i)=>{if(!b.length)return;const f=sol.findIndex(m=>m[0]===i||m[1]===i);if(f<0||f>=N)cand.push(i)});
-        if(!cand.length)continue;fr={i:cand[Math.floor(R()*cand.length)],n:N};
-      }
-      return{st,mys,ice:fr,par:sol.length,shape:USE_SH[(L-1)%USE_SH.length]};
+    let sol=solve(st.map(b=>b.slice()),250000);
+    if(!Array.isArray(sol)||sol.length<Math.min(3+k,12))continue;
+    const filled=st.map((b,i)=>i).filter(i=>st[i].length>=3),pick=a=>a.splice(Math.floor(R()*a.length),1)[0];
+    let fr=null,ob=null,cov=[],order=null;
+    if(ice){ // freeze a filled bottle the solution does not need for its first N moves
+      const N=4+Math.floor(R()*3),cand=[];
+      st.forEach((b,i)=>{if(!b.length)return;const q=sol.findIndex(m=>m[0]===i||m[1]===i);if(q<0||q>=N)cand.push(i)});
+      if(!cand.length)continue;fr={i:pick(cand),n:N};
     }
+    if(lk){const cand=filled.slice();let found=null;
+      for(let t=0;t<3&&cand.length&&!found;t++){const i=pick(cand),s2=solve(st.map(b=>b.slice()),120000,i,0,lk);if(Array.isArray(s2)){found=i;sol=s2}}
+      if(found===null)continue;ob={type,i:found};
+    }
+    if(type==="blossom"){const c=filled.slice();while(cov.length<2&&c.length)cov.push(pick(c))}
+    if(type==="clay"){const c=filled.slice();if(c.length)cov.push(pick(c))}
+    if(type==="market"){const sim=st.map(b=>b.slice());order=[];
+      for(const[i,j]of sol){const n=canPour(sim,i,j);for(let q=0;q<n;q++)sim[j].push(sim[i].pop());if(full(sim[j])&&order.length<3)order.push(sim[j][0])}}
+    return{st,mys,ice:fr,ob,cov,order,type,boss,par:sol.length,shape:USE_SH[(L-1)%USE_SH.length]};
   }
-  return{st:[[0,1,0,1],[1,0,1,0],[]],mys:false,par:4,shape:USE_SH[0]};
+  return{st:[[0,1,0,1],[1,0,1,0],[]],mys:false,cov:[],par:4,shape:USE_SH[0]};
 }
+/* hidden layers at the start of a level */
+const hdOf=lv=>lv.st.map((b,i)=>b.map((_,k)=>(lv.mys||(lv.cov||[]).includes(i))&&k<b.length-1));
+/* copy a fresh layout into the running game */
+function applyLevel(lv){G.init=lv.st.map(b=>b.slice());G.par=lv.par;G.ice=lv.ice?{...lv.ice,n0:lv.ice.n}:null;
+  G.ob=lv.ob?{...lv.ob}:null;G.cov=(lv.cov||[]).slice();G.order=lv.order?{c:lv.order,n:0,bad:false}:null;G.type=lv.type;G.boss=lv.boss;G.mys=lv.mys;
+  G.hd0=hdOf(lv);G.st=G.init.map(b=>b.slice());G.hd=G.hd0.map(b=>b.slice())}
+const isLocked=i=>!!(G.ob&&G.ob.i===i);
+/* the solver from the current position, respecting the frozen / locked bottle */
+const solveG=limit=>G.ob?solve(G.st.map(b=>b.slice()),limit,G.ob.i,0,OPEN[G.ob.type]):G.ice&&G.ice.n>0?solve(G.st.map(b=>b.slice()),limit,G.ice.i,G.ice.n):solve(G.st.map(b=>b.slice()),limit);
+/* texts for the worlds */
+const WT={ar:{names:["البستان","سوق الضيعة","كروم العنب","وادي الزهر","غابة الخريف","البحيرة","الساحة القديمة","ليل الفوانيس"],boss:"مرحلة صعبة 👑",
+ market:"طلبية: عبّئ الألوان بهذا الترتيب واربح 20 عملة إضافية",vine:"الدالية تقفل قارورة. أكمل قارورة العنب لتفتحها 🍇",blossom:"الزهر يخبّئ بعض الألوان. اسكب لتكشفها 🌸",leaves:"ورق الخريف يغطّي قارورة. أكمل أي قارورة ليطير 🍂",ice:"قارورة مجمّدة. كل حركة تذوّب الثلج قليلاً ❄️",clay:"جرّة فخّار: ترى اللون الأعلى فقط 🏺",night:"حلّ الليل: ترى اللون الأعلى فقط 🌙"},
+ en:{names:["The Orchard","Village Market","Grape Vines","Blossom Valley","Autumn Woods","The Lake","Old Square","Lantern Night"],boss:"Hard level 👑",
+ market:"Order: fill the colors in this order for 20 extra coins",vine:"A vine locks one bottle. Finish the grape bottle to open it 🍇",blossom:"Blossoms hide some colors. Pour to reveal them 🌸",leaves:"Leaves cover one bottle. Finish any bottle to blow them away 🍂",ice:"A frozen bottle. Every move melts the ice a bit ❄️",clay:"Clay jar: you only see the top color 🏺",night:"Night fell: you only see the top color 🌙"},
+ de:{names:["Obstgarten","Dorfmarkt","Weinreben","Blütental","Herbstwald","Am See","Alter Platz","Laternennacht"],boss:"Schweres Level 👑",
+ market:"Bestellung: Farben in dieser Reihenfolge füllen für 20 Extramünzen",vine:"Eine Rebe sperrt eine Flasche. Fülle die Traubenflasche 🍇",blossom:"Blüten verstecken Farben. Gieße, um sie zu sehen 🌸",leaves:"Laub bedeckt eine Flasche. Fülle eine beliebige Flasche 🍂",ice:"Eine gefrorene Flasche. Jeder Zug taut das Eis ❄️",clay:"Tonkrug: Du siehst nur die oberste Farbe 🏺",night:"Es ist Nacht: Nur die oberste Farbe ist sichtbar 🌙"},
+ tr:{names:["Meyve Bahçesi","Köy Pazarı","Üzüm Bağı","Çiçek Vadisi","Sonbahar Ormanı","Göl","Eski Meydan","Fener Gecesi"],boss:"Zor bölüm 👑",
+ market:"Sipariş: renkleri bu sırayla doldur, 20 altın kazan",vine:"Asma bir şişeyi kilitledi. Üzüm şişesini tamamla 🍇",blossom:"Çiçekler renkleri saklıyor. Dök ve gör 🌸",leaves:"Yapraklar bir şişeyi örttü. Herhangi bir şişeyi tamamla 🍂",ice:"Donmuş şişe. Her hamle buzu biraz eritir ❄️",clay:"Testi: sadece en üstteki rengi görürsün 🏺",night:"Gece oldu: sadece en üstteki renk görünür 🌙"},
+ fr:{names:["Le Verger","Marché du village","Les Vignes","Vallée en fleurs","Forêt d'automne","Le Lac","Vieille Place","Nuit des lanternes"],boss:"Niveau difficile 👑",
+ market:"Commande : remplis les couleurs dans cet ordre, +20 pièces",vine:"Une vigne bloque une bouteille. Termine celle au raisin 🍇",blossom:"Les fleurs cachent des couleurs. Verse pour les voir 🌸",leaves:"Des feuilles couvrent une bouteille. Termine-en une autre 🍂",ice:"Bouteille gelée. Chaque coup fait fondre la glace ❄️",clay:"Jarre : on ne voit que la couleur du dessus 🏺",night:"La nuit tombe : seule la couleur du dessus est visible 🌙"}};
+const wt=()=>WT[LANG]||WT.en;
 
 /* ---------- state ---------- */
 let G=null,sel=-1,active=0,els=[],geo=null;const lock=new Set();
@@ -755,13 +807,12 @@ const THEMES=[["#1d3170","#0a1230"],["#33236b","#110a2c"],["#103f4f","#051820"],
 function setTheme(L,ice){const t=ice?["#1f5f96","#08243f"]:THEMES[Math.floor((L-1)/10)%THEMES.length];stage.style.setProperty("--g1",t[0]);stage.style.setProperty("--g2",t[1])}
 function startLevel(L,daily){unNudge();$("#restartBtn").classList.remove("pulse");
   const lv=daily?makeLevel(L,today()):makeLevel(L);setTheme(L,!!lv.ice);
-  const hd0=lv.st.map(b=>b.map((_,k)=>lv.mys&&k<b.length-1));
-  G={L,daily:!!daily,st:lv.st.map(b=>b.slice()),init:lv.st.map(b=>b.slice()),hd:hd0.map(b=>b.slice()),hd0,mys:lv.mys,ice:lv.ice?{...lv.ice,n0:lv.ice.n}:null,par:lv.par,shape:lv.shape,usedHint:0,added:false};
+  G={L,daily:!!daily,shape:lv.shape,usedHint:0,added:false};applyLevel(lv);
   sel=-1;active=0;lock.clear();
   $("#lvLabel").textContent=daily?t("daily"):t("level",L);
   build();updBar();
-  const bn=$("#banner");bn.textContent=G.mys?t("mysL"):G.ice?t("iceL"):daily?t("daily"):t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
-  setTimeout(()=>{say(G.mys||G.ice?"think":"jug",L===1?TXT.tut:G.mys?TXT.mys:G.ice?TXT.ice:TXT.start[L%TXT.start.length],L===1||G.mys||G.ice?6000:3200);},900);
+  const w=worldOf(L),bn=$("#banner");bn.textContent=G.boss&&!daily?wt().boss:daily?t("daily"):(L-1)%6===0?wt().names[w]:t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
+  setTimeout(()=>{say(G.type?"think":"jug",G.type?wt()[G.type]:L===1?TXT.tut:TXT.start[L%TXT.start.length],L===1||G.type?5500:3200);},900);
 }
 
 /* ---------- layout ---------- */
@@ -769,7 +820,7 @@ function layout(){
   const W=stage.clientWidth,H=stage.clientHeight,sr=stage.getBoundingClientRect();
   const n=G.st.length,a=SHAPES[G.shape].a;
   const two=n>5&&!(W>H*1.15&&n<=10), top=two?Math.ceil(n/2):n, bot=two?n-top:0;
-  const y0=Math.max($("#hud").getBoundingClientRect().bottom,$(".rib").getBoundingClientRect().bottom)-sr.top+10, y1=$("#bar").getBoundingClientRect().top-sr.top-16;
+  const y0=Math.max($("#hud").getBoundingClientRect().bottom,$(".rib").getBoundingClientRect().bottom)-sr.top+10+(G.order?70:0), y1=$("#bar").getBoundingClientRect().top-sr.top-16;
   const avail=y1-y0, perRow=Math.max(top,bot);
   let h=two?avail/2.7:avail/1.5;
   h=Math.min(h,(W*0.94)/(perRow*a*1.28),300)*(two?.92:.84); // Ahmad: bottles a bit smaller
@@ -789,12 +840,18 @@ function build(){
     const d=document.createElement("div");d.className="bot";d.dataset.i=i;
     d.style.cssText=`left:${pos[i].x}px;top:${pos[i].y}px;width:${w}px;height:${h}px;--h:${h}px;--ckw:${SHAPES[G.shape].ck*w}px;--ckt:${SHAPES[G.shape].ct*h}px;--ckx:${SHAPES[G.shape].cx*100}%;z-index:${2+i}`;
     const bm=MASKS["b"+(G.shape+1)],SH=SHAPES[G.shape];d.innerHTML=`<div class="back" style="-webkit-mask-image:url(${bm});mask-image:url(${bm})"></div><img class="glass" src="img/glass${G.shape+1}.webp" alt="" style="left:${SH.gl}%;top:${SH.gt}%;width:${SH.gw}%;height:${SH.gh}%"><div class="cork${SH.kl!==undefined?" ci":""}"${SH.kl!==undefined?` style="left:${SH.kl}%;top:${SH.kt}%;width:${SH.kw}%;height:${SH.kh}%;background-image:url(img/cork${G.shape+1}.webp)"`:""}></div><div class="flash"></div><img class="tag" alt="">`;
-    if(isFrozen(i)){d.style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));const ic=document.createElement("div");ic.className="ice";ic.style.cssText=`-webkit-mask-image:url(${bm});mask-image:url(${bm});background-image:url(img/ice${ICEMAP[G.shape+1]||G.shape+1}.webp)`;d.insertBefore(ic,d.querySelector(".glass"));
-      const sn=document.createElement("img");sn.className="snow";sn.src=`img/snow${ICEMAP[G.shape+1]||G.shape+1}.webp`;sn.alt="";sn.style.width=(SH.kl!==undefined?1.25:1.45*(SNOW[G.shape+1]||1.3))*SH.ck*w+"px";d.appendChild(sn);
+    const wn=worldOf(G.L),nk=document.createElement("img");nk.className="neck";nk.alt="";nk.src=`img/nk${wn}.webp`;
+    /* a collar hugging the neck: [height on the bottle, neck width] for each of the six bottle drawings */
+    const[ny,nW]=({23:[.105,.50],24:[.14,.56],25:[.14,.80],26:[.17,.43],27:[.125,.50],28:[.175,.86]})[G.shape]||[.14,.55];
+    const nw=w*nW*[1.14,1.14,1.45,1.18,1.14,1.14,1.16,1.14][wn];nk.style.cssText=`width:${nw}px;top:${ny*h-nw*.04}px`;d.appendChild(nk);
+    if(isFrozen(i)){d.style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));const ic=document.createElement("div");ic.className="ice";d.appendChild(ic);iceLook(ic);
       const bd=document.createElement("div");bd.className="icn";bd.innerHTML=`<b>❄</b><span>${G.ice.n}</span>`;d.appendChild(bd);d.classList.add("frozen")}
+    if(isLocked(i)){const o=document.createElement("img");o.className="obst "+G.ob.type;o.alt="";o.src=`img/ob_${G.ob.type}.webp`;d.appendChild(o);
+      if(G.ob.type==="vine"){const m=document.createElement("img");m.className="need";m.alt="";m.src="img/f_grape.webp";d.appendChild(m)}d.classList.add("locked")}
     d.addEventListener("pointerdown",e=>{e.preventDefault();tapBottle(i)});
     board.appendChild(d);els.push(d);renderB(i,false);
   });
+  drawMkt();
 }
 function unitH(){return geo.h*(FB-FT)/CAP}
 function botOff(){return geo.h*(1-FB)}
@@ -819,18 +876,45 @@ function renderB(i,rev){
   liq.innerHTML=`<div class="lv" style="transform-origin:50% ${geo.h-y}px;--ew:${geo.w}px">${html}</div>`;
   if(old)old.replaceWith(liq);else d.insertBefore(liq,d.querySelector(".ice")||d.querySelector(".glass"));
   const isDone=full(b);d.classList.toggle("done",isDone);
+  covers(i,d,b);
   let lab=d.querySelector(".lab");if(lab)lab.remove();
   if(isDone){lab=document.createElement("div");lab.className="lab";lab.style.cssText=`-webkit-mask-image:url(${m});mask-image:url(${m})`;lab.innerHTML=labelHTML(PAL[b[0]]);d.insertBefore(lab,d.querySelector(".glass"))}
 }
 const isFrozen=i=>!!(G.ice&&G.ice.i===i&&G.ice.n>0);
+function iceLook(e){e.style.backgroundImage=`url(img/ob_${G.ice.n<=G.ice.n0/2?"melt":"ice"}.webp)`}
+/* blossom and night sleeves hide the unknown layers; the clay jar hides the whole bottle */
+function covers(i,d,b){
+  let c=d.querySelector(".cover");const jar=G.type==="clay";
+  if(jar){
+    if(!G.cov.includes(i))return;
+    if(!b.length||full(b)){G.cov.splice(G.cov.indexOf(i),1);G.hd[i]=G.hd[i].map(()=>false);if(c)puff(c);return}
+    if(!c){c=document.createElement("div");c.className="cover clay";c.innerHTML="<img class='jar' src='img/ob_jar.webp' alt=''><span class='dot'><img alt=''></span>";d.appendChild(c)}
+    const p=PAL[b[b.length-1]],dt=c.querySelector(".dot");dt.style.background=p[1];dt.firstChild.src=`img/f_${p[0]}.webp`;return}
+  if(G.type!=="blossom"&&G.type!=="night")return;
+  let n=0;while(G.hd[i][n])n++;
+  if(!n){if(c)puff(c);return}
+  if(!c){c=document.createElement("div");c.className="cover sleeve "+G.type;c.style.backgroundImage=`url(img/ob_${G.type==="night"?"velvet":"blossom"}.webp)`;d.appendChild(c)}
+  c.style.height=(botOff()+n*unitH()+4)+"px";
+}
+function puff(e){if(e.dataset.go)return;e.dataset.go=1;e.classList.remove("cover");e.classList.add("gone");e.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.25) translateY(-14px)"}],{duration:450,easing:"ease-out",fill:"forwards"}).onfinish=()=>e.remove()}
+function unlockBottle(){const i=G.ob.i,d=els[i];G.ob=null;if(!d)return;SND.crack();d.classList.remove("locked");d.querySelectorAll(".obst,.need").forEach(puff)}
+/* the market order: three colours in a given order for a coin bonus */
+function drawMkt(){
+  let o=$("#mktOrd");if(o)o.remove();if(!G.order)return;
+  o=document.createElement("div");o.id="mktOrd";o.style.top=(Math.min(...geo.pos.map(p=>p.y))-geo.h*.06-84)+"px";
+  o.innerHTML=`<img class="bd" src="img/ob_board.webp" alt="">`+G.order.c.map((c,k)=>`<span style="left:${[16.5,39.5,62.5][k]}%" class="${k<G.order.n?"ok":""}${G.order.bad?" no":""}"><img src="img/f_${PAL[c][0]}.webp" alt=""></span>`).join("")+"<b>+20</b>";
+  board.appendChild(o);
+}
+function orderDone(c){const o=G.order;if(!o||o.bad||o.n>=o.c.length)return;if(c===o.c[o.n]){o.n++;SND.coin()}else if(o.c.indexOf(c)>o.n)o.bad=true;else return;drawMkt()}
 function visRun(i){const b=G.st[i],h=G.hd[i];let n=0;const c=b[b.length-1];for(let k=b.length-1;k>=0&&b[k]===c&&!h[k];k--)n++;return n}
-function canPourV(i,j){if(i===j||isFrozen(i)||isFrozen(j))return 0;const a=G.st[i],b=G.st[j];if(!a.length||b.length>=CAP||full(a))return 0;const c=a[a.length-1];if(b.length&&b[b.length-1]!==c)return 0;return Math.min(visRun(i),CAP-b.length)}
+function canPourV(i,j){if(i===j||isFrozen(i)||isFrozen(j)||isLocked(i)||isLocked(j))return 0;const a=G.st[i],b=G.st[j];if(!a.length||b.length>=CAP||full(a))return 0;const c=a[a.length-1];if(b.length&&b[b.length-1]!==c)return 0;return Math.min(visRun(i),CAP-b.length)}
 
 /* ---------- input ---------- */
 function tapBottle(i){
   if(lock.has(i))return;ac();clearHint();hideSay();
   const b=G.st[i];
   if(isFrozen(i)){const e=els[i];e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");SND.ice();say("think",TXT.frozen,2400);return}
+  if(isLocked(i)){const e=els[i];e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake");SND.bad();say("think",wt()[G.ob.type],2600);return}
   if(sel<0){if(!b.length||full(b)){els[i].classList.remove("shake");void els[i].offsetWidth;els[i].classList.add("shake");SND.bad();return}sel=i;els[i].classList.add("sel");slosh(i);SND.pick();return}
   if(sel===i){els[i].classList.remove("sel");slosh(i);sel=-1;SND.pick();return}
   const n=canPourV(sel,i);
@@ -856,8 +940,9 @@ async function pour(i,j,n){
     lock.delete(i);lock.delete(j);active--}
   updBar();
   if(G.ice&&G.ice.n>0){G.ice.n--;const bd=els[G.ice.i].querySelector(".icn span");if(bd){bd.textContent=G.ice.n;bd.parentNode.classList.remove("tick");void bd.offsetWidth;bd.parentNode.classList.add("tick")}
-    els[G.ice.i].style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));if(!G.ice.n)thaw(G.ice.i)}
-  if(full(G.st[j]))celebrate(j,G.st[j][0]);
+    els[G.ice.i].style.setProperty("--melt",(G.ice.n/G.ice.n0).toFixed(2));const ic=els[G.ice.i].querySelector(".ice");if(ic)iceLook(ic);if(!G.ice.n)thaw(G.ice.i)}
+  if(full(G.st[j])){celebrate(j,G.st[j][0]);orderDone(G.st[j][0])}
+  if(G.ob&&OPEN[G.ob.type](G.st))unlockBottle();
   if(active>0)return; // the last pour to finish checks win / lose
   if(solvedState(G.st)){setTimeout(packAndWin,1900);return}
   if(!anyMove()){setTimeout(lose,700);return}
@@ -866,7 +951,7 @@ async function pour(i,j,n){
 /* moves are left but none of them can still win: say so and shake the help buttons */
 let deadT=0;
 function deadCheck(){if(busy||active>0||!G||$("#game").classList.contains("hide")||solvedState(G.st)||!anyMove())return;
-  const fz=G.ice&&G.ice.n>0,r=solve(G.st.map(b=>b.slice()),30000,fz?G.ice.i:-1,fz?G.ice.n:0);
+  const r=solveG(30000);
   if(r!==null)return;
   if(!$("#restartBtn").classList.contains("nudge")){say("think",t("dead"),4200);vib([30,50,30])}
   ["#restartBtn","#addBtn"].forEach(q=>{const b=$(q);if(!b.disabled)b.classList.add("nudge")})}
@@ -1037,7 +1122,7 @@ let hand=null;
 function clearHint(){els.forEach(e=>e.classList.remove("hintA","hintB"));if(hand){hand.remove();hand=null}}
 function showHint(free){
   if(busy)return;clearHint();
-  const fz=G.ice&&G.ice.n>0,sol=solve(G.st.map(b=>b.slice()),300000,fz?G.ice.i:-1,fz?G.ice.n:0);
+  const sol=solveG(300000);
   if(!Array.isArray(sol)||!sol.length){say("think",TXT.nohint,3600);return}
   if(!free){if(useFree("hint"))G.usedHint++;else{if(S.coins<15){offer("hint");return}S.coins-=15;G.usedHint++;save();coinsUI();SND.coin()}}
   const [i,j]=sol[0];
@@ -1058,8 +1143,7 @@ function reshuffle(free){if(busy)return;ac();
   if(!free&&!useFree("shuffle")){if(S.coins<10){offer("shuffle");return}S.coins-=10;save();coinsUI();SND.coin()}
   unNudge();clearHint();hideSay();$("#restartBtn").classList.remove("pulse");
   // restart = a fresh shuffle of the same level, so it is never the same as before
-  const lv=makeLevel(G.L,1+Math.floor(Math.random()*1e6));setTheme(G.L,!!lv.ice);G.init=lv.st.map(b=>b.slice());G.par=lv.par;G.ice=lv.ice?{...lv.ice,n0:lv.ice.n}:null;
-  G.hd0=lv.st.map(b=>b.map((_,k)=>G.mys&&k<b.length-1));G.st=G.init.map(b=>b.slice());G.hd=G.hd0.map(b=>b.slice());
+  const lv=makeLevel(G.L,1+Math.floor(Math.random()*1e6));setTheme(G.L,!!lv.ice);applyLevel(lv);
   if(G.added){G.st.push([]);G.hd.push([])}sel=-1;SND.tap();build();updBar()}
 $("#restartBtn").addEventListener("click",()=>reshuffle(false));
 $("#hintBtn").addEventListener("click",()=>{ac();showHint(false)});
@@ -1116,9 +1200,10 @@ function toMap(fresh){showScr("map");coinsUI();const land=$("#mapLand"),sc=$("#m
     for(let i=0;i<6;i++){const n=q*6+i+1,y=q==0&&i<3?[1085,945,805][i]:MNY[i],x=pathX(y),top=H-((q-t0)*MSTEP+MH-y)*k,st=(S.ls||{})[n]||0,
         kind=n==cur?"cur":n<cur?(n%10?"done":"gift"):(n%10?"lock":"gift");
       if(n==cur)curY=top;
-      h+=`<button class="node${n==cur?" cur":""}${n==cur&&fresh?" new":""}" data-n="${n}" style="left:${x/7.68}%;top:${top}px;z-index:${n==cur?90:80}"><img src="img/nd_${kind}.webp" alt="">`+
-        (kind=="lock"?"":`<b>${n}</b>`)+(n<cur&&st?`<span class="nst">${[1,2,3].map(j=>`<img src="img/star_${j<=st?"on":"off"}.webp" alt="">`).join("")}</span>`:"")+
+      h+=`<button class="node${n==cur?" cur":""}${n==cur&&fresh?" new":""}" data-n="${n}" style="left:${x/7.68}%;top:${top}px;z-index:${n==cur?90:80}"><img src="img/${isBoss(n)&&n%10?"nd_boss":"nd_"+kind}.webp"${isBoss(n)&&n%10&&n>cur?' class="far"':""} alt="">`+
+        (kind=="lock"&&!(isBoss(n)&&n%10)?"":`<b>${n}</b>`)+(n<cur&&st?`<span class="nst">${[1,2,3].map(j=>`<img src="img/star_${j<=st?"on":"off"}.webp" alt="">`).join("")}</span>`:"")+
         (n%10==0&&n>=cur?'<img class="ncx" src="img/chest_c.webp" alt="">':"")+"</button>"}}
+  for(let q=t0;q<t1;q++)h+=`<img class="gate" src="img/gate.webp" alt="" style="top:${H-((q+1-t0)*MSTEP+38)*k}px">`;
   land.innerHTML=h;const to=curY-sc.clientHeight*.58;
   if(fresh){sc.scrollTop=to+110;setTimeout(()=>sc.scrollTo({top:to,behavior:"smooth"}),150);setTimeout(()=>{SND.done();vib(30)},500)}else sc.scrollTop=to;
   const b=$("#mapPlay");b.firstElementChild.textContent=t("play");b.lastElementChild.textContent=t("level",cur)}
@@ -1161,7 +1246,7 @@ $("#loseAd").addEventListener("click",()=>watchAd(()=>{hideLose();if(G.added)res
 function win(){
   const used=(G.usedHint?1:0)+(G.added?1:0);
   const stars=used===0?3:used===1?2:1, rew=stars===3?15:10;
-  const dl=G.daily,old=!dl&&G.L<S.lvl,got=old?2:rew+(dl?50:0);G.replay=old;
+  const dl=G.daily,old=!dl&&G.L<S.lvl,got=old?2:rew+(dl?50:0)+(isBoss(G.L)&&!dl?30:0)+(G.order&&G.order.n===G.order.c.length?20:0);G.replay=old;
   S.ls=S.ls||{};if(!old){S.wins=(S.wins||0)+1;S.seeds=(S.seeds||0)+1}
   const coins0=S.coins;S.coins+=got;
   if(dl)S.daily=today();else{S.stars=(S.stars||0)+Math.max(0,stars-(S.ls[G.L]||(old?stars:0)));S.ls[G.L]=Math.max(stars,S.ls[G.L]||0);if(!old){S.lvl=G.L+1;if(G.L%10===0)S.chest=G.L}}save();addPoints(stars*10);vib([30,60,30,60,60]);
@@ -1499,7 +1584,7 @@ setInterval(()=>{let h=$("#tut");const t=S.tutF&&!(shown("game")&&!shown("win"))
   if(!h){h=glove();h.id="tut";stage.appendChild(h)}
   const r=t.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=stage.offsetWidth/sr.width;
   h.style.left=(r.left-sr.left+r.width/2)*k+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
-const PRE=["teta_bg","map0","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","hand_up","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
+const PRE=["gate","nd_boss","teta_bg","map0","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","hand_up","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
 function loadSound(n){fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{})}
 function play(n,v,rate,dur){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.playbackRate.value=rate||1;b.connect(g).connect(a.destination);b.start();if(dur&&dur<b.buffer.duration){g.gain.setValueAtTime(v||1,a.currentTime+dur-.12);g.gain.linearRampToValueAtTime(0,a.currentTime+dur);b.stop(a.currentTime+dur)}}catch(e){return false}return true}

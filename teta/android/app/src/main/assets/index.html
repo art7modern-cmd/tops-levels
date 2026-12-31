@@ -649,6 +649,12 @@ button:active{scale:.93}
 /* the same deep background as the TOPS intro behind the bottles */
 #game{background:radial-gradient(120% 80% at 50% 42%,#5b2fc0,#2b1466 55%,#170a3d)!important}
 #game .mini .back,#game .bot .back{filter:none}
+/* Play buttons: gold frame with leaves, separate level plaque */
+#start .play,#mapPlay{width:min(72vw,280px)!important;height:auto!important;aspect-ratio:600/245!important;background:url(img/pl_btn.webp) center/100% 100% no-repeat!important}
+#start .play b,#mapPlay b{margin:2px 0 0!important}
+#start .play small,#mapPlay small{border:0!important;box-shadow:none!important;background:url(img/pl_tag.webp) center/100% 100% no-repeat!important;top:-20px!important;min-width:104px;height:34px;line-height:34px!important;padding:0 14px!important;border-radius:0!important}
+#mapPlay{width:min(64vw,250px)!important;bottom:4px}
+#mapPlay small{top:-16px!important;height:30px;line-height:30px!important}
 </style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>

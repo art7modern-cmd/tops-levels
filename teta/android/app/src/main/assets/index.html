@@ -488,6 +488,16 @@ button:active{scale:.93}
 .bk.hot{border:2px solid #ffd23c}.bk i{position:absolute;top:-9px;inset-inline-start:10px;background:#e8364f;border-radius:99px;padding:0 8px;font-size:11px;font-style:normal;font-weight:800}
 #bank,#adv{z-index:45}
 </style>
+<style>
+.glv{position:absolute;z-index:200;width:84px;height:95px;margin:-4px 0 0 -8px;pointer-events:none;transition:left .35s,top .35s}
+.glv img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(0,0,0,.45));animation:gmove 1.2s ease-in-out infinite}
+.glv .b{animation-name:gmove,gtap;opacity:0}.glv .a{animation-name:gmove,gup}
+@keyframes gmove{0%,100%{translate:16px 18px}45%,70%{translate:0 0}}
+@keyframes gtap{0%,43%{opacity:0}45%,70%{opacity:1}72%,100%{opacity:0}}
+@keyframes gup{0%,43%{opacity:1}45%,70%{opacity:0}72%,100%{opacity:1}}
+.glv i{position:absolute;left:8px;top:4px;width:44px;height:44px;margin:-22px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 10px #fff;animation:gring 1.2s ease-out infinite}
+@keyframes gring{0%,44%{scale:.2;opacity:0}46%{opacity:1}85%,100%{scale:1.5;opacity:0}}
+</style>
 <section id="shop" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="shopT"></h2><div id="shopG"></div></div></section>
 <section id="pick" class="scr ov hide"><div class="sheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="pickT"></h2><div id="pickG"></div></div></section>
 <section id="wheel" class="scr ov hide"><div class="sheet wsheet"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="wT"></h2><p id="wP"></p>
@@ -536,7 +546,7 @@ button:active{scale:.93}
 
 </style>
 <style>
-#tut{position:absolute;z-index:200;font-size:46px;line-height:1;pointer-events:none;animation:tapx 1s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+
 #ordBtn{position:absolute;z-index:10;right:10px;top:calc(max(16px,var(--sa) + 10px) + 68px)}
 #ordG{display:flex;justify-content:center;gap:22px;margin:6px 0 4px;direction:ltr}
 .need{display:flex;flex-direction:column;align-items:center;gap:4px}.need .mini{height:110px}
@@ -746,7 +756,7 @@ function startLevel(L,daily){unNudge();$("#restartBtn").classList.remove("pulse"
   $("#lvLabel").textContent=daily?t("daily"):t("level",L);
   build();updBar();
   const bn=$("#banner");bn.textContent=G.mys?t("mysL"):G.ice?t("iceL"):daily?t("daily"):t("level",L);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
-  setTimeout(()=>{say(G.mys||G.ice?"think":"jug",L===1?TXT.tut:G.mys?TXT.mys:G.ice?TXT.ice:TXT.start[L%TXT.start.length],L===1||G.mys||G.ice?6000:3200);if(L===1)setTimeout(()=>showHint(true),900)},900);
+  setTimeout(()=>{say(G.mys||G.ice?"think":"jug",L===1?TXT.tut:G.mys?TXT.mys:G.ice?TXT.ice:TXT.start[L%TXT.start.length],L===1||G.mys||G.ice?6000:3200);},900);
 }
 
 /* ---------- layout ---------- */
@@ -1028,8 +1038,8 @@ function showHint(free){
   const [i,j]=sol[0];
   if(sel>=0){els[sel].classList.remove("sel");sel=-1}
   els[i].classList.add("hintA");els[j].classList.add("hintB");
-  hand=document.createElement("div");hand.className="hand";hand.textContent="👆";
-  hand.style.left=(geo.pos[i].x+geo.w/2-20)+"px";hand.style.top=(geo.pos[i].y+geo.h*0.55)+"px";fx.appendChild(hand);
+  hand=glove();
+  hand.style.left=(geo.pos[i].x+geo.w/2)+"px";hand.style.top=(geo.pos[i].y+geo.h*0.55)+"px";fx.appendChild(hand);
   if(!free)say("think",TXT.hint,3200);
 }
 
@@ -1443,16 +1453,24 @@ function tutTarget(){const F=S.farm,beds=F.own.bed||0;
   if([...document.querySelectorAll(".ov:not(.hide)")].some(e=>e.id!=="fridge"&&e.id!=="shop"))return null;
   if(shown("fridge"))return $(stockCount()&&!S.sold?"#sellBtn":"#fridge .x");
   if(shown("shop"))return beds?$("#shop .x"):document.querySelector('#shopG img[src="img/it_bed.webp"]');
-  if(shown("game")||shown("win"))return null;
+  if(shown("win"))return null;
+  if(shown("game"))return guide();
   if(shown("map"))return S.wins?null:$("#mapPlay");
   if(shown("farm")){if(arranging)return null;if(stockCount()&&!S.sold)return $("#items .frg");if(!beds)return $("#shopBtn");
     if(!F.beds.slice(0,beds).some(Boolean)&&S.seeds>0)return $("#items .bed");S.tutF=1;save();return null}
   return shown("start")?$(S.wins?"#farmBtn":"#playBtn"):null}
-setInterval(()=>{let h=$("#tut");const t=S.tutF?null:tutTarget();if(!t){if(h)h.remove();return}
-  if(!h){h=document.createElement("div");h.id="tut";h.textContent="👆";stage.appendChild(h)}
+/* the white glove: the fingertip sits exactly on its left/top point */
+function glove(){const e=document.createElement("div");e.className="glv";e.innerHTML='<i></i><img class="a" src="img/hand_up.webp" alt=""><img class="b" src="img/hand_tap.webp" alt="">';return e}
+// first level: lead the player move by move, the bottle to pick and then where to pour it
+let gMove=null,gKey="";
+function guide(){if(!G||G.L!==1||G.daily||busy||active||packing||solvedState(G.st))return null;
+  const key=JSON.stringify(G.st);if(key!==gKey){gKey=key;const sol=solve(G.st.map(b=>b.slice()),100000);gMove=Array.isArray(sol)&&sol.length?sol[0]:null}
+  return gMove?els[sel===gMove[0]?gMove[1]:gMove[0]]:null}
+setInterval(()=>{let h=$("#tut");const t=S.tutF&&!(shown("game")&&!shown("win"))?null:tutTarget();if(!t){if(h)h.remove();return}
+  if(!h){h=glove();h.id="tut";stage.appendChild(h)}
   const r=t.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=stage.offsetWidth/sr.width;
-  h.style.left=(r.left-sr.left+r.width/2)*k-20+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
-const PRE=["teta_bg","map0","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
+  h.style.left=(r.left-sr.left+r.width/2)*k+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
+const PRE=["teta_bg","map0","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","hand_up","hand_tap","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
 function play(n,v){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.connect(g).connect(a.destination);b.start()}catch(e){return false}return true}
 ["click","cash","done"].forEach(n=>fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{}));

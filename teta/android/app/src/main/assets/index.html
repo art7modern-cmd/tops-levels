@@ -660,6 +660,9 @@ button:active{scale:.93}
 #start .play b,#mapPlay b{animation:pulse 1.6s ease-in-out infinite}
 .rib{flex-direction:column;align-items:center}
 #rnds{display:flex;gap:9px;margin-top:5px}#rnds i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #ffd54a;box-sizing:border-box}#rnds i.ok{background:#ffd54a}#rnds i.cur{background:#fff}
+.bot .swarm{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bot .swarm .pc{animation:flutter 1.6s ease-in-out infinite}
+@keyframes flutter{0%,55%,100%{transform:scaleX(1)}62%,76%{transform:scaleX(.45)}69%,83%{transform:scaleX(1)}}
 </style>
 <section id="msg" class="scr ov hide"><div class="pz"><h2 id="msT"></h2><div class="bd2"><p id="msP"></p><div class="rew" id="msR"></div><button class="gb" data-close data-t="great">رائع</button></div></div></section>
 </div>
@@ -807,15 +810,15 @@ const isLocked=i=>!!(G.ob&&G.ob.i===i);
 const solveG=limit=>G.ob?solve(G.st.map(b=>b.slice()),limit,G.ob.i,0,OPEN[G.ob.type]):G.ice&&G.ice.n>0?solve(G.st.map(b=>b.slice()),limit,G.ice.i,G.ice.n):solve(G.st.map(b=>b.slice()),limit);
 /* texts for the worlds */
 const WT={ar:{names:["البستان","سوق الضيعة","كروم العنب","وادي الزهر","غابة الخريف","البحيرة","الساحة القديمة","ليل الفوانيس"],boss:"مرحلة صعبة 👑",
- market:"طلبية: عبّئ الألوان بهذا الترتيب واربح 20 عملة إضافية",vine:"الدالية تقفل قارورة. أكمل قارورة العنب لتفتحها 🍇",blossom:"الزهر يخبّئ بعض الألوان. اسكب لتكشفها 🌸",leaves:"ورق الخريف يغطّي قارورة. أكمل أي قارورة ليطير 🍂",ice:"قارورة مجمّدة. كل حركة تذوّب الثلج قليلاً ❄️",clay:"جرّة فخّار: ترى اللون الأعلى فقط 🏺",night:"حلّ الليل: ترى اللون الأعلى فقط 🌙"},
+ market:"طلبية: عبّئ الألوان بهذا الترتيب واربح 20 عملة إضافية",vine:"الدالية تقفل قارورة. أكمل قارورة العنب لتفتحها 🍇",blossom:"الفراشات تخبّئ بعض الألوان. اسكب لتطير 🦋",leaves:"ورق الخريف يغطّي قارورة. أكمل أي قارورة ليطير 🍂",ice:"قارورة مجمّدة. كل حركة تذوّب الثلج قليلاً ❄️",clay:"جرّة فخّار: ترى اللون الأعلى فقط 🏺",night:"حلّ الليل: ترى اللون الأعلى فقط 🌙"},
  en:{names:["The Orchard","Village Market","Grape Vines","Blossom Valley","Autumn Woods","The Lake","Old Square","Lantern Night"],boss:"Hard level 👑",
- market:"Order: fill the colors in this order for 20 extra coins",vine:"A vine locks one bottle. Finish the grape bottle to open it 🍇",blossom:"Blossoms hide some colors. Pour to reveal them 🌸",leaves:"Leaves cover one bottle. Finish any bottle to blow them away 🍂",ice:"A frozen bottle. Every move melts the ice a bit ❄️",clay:"Clay jar: you only see the top color 🏺",night:"Night fell: you only see the top color 🌙"},
+ market:"Order: fill the colors in this order for 20 extra coins",vine:"A vine locks one bottle. Finish the grape bottle to open it 🍇",blossom:"Butterflies hide some colors. Pour to send them flying 🦋",leaves:"Leaves cover one bottle. Finish any bottle to blow them away 🍂",ice:"A frozen bottle. Every move melts the ice a bit ❄️",clay:"Clay jar: you only see the top color 🏺",night:"Night fell: you only see the top color 🌙"},
  de:{names:["Obstgarten","Dorfmarkt","Weinreben","Blütental","Herbstwald","Am See","Alter Platz","Laternennacht"],boss:"Schweres Level 👑",
- market:"Bestellung: Farben in dieser Reihenfolge füllen für 20 Extramünzen",vine:"Eine Rebe sperrt eine Flasche. Fülle die Traubenflasche 🍇",blossom:"Blüten verstecken Farben. Gieße, um sie zu sehen 🌸",leaves:"Laub bedeckt eine Flasche. Fülle eine beliebige Flasche 🍂",ice:"Eine gefrorene Flasche. Jeder Zug taut das Eis ❄️",clay:"Tonkrug: Du siehst nur die oberste Farbe 🏺",night:"Es ist Nacht: Nur die oberste Farbe ist sichtbar 🌙"},
+ market:"Bestellung: Farben in dieser Reihenfolge füllen für 20 Extramünzen",vine:"Eine Rebe sperrt eine Flasche. Fülle die Traubenflasche 🍇",blossom:"Schmetterlinge verstecken Farben. Gieße, damit sie wegfliegen 🦋",leaves:"Laub bedeckt eine Flasche. Fülle eine beliebige Flasche 🍂",ice:"Eine gefrorene Flasche. Jeder Zug taut das Eis ❄️",clay:"Tonkrug: Du siehst nur die oberste Farbe 🏺",night:"Es ist Nacht: Nur die oberste Farbe ist sichtbar 🌙"},
  tr:{names:["Meyve Bahçesi","Köy Pazarı","Üzüm Bağı","Çiçek Vadisi","Sonbahar Ormanı","Göl","Eski Meydan","Fener Gecesi"],boss:"Zor bölüm 👑",
- market:"Sipariş: renkleri bu sırayla doldur, 20 altın kazan",vine:"Asma bir şişeyi kilitledi. Üzüm şişesini tamamla 🍇",blossom:"Çiçekler renkleri saklıyor. Dök ve gör 🌸",leaves:"Yapraklar bir şişeyi örttü. Herhangi bir şişeyi tamamla 🍂",ice:"Donmuş şişe. Her hamle buzu biraz eritir ❄️",clay:"Testi: sadece en üstteki rengi görürsün 🏺",night:"Gece oldu: sadece en üstteki renk görünür 🌙"},
+ market:"Sipariş: renkleri bu sırayla doldur, 20 altın kazan",vine:"Asma bir şişeyi kilitledi. Üzüm şişesini tamamla 🍇",blossom:"Kelebekler renkleri saklıyor. Dök ve uçur 🦋",leaves:"Yapraklar bir şişeyi örttü. Herhangi bir şişeyi tamamla 🍂",ice:"Donmuş şişe. Her hamle buzu biraz eritir ❄️",clay:"Testi: sadece en üstteki rengi görürsün 🏺",night:"Gece oldu: sadece en üstteki renk görünür 🌙"},
  fr:{names:["Le Verger","Marché du village","Les Vignes","Vallée en fleurs","Forêt d'automne","Le Lac","Vieille Place","Nuit des lanternes"],boss:"Niveau difficile 👑",
- market:"Commande : remplis les couleurs dans cet ordre, +20 pièces",vine:"Une vigne bloque une bouteille. Termine celle au raisin 🍇",blossom:"Les fleurs cachent des couleurs. Verse pour les voir 🌸",leaves:"Des feuilles couvrent une bouteille. Termine-en une autre 🍂",ice:"Bouteille gelée. Chaque coup fait fondre la glace ❄️",clay:"Jarre : on ne voit que la couleur du dessus 🏺",night:"La nuit tombe : seule la couleur du dessus est visible 🌙"}};
+ market:"Commande : remplis les couleurs dans cet ordre, +20 pièces",vine:"Une vigne bloque une bouteille. Termine celle au raisin 🍇",blossom:"Des papillons cachent des couleurs. Verse pour qu'ils s'envolent 🦋",leaves:"Des feuilles couvrent une bouteille. Termine-en une autre 🍂",ice:"Bouteille gelée. Chaque coup fait fondre la glace ❄️",clay:"Jarre : on ne voit que la couleur du dessus 🏺",night:"La nuit tombe : seule la couleur du dessus est visible 🌙"}};
 const wt=()=>WT[LANG]||WT.en;
 
 /* ---------- state ---------- */
@@ -942,12 +945,17 @@ function covers(i,d,b){
     if(!n){if(c)part(c);return}
     if(!c){c=document.createElement("div");c.className="cover curtain";c.innerHTML="<i></i><i></i><img src='img/rod.webp' alt=''>";d.appendChild(c)}
     c.style.height=(botOff()+n*unitH()+8)+"px";return}
-  if(!c){if(!n)return;c=document.createElement("div");c.className="cover wreath";d.appendChild(c)}
-  const u=unitH(),rows=n,old=c.querySelectorAll(".pc");
-  if(old.length>rows)fall([...old].slice(rows),true);
-  for(let r=old.length;r<rows;r++)c.appendChild(piece("gl"+((r+i)%4),`bottom:${r*u+(r?botOff():0)-u*.08}px;height:${u*1.14+(r?0:botOff())}px;object-position:${(r*37+i*23)%100}% 50%`));
-  if(!n){c.classList.remove("cover");setTimeout(()=>c.remove(),900)}
+  if(!c){if(!n)return;c=document.createElement("div");c.className="cover swarm";d.appendChild(c)}
+  const u=unitH(),w=geo.w,per=3,old=[...c.querySelectorAll(".pc:not(.go)")],want=n*per;
+  if(old.length>want){play("s_tap",.35,1.7);flyAway(old.slice(want))}
+  for(let q=old.length;q<want;q++){const r=Math.floor(q/per),k=q%per,sz=w*(k===2?.62:.78),x=[-.18,.42,.2][k]*w,y=botOff()+r*u+[.04,.14,.44][k]*u;
+    c.appendChild(piece("bf"+((q*5+i*2)%6),`width:${sz}px;left:${x}px;bottom:${y}px;rotate:${((q*53+i*31)%44)-22}deg;animation-delay:-${(q*.37+i*.21)%2}s;animation-duration:${1.5+(q%4)*.25}s`))}
+  if(!n){c.classList.remove("cover");setTimeout(()=>c.remove(),2200)}
 }
+/* butterflies take off one after the other, flapping fast, and wander up out of sight */
+function flyAway(list){list.forEach((m,k)=>{m.classList.add("go");const side=(k%2?1:-1),dl=k*110;
+  m.animate([{transform:"scaleX(1)"},{transform:"scaleX(.25)"},{transform:"scaleX(1)"}],{duration:170,delay:dl,iterations:10});
+  m.animate([{translate:"0 0",opacity:1},{translate:`${side*34}px -40px`,rotate:`${side*22}deg`,offset:.25},{translate:`${-side*18}px -105px`,rotate:`${-side*18}deg`,offset:.55},{translate:`${side*55}px -180px`,rotate:`${side*25}deg`,opacity:1,offset:.8},{translate:`${side*95}px -260px`,opacity:0}],{duration:1700,delay:dl,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>m.remove()})}
 /* the curtain opens to both sides */
 function part(c){c.classList.remove("cover");const o={duration:650,easing:"ease-in-out",fill:"forwards"};c.querySelectorAll("i").forEach(e=>e.animate([{transform:"scaleX(1)"},{transform:"scaleX(.16)"}],o));c.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:1000,fill:"forwards"}).onfinish=()=>c.remove()}
 function puff(e){if(e.dataset.go)return;e.dataset.go=1;e.classList.remove("cover");e.classList.add("gone");e.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.25) translateY(-14px)"}],{duration:450,easing:"ease-out",fill:"forwards"}).onfinish=()=>e.remove()}

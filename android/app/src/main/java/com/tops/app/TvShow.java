@@ -174,9 +174,9 @@ class TvShow implements DisplayManager.DisplayListener {
             return true;
         } catch (Exception e) {
             show = null;
+            unlan();
             if (!front && tries < 170) return false; // التطبيق في الخلفية: نجرّب من جديد
             wait = false;
-            unlan();
             ev("fail");
             return true;
         }

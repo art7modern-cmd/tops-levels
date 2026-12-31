@@ -450,6 +450,9 @@ button:active{scale:.93}
 .mtile{position:absolute;left:0;width:100%;display:block;-webkit-mask-image:linear-gradient(#000 94.5%,transparent);mask-image:linear-gradient(#000 94.5%,transparent)}
 .mtile.base{-webkit-mask-image:none;mask-image:none}
 .gate{position:absolute;left:0;width:100%;translate:0 -52%;z-index:70;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(20,30,10,.4))}
+#jump{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 84px);z-index:120}
+#jump button{font:800 14px Baloo,system-ui;color:#fff;background:#4a1d8f;border:2px solid #ffd54a;border-radius:99px;padding:5px 12px;white-space:nowrap}
+#jump div{display:flex;flex-direction:column;gap:6px;margin-top:6px;align-items:flex-start}#jump div[hidden]{display:none}
 .node>img.far{filter:saturate(.55) brightness(.8)}
 /* long words (German, French) stay inside the button: it grows instead of overflowing */
 .gb:not(#mapPlay){height:auto!important;min-height:56px;line-height:1.15;padding-top:7px;padding-bottom:10px}
@@ -1208,6 +1211,9 @@ function toMap(fresh){showScr("map");coinsUI();const land=$("#mapLand"),sc=$("#m
   if(fresh){sc.scrollTop=to+110;setTimeout(()=>sc.scrollTo({top:to,behavior:"smooth"}),150);setTimeout(()=>{SND.done();vib(30)},500)}else sc.scrollTop=to;
   const b=$("#mapPlay");b.firstElementChild.textContent=t("play");b.lastElementChild.textContent=t("level",cur)}
 const playLevel=n=>{ac();SND.tap();showScr("game");startLevel(n)};
+/* TEST ONLY (remove before release): jump to any world from the map */
+if(!HOST){const b=document.createElement("div");b.id="jump";b.innerHTML="<button class='jt'>🧪 تجربة</button><div hidden>"+[1,7,13,19,25,31,37,43].map((n,i)=>`<button data-l="${n}">${n} · ${WT.ar.names[i]}</button>`).join("")+"</div>";$("#map").appendChild(b);
+ b.addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const m=b.lastElementChild;if(x.dataset.l){S.lvl=+x.dataset.l;save();SND.tap();m.hidden=true;toMap(true)}else m.hidden=!m.hidden})}
 $("#mapPlay").addEventListener("click",()=>playLevel(S.lvl));
 $("#mapHome").addEventListener("click",()=>{SND.tap();toStart()});
 $("#mapLand").addEventListener("click",e=>{const b=e.target.closest(".node");if(!b)return;const n=+b.dataset.n;if(n<=S.lvl)playLevel(n);else{SND.bad();b.animate([{rotate:"0deg"},{rotate:"-12deg"},{rotate:"12deg"},{rotate:"0deg"}],{duration:300})}});

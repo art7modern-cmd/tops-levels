@@ -395,9 +395,9 @@ window.TVBTN="data:image/webp;base64,UklGRiSLAABXRUJQVlA4WAoAAAAQAAAAjwEAjgEAQUx
   round()};
 })();
 
-/* رقعة ٢٢: بطاقة «العب مع العائلة، قريبًا» للنسخ المنشورة (يلي ما فيها canTv)، بتفتح شرح. ON=1 لتظهر للناس (وكبّر patchV) */
+/* رقعة ٢٢: بطاقة «العب مع العائلة، قريبًا» للنسخ المنشورة (يلي ما فيها canTv)، بتفتح شرح. للناس من 1 يناير 2027. ON=0 بتخفيها (وكبّر patchV) */
 (function(){
- var ON=0;
+ var ON=1;
  if(window.__tvS||!(ON||window.TV_SOON)||(window.LANG&&LANG!=="ar"))return;
  try{if(window.AppInventor&&AppInventor.canTv&&AppInventor.canTv())return}catch(e){}
  window.__tvS=1;var C="https://topstobe.com/tv/ch/",css=document.createElement("style");css.textContent=

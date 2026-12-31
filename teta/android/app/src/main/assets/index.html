@@ -321,7 +321,9 @@ button:focus-visible{outline:3px solid #2f9bef;outline-offset:3px;border-radius:
 <section id="adv" class="scr ov hide"><div class="pz"><h2 data-t="ad">إعلان</h2><div class="bd2"><div class="adbox"><div><span data-th="adText"></span><b id="adN">3</b></div></div></div></div></section>
 <section id="sets" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="settings">الإعدادات</h2><div class="bd2">
   <div class="sg"><button id="tMus"><img src="img/btn_mus.webp" alt=""><span data-t="music">الموسيقى</span></button><button id="tSnd"><img src="img/btn_snd.webp" alt=""><span data-t="sounds">الأصوات</span></button><button id="tVib"><img src="img/btn_vib.webp" alt=""><span data-t="vib">الاهتزاز</span></button></div>
-  <div class="sg"><button id="tLang"><img src="img/btn_lang.webp" alt=""><span data-t="lang">اللغة</span></button><button id="tPriv"><img src="img/btn_priv.webp" alt=""><span data-t="priv">الخصوصية</span></button></div></div></div></section>
+  <div class="sg"><button id="tTrk"><img src="img/btn_mus.webp" alt=""><span id="tTrkS">🎵</span></button><button id="tLang"><img src="img/btn_lang.webp" alt=""><span data-t="lang">اللغة</span></button><button id="tPriv"><img src="img/btn_priv.webp" alt=""><span data-t="priv">الخصوصية</span></button></div></div></div></section>
+<section id="tracks" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="close"><img src="img/btn_close.webp" alt=""></button><h2 id="trkT"></h2><div class="bd2" id="trkG"></div></div></section>
+<style>#tracks{z-index:120!important}#trkG .gb{width:100%}</style>
 <section id="lang" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="lang">اللغة</h2><div class="bd2">
   <button class="gb y" data-lang="ar">العربية</button><button class="gb y" data-lang="en">English</button><button class="gb y" data-lang="de">Deutsch</button><button class="gb y" data-lang="tr">Türkçe</button><button class="gb y" data-lang="fr">Français</button></div></div></section>
 <section id="priv" class="scr ov hide"><div class="pz"><button class="x ib" data-close aria-label="إغلاق"><img src="img/btn_close.webp" alt=""></button><h2 data-t="priv">الخصوصية</h2><div class="bd2">
@@ -1170,8 +1172,10 @@ function offer(k){ofK=k;$("#ofT").textContent=t(k=="hint"?"hint":k=="add"?"add":
 $("#ofAd").addEventListener("click",()=>{cl("offer");ov("adv");let n=3;$("#adN").textContent=n;const iv=setInterval(()=>{n--;$("#adN").textContent=n;if(n<=0){clearInterval(iv);cl("adv");hideLose();
   if(ofK=="hint")showHint(true);else if(ofK=="add"){window.__freeAdd=true;$("#addBtn").click()}else reshuffle(true)}},1000)});
 function setSets(){const t=(id,on,a,b)=>{const el=$(id);el.classList.toggle("off",!on);el.querySelector("img").src="img/"+(on?a:b)+".webp"};
-  t("#tMus",S.mus!==false,"btn_mus","btn_mus_off");t("#tSnd",!!S.snd,"btn_snd","btn_snd_off");t("#tVib",S.vib!==false,"btn_vib","btn_vib_off")}
+  $("#tTrkS").textContent=(TRACKS[LANG]||TRACKS.en)[S.trk||0];t("#tMus",S.mus!==false,"btn_mus","btn_mus_off");t("#tSnd",!!S.snd,"btn_snd","btn_snd_off");t("#tVib",S.vib!==false,"btn_vib","btn_vib_off")}
 $("#setBtn").addEventListener("click",()=>{setSets();ov("sets")});
+$("#tTrk").addEventListener("click",()=>{SND.tap();drawTracks();ov("tracks")});
+$("#trkG").addEventListener("click",e=>{const b=e.target.closest("[data-trk]");if(!b)return;S.trk=+b.dataset.trk;S.mus=true;save();setSets();drawTracks();ac();mixer()});
 $("#tMus").addEventListener("click",()=>{S.mus=S.mus===false;save();setSets();SND.tap()});
 $("#tSnd").addEventListener("click",()=>{S.snd=!S.snd;save();setSnd();setSets();ac();SND.tap()});
 $("#tVib").addEventListener("click",()=>{S.vib=S.vib===false;save();setSets();vib(30)});
@@ -1441,13 +1445,18 @@ function liven(){const box=$("#items"),{t:tm,w}=season(),add=(cls,x,y,style="")=
   if(tm=="night"&&!bad)for(let k=0;k<14;k++)add("fire",90+Math.random()*590,420+Math.random()*700,`animation-delay:${-Math.random()*6}s`);
   if(tm!="night"&&!bad)add("birds",0,330)}
 /* music and farm ambience: looping recordings, faded as the player moves around */
-let musT=0;const LOOPS={};
+let musT=0;const LOOPS={},asked={},
+  TRACKS={ar:["دروب اللعب","نسمة الضيعة","فرقعة ملوّنة","مشوار مشمس","فرحة الحصاد"],en:["Puzzle Path","Village Breeze","Puzzle Pop","Sunny Stroll","Harvest Hop"]},
+  TRK_T={ar:"اختر الموسيقى",en:"Choose music",de:"Musik wählen",tr:"Müzik seç",fr:"Choisir la musique"};
+function drawTracks(){$("#trkT").textContent=TRK_T[LANG]||TRK_T.en;
+  $("#trkG").innerHTML=(TRACKS[LANG]||TRACKS.en).map((n,i)=>`<button class="gb${i===(S.trk||0)?"":" y"}" data-trk="${i}">🎵 ${n}</button>`).join("")}
 function loopSet(n,vol){const a=AC;let l=LOOPS[n];
   if(!l){if(!vol||!SFXB[n])return;const b=a.createBufferSource(),g=a.createGain();b.buffer=SFXB[n];b.loop=true;b.loopStart=.03;b.loopEnd=b.buffer.duration-.03;g.gain.value=0;b.connect(g).connect(a.destination);b.start();l=LOOPS[n]={b,g,v:0}}
   if(l.v!==vol){l.v=vol;l.g.gain.cancelScheduledValues(a.currentTime);l.g.gain.setTargetAtTime(vol,a.currentTime,.5);
-    if(!vol&&n!=="music"){delete LOOPS[n];l.b.stop(a.currentTime+2.5)}}}
+    if(!vol){delete LOOPS[n];l.b.stop(a.currentTime+2.5)}}}
 function mixer(){if(!AC||AC.state!=="running")return;const farm=!$("#farm").classList.contains("hide"),k=wx().k,wet=k=="rain"||k=="storm",night=season().t=="night",amb=farm&&S.snd;
-  loopSet("music",S.mus===false?0:farm?.16:.3);
+  const trk=S.trk||0;if(!asked[trk]){asked[trk]=1;loadSound("music"+trk)}
+  TRACKS.ar.forEach((_,i)=>loopSet("music"+i,S.mus===false||i!==trk?0:farm?.16:.3));
   loopSet("a_rain",amb&&wet?.8:0);loopSet("a_day",amb&&!wet&&k!="snow"&&!night?.7:0);loopSet("a_night",amb&&!wet&&k!="snow"&&night?.6:0)}
 document.addEventListener("pointerdown",()=>{ac();if(!musT)musT=setInterval(mixer,400)},true);
 document.addEventListener("visibilitychange",()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
@@ -1476,15 +1485,16 @@ setInterval(()=>{let h=$("#tut");const t=S.tutF&&!(shown("game")&&!shown("win"))
   h.style.left=(r.left-sr.left+r.width/2)*k+"px";h.style.top=(r.top-sr.top+r.height*.6)*k+"px"},350);
 const PRE=["teta_bg","map0","nd_done","nd_cur","nd_lock","nd_gift","star_on","star_off","chest_c","chest_o","hand_up","ui_panel","ui_ribbon","ui_coin","star_y","ui_green","ui_plate","ui_tray","ui_badge","btn_back","btn_gear","btn_shuffle","btn_hint","btn_add","btn_snd","btn_snd_off","btn_close","z_close","glass24","glass25","glass26","glass27","glass28","glass29","cork24","cork25","cork26","cork27","cork28","cork29",...PAL.map(p=>"f_"+p[0])];
 const SFXB={};
+function loadSound(n){fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{})}
 function play(n,v,rate,dur){const a=ac();if(!a||!S.snd||!SFXB[n])return false;try{const b=a.createBufferSource(),g=a.createGain();g.gain.value=v||1;b.buffer=SFXB[n];b.playbackRate.value=rate||1;b.connect(g).connect(a.destination);b.start();if(dur&&dur<b.buffer.duration){g.gain.setValueAtTime(v||1,a.currentTime+dur-.12);g.gain.linearRampToValueAtTime(0,a.currentTime+dur);b.stop(a.currentTime+dur)}}catch(e){return false}return true}
-["tap","cork","pour","win","star","coins","chest","btn","no","plant","harvest"].map(n=>"s_"+n).concat("a_rain","a_day","a_night","music").forEach(n=>fetch("sfx/"+n+".mp3").then(r=>r.arrayBuffer()).then(b=>{const a=ac();if(a)a.decodeAudioData(b,d=>{SFXB[n]=d},()=>{})}).catch(()=>{}));
+["tap","cork","pour","win","star","coins","chest","btn","no","plant","harvest"].map(n=>"s_"+n).concat("a_rain","a_day","a_night").forEach(loadSound);
 // recorded sounds; the little synth tones stay only as a spare if a file is missing
 {const old=Object.assign({},SND),use=(k,n,v,rate)=>{SND[k]=x=>{if(!play(n,v,rate&&rate(x))&&old[k])old[k](x)}};
   use("tap","s_btn",.6);use("pick","s_tap",.8);use("done","s_cork",.9);use("win","s_win",.85);use("coin","s_coins",.6);use("bad","s_no",.8);
   use("chest","s_chest",.9);use("plant","s_plant",.9);use("harvest","s_harvest",1);use("star","s_star",.8,k=>1+k*.12);
   if(!old.pick)old.pick=old.tap;if(!old.chest)old.chest=old.win;if(!old.plant)old.plant=old.tap;if(!old.harvest)old.harvest=old.coin;
   old.star=k=>tone(880+k*220,0,.15,"triangle",.15);
-  SND.glug=n=>{if(!play("s_pour",.9,1,Math.max(.6,n*.36)))old.glug(n)}}
+  SND.glug=n=>{if(!play("s_pour",.4,1,Math.max(.6,n*.36)))old.glug(n)}}
 setSnd();if(LANGS.includes(S.lang))LANG=S.lang;applyLang();
 {const box=$("#intro"),el=id=>$("#"+id),anim=(id,k,o)=>el(id).animate(k,Object.assign({fill:"forwards"},o));
   let loaded=0,ended=false,skip=false;const T0=performance.now(),timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));

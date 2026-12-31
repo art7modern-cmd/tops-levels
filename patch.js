@@ -391,3 +391,20 @@
     else{boo();e.classList.add("no");AG.end-=2000;agFx(q.left-a.left,q.top-a.top,tL("-2 ث"),"bad")}})})}
   round()};
 })();
+
+/* رقعة ٢٢: بطاقة «العب مع العائلة، قريبًا» للنسخ المنشورة (يلي ما فيها canTv)، بتفتح شرح. ON=1 لتظهر للناس (وكبّر patchV) */
+(function(){
+ var ON=0;
+ if(window.__tvS||!(ON||window.TV_SOON)||(window.LANG&&LANG!=="ar"))return;
+ try{if(window.AppInventor&&AppInventor.canTv&&AppInventor.canTv())return}catch(e){}
+ window.__tvS=1;var C="https://topstobe.com/tv/ch/",css=document.createElement("style");css.textContent=
+  '#tvSoon{position:relative;width:100%;display:flex;align-items:center;gap:12px;min-height:118px;margin-top:14px;overflow:visible;background:linear-gradient(135deg,#2f9bf5,#1b62c9)!important}#tvSoon svg{width:112px;flex:none}#tvSoon .nw{position:absolute;top:-12px;inset-inline-end:14px;background:linear-gradient(#ffd84a,#ffb31a);color:#162048;font-weight:900;font-size:16px;font-style:normal;border:2.5px solid var(--navy);border-radius:14px;padding:0 13px;transform:rotate(4deg);box-shadow:0 3px 0 var(--navy)}'
+ +'.tvx svg{width:150px;display:block;margin:0 auto}.tvx p{font-weight:700;font-size:17px;line-height:1.55;color:#3c4770;margin:4px 0 10px}.tvx .s{text-align:start;font-weight:700;font-size:16px;line-height:1.45}.tvx .s div{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:2px solid #e3ebf8}.tvx .s u{flex:none;width:32px;height:32px;line-height:29px;text-align:center;border-radius:50%;background:#ffd23c;border:2.5px solid var(--navy);text-decoration:none;font-weight:900}.tvx .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}.tvx .g span{font-weight:800;font-size:13.5px;line-height:1.25}.tvx .g img{display:block;height:46px;margin:0 auto 2px}.tvx .k{display:inline-block;background:#ffd23c;border:2.5px solid var(--navy);border-radius:14px;padding:1px 16px;font-weight:900;font-size:17px;margin-top:4px}';
+ document.head.appendChild(css);
+ function art(){var c=["tops","teta","sami"].map(function(a,i){return'<image href="av_'+a+'.webp" x="'+(22+i*28)+'" y="26" width="30" height="30"/>'}).join("");return'<svg viewBox="0 0 128 98" aria-hidden="true"><path d="M44 88h40l5 7H39z" fill="#162048"/><rect x="58" y="76" width="12" height="14" fill="#162048"/><rect x="5" y="6" width="118" height="74" rx="12" fill="#162048"/><rect x="11" y="12" width="106" height="62" rx="7" fill="#5cc0fa"/><path d="M11 58q26-14 53-4t53-2v15a7 7 0 0 1-7 7H18a7 7 0 0 1-7-7z" fill="#7ed46a"/>'+c+'<path d="M18 16h30l-10 14H16z" fill="#fff" opacity=".25"/></svg>'}
+ window.tvSoon=function(){tap();modal('<div class="tvx">'+art()+'<h2 style="margin:4px 0 0">العب مع العائلة</h2><span class="k">قريبًا في تحديث جديد!</span><p style="margin-top:10px">سهرة ألعاب على شاشة التلفزيون، وكل واحد يلعب من هاتفه!</p><div class="s"><div><u>1</u>اعرض اللعبة على التلفزيون من هاتفك</div><div><u>2</u>الباقون يمسحون المربع بكاميراتهم، بلا تحميل</div><div><u>3</u>اختاروا شخصياتكم… وابدؤوا اللعب!</div></div><div class="g">'
+  +[["r_q","سؤال وجواب"],["r_g","خمّن الأكلة"],["r_l","من الكذّاب؟"],["r_t","شد الحبل"],["r_d","ارسم وصوّت"],["r_b","القنبلة"]].map(function(x){return'<span><img src="'+C+x[0]+'.webp" alt="" onerror="this.remove()">'+x[1]+"</span>"}).join("")+'</div><button class="btn green" style="width:100%" onclick="tap();closeM()">متشوقون!</button></div>')};
+ function card(){var g=document.querySelector("#home .games"),h=g&&g.querySelector(".g4");if(!h||document.getElementById("tvSoon"))return;var d=document.createElement("div");d.className="game";d.id="tvSoon";d.onclick=tvSoon;d.innerHTML=art()+'<div style="flex:1"><h3>العب مع العائلة</h3><p>على شاشة التلفزيون 📺</p></div><i class="nw">قريبًا</i>';h.parentNode.insertBefore(d,h)}
+ var g0=window.go;window.go=function(id){var r=g0.apply(this,arguments);if(id==="home"){card();setTimeout(card,200)}return r};
+ card();[600,2200].forEach(function(t){setTimeout(card,t)});
+})();

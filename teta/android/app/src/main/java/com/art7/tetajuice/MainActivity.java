@@ -92,6 +92,9 @@ public class MainActivity extends ComponentActivity {
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void weather(double lat, double lon) { runOnUiThread(() -> startWeather(lat, lon)); }
+            // true only in the test APK: lets the page show its trial tools
+            @JavascriptInterface
+            public boolean debug() { return (getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
         }, "TetaNative");
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);

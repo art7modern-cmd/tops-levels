@@ -19,12 +19,8 @@ jobs:
         run: gradle -p teta/android assembleDebug --no-daemon --stacktrace
       - name: Build store bundle (unsigned)
         run: gradle -p teta/android bundleRelease --no-daemon --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: teta-release-aab
-          path: teta/android/app/build/outputs/bundle/release/app-release.aab
       - name: Collect
-        run: mkdir out && cp teta/android/app/build/outputs/apk/debug/app-debug.apk out/teta-test.apk
+        run: mkdir out && cp teta/android/app/build/outputs/apk/debug/app-debug.apk out/teta-test.apk && cp teta/android/app/build/outputs/bundle/release/app-release.aab out/teta-store-unsigned.aab
       - name: Publish download link
         uses: softprops/action-gh-release@v2
         with:

@@ -1,4 +1,4 @@
-package com.art7.tetajuice;
+package com.topstobe.tetajuice;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
